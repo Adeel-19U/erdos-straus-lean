@@ -203,8 +203,9 @@ Notes on these, so none is read as more than it is:
   Erdős–Straus conjecture, arXiv:2606.10922 (2026).
 
 **Previous formalizations.** A search of public Lean projects on the conjecture (December
-2026) found the following. None contains a complete proof of Mordell's mod-840 theorem, of
-Ionascu and Wilson's theorems, or of a result modulo 2,762,760.
+2026) found the following. One (domainus/math) proves the prime form of Mordell's reduction;
+none proves Mordell's theorem for all n, Ionascu and Wilson's theorems, Salez's counts, or a
+result modulo 2,762,760.
 
 * [formal-conjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/242.lean)
   states the conjecture; our main result uses its exact form.
@@ -218,6 +219,13 @@ Ionascu and Wilson's theorems, or of a result modulo 2,762,760.
   many primes in the six classes escape given finite families of progressions.
 * [sushaan-k/erdos-straus-lean](https://github.com/sushaan-k/erdos-straus-lean) formalizes an
   exceptional-set bound that depends on cited results stated as hypotheses.
+* [domainus/math](https://github.com/domainus/math) (Lean 4.19 with Mathlib, December 2026)
+  proves that the conjecture is equivalent to its case for primes in Mordell's six classes mod
+  840, with further classical congruence families for those primes; it notes that it does not
+  supersede the literature.
+* Analytic bounds on the exceptional set have been formalized by Kandukoori, Ramesh and Kumar
+  and by Trybushnyi (arXiv:2611.14167, Lean with Mathlib); they do not overlap with the
+  residue-class results here.
 * [planicrand/erdos-straus-depth-lean](https://github.com/planicrand/erdos-straus-depth-lean)
   proves conditional bounds on Type II search depth.
 
