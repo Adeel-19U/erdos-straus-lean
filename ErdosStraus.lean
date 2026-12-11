@@ -1,4 +1,5 @@
 import ErdosStraus.Basic
+import ErdosStraus.Distinct
 import ErdosStraus.Congruence
 import ErdosStraus.Poly
 import ErdosStraus.Check
@@ -10,38 +11,56 @@ import ErdosStraus.Reduction
 /-!
 # Erdős–Straus in Lean 4: summary of results
 
-`ES n` means 4/n = 1/x + 1/y + 1/z for some positive integers x, y, z
-(`ES_iff_rat` proves the whole-number definition is exactly this, in Lean's rationals).
+Internally `ES n` means 4/n = 1/x + 1/y + 1/z for some positive integers x, y, z, written
+without division. `ES_iff_rat` proves that this is the statement with fractions, and
+`ES_iff_distinct_rat` that for n ≥ 3 the denominators can be taken distinct.
 
-* `mordell`             : every n ≥ 2 outside six residue classes mod 840 satisfies `ES n`.
-* `ES_covered`          : adds subclasses of those six classes mod 840·q, q prime in 11..43.
-* `ES_upto`             : every 2 ≤ n < 100,380,000 satisfies `ES n`.
-* `reduction_to_primes` : the conjecture follows from `ES p` for primes p in the six classes.
-* `ES_typeI_cong`, `ES_typeII_cong` : the two congruence tests.
-* `conjecture_iff_rat`  : the conjecture as defined here is the usual one, with fractions.
-
-The main results restated with fractions, so they can be read without trusting `ES`:
+The headline theorems below are stated exactly in the form of Google DeepMind's
+formal-conjectures (`Erdos242.erdos_242`): n > 2, natural numbers 1 ≤ x < y < z, and
+`(4 / n : ℚ) = 1 / x + 1 / y + 1 / z` (`Rat` is Lean core's rationals; Mathlib writes it `ℚ`).
+None of them depends on trusting `ES`.
 -/
 
-theorem mordell_rat (n : Nat) (h : 2 ≤ n) (hn : n % 840 ∉ EXC) :
-    ∃ x y z : Nat, 0 < x ∧ 0 < y ∧ 0 < z ∧ (4 : Rat) / n = 1 / x + 1 / y + 1 / z :=
-  (ES_iff_rat (by omega)).mp (mordell n h hn)
+/-- **Mordell's theorem**: the conjecture holds for every n > 2 outside six residue
+classes mod 840. -/
+theorem erdos_242_mordell (n : Nat) (hn : 2 < n) (h : n % 840 ∉ [1, 121, 169, 289, 361, 529]) :
+    ∃ x y z : Nat, 1 ≤ x ∧ x < y ∧ y < z ∧ (4 / n : Rat) = 1 / x + 1 / y + 1 / z :=
+  (ES_iff_distinct_rat hn).mp (mordell n (by omega) h)
 
-theorem upto_rat (n : Nat) (h : 2 ≤ n) (hn : n < 100380000) :
-    ∃ x y z : Nat, 0 < x ∧ 0 < y ∧ 0 < z ∧ (4 : Rat) / n = 1 / x + 1 / y + 1 / z :=
-  (ES_iff_rat (by omega)).mp (ES_upto n h hn)
+/-- **Verified range**: the conjecture holds for every 2 < n < 100,380,000. -/
+theorem erdos_242_upto (n : Nat) (hn : 2 < n) (h : n < 100380000) :
+    ∃ x y z : Nat, 1 ≤ x ∧ x < y ∧ y < z ∧ (4 / n : Rat) = 1 / x + 1 / y + 1 / z :=
+  (ES_iff_distinct_rat hn).mp (ES_upto n (by omega) h)
 
-theorem reduction_to_primes_rat
-    (h : ∀ p, IsPrime p → p % 840 ∈ EXC →
-      ∃ x y z : Nat, 0 < x ∧ 0 < y ∧ 0 < z ∧ (4 : Rat) / p = 1 / x + 1 / y + 1 / z) :
-    ErdosStrausConjectureRat :=
-  conjecture_iff_rat.mp (reduction_to_primes fun p hp he =>
-    (ES_iff_rat (by have := hp.1; omega)).mpr (h p hp he))
+/-- **Reduction to primes**: the conjecture follows from the case of primes in the six
+residue classes mod 840 left by Mordell's theorem. -/
+theorem erdos_242_of_primes
+    (h : ∀ p, IsPrime p → p % 840 ∈ [1, 121, 169, 289, 361, 529] →
+      ∃ x y z : Nat, 1 ≤ x ∧ x < y ∧ y < z ∧ (4 / p : Rat) = 1 / x + 1 / y + 1 / z) :
+    ∀ n : Nat, 2 < n →
+      ∃ x y z : Nat, 1 ≤ x ∧ x < y ∧ y < z ∧ (4 / n : Rat) = 1 / x + 1 / y + 1 / z := by
+  intro n hn
+  apply (ES_iff_distinct_rat hn).mp
+  refine reduction_to_primes (fun p hp he => ?_) n (by omega)
+  have h3 : 3 ≤ p := by
+    have : p % 840 ≠ 2 := by simp [EXC] at he; omega
+    have := hp.1; omega
+  exact (ES_iff_distinct_rat h3).mpr (h p hp he)
 
-#print axioms conjecture_iff_rat
-#print axioms mordell_rat
+/-- The conjecture as defined here is exactly formal-conjectures' `erdos_242`. -/
+theorem conjecture_iff_erdos_242 : ErdosStrausConjecture ↔
+    ∀ n : Nat, 2 < n →
+      ∃ x y z : Nat, 1 ≤ x ∧ x < y ∧ y < z ∧ (4 / n : Rat) = 1 / x + 1 / y + 1 / z := by
+  constructor
+  · intro h n hn; exact (ES_iff_distinct_rat hn).mp (h n (by omega))
+  · intro h n hn
+    if h2 : n = 2 then subst h2; exact ES_even 1 (by decide)
+    else exact (ES_iff_distinct_rat (by omega)).mpr (h n (by omega))
+
+#print axioms erdos_242_mordell
+#print axioms erdos_242_upto
+#print axioms erdos_242_of_primes
+#print axioms conjecture_iff_erdos_242
 #print axioms ES_covered
-#print axioms upto_rat
-#print axioms reduction_to_primes_rat
 #print axioms ES_typeI_cong
 #print axioms ES_typeII_cong

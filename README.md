@@ -16,22 +16,33 @@ alone (no Mathlib), with no `sorry`, and depends only on Lean's standard axioms
 
 ## The statement
 
+The headline theorems in `ErdosStraus.lean` are stated exactly in the form used by
+[Google DeepMind's formal-conjectures](https://google-deepmind.github.io/formal-conjectures/FormalConjectures/ErdosProblems/242.html)
+for Erdős problem 242: n > 2, distinct natural numbers 1 ≤ x < y < z, and fractions in
+Lean's rationals (`Rat`, written `ℚ` in Mathlib):
+
+```lean
+theorem erdos_242_mordell (n : Nat) (hn : 2 < n) (h : n % 840 ∉ [1, 121, 169, 289, 361, 529]) :
+    ∃ x y z : Nat, 1 ≤ x ∧ x < y ∧ y < z ∧ (4 / n : Rat) = 1 / x + 1 / y + 1 / z
+
+theorem erdos_242_upto (n : Nat) (hn : 2 < n) (h : n < 100380000) :
+    ∃ x y z : Nat, 1 ≤ x ∧ x < y ∧ y < z ∧ (4 / n : Rat) = 1 / x + 1 / y + 1 / z
+```
+
+`erdos_242_of_primes` reduces the whole conjecture to primes in the six classes, and
+`conjecture_iff_erdos_242` shows the conjecture as defined here is exactly that statement.
+
+Internally the proofs use a division-free form that allows repeated denominators:
+
 ```lean
 def ES (n : Nat) : Prop :=
   ∃ x y z : Nat, 0 < x ∧ 0 < y ∧ 0 < z ∧ 4 * x * y * z = n * (y * z + x * z + x * y)
 ```
 
-`ES_iff_rat` proves that for n > 0 this is exactly the usual statement with fractions,
-in Lean's rationals:
-
-```lean
-theorem ES_iff_rat {n : Nat} (hn : 0 < n) :
-    ES n ↔ ∃ x y z : Nat, 0 < x ∧ 0 < y ∧ 0 < z ∧ (4 : Rat) / n = 1 / x + 1 / y + 1 / z
-```
-
-The main results are also restated in that form in `ErdosStraus.lean` (`mordell_rat`,
-`upto_rat`, `reduction_to_primes_rat`), so they can be read without trusting `ES` at all.
-x, y, z need not be distinct, as in the usual statement of the conjecture.
+Two bridge theorems connect it to the statement above: `ES_iff_rat` (it is exactly the
+fraction form) and `ES_iff_distinct` (for n ≥ 3, any solution can be turned into one with
+x < y < z, proved in `Distinct.lean`). For example, 4/6 = 1/3 + 1/6 + 1/6 becomes
+4/6 = 1/2 + 1/7 + 1/42.
 
 ## What is proved
 
@@ -41,7 +52,8 @@ x, y, z need not be distinct, as in the usual statement of the conjecture.
 | `ES_covered` | In addition, every n ≥ 2 in one of the proved subclasses of those six classes modulo 840·q (q a prime from 11 to 43), or divisible by one of those primes, satisfies `ES n`. |
 | `ES_upto` | Every n with 2 ≤ n < 100,380,000 satisfies `ES n`. |
 | `reduction_to_primes` | The full conjecture follows from `ES p` for every prime p in the six hard classes. |
-| `conjecture_iff_rat` | The conjecture as defined here is the usual one, with fractions. |
+| `ES_iff_distinct` | For n ≥ 3, `ES n` holds iff a solution with x < y < z exists. |
+| `conjecture_iff_erdos_242` | The conjecture as defined here is exactly formal-conjectures' `erdos_242`. |
 | `ES_typeI`, `ES_typeII` | For all positive a, b, c, d: n(a+b) + c = 4abcd, or nc + a + b = 4abcd, implies `ES n`. |
 | `ES_typeI_cong` | If n(a+b) ≡ −c (mod 4abc), then `ES n`. |
 | `ES_typeII_cong` | If e divides a + b and n ≡ −e (mod 4ab), then `ES n`. |
@@ -69,6 +81,7 @@ proofs) have verified the conjecture much further, up to 10^17.
 ## How it works
 
 * `Basic.lean`: the definition, `ES_iff_rat`, scaling, even n and n ≡ 3 (mod 4).
+* `Distinct.lean`: `ES_iff_distinct`, turning any solution into one with distinct denominators.
 * `Congruence.lean`: Type I/II identities, the two congruence tests, and `okW_sound`, which
   turns a witness (kind, a, b, x) checked against n mod M into a proof of `ES n`.
 * `Mordell.lean`: one congruence witness per class mod 840 (204 classes), all checked by
