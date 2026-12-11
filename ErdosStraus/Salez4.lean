@@ -21,22 +21,22 @@ def salez4Open1 : List Nat := salez4L1C0P
 def salez4Open2 : List Nat := salez4SC0P
 
 theorem salez4Link0 :
-    opens 840 salez4L0C0P salez4L0C0G =
+    salez4L0C0O =
     salez4Open1 := by
   decide +kernel
 /-- Level 1: from classes mod 840 to classes mod 9,240. -/
 theorem salez4Cov0 : Covers 840 9240 (fun _ => True) salez4Open0 salez4Open1 := by
   rw [← salez4Link0]
-  exact (levelOK_covers (by decide) (by decide) (fun _ _ h => absurd h (by decide)) salez4L0C0_ok)
+  exact (levelOK_covers_of (by decide) (by decide) (fun _ _ h => absurd h (by decide)) salez4L0C0_ok salez4L0C0_open)
 
 theorem salez4Link1 :
-    opens 9240 salez4L1C0P salez4L1C0G =
+    salez4L1C0O =
     salez4Open2 := by
   decide +kernel
 /-- Level 2: from classes mod 9,240 to classes mod 120,120. -/
 theorem salez4Cov1 : Covers 9240 120120 (fun n => n % 120120 ∉ salez4Extra ∧ ∀ a, Nat.gcd a 120120 = 1 → a * a % 120120 ≠ n % 120120) salez4Open1 salez4Open2 := by
   rw [← salez4Link1]
-  exact (levelOK_covers (by decide) (by decide) (fun _ hs _ => hs) salez4L1C0_ok)
+  exact (levelOK_covers_of (by decide) (by decide) (fun _ hs _ => hs) salez4L1C0_ok salez4L1C0_open)
 
 /-- The final split: every class left open at the last level has a solution. -/
 theorem salez4Cov2 : Covers 120120 120120 (fun _ => True) salez4Open2 [] :=

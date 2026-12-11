@@ -16,8 +16,9 @@ once, for all of its lifts.
 **Entries.** A reason is a 4-tuple `(kind, a, b, x)` (`Wit`), stored packed as the number
 kind + 16·(a + Q·(b + Q·x)) and unpacked by `unpack`. For a class c mod m:
 
-* kind 0 (last level only): c is excluded by the final theorem: it is in the list `exc`, or it
-  is the square of the unit a mod m;
+* kind 0 (last level only): c is excluded by the final theorem: it is the square of the unit
+  a mod m, or (a = 0) it is in the list `exc`. The square test comes first, so the list is only
+  searched for listed classes;
 * kind 1, 2: a Type I / Type II congruence witness, checked by `okW` (`Congruence.lean`);
 * kind 3: c is divisible by the prime a (a ∣ m, a ≥ 2, a outside Mordell's classes), so every
   n ≡ c has a divisor with a solution;
@@ -36,7 +37,7 @@ def unpack (Q e : Nat) : Wit := (e % 16, e / 16 % Q, e / 16 / Q % Q, e / 16 / Q 
 
 /-- Is `w` a valid reason for the class c mod M? (`exc`: the listed exclusions.) -/
 def entryOK (M : Nat) (exc : List Nat) (c : Nat) (w : Wit) : Bool :=
-  if w.1 = 0 then exc.contains c || (w.2.1 * w.2.1 % M == c && Nat.gcd w.2.1 M == 1)
+  if w.1 = 0 then (w.2.1 * w.2.1 % M == c && Nat.gcd w.2.1 M == 1) || exc.contains c
   else if w.1 = 3 then
     let q := w.2.1
     2 ≤ q && !EXC.contains (q % 840) && M % q == 0 && c % q == 0
@@ -77,9 +78,9 @@ theorem entryOK_sound {M n : Nat} {exc : List Nat} {w : Wit} (hn : 0 < n)
     simp only at hk; subst hk
     simp only [entryOK, ite_true, Bool.or_eq_true, Bool.and_eq_true, beq_iff_eq,
       List.contains_iff_mem] at h
-    rcases h with h | ⟨h, hg⟩
-    · exact absurd h hexc
+    rcases h with ⟨h, hg⟩ | h
     · exact absurd h (hsq a hg)
+    · exact absurd h hexc
   · exact entryOK_sound_nz hn hk h
 
 /-- The packed entry e as a reason for the class c mod m; exclusions only at the last level. -/
@@ -236,3 +237,11 @@ theorem levelOK_covers {m p : Nat} {exc : List Nat} {Q : Nat} {fin : Bool} {side
 theorem splitOK_covers {m Q : Nat} {side : Nat → Prop} {P : List Nat} {G : List (List Nat)}
     (hm : 0 < m) (h : splitOK m Q P G = true) : Covers m m side P [] :=
   fun _n hn _ hP => Or.inl (splitOK_sound hm hn P G h hP)
+
+/-- `levelOK_covers`, with the open children given as a list checked separately. -/
+theorem levelOK_covers_of {m p : Nat} {exc : List Nat} {Q : Nat} {fin : Bool} {side : Nat → Prop}
+    {P O : List Nat} {G : List (List Nat)} (hm : 0 < m) (hp : 0 < p)
+    (hfin : ∀ n, side n → fin = true → n % (m * p) ∉ exc ∧
+      ∀ a, Nat.gcd a (m * p) = 1 → a * a % (m * p) ≠ n % (m * p))
+    (h : levelOK m p exc Q fin P G = true) (ho : opens m P G = O) : Covers m (m * p) side P O :=
+  ho ▸ levelOK_covers hm hp hfin h

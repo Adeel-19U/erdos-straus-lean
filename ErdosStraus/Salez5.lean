@@ -23,31 +23,31 @@ def salez5Open2 : List Nat := ((salez5L2C0P ++ (salez5L2C1P ++ salez5L2C2P)) ++ 
 def salez5Open3 : List Nat := salez5SC0P
 
 theorem salez5Link0 :
-    opens 840 salez5L0C0P salez5L0C0G =
+    salez5L0C0O =
     salez5Open1 := by
   decide +kernel
 /-- Level 1: from classes mod 840 to classes mod 9,240. -/
 theorem salez5Cov0 : Covers 840 9240 (fun _ => True) salez5Open0 salez5Open1 := by
   rw [← salez5Link0]
-  exact (levelOK_covers (by decide) (by decide) (fun _ _ h => absurd h (by decide)) salez5L0C0_ok)
+  exact (levelOK_covers_of (by decide) (by decide) (fun _ _ h => absurd h (by decide)) salez5L0C0_ok salez5L0C0_open)
 
 theorem salez5Link1 :
-    opens 9240 salez5L1C0P salez5L1C0G =
+    salez5L1C0O =
     salez5Open2 := by
   decide +kernel
 /-- Level 2: from classes mod 9,240 to classes mod 120,120. -/
 theorem salez5Cov1 : Covers 9240 120120 (fun _ => True) salez5Open1 salez5Open2 := by
   rw [← salez5Link1]
-  exact (levelOK_covers (by decide) (by decide) (fun _ _ h => absurd h (by decide)) salez5L1C0_ok)
+  exact (levelOK_covers_of (by decide) (by decide) (fun _ _ h => absurd h (by decide)) salez5L1C0_ok salez5L1C0_open)
 
 theorem salez5Link2 :
-    ((opens 120120 salez5L2C0P salez5L2C0G ++ (opens 120120 salez5L2C1P salez5L2C1G ++ opens 120120 salez5L2C2P salez5L2C2G)) ++ (opens 120120 salez5L2C3P salez5L2C3G ++ (opens 120120 salez5L2C4P salez5L2C4G ++ opens 120120 salez5L2C5P salez5L2C5G))) =
+    ((salez5L2C0O ++ (salez5L2C1O ++ salez5L2C2O)) ++ (salez5L2C3O ++ (salez5L2C4O ++ salez5L2C5O))) =
     salez5Open3 := by
   decide +kernel
 /-- Level 3: from classes mod 120,120 to classes mod 2,042,040. -/
 theorem salez5Cov2 : Covers 120120 2042040 (fun n => n % 2042040 ∉ salez5Extra ∧ ∀ a, Nat.gcd a 2042040 = 1 → a * a % 2042040 ≠ n % 2042040) salez5Open2 salez5Open3 := by
   rw [← salez5Link2]
-  exact (Covers.append (Covers.append (levelOK_covers (by decide) (by decide) (fun _ hs _ => hs) salez5L2C0_ok) (Covers.append (levelOK_covers (by decide) (by decide) (fun _ hs _ => hs) salez5L2C1_ok) (levelOK_covers (by decide) (by decide) (fun _ hs _ => hs) salez5L2C2_ok))) (Covers.append (levelOK_covers (by decide) (by decide) (fun _ hs _ => hs) salez5L2C3_ok) (Covers.append (levelOK_covers (by decide) (by decide) (fun _ hs _ => hs) salez5L2C4_ok) (levelOK_covers (by decide) (by decide) (fun _ hs _ => hs) salez5L2C5_ok))))
+  exact (Covers.append (Covers.append (levelOK_covers_of (by decide) (by decide) (fun _ hs _ => hs) salez5L2C0_ok salez5L2C0_open) (Covers.append (levelOK_covers_of (by decide) (by decide) (fun _ hs _ => hs) salez5L2C1_ok salez5L2C1_open) (levelOK_covers_of (by decide) (by decide) (fun _ hs _ => hs) salez5L2C2_ok salez5L2C2_open))) (Covers.append (levelOK_covers_of (by decide) (by decide) (fun _ hs _ => hs) salez5L2C3_ok salez5L2C3_open) (Covers.append (levelOK_covers_of (by decide) (by decide) (fun _ hs _ => hs) salez5L2C4_ok salez5L2C4_open) (levelOK_covers_of (by decide) (by decide) (fun _ hs _ => hs) salez5L2C5_ok salez5L2C5_open))))
 
 /-- The final split: every class left open at the last level has a solution. -/
 theorem salez5Cov3 : Covers 2042040 2042040 (fun _ => True) salez5Open3 [] :=

@@ -115,12 +115,16 @@ def flush():
     body = hdr + [f"public import ErdosStraus.{DIR}.Base", "", "@[expose] public section", ""] + cur
     open(os.path.join(OUT, DIR, f"L{nfile}.lean"), "w").write("\n".join(body) + "\n")
     files.append(nfile); nfile += 1; cur = []
-def chunk(nm, P, G, stmt):
+def chunk(nm, P, G, stmt, m=None):
     global cnt
     cur.append(f"def {nm}P : List Nat := [\n  {wrap([str(r) for r in P])}]")
     cur.append(f"def {nm}G : List (List Nat) := [\n  " +
                ",\n  ".join("[" + ", ".join(str(pack(e)) for e in g) + "]" for g in G) + "]")
     cur.append(f"theorem {nm}_ok : {stmt} = true := by\n  decide +kernel")
+    if m is not None:           # the open children, so the top file never recomputes them
+        O = [r + m * j for r, g in zip(P, G) for j, e in enumerate(g) if e[0] == 15]
+        cur.append(f"def {nm}O : List Nat := [\n  {wrap([str(r) for r in O])}]" if O else f"def {nm}O : List Nat := []")
+        cur.append(f"theorem {nm}_open : opens {m} {nm}P {nm}G = {nm}O := by\n  decide +kernel")
     cur.append("")
     cnt += 1
     if cnt % PER == 0: flush()
@@ -130,7 +134,7 @@ for li, (m, p, P, G, fin) in enumerate(levels):
     for c0 in range(0, len(P), per):
         i = len(ids); ids.append(i); nm = f"{PFX}L{li}C{i}"
         chunk(nm, P[c0:c0 + per], G[c0:c0 + per],
-              f"levelOK {m} {p} {PFX}Extra {PFX}Q {'true' if fin else 'false'} {nm}P {nm}G")
+              f"levelOK {m} {p} {PFX}Extra {PFX}Q {'true' if fin else 'false'} {nm}P {nm}G", m)
     chunkids.append(ids)
 sids = []
 if splits:
@@ -163,11 +167,11 @@ for li, (m, p, P, G, fin) in enumerate(levels):
     ids = chunkids[li]
     sd = side if fin else "(fun _ => True)"
     hf = "(fun _ hs _ => hs)" if fin else "(fun _ _ h => absurd h (by decide))"
-    top.append(f"theorem {PFX}Link{li} :\n    {cat([f'opens {m} {PFX}L{li}C{i}P {PFX}L{li}C{i}G' for i in ids])} =\n    {PFX}Open{li + 1} := by\n  decide +kernel")
+    top.append(f"theorem {PFX}Link{li} :\n    {cat([f'{PFX}L{li}C{i}O' for i in ids])} =\n    {PFX}Open{li + 1} := by\n  decide +kernel")
     top.append(f"/-- Level {li + 1}: from classes mod {m:,} to classes mod {m * p:,}. -/")
     top.append(f"theorem {PFX}Cov{li} : Covers {m} {m * p} {sd} {PFX}Open{li} {PFX}Open{li + 1} := by")
     top.append(f"  rw [← {PFX}Link{li}]")
-    top.append(f"  exact {app([f'(levelOK_covers (by decide) (by decide) {hf} {PFX}L{li}C{i}_ok)' for i in ids])}")
+    top.append(f"  exact {app([f'(levelOK_covers_of (by decide) (by decide) {hf} {PFX}L{li}C{i}_ok {PFX}L{li}C{i}_open)' for i in ids])}")
     top.append("")
 top.append(f"/-- The final split: every class left open at the last level has a solution. -/")
 if sids:

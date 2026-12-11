@@ -24,31 +24,31 @@ def bigOpen2 : List Nat := (((bigL2C0P ++ bigL2C1P) ++ (bigL2C2P ++ bigL2C3P)) +
 def bigOpen3 : List Nat := bigSC0P
 
 theorem bigLink0 :
-    opens 840 bigL0C0P bigL0C0G =
+    bigL0C0O =
     bigOpen1 := by
   decide +kernel
 /-- Level 1: from classes mod 840 to classes mod 9,240. -/
 theorem bigCov0 : Covers 840 9240 (fun _ => True) bigOpen0 bigOpen1 := by
   rw [← bigLink0]
-  exact (levelOK_covers (by decide) (by decide) (fun _ _ h => absurd h (by decide)) bigL0C0_ok)
+  exact (levelOK_covers_of (by decide) (by decide) (fun _ _ h => absurd h (by decide)) bigL0C0_ok bigL0C0_open)
 
 theorem bigLink1 :
-    opens 9240 bigL1C0P bigL1C0G =
+    bigL1C0O =
     bigOpen2 := by
   decide +kernel
 /-- Level 2: from classes mod 9,240 to classes mod 120,120. -/
 theorem bigCov1 : Covers 9240 120120 (fun _ => True) bigOpen1 bigOpen2 := by
   rw [← bigLink1]
-  exact (levelOK_covers (by decide) (by decide) (fun _ _ h => absurd h (by decide)) bigL1C0_ok)
+  exact (levelOK_covers_of (by decide) (by decide) (fun _ _ h => absurd h (by decide)) bigL1C0_ok bigL1C0_open)
 
 theorem bigLink2 :
-    (((opens 120120 bigL2C0P bigL2C0G ++ opens 120120 bigL2C1P bigL2C1G) ++ (opens 120120 bigL2C2P bigL2C2G ++ opens 120120 bigL2C3P bigL2C3G)) ++ ((opens 120120 bigL2C4P bigL2C4G ++ opens 120120 bigL2C5P bigL2C5G) ++ (opens 120120 bigL2C6P bigL2C6G ++ opens 120120 bigL2C7P bigL2C7G))) =
+    (((bigL2C0O ++ bigL2C1O) ++ (bigL2C2O ++ bigL2C3O)) ++ ((bigL2C4O ++ bigL2C5O) ++ (bigL2C6O ++ bigL2C7O))) =
     bigOpen3 := by
   decide +kernel
 /-- Level 3: from classes mod 120,120 to classes mod 2,762,760. -/
 theorem bigCov2 : Covers 120120 2762760 (fun n => n % 2762760 ∉ bigExtra ∧ ∀ a, Nat.gcd a 2762760 = 1 → a * a % 2762760 ≠ n % 2762760) bigOpen2 bigOpen3 := by
   rw [← bigLink2]
-  exact (Covers.append (Covers.append (Covers.append (levelOK_covers (by decide) (by decide) (fun _ hs _ => hs) bigL2C0_ok) (levelOK_covers (by decide) (by decide) (fun _ hs _ => hs) bigL2C1_ok)) (Covers.append (levelOK_covers (by decide) (by decide) (fun _ hs _ => hs) bigL2C2_ok) (levelOK_covers (by decide) (by decide) (fun _ hs _ => hs) bigL2C3_ok))) (Covers.append (Covers.append (levelOK_covers (by decide) (by decide) (fun _ hs _ => hs) bigL2C4_ok) (levelOK_covers (by decide) (by decide) (fun _ hs _ => hs) bigL2C5_ok)) (Covers.append (levelOK_covers (by decide) (by decide) (fun _ hs _ => hs) bigL2C6_ok) (levelOK_covers (by decide) (by decide) (fun _ hs _ => hs) bigL2C7_ok))))
+  exact (Covers.append (Covers.append (Covers.append (levelOK_covers_of (by decide) (by decide) (fun _ hs _ => hs) bigL2C0_ok bigL2C0_open) (levelOK_covers_of (by decide) (by decide) (fun _ hs _ => hs) bigL2C1_ok bigL2C1_open)) (Covers.append (levelOK_covers_of (by decide) (by decide) (fun _ hs _ => hs) bigL2C2_ok bigL2C2_open) (levelOK_covers_of (by decide) (by decide) (fun _ hs _ => hs) bigL2C3_ok bigL2C3_open))) (Covers.append (Covers.append (levelOK_covers_of (by decide) (by decide) (fun _ hs _ => hs) bigL2C4_ok bigL2C4_open) (levelOK_covers_of (by decide) (by decide) (fun _ hs _ => hs) bigL2C5_ok bigL2C5_open)) (Covers.append (levelOK_covers_of (by decide) (by decide) (fun _ hs _ => hs) bigL2C6_ok bigL2C6_open) (levelOK_covers_of (by decide) (by decide) (fun _ hs _ => hs) bigL2C7_ok bigL2C7_open))))
 
 /-- The final split: every class left open at the last level has a solution. -/
 theorem bigCov3 : Covers 2762760 2762760 (fun _ => True) bigOpen3 [] :=
