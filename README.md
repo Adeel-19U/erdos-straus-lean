@@ -1,5 +1,7 @@
 # Erdős–Straus in Lean 4: Mordell's theorem and beyond
 
+[![build](https://github.com/Adeel-19U/erdos-straus-lean/actions/workflows/build.yml/badge.svg)](https://github.com/Adeel-19U/erdos-straus-lean/actions/workflows/build.yml)
+
 The Erdős–Straus conjecture (1948) says that for every integer n ≥ 2,
 
     4/n = 1/x + 1/y + 1/z
