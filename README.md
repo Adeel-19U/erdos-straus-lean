@@ -28,7 +28,7 @@ theorem ErdosStraus.ionascu_wilson_9240 (n : Nat) (hn : 2 < n)
     (h : n % 9240 ∉ [34 classes, listed in Challenge.lean]) : ...
 
 theorem ErdosStraus.mod_2762760 (n : Nat) (hn : 2 < n)
-    (hsq : ∀ a : Nat, a * a % 2762760 ≠ n % 2762760)
+    (hsq : ∀ a : Nat, Nat.gcd a 2762760 = 1 → a * a % 2762760 ≠ n % 2762760)
     (h : n % 2762760 ∉ [94 classes, listed in Challenge.lean]) : ...
 ```
 
@@ -45,7 +45,7 @@ In words: for every natural number n > 2 outside the listed classes, there are n
   squares mod 1320; our search found no formula for them either.
 * **Modulo 2,762,760 = 840·11·13·23**: Ionascu and Wilson (Section 3) report a computer search
   at this modulus leaving 2,299 exceptional classes, and note that their program may not be
-  optimal. Here it is a theorem with fewer exceptions: every n > 2 that is not a square mod
+  optimal. Here it is a theorem with fewer exceptions: every n > 2 that is not the square of a unit mod
   2,762,760 and not in 94 listed classes has a solution. Inside Mordell's six classes that
   excludes 2,074 classes: 1,980 squares prime to 11·13·23 and the 94 listed classes. That is
   225 fewer than reported, with a machine-checked proof. We are not aware of a published count

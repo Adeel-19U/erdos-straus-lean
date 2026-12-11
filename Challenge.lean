@@ -18,7 +18,7 @@ here for all n > 2, with their exceptional classes written out.
 
 Ionascu and Wilson (Section 3) also report a computer search modulo 2,762,760 = 840·11·13·23
 that leaves 2,299 exceptional classes, noting their program may not be optimal. The fourth
-theorem proves a sharper version: every n > 2 that is not a square mod 2,762,760 and not in
+theorem proves a sharper version: every n > 2 that is not the square of a unit mod 2,762,760 and not in
 94 listed classes has a solution. Inside Mordell's six classes this excludes 2,074 classes
 mod 2,762,760: 1,980 squares prime to 11·13·23, which no identity of the kinds used can
 cover, and the 94 listed ones.
@@ -57,10 +57,10 @@ theorem ionascu_wilson_9240 (n : Nat) (hn : 2 < n)
     ∃ x y z : Nat, 1 ≤ x ∧ x < y ∧ y < z ∧ (4 / n : Rat) = 1 / x + 1 / y + 1 / z := by
   sorry
 
-/-- **Modulo 2,762,760.** For every natural number n > 2 that is not a square modulo 2,762,760
+/-- **Modulo 2,762,760.** For every natural number n > 2 that is not the square of a unit modulo 2,762,760
 and whose remainder on division by 2,762,760 is not in the list below, there are natural
 numbers 1 ≤ x < y < z with 4/n = 1/x + 1/y + 1/z. -/
-theorem mod_2762760 (n : Nat) (hn : 2 < n) (hsq : ∀ a : Nat, a * a % 2762760 ≠ n % 2762760)
+theorem mod_2762760 (n : Nat) (hn : 2 < n) (hsq : ∀ a : Nat, Nat.gcd a 2762760 = 1 → a * a % 2762760 ≠ n % 2762760)
     (h : n % 2762760 ∉
       [3361, 57961, 85201, 88321, 232681, 233809, 270481, 294529, 326881, 328561,
       353641, 361321, 372961, 380881, 393121, 411889, 431209, 481441, 483841, 491929,

@@ -45,7 +45,7 @@ def bigListed : List Nat := [
 
 theorem bigExtra_split : ∀ r ∈ bigExtra, r ∈ splitClasses ∨ r ∈ bigListed := by decide +kernel
 
-theorem ES_bigFinal (n : Nat) (h2 : 2 ≤ n) (hsq : ∀ a, a * a % 2762760 ≠ n % 2762760)
+theorem ES_bigFinal (n : Nat) (h2 : 2 ≤ n) (hsq : ∀ a, Nat.gcd a 2762760 = 1 → a * a % 2762760 ≠ n % 2762760)
     (h : n % 2762760 ∉ bigListed) : ES n := by
   if hs : n % 2762760 ∈ splitClasses then exact ES_split n (by omega) hs
   else

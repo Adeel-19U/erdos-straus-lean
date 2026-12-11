@@ -10,7 +10,7 @@ project:
     Ionascu and Wilson's Theorems 2.1 and 2.2 (arXiv:1001.1100) exclude 12 classes mod 1320
     and 34 classes mod 9240, and are proved here for all n rather than primes. A fourth theorem
     sharpens Ionascu and Wilson's computer search modulo 2,762,760 = 840·11·13·23, which
-    reported 2,299 exceptional classes: every n > 2 that is not a square mod 2,762,760 and not
+    reported 2,299 exceptional classes: every n > 2 that is not the square of a unit mod 2,762,760 and not
     in 94 listed classes has a solution, which leaves 2,074 exceptional classes. The statements
     have the same form as Erdos242.erdos_242 in Google DeepMind's formal-conjectures. The proofs
     use kernel-checked Type I/II congruence witnesses, polynomial families checked as polynomial
@@ -107,7 +107,7 @@ status:
   scope: >-
     Compared statements: Mordell's theorem (six classes mod 840); Ionascu and Wilson's
     Theorems 2.1 and 2.2 (12 classes mod 1320, 34 classes mod 9240); and the theorem modulo
-    2,762,760 (every n > 2 that is not a square and not in 94 listed classes), all with
+    2,762,760 (every n > 2 that is not the square of a unit and not in 94 listed classes), all with
     distinct denominators. The last improves on the 2,299 exceptional classes reported by
     Ionascu and Wilson's computation to 2,074 inside Mordell's classes. That no polynomial
     identity covers the square classes is proved separately (optimality branch, with Mathlib);
@@ -191,7 +191,7 @@ alignment:
       status: "proved; sharper than the source"
       note: >-
         The source reports 2,299 exceptional classes from a computer search, not a theorem.
-        Here: every n > 2 that is neither a square mod 2,762,760 nor in 94 listed classes;
+        Here: every n > 2 that is neither the square of a unit mod 2,762,760 nor in 94 listed classes;
         inside Mordell's classes that excludes 1,980 squares prime to 11·13·23 and the 94.
 
 acknowledgements: "Lean 4 and its core library; Google DeepMind's Formal Conjectures for the statement form."

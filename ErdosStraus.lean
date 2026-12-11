@@ -50,10 +50,10 @@ theorem erdos_242_iw9240 (n : Nat) (hn : 2 < n)
   (ES_iff_distinct_rat hn).mp (ES_iw9240 n (by omega) h)
 
 /-- **Modulo 2,762,760 = 840·11·13·23** (Ionascu and Wilson's search modulus): the conjecture
-holds for every n > 2 that is not a square mod 2,762,760 and is not in 94 listed classes.
+holds for every n > 2 that is not the square of a unit mod 2,762,760 and is not in 94 listed classes.
 Inside Mordell's six classes mod 840 this excludes 2,074 classes mod 2,762,760 (1,980 squares
 prime to 11·13·23, plus the listed ones), against the 2,299 reported by Ionascu and Wilson. -/
-theorem erdos_242_mod2762760 (n : Nat) (hn : 2 < n) (hsq : ∀ a : Nat, a * a % 2762760 ≠ n % 2762760)
+theorem erdos_242_mod2762760 (n : Nat) (hn : 2 < n) (hsq : ∀ a : Nat, Nat.gcd a 2762760 = 1 → a * a % 2762760 ≠ n % 2762760)
     (h : n % 2762760 ∉
       [3361, 57961, 85201, 88321, 232681, 233809, 270481, 294529, 326881, 328561,
       353641, 361321, 372961, 380881, 393121, 411889, 431209, 481441, 483841, 491929,
