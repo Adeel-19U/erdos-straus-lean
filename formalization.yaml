@@ -2,14 +2,18 @@
 version: "v0.4"
 
 project:
-  name: "Erdős–Straus in Lean 4: Mordell's theorem, reduction to primes, and a verified range"
+  name: "Mordell's theorem on the Erdős–Straus equation, in Lean 4"
   description: >-
-    Partial results on the Erdős–Straus conjecture (Erdős problem 242), stated in the form of
-    Google DeepMind's formal-conjectures: Mordell's theorem that 4/n = 1/x + 1/y + 1/z has a
-    solution in distinct positive integers for every n > 2 outside six residue classes mod 840;
-    a reduction of the conjecture to primes in those classes; and a kernel-checked verification
-    for every n below 100,380,000. The development also covers subclasses of the six classes
-    modulo 840q for primes 11 ≤ q ≤ 43. It uses Lean core only, with no Mathlib.
+    A formal proof of Mordell's theorem on the Erdős–Straus conjecture (Erdős problem 242):
+    for every natural number n > 2 whose remainder mod 840 is not 1, 121, 169, 289, 361 or
+    529, there are natural numbers 1 ≤ x < y < z with 4/n = 1/x + 1/y + 1/z. The statement
+    has the same form as Erdos242.erdos_242 in Google DeepMind's formal-conjectures. The
+    proof uses one Type I or Type II congruence witness for each of the 204 remaining classes
+    mod 840, checked by the kernel, and a formal proof that repeated denominators can be
+    removed for n ≥ 3. The conjecture itself remains open and is not claimed. The repository
+    also contains, outside the compared statement, an extension to subclasses mod 840q for
+    primes 11 ≤ q ≤ 43, a reduction to primes, and a kernel-checked verification for
+    n < 100,380,000. Lean core only, no Mathlib.
   authors:
     - "Adeel Husain"
   license: "Apache-2.0"
@@ -18,46 +22,89 @@ project:
 
 classification:
   arxiv: ["math.NT"]
-  msc2020: ["11D68", "11Y50", "03B35"]
+  msc2020: ["11D68", "11D72", "03B35"]
 
 sources:
   - title: "Diophantine Equations"
     authors:
       - "L. J. Mordell"
     type: "book"
-    location: "Academic Press, London and New York, 1969"
-    relationship: "formalizes"
+    id: "Pure and Applied Mathematics 30"
+    location: "Academic Press, London and New York, 1969, pp. 287–290"
+    relationship: "independently-proves"
     note: >-
-      Source of the result that the equation is solvable unless n is congruent to one of
-      1, 121, 169, 289, 361, 529 mod 840. The identities used here were found by computer
-      search and are checked in Lean; they need not coincide with Mordell's.
+      Source of the theorem. Some references date the book 1967. The witnesses in this
+      formalization were found by computer search and need not coincide with the identities
+      Mordell reports, which are largely due to others.
     author_endorsement: "n/a"
+  - title: "On the Diophantine equation 4/n = 1/x + 1/y + 1/z"
+    authors:
+      - "K. Yamamoto"
+    type: "article"
+    location: "Memoirs of the Faculty of Science, Kyushu University, Series A 19 (1965), 37–47"
+    relationship: "background"
+  - title: "Counting the number of solutions to the Erdős–Straus equation on unit fractions"
+    authors:
+      - "C. Elsholtz"
+      - "T. Tao"
+    type: "article"
+    id: "arXiv:1107.1010"
+    location: "Journal of the Australian Mathematical Society 94 (2013), 50–105"
+    relationship: "background"
+    note: "Type I and Type II classification, and the obstruction for square residue classes."
+  - title: "On a problem of Erdős, Straus and Schinzel"
+    authors:
+      - "R. C. Vaughan"
+    type: "article"
+    location: "Mathematika 17 (1970), 193–198"
+    relationship: "background"
+  - title: "On the Erdős–Straus conjecture"
+    authors:
+      - "E. J. Ionascu"
+      - "A. Wilson"
+    type: "preprint"
+    id: "arXiv:1001.1100"
+    relationship: "background"
+    note: "Extends Mordell's result to moduli 1320 and 9240; relevant to the library's ES_covered, not to the compared statement."
+  - title: "The Erdős–Straus conjecture: new modular equations and checking up to N = 10^17"
+    authors:
+      - "S. E. Salez"
+    type: "preprint"
+    id: "arXiv:1406.6307"
+    relationship: "background"
   - title: "Erdős Problem #242"
     type: "web page"
     location: "https://www.erdosproblems.com/242"
     relationship: "background"
-  - title: "Erdos242.erdos_242 in Formal Conjectures"
-    authors:
-      - "The Formal Conjectures Authors"
-    type: "formalization"
-    location: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/242.lean"
-    relationship: "background"
-    note: "The advertised statements use the same form as this statement of the conjecture."
-    license: "Apache-2.0"
 
 related_formalizations:
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/242.lean"
     relationship: "other"
-    note: "States the open conjecture; this project proves partial results in the same form."
+    note: "States the open conjecture; the compared statement uses its exact form with Mordell's residue condition added."
+  - id: "https://github.com/xapqrt/erdos-tracka"
+    relationship: "independent"
+    note: >-
+      Formalizes the converse obstruction (no polynomial identities for square classes) and
+      states that the constructive direction is not formalized there; this project supplies
+      that direction for the classes mod 840.
+  - id: "https://github.com/pottertech/erdos-straus-conjecture"
+    relationship: "independent"
+    note: "Formalizes a reduction to primes congruent to 1 mod 24 and some classical identities; no complete mod-840 theorem."
+  - id: "https://github.com/derekblair/math-proofs"
+    relationship: "independent"
+    note: "Proves that infinitely many primes in the six classes escape finite families of progressions."
 
 status:
   scope: >-
-    Formalized: Mordell's theorem (all n > 2 outside six classes mod 840); a reduction of the
-    full conjecture to primes in those six classes; the conjecture for every 2 < n < 100,380,000;
-    and, in the library, subclasses of the six classes modulo 840q (q prime, 11 ≤ q ≤ 43), the
-    Type I/II parametric solutions and their congruence tests, and the equivalence with the
-    version that allows repeated denominators. Not formalized: the conjecture itself, which
-    remains open.
+    Compared statement: Mordell's theorem, for every n > 2 outside the six classes mod 840,
+    with distinct denominators. Also proved in the library but not compared: subclasses of the
+    six classes modulo 840q for primes 11 ≤ q ≤ 43, covering about 99.24% of their integers
+    (not new mathematics; compare Ionascu–Wilson); the reduction to primes in the six classes;
+    every 2 < n < 100,380,000 (far below published computer verifications); the Type I/II
+    congruence tests; and the equivalence with the version allowing repeated denominators.
+    Not formalized: the conjecture, and the obstruction for square classes. A search of public
+    Lean projects found no complete formal proof of Mordell's theorem; novelty beyond that
+    search is not established.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -68,9 +115,9 @@ automation:
       models: ["Claude (Anthropic), configured as claude-opus-5-5"]
       framework: "Claude app agent workspace"
       tool_setup: >-
-        The agent wrote the Lean proofs and the Python search scripts, ran Lean in a cloud
-        sandbox, and iterated on compiler errors. Identities, polynomial families and
-        certificates were found by the scripts and are re-checked by the Lean kernel.
+        The agent wrote the Lean proofs and Python search scripts, ran Lean in a cloud sandbox
+        and iterated on compiler errors. Witnesses, polynomial families and certificates were
+        found by the scripts and are re-checked by the Lean kernel.
       cost:
         wall_time: "about one day of elapsed time"
         spend_usd: "subscription-based"
@@ -79,39 +126,33 @@ automation:
   spend_usd: "subscription-based"
   notes: >-
     The maintainer chose the problem and directed the work; the agent produced the
-    formalization. The maintainer is responsible for the submission.
+    formalization, the literature account and this metadata. The maintainer is responsible
+    for the submission.
 
 fidelity:
   divergences: >-
-    None known for the advertised statements. Mordell's result is stated without his original
-    identities; the verified range is a finite check, not a general theorem.
+    None known for the compared statement. It asks for distinct denominators and n > 2, as in
+    formal-conjectures, which is the standard form; the equivalence with the form allowing
+    repeats is proved in the library. The proof uses its own computer-found witnesses rather
+    than Mordell's identities.
 
 review:
   status: "self-assessed"
   reviewers:
     - "none"
   notes: >-
-    Statements were checked against formal-conjectures' Erdos242.erdos_242 and against the
-    informal statement. The library also proves that its internal division-free definition
-    matches the fraction form (ES_iff_rat, ES_iff_distinct). No independent human review yet.
+    The compared statement was checked against formal-conjectures' Erdos242.erdos_242 and the
+    informal statement in the sources. The library proves that its internal division-free
+    definition agrees with the fraction form (eq_iff_rat, ES_iff_distinct). No independent
+    human review yet.
 
 alignment:
   namespace: "ErdosStraus"
   statements:
-    - source: "Mordell, Diophantine Equations: solvability outside six classes mod 840"
+    - source: "Mordell, Diophantine Equations, pp. 287–290: solvability outside six classes mod 840"
       lean: "ErdosStraus.mordell"
       module: "Challenge"
       status: "proved"
-      note: "Distinct denominators, n > 2, as in formal-conjectures."
-    - source: "Verification of the conjecture for small n"
-      lean: "ErdosStraus.verified_range"
-      module: "Challenge"
-      status: "proved"
-      note: "Every 2 < n < 100,380,000; computer searches have checked further, not formally."
-    - source: "Standard reduction to primes, sharpened by Mordell's theorem"
-      lean: "ErdosStraus.reduction_to_primes"
-      module: "Challenge"
-      status: "proved"
-      note: "Primality written out as: p ≥ 2 and every divisor of p is 1 or p."
+      note: "Distinct denominators and n > 2, as in formal-conjectures."
 
 acknowledgements: "Lean 4 and its core library; Google DeepMind's Formal Conjectures for the statement form."

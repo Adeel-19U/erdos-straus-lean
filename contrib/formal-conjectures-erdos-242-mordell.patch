@@ -1,4 +1,4 @@
-From 01fe554f0f491104ee9a48ac103ffdda621cc092 Mon Sep 17 00:00:00 2001
+From 12121360eda58f0b9f4725b20dfcec8e67ae334e Mon Sep 17 00:00:00 2001
 From: Adeel Husain <Adeel-19U@users.noreply.github.com>
 Date: Fri, 11 Dec 2026 15:34:42 +0530
 Subject: [PATCH] =?UTF-8?q?Erd=C5=91s=20242:=20add=20Mordell's=20theorem?=
@@ -8,22 +8,23 @@ Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- FormalConjectures/ErdosProblems/242.lean | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ FormalConjectures/ErdosProblems/242.lean | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
 diff --git a/FormalConjectures/ErdosProblems/242.lean b/FormalConjectures/ErdosProblems/242.lean
-index f93a77a..1576a19 100644
+index f93a77a..923b4a4 100644
 --- a/FormalConjectures/ErdosProblems/242.lean
 +++ b/FormalConjectures/ErdosProblems/242.lean
-@@ -24,6 +24,7 @@ public import FormalConjecturesUtil
+@@ -24,6 +24,8 @@ public import FormalConjecturesUtil
  - [erdosproblems.com/242](https://www.erdosproblems.com/242)
  - [Si56] Sierpiński, W., Sur les décompositions de nombres rationnels en fractions primaires.
    Mathesis (1956), 16--32.
-+- [Mo69] Mordell, L. J., Diophantine Equations. Academic Press, London (1969).
++- [Mo69] Mordell, L. J., Diophantine Equations. Pure and Applied Mathematics 30,
++  Academic Press, London (1969), 287--290.
  -/
  
  @[expose] public section
-@@ -42,6 +43,18 @@ theorem erdos_242 (n : ℕ) (hn : 2 < n) :
+@@ -42,6 +44,18 @@ theorem erdos_242 (n : ℕ) (hn : 2 < n) :
        (4 / n : ℚ) = 1 / x + 1 / y + 1 / z := by
    sorry
  
