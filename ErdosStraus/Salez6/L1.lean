@@ -1,7 +1,6 @@
 module
 
 public import ErdosStraus.Salez6.Base
-public import ErdosStraus.Salez6.L0
 
 @[expose] public section
 

@@ -1,7 +1,6 @@
 module
 
 public import ErdosStraus.Big.Base
-public import ErdosStraus.Big.L0
 
 @[expose] public section
 

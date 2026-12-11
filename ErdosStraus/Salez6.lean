@@ -1,5 +1,12 @@
 module
 
+public import ErdosStraus.Salez6.L0
+public import ErdosStraus.Salez6.L1
+public import ErdosStraus.Salez6.L2
+public import ErdosStraus.Salez6.L3
+public import ErdosStraus.Salez6.L4
+public import ErdosStraus.Salez6.L5
+public import ErdosStraus.Salez6.L6
 public import ErdosStraus.Salez6.L7
 public import ErdosStraus.IonascuWilson
 

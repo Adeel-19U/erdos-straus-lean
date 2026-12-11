@@ -72,7 +72,7 @@ files, cur, nfile = [], [], 0
 def flush():
     global cur, nfile
     if not cur: return
-    imp = [f"public import ErdosStraus.{DIR}.Base"] + ([f"public import ErdosStraus.{DIR}.L{nfile - 1}"] if nfile else [])
+    imp = [f"public import ErdosStraus.{DIR}.Base"]     # chunks are independent: build in parallel
     open(os.path.join(OUT, DIR, f"L{nfile}.lean"), "w").write("\n".join(hdr + imp + ["", "@[expose] public section", ""] + cur) + "\n")
     files.append(nfile); nfile += 1; cur = []
 chunknames = []        # per level: list of chunk ids
@@ -101,7 +101,7 @@ def injm(k, n):        # proof of membership in the k-th of n right-nested summa
     if n == 1: return "h'"
     if k == 0: return "List.mem_append.mpr (Or.inl h')"
     return f"List.mem_append.mpr (Or.inr ({injm(k - 1, n - 1)}))"
-top = hdr + [f"public import ErdosStraus.{DIR}.L{files[-1]}", "public import ErdosStraus.IonascuWilson", "",
+top = hdr + [f"public import ErdosStraus.{DIR}.L{k}" for k in files] + ["public import ErdosStraus.IonascuWilson", "",
              "@[expose] public section", "", DOC, ""]
 for li, (m, p, divs, P, G) in enumerate(levels):
     ids = chunknames[li]

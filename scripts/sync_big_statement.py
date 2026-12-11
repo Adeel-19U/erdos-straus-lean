@@ -26,7 +26,7 @@ for name in ["ErdosStraus.lean", "Challenge.lean", "Solution.lean"]:
     p = os.path.join(ROOT, name); s = open(p).read()
     s = re.sub(rf"(\(h : n % {M} ∉\n      )\[.*?\]\)", lambda m: m.group(1) + new_list + ")", s, flags=re.S)
     if M == 2762760:
-        s = re.sub(r"\b(\d{3}) listed classes", f"{len(extra)} listed classes", s)
+        s = re.sub(r"\b\d{2,3} listed classes( has a solution|\.)", lambda m: f"{len(extra)} listed classes" + m.group(1), s)
         s = re.sub(r"the \d{3} listed ones", f"the {len(extra)} listed ones", s)
         s = re.sub(r"excludes 2,\d{3} classes", f"excludes {SQ + len(extra):,} classes", s)
     open(p, "w").write(s)
