@@ -1,7 +1,7 @@
 # Coverage of the six hard classes by ES_covered (exact density), and hard primes it misses.
 # usage: coverage.py DATA_DIR [X]      (DATA_DIR holds f11.json ... f43.json from families3.py)
 import json, math, sys
-from congruence_cover import tests, witness, EXC
+from congruence import tests, witness, EXC
 
 D = sys.argv[1]; X = int(sys.argv[2]) if len(sys.argv) > 2 else 20000000
 QS = [11, 13, 17, 19, 23, 29, 31, 37, 41, 43]

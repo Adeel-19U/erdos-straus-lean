@@ -9,9 +9,10 @@ The Erdős–Straus conjecture (1948) says that for every integer n ≥ 2,
 has a solution in positive integers x, y, z. It is still open.
 
 This repository does **not** prove the conjecture. It contains a complete, machine-checked
-Lean 4 proof of the largest classical partial result, extensions of it, and a verified range.
-Everything builds on Lean core alone (no Mathlib), with no `sorry`, and depends only on
-Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`).
+Lean 4 proof of the largest classical partial result (Mordell's theorem), extensions of it,
+a reduction to primes, and a verified range up to about 10^8. Everything builds on Lean core
+alone (no Mathlib), with no `sorry`, and depends only on Lean's standard axioms
+(`propext`, `Classical.choice`, `Quot.sound`).
 
 ## The statement
 
@@ -20,46 +21,54 @@ def ES (n : Nat) : Prop :=
   ∃ x y z : Nat, 0 < x ∧ 0 < y ∧ 0 < z ∧ 4 * x * y * z = n * (y * z + x * z + x * y)
 ```
 
-For n > 0 this is exactly 4/n = 1/x + 1/y + 1/z (multiply through by n·x·y·z).
+`ES_iff_rat` proves that for n > 0 this is exactly the usual statement with fractions,
+in Lean's rationals:
+
+```lean
+theorem ES_iff_rat {n : Nat} (hn : 0 < n) :
+    ES n ↔ ∃ x y z : Nat, 0 < x ∧ 0 < y ∧ 0 < z ∧ (4 : Rat) / n = 1 / x + 1 / y + 1 / z
+```
+
+The main results are also restated in that form in `ErdosStraus.lean` (`mordell_rat`,
+`upto_rat`, `reduction_to_primes_rat`), so they can be read without trusting `ES` at all.
 x, y, z need not be distinct, as in the usual statement of the conjecture.
-Please check this definition yourself: every theorem below is only as meaningful as it.
 
 ## What is proved
 
 | Theorem | Statement |
 |---|---|
 | `mordell` | Every n ≥ 2 with n mod 840 ∉ {1, 121, 169, 289, 361, 529} satisfies `ES n` (Mordell's theorem). |
-| `ES_covered` | In addition, every n ≥ 2 lying in one of the proved subclasses of those six classes modulo 840·q (q a prime from 11 to 43), or divisible by one of those primes, satisfies `ES n`. |
-| `ES_upto` | Every n with 2 ≤ n < 4,200,840 satisfies `ES n`. |
-| `ES.mul`, `ES_of_easy_divisor` | A solution for m gives one for every multiple of m. |
+| `ES_covered` | In addition, every n ≥ 2 in one of the proved subclasses of those six classes modulo 840·q (q a prime from 11 to 43), or divisible by one of those primes, satisfies `ES n`. |
+| `ES_upto` | Every n with 2 ≤ n < 100,380,000 satisfies `ES n`. |
 | `reduction_to_primes` | The full conjecture follows from `ES p` for every prime p in the six hard classes. |
+| `conjecture_iff_rat` | The conjecture as defined here is the usual one, with fractions. |
 | `ES_typeI`, `ES_typeII` | For all positive a, b, c, d: n(a+b) + c = 4abcd, or nc + a + b = 4abcd, implies `ES n`. |
 | `ES_typeI_cong` | If n(a+b) ≡ −c (mod 4abc), then `ES n`. |
 | `ES_typeII_cong` | If e divides a + b and n ≡ −e (mod 4ab), then `ES n`. |
+| `ES.mul`, `ES_of_easy_divisor` | A solution for m gives one for every multiple of m. |
 
 **Coverage.** `mordell` leaves 6 of every 840 residue classes. `ES_covered` proves about
 99.24% of the integers in those six classes (computed exactly by `scripts/coverage.py`).
 What remains unproved for infinitely many n is about 5.4 integers in every 100,000.
-Those six classes are quadratic residues mod 840; identities of this kind provably
-cannot cover a whole such class, which is why progress has to come from splitting them further.
 
 **What's left, concretely.** Of the 39,391 primes below 20 million in the six hard classes,
-334 (0.85%) are not covered by `ES_covered`; the smallest is 21,841. All of them below
-4,200,840 are covered by `ES_upto`.
+334 (0.85%) are not covered by `ES_covered`; the smallest is 21,841. All of them, and every
+other n below 100,380,000, are covered by `ES_upto`.
 
-The congruence test `ES_typeII_cong` alone, with a·b ≤ 10,000, covers every one of the
-179,468 hard-class primes below 10^8 (`scripts/typeii_cover.py`; computation, not a Lean
-theorem over that range). It cannot finish the job: for any finite bound on a·b, some primes
-are perfect squares modulo every 4ab in range, and those escape. Proving that every prime passes
-for *some* a, b, e would prove the conjecture (via `reduction_to_primes`); it is expected to be
-true, but nobody knows how to prove it.
+**Why this approach stops.** The six classes are quadratic residues mod 840, and by Mordell's
+obstruction identities of these kinds cannot cover a whole such class. Splitting by a new prime
+q only helps where n is not a square mod q, so each prime shrinks what is left but never empties
+it. Similarly, the single test `ES_typeII_cong` with a·b ≤ 10,000 happens to cover every
+hard-class prime below 10^8 (`scripts/typeii_cover.py`), but for any finite bound on a·b some
+primes escape. Proving that every prime passes for *some* a, b, e would prove the conjecture
+(via `reduction_to_primes`); it is expected to be true, but nobody knows how to prove it.
 
-**Verified range.** `ES_upto` is checked by the Lean kernel from explicit certificates.
-Computer searches (not formal proofs) have verified the conjecture much further, up to 10^17.
+**Verified range.** `ES_upto` is checked by the Lean kernel. Computer searches (not formal
+proofs) have verified the conjecture much further, up to 10^17.
 
 ## How it works
 
-* `Basic.lean`: the definition, scaling lemma, even n and n ≡ 3 (mod 4).
+* `Basic.lean`: the definition, `ES_iff_rat`, scaling, even n and n ≡ 3 (mod 4).
 * `Congruence.lean`: Type I/II identities, the two congruence tests, and `okW_sound`, which
   turns a witness (kind, a, b, x) checked against n mod M into a proof of `ES n`.
 * `Mordell.lean`: one congruence witness per class mod 840 (204 classes), all checked by
@@ -69,40 +78,41 @@ Computer searches (not formal proofs) have verified the conjecture much further,
   `ES (M·k + r)` for every k.
 * `Subclasses.lean`: subclasses mod 840·q. Congruence witnesses where they exist (363 classes),
   polynomial families as data for the rest (159 classes); then `ES_covered`.
-* `Check.lean`, `Certificates.lean`: the verified range. Each hard n below the bound either
-  passes `covB`, a fast Boolean test (bitmasks on n/840 mod q) proved to imply the hypothesis
-  of `ES_covered`, or carries a compact certificate (t, u). Only 444 numbers need one. Lean
-  rebuilds x = n/4 + 1 + t, y = (nx + u)/(4x − n), z = nxy/u and checks
-  4xyz = n(yz + xz + xy) exactly.
+* `Check.lean`, `Range/`, `Certificates.lean`: the verified range. Each hard n below the bound
+  either passes `covB`, a fast Boolean test (bitmasks on n/840 mod q) proved to imply the
+  hypothesis of `ES_covered`, or carries a compact certificate (t, u); 5,947 numbers need one.
+  Lean rebuilds x = n/4 + 1 + t, y = (nx + u)/(4x − n), z = nxy/u and checks
+  4xyz = n(yz + xz + xy) exactly. The checks are split over 12 files to keep memory low.
 * `Reduction.lean`: every n ≥ 2 has a prime factor; `reduction_to_primes`.
 
-All witnesses, identities and certificates were found by the Python scripts in `scripts/`
+All witnesses, families and certificates were found by the Python scripts in `scripts/`
 and then proved or checked in Lean; the scripts are not trusted.
 
 ## Building
 
-Requires Lean 4.24.0 (pinned in `lean-toolchain`).
+Requires Lean 4.24.0 (pinned in `lean-toolchain`; `elan` installs it automatically).
 
 ```
 lake build
 ```
 
-The root file `ErdosStraus.lean` prints the axioms of the main theorems.
-A clean build takes under a minute, mostly the certificate checks.
+The root file `ErdosStraus.lean` prints the axioms of the main theorems. A clean build takes
+about 6 minutes on one core, almost all of it the range checks. Each range file peaks at
+about 2.7 GB of memory, so on a small machine build with fewer parallel jobs.
 
 ## Regenerating
 
-Run from `scripts/` (needs `sympy`):
+`scripts/regenerate.sh` rebuilds the generated files (`Mordell.lean`, `Subclasses.lean`,
+`Range/`, `Certificates.lean`) from scratch, prints the coverage figures above, and runs
+`lake build`. It needs Python 3 with `sympy`; the polynomial search takes a few minutes.
 
-```
-python3 gen_mordell.py ../ErdosStraus/Mordell.lean
-for q in 11 13 17 19 23 29 31 37 41 43; do python3 families3.py $q f$q.json 600 600; done
-python3 gen_sub.py ../ErdosStraus/Subclasses.lean f11.json f13.json f17.json f19.json f23.json \
-    f29.json f31.json f37.json f41.json f43.json
-python3 gen_certs.py 5001 ../ErdosStraus/Certificates.lean f11.json f13.json f17.json \
-    f19.json f23.json f29.json f31.json f37.json f41.json f43.json   # range n < 840·5001
-python3 coverage.py .                               # coverage figures above
-```
+| Script | Purpose |
+|---|---|
+| `congruence.py` | Finds Type I/II congruence witnesses for residue classes. |
+| `families.py` | Searches for polynomial families for classes with no witness. |
+| `certs.py` | Finds compact certificates (t, u) for individual n. |
+| `gen_mordell.py`, `gen_sub.py`, `gen_certs.py` | Write the Lean files. |
+| `coverage.py`, `typeii_cover.py` | The statistics quoted above. |
 
 ## Related work
 

@@ -3,7 +3,8 @@
 
 `ES n` says 4/n = 1/x + 1/y + 1/z for some positive integers x, y, z,
 written without division: 4·x·y·z = n·(y·z + x·z + x·y).
-For n > 0 the two are equivalent (multiply both sides by n·x·y·z).
+`ES_iff_rat` proves this is the same as the statement with fractions, in Lean's rationals,
+and `conjecture_iff_rat` does the same for the whole conjecture.
 -/
 
 def ES (n : Nat) : Prop :=
@@ -11,6 +12,43 @@ def ES (n : Nat) : Prop :=
 
 /-- The open conjecture (Erdős–Straus, 1948). Not proved here. -/
 def ErdosStrausConjecture : Prop := ∀ n, 2 ≤ n → ES n
+
+/-- For positive n, x, y, z: 4/n = 1/x + 1/y + 1/z in the rationals iff
+4·x·y·z = n·(y·z + x·z + x·y) in the naturals (multiply both sides by n·x·y·z). -/
+theorem eq_iff_rat {n x y z : Nat} (hn : 0 < n) (hx : 0 < x) (hy : 0 < y) (hz : 0 < z) :
+    4 * x * y * z = n * (y * z + x * z + x * y) ↔ (4 : Rat) / n = 1 / x + 1 / y + 1 / z := by
+  have : (n : Rat) ≠ 0 := by simp; omega
+  have : (x : Rat) ≠ 0 := by simp; omega
+  have : (y : Rat) ≠ 0 := by simp; omega
+  have : (z : Rat) ≠ 0 := by simp; omega
+  constructor
+  · intro h
+    have h' : ((4 * x * y * z : Nat) : Rat) = ((n * (y * z + x * z + x * y) : Nat) : Rat) := by
+      rw [h]
+    simp only [Rat.natCast_mul, Rat.natCast_add] at h'
+    grind
+  · intro h
+    apply Rat.natCast_inj.mp
+    simp only [Rat.natCast_mul, Rat.natCast_add]
+    grind
+
+/-- `ES n` is exactly the usual statement with fractions. -/
+theorem ES_iff_rat {n : Nat} (hn : 0 < n) :
+    ES n ↔ ∃ x y z : Nat, 0 < x ∧ 0 < y ∧ 0 < z ∧ (4 : Rat) / n = 1 / x + 1 / y + 1 / z := by
+  constructor
+  · rintro ⟨x, y, z, hx, hy, hz, h⟩
+    exact ⟨x, y, z, hx, hy, hz, (eq_iff_rat hn hx hy hz).mp h⟩
+  · rintro ⟨x, y, z, hx, hy, hz, h⟩
+    exact ⟨x, y, z, hx, hy, hz, (eq_iff_rat hn hx hy hz).mpr h⟩
+
+/-- The conjecture as usually written, with fractions. -/
+def ErdosStrausConjectureRat : Prop :=
+  ∀ n : Nat, 2 ≤ n → ∃ x y z : Nat, 0 < x ∧ 0 < y ∧ 0 < z ∧
+    (4 : Rat) / n = 1 / x + 1 / y + 1 / z
+
+theorem conjecture_iff_rat : ErdosStrausConjecture ↔ ErdosStrausConjectureRat :=
+  ⟨fun h n hn => (ES_iff_rat (by omega)).mp (h n hn),
+   fun h n hn => (ES_iff_rat (by omega)).mpr (h n hn)⟩
 
 /-- A solution for n scales to a solution for any multiple of n. -/
 theorem ES.mul {n : Nat} (h : ES n) (m : Nat) (hm : 0 < m) : ES (n * m) := by

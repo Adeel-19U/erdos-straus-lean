@@ -1,7 +1,7 @@
 # Generate ErdosStraus/Mordell.lean: one Type I/II congruence witness per residue class mod 840.
 # usage: gen_mordell.py out.lean
 import sys
-from congruence_cover import tests, witness, EXC
+from congruence import tests, witness, EXC
 
 T = tests(840)
 rows = []
