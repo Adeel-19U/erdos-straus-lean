@@ -5,8 +5,9 @@
 import json, sys, os
 from math import gcd
 from sympy import divisors as sdiv
-M0 = 2762760; Q = int(sys.argv[1]); MM = M0 * Q
-CLASSES = [int(x) for x in sys.argv[2].split(",")]; OUTF = sys.argv[3]
+M0 = int(os.environ.get("M0", "2762760")); Q = int(sys.argv[1]); MM = M0 * Q
+CLASSES = ([int(x) for x in sys.argv[2].split(",")] if not sys.argv[2].endswith(".json")
+           else json.load(open(sys.argv[2]))); OUTF = sys.argv[3]
 HERE = os.path.dirname(os.path.abspath(__file__))
 # --- congruence witnesses (okW): Type II (2,a,b,e): e|a+b, n ≡ -e mod 4ab ; Type I (1,a,b,c): n(a+b)+c ≡ 0 mod 4abc
 D = sdiv(MM)
@@ -88,7 +89,7 @@ W, F, DV, FAIL = [], [], [], []
 for r in CLASSES:
     for s in (r + M0 * j for j in range(Q)):
         how = None
-        if s % Q == 0: DV.append(s); continue
+        if Q > 1 and s % Q == 0: DV.append(s); continue
         w = witness(s)
         if w: W.append((s, w)); continue
         got = None
@@ -97,6 +98,6 @@ for r in CLASSES:
             if got: break
         if got: F.append(got)
         else: FAIL.append((s, how))
-print("div", len(DV), "wit", len(W), "fam", len(F), "fail", FAIL)
-assert not FAIL
-json.dump(dict(M0=M0, Q=Q, classes=CLASSES, div=DV, wit=W, fam=F), open(OUTF, 'w'))
+print("div", len(DV), "wit", len(W), "fam", len(F), "fail", len(FAIL))
+if not os.environ.get("ALLOWFAIL"): assert not FAIL
+json.dump(dict(M0=M0, Q=Q, classes=CLASSES, div=DV, wit=W, fam=F, fail=[s for s, _ in FAIL]), open(OUTF, 'w'))

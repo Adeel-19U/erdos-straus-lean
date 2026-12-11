@@ -61,6 +61,32 @@ python3 split_build.py 17 510721,2081689 "$DATA/split17.json"
 python3 gen_split.py "$DATA/split2.json" "$DATA/split3.json" "$DATA/split6.json" "$DATA/split17.json"
 python3 ../scripts/sync_big_statement.py
 
+# 2d. Salez's sieve moduli 120,120 and 2,042,040: classes left after witnesses and divisors,
+#     an Elsholtz–Tao family for each non-square one that has one (split_build.py with Q = 1),
+#     the Lean cover, the split classes and the final lists.
+for M in 120120 2042040; do
+  [ -f "$DATA/left_$M.json" ] || python3 -c "
+import json
+src = open('big_modulus.py').read().replace('print(\"first:\", left[:12])', 'json.dump(left, open(\"$DATA/left_$M.json\", \"w\"))')
+exec('import json\n' + src)" $M
+  python3 -c "
+import json; M = $M; sq = {x * x % M for x in range(M)}
+json.dump([r for r in json.load(open('$DATA/left_$M.json')) if r not in sq], open('$DATA/ns_$M.json', 'w'))"
+  M0=$M ALLOWFAIL=1 python3 split_build.py 1 "$DATA/ns_$M.json" "$DATA/fam_$M.json"
+  python3 -c "import json; json.dump(json.load(open('$DATA/fam_$M.json'))['fam'], open('$DATA/f$M.json', 'w'))"
+done
+M=120120 DIVS=11,13 PFX=salez4 DIR=Salez4 DOC="$(cat doc_salez4.txt)" python3 gen_big.py "$DATA/f120120.json"
+M=2042040 DIVS=11,13,17 PFX=salez5 DIR=Salez5 DOC="$(cat doc_salez5.txt)" python3 gen_big.py "$DATA/f2042040.json"
+M0=120120 python3 split_build.py 2 90721 "$DATA/split_s4_2.json"
+M0=120120 python3 split_build.py 3 77281,79081 "$DATA/split_s4_3.json"
+M0=2042040 python3 split_build.py 2 90721,330961,571201,691321,1073521,1171801,1412041,1532161,1892521 "$DATA/split_s5_2.json"
+M0=2042040 python3 split_build.py 3 557761,798001,799801,918121,1040041,1518721,1999201 "$DATA/split_s5_3.json"
+M0=2042040 python3 split_build.py 19 621121,1204561 "$DATA/split_s5_19.json"
+NAME=Salez4Split SPFX=salez4Split python3 gen_split.py "$DATA/split_s4_2.json" "$DATA/split_s4_3.json"
+NAME=Salez5Split SPFX=salez5Split python3 gen_split.py "$DATA/split_s5_2.json" "$DATA/split_s5_3.json" "$DATA/split_s5_19.json"
+M=120120 PFX=salez4 DIR=Salez4 SPFX=salez4Split NAME=Salez4Split SQ=180 python3 ../scripts/sync_big_statement.py
+M=2042040 PFX=salez5 DIR=Salez5 SPFX=salez5Split NAME=Salez5Split SQ=1440 python3 ../scripts/sync_big_statement.py
+
 # 3. Verified range: 239 chunks of 500 blocks of 840, i.e. n < 100,380,000.
 python3 gen_certs.py 239 ../ErdosStraus/Certificates.lean $FILES
 

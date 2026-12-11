@@ -9,7 +9,7 @@ public import ErdosStraus
 
 The statements in `Challenge.lean` are restated here word for word and proved from the
 `ErdosStraus` library (`erdos_242_mordell`, `erdos_242_iw1320`, `erdos_242_iw9240`,
-`erdos_242_mod2762760`).
+`erdos_242_mod2762760`, `erdos_242_salez120120`, `erdos_242_salez2042040`).
 Comparator checks that the statements match and that only the standard axioms are used.
 -/
 
@@ -45,5 +45,22 @@ theorem mod_2762760 (n : Nat) (hn : 2 < n) (hsq : ∀ a : Nat, Nat.gcd a 2762760
       2632249, 2634241, 2646001, 2655241]) :
     ∃ x y z : Nat, 1 ≤ x ∧ x < y ∧ y < z ∧ (4 / n : Rat) = 1 / x + 1 / y + 1 / z :=
   _root_.erdos_242_mod2762760 n hn hsq h
+
+
+theorem salez_120120 (n : Nat) (hn : 2 < n) (hsq : ∀ a : Nat, Nat.gcd a 120120 = 1 → a * a % 120120 ≠ n % 120120)
+    (h : n % 120120 ∉
+      [3361, 12601, 20521, 30241, 57961, 85201, 88321, 112561, 113401]) :
+    ∃ x y z : Nat, 1 ≤ x ∧ x < y ∧ y < z ∧ (4 / n : Rat) = 1 / x + 1 / y + 1 / z :=
+  _root_.erdos_242_salez120120 n hn hsq h
+
+theorem salez_2042040 (n : Nat) (hn : 2 < n) (hsq : ∀ a : Nat, Nat.gcd a 2042040 = 1 → a * a % 2042040 ≠ n % 2042040)
+    (h : n % 2042040 ∉
+      [12601, 20521, 48049, 112561, 131041, 132721, 168169, 231001, 243601, 328561,
+      353809, 380881, 416641, 419329, 445561, 483841, 539449, 568801, 593041, 602281,
+      603961, 639409, 685801, 714001, 733321, 805921, 825049, 833281, 871081, 1010689,
+      1053361, 1101601, 1213801, 1313761, 1406521, 1433881, 1461769, 1499401, 1681681, 1685041,
+      1702201, 1801801, 1814401, 1833049, 1887001, 1901761, 1914361, 1942441, 1987441]) :
+    ∃ x y z : Nat, 1 ≤ x ∧ x < y ∧ y < z ∧ (4 / n : Rat) = 1 / x + 1 / y + 1 / z :=
+  _root_.erdos_242_salez2042040 n hn hsq h
 
 end ErdosStraus

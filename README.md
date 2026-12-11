@@ -9,13 +9,13 @@ are positive integers x < y < z with
 
 It is open. This repository does **not** prove it. It contains complete, machine-checked Lean 4
 proofs of Mordell's classical partial result, of Ionascu and Wilson's sharpenings of it, and of
-a version modulo 2,762,760 with fewer exceptional classes than Ionascu and Wilson's computer
-search reported, together with further formal results described below. Everything builds on Lean core alone (no Mathlib), with no `sorry`, and depends only
+versions of Ionascu and Wilson's and Salez's computer sieves with fewer exceptional classes than
+those searches reported, together with further formal results described below. Everything builds on Lean core alone (no Mathlib), with no `sorry`, and depends only
 on Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## The main results
 
-`Challenge.lean` holds the four statements offered for audit:
+`Challenge.lean` holds the six statements offered for audit:
 
 ```lean
 theorem ErdosStraus.mordell (n : Nat) (hn : 2 < n) (h : n % 840 ∉ [1, 121, 169, 289, 361, 529]) :
@@ -30,6 +30,14 @@ theorem ErdosStraus.ionascu_wilson_9240 (n : Nat) (hn : 2 < n)
 theorem ErdosStraus.mod_2762760 (n : Nat) (hn : 2 < n)
     (hsq : ∀ a : Nat, Nat.gcd a 2762760 = 1 → a * a % 2762760 ≠ n % 2762760)
     (h : n % 2762760 ∉ [94 classes, listed in Challenge.lean]) : ...
+
+theorem ErdosStraus.salez_120120 (n : Nat) (hn : 2 < n)
+    (hsq : ∀ a : Nat, Nat.gcd a 120120 = 1 → a * a % 120120 ≠ n % 120120)
+    (h : n % 120120 ∉ [9 classes, listed in Challenge.lean]) : ...
+
+theorem ErdosStraus.salez_2042040 (n : Nat) (hn : 2 < n)
+    (hsq : ∀ a : Nat, Nat.gcd a 2042040 = 1 → a * a % 2042040 ≠ n % 2042040)
+    (h : n % 2042040 ∉ [49 classes, listed in Challenge.lean]) : ...
 ```
 
 In words: for every natural number n > 2 outside the listed classes, there are natural numbers
@@ -68,7 +76,15 @@ In words: for every natural number n > 2 outside the listed classes, there are n
   Q = 4, 5, 9, 10, 12, 15, 18 and 34, and on the original 157 for the primes Q = 7, 11, 13, 19
   and 29 to 47, covered no further class (`scripts/split_search.py`).
 
-  **Relation to Salez's sieve.** Salez (2014) lists seven modular equations, which are the
+* **Salez's sieve** (arXiv:1406.6307, 2014): Salez tabulates the classes his modular equations
+  leave, found by computer: 192 mod 120,120 = 840·11·13 and 1,507 mod 2,042,040 = 840·11·13·17,
+  among others. Here both are theorems, sharpened: every n > 2 that is not the square of a unit
+  mod 120,120 and not in 9 listed classes has a solution (189 classes excluded inside Mordell's
+  six), and likewise mod 2,042,040 outside 49 listed classes (1,489 excluded). Before splitting,
+  the Lean cover reproduces Salez's 192 and 1,507 exactly; splitting some classes modulo 2, 3
+  or 19 times the modulus (`Salez4Split.lean`, `Salez5Split.lean`) proves 3 and 18 more.
+
+  **Relation to Salez's sieve at 2,762,760.** Salez (2014) lists seven modular equations, which are the
   same congruence conditions as Elsholtz and Tao's families, and tabulates how many classes
   they leave modulo 840·11·13·…·m: 6 mod 840, 34 mod 9240, 192 mod 120,120, 1,507 mod
   2,042,040, 13,380 mod 38,798,760 and 147,348 mod 892,371,480. `scripts/et_families.py`
@@ -234,7 +250,10 @@ the scripts in `scripts/` and are re-checked by Lean, so the scripts need not be
   a witness checked against n mod M into a proof for n.
 * `Mordell.lean`: the 204 witnesses mod 840 and `mordell`.
 * `IonascuWilson.lean`: Ionascu and Wilson's theorems mod 1320 and mod 9240.
-* `BigCheck.lean`, `Big/`, `Big.lean`: the theorem modulo 2,762,760.
+* `BigCheck.lean`, `Big/`, `Big.lean`: the cover modulo 2,762,760; `Split.lean` proves 63
+  more classes by splitting, and `BigFinal.lean` combines the two.
+* `Salez4/`, `Salez4.lean`, `Salez4Split.lean`, `Salez4Final.lean` and the same for `Salez5`:
+  Salez's moduli 120,120 and 2,042,040, built the same way.
 * `Poly.lean`: a small verified polynomial library; a polynomial family is data checked by
   `decide`.
 * `Subclasses.lean`: subclasses mod 840·q and `ES_covered`.

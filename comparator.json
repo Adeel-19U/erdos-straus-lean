@@ -5,7 +5,9 @@
     "ErdosStraus.mordell",
     "ErdosStraus.ionascu_wilson_1320",
     "ErdosStraus.ionascu_wilson_9240",
-    "ErdosStraus.mod_2762760"
+    "ErdosStraus.mod_2762760",
+    "ErdosStraus.salez_120120",
+    "ErdosStraus.salez_2042040"
   ],
   "definition_names": [],
   "permitted_axioms": [

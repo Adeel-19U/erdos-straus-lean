@@ -11,6 +11,8 @@ public import ErdosStraus.Certificates
 public import ErdosStraus.Reduction
 public import ErdosStraus.IonascuWilson
 public import ErdosStraus.BigFinal
+public import ErdosStraus.Salez4Final
+public import ErdosStraus.Salez5Final
 
 @[expose] public section
 
@@ -68,6 +70,30 @@ theorem erdos_242_mod2762760 (n : Nat) (hn : 2 < n) (hsq : ∀ a : Nat, Nat.gcd 
     ∃ x y z : Nat, 1 ≤ x ∧ x < y ∧ y < z ∧ (4 / n : Rat) = 1 / x + 1 / y + 1 / z :=
   (ES_iff_distinct_rat hn).mp (ES_bigFinal n (by omega) hsq h)
 
+/-- **Salez's sieve modulo 120,120**: Salez (arXiv:1406.6307) reports 192 residue classes
+mod G₄ = 120,120 = 840·11·13 left by his modular equations. Here: the conjecture holds for every n > 2 that is
+not the square of a unit mod 120,120 and is not in the listed classes. Inside Mordell's six
+classes that excludes 189 classes (180 squares and 9 listed), against Salez's 192. -/
+theorem erdos_242_salez120120 (n : Nat) (hn : 2 < n) (hsq : ∀ a : Nat, Nat.gcd a 120120 = 1 → a * a % 120120 ≠ n % 120120)
+    (h : n % 120120 ∉
+      [3361, 12601, 20521, 30241, 57961, 85201, 88321, 112561, 113401]) :
+    ∃ x y z : Nat, 1 ≤ x ∧ x < y ∧ y < z ∧ (4 / n : Rat) = 1 / x + 1 / y + 1 / z :=
+  (ES_iff_distinct_rat hn).mp (ES_salez4Final n (by omega) hsq h)
+
+/-- **Salez's sieve modulo 2,042,040**: Salez (arXiv:1406.6307) reports 1,507 residue classes
+mod G₅ = 2,042,040 = 840·11·13·17 left by his modular equations. Here: the conjecture holds for every n > 2 that is
+not the square of a unit mod 2,042,040 and is not in the listed classes. Inside Mordell's six
+classes that excludes 1,489 classes (1,440 squares and 49 listed), against Salez's 1,507. -/
+theorem erdos_242_salez2042040 (n : Nat) (hn : 2 < n) (hsq : ∀ a : Nat, Nat.gcd a 2042040 = 1 → a * a % 2042040 ≠ n % 2042040)
+    (h : n % 2042040 ∉
+      [12601, 20521, 48049, 112561, 131041, 132721, 168169, 231001, 243601, 328561,
+      353809, 380881, 416641, 419329, 445561, 483841, 539449, 568801, 593041, 602281,
+      603961, 639409, 685801, 714001, 733321, 805921, 825049, 833281, 871081, 1010689,
+      1053361, 1101601, 1213801, 1313761, 1406521, 1433881, 1461769, 1499401, 1681681, 1685041,
+      1702201, 1801801, 1814401, 1833049, 1887001, 1901761, 1914361, 1942441, 1987441]) :
+    ∃ x y z : Nat, 1 ≤ x ∧ x < y ∧ y < z ∧ (4 / n : Rat) = 1 / x + 1 / y + 1 / z :=
+  (ES_iff_distinct_rat hn).mp (ES_salez5Final n (by omega) hsq h)
+
 /-- **Verified range**: the conjecture holds for every 2 < n < 100,380,000. -/
 theorem erdos_242_upto (n : Nat) (hn : 2 < n) (h : n < 100380000) :
     ∃ x y z : Nat, 1 ≤ x ∧ x < y ∧ y < z ∧ (4 / n : Rat) = 1 / x + 1 / y + 1 / z :=
@@ -102,6 +128,8 @@ theorem conjecture_iff_erdos_242 : ErdosStrausConjecture ↔
 #print axioms erdos_242_iw1320
 #print axioms erdos_242_iw9240
 #print axioms erdos_242_mod2762760
+#print axioms erdos_242_salez120120
+#print axioms erdos_242_salez2042040
 #print axioms erdos_242_upto
 #print axioms erdos_242_of_primes
 #print axioms conjecture_iff_erdos_242
