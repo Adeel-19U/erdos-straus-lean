@@ -1,1 +1,2 @@
 import Optimality.Squares
+import Optimality.PrimeConstraint
