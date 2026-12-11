@@ -257,11 +257,11 @@ lake build
 [Palomar](https://reservoir.lean-lang.org/@PalomarRegistry/PalomarTemplate) registry's layout:
 `Challenge.lean` (statement), `Solution.lean` (proof), `comparator.json` and
 `formalization.yaml`. `Challenge.lean` is the statement-only surface that Palomar compares
-against: its six theorems end in `sorry` on purpose, as the registry's format requires, and the
+against: its seven theorems end in `sorry` on purpose, as the registry's format requires, and the
 `sorry` count in `formalization.yaml` excludes them by the same convention. The proofs are the
 identically stated theorems in `Solution.lean`. `lake comparator` checks that the two match and
 reports that both the Lean kernel and the independent nanoda kernel accept the solution with only
-the standard axioms. CI also prints the axioms of the six theorems in `Solution.lean` and fails
+the standard axioms. CI also prints the axioms of the seven theorems in `Solution.lean` and fails
 on `sorryAx` or any other axiom.
 
 What to read first: `Challenge.lean`, then `Basic.lean` and `Distinct.lean`, which connect the
@@ -292,8 +292,13 @@ the scripts in `scripts/` and are re-checked by Lean, so the scripts need not be
 ## Regenerating
 
 `scripts/regenerate.sh` rebuilds the generated files from scratch, puts them in Lean's module
-format, prints the coverage figures above and runs `lake build`. It needs Python 3 with
-`sympy` and `numpy`; the polynomial search takes a few minutes.
+format, prints the coverage figures above and runs `lake build`. It needs Python 3.13 with
+the versions in `scripts/requirements.txt`; it takes about five minutes. The searches are
+heuristic: `big_pipeline.py` keeps at most `FAMCAP` (default 64) candidate families per class
+and reports any class whose candidates all fail. A cap can leave a class unproved; it cannot make
+a proof wrong, because Lean checks every family it is given. `scripts/check_reproducible.sh`
+regenerates everything in a clean checkout and fails unless the result is identical to the
+committed files.
 
 | Script | Purpose |
 |---|---|
