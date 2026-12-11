@@ -26,6 +26,23 @@ g = {}; exec(open('families.py').read().split('if __name__')[0], g); g['M'] = 13
 json.dump([g['find'](r) for r in (601, 1129)], open('$DATA/f1320.json', 'w'))"
 python3 gen_iw.py ../ErdosStraus/IonascuWilson.lean "$DATA/f1320.json"
 
+# 2c. Modulo 2,762,760: classes left after witnesses and divisors, a family search for the
+#     non-square ones (standard, then deeper), and the Lean files.
+if [ ! -f "$DATA/f2762760.json" ]; then
+  python3 -c "
+import json
+src = open('big_modulus.py').read().replace('print(\"first:\", left[:12])', 'json.dump(left, open(\"$DATA/left_2762760.json\", \"w\"))')
+exec('import json\n' + src)" 2762760
+  python3 big_families.py 2762760 "$DATA/left_2762760.json" "$DATA/f2762760.json" 600 600
+  python3 -c "
+import json
+M = 2762760; sq = {x * x % M for x in range(M)}
+done = {f['r'] for f in json.load(open('$DATA/f2762760.json'))}
+json.dump([r for r in json.load(open('$DATA/left_2762760.json')) if r not in sq and r not in done], open('$DATA/rest_2762760.json', 'w'))"
+  python3 big_families.py 2762760 "$DATA/rest_2762760.json" "$DATA/f2762760_deep.json" 2500 2500
+fi
+python3 gen_big.py "$DATA/f2762760.json" "$DATA/f2762760_deep.json"
+
 # 3. Verified range: 239 chunks of 500 blocks of 840, i.e. n < 100,380,000.
 python3 gen_certs.py 239 ../ErdosStraus/Certificates.lean $FILES
 

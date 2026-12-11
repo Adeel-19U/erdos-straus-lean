@@ -8,13 +8,14 @@ are positive integers x < y < z with
     4/n = 1/x + 1/y + 1/z.
 
 It is open. This repository does **not** prove it. It contains complete, machine-checked Lean 4
-proofs of Mordell's classical partial result and of Ionascu and Wilson's sharpenings of it,
-together with further formal results described below. Everything builds on Lean core alone (no Mathlib), with no `sorry`, and depends only
+proofs of Mordell's classical partial result, of Ionascu and Wilson's sharpenings of it, and of
+a version modulo 2,762,760 with fewer exceptional classes than Ionascu and Wilson's computer
+search reported, together with further formal results described below. Everything builds on Lean core alone (no Mathlib), with no `sorry`, and depends only
 on Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## The main results
 
-`Challenge.lean` holds the three statements offered for audit:
+`Challenge.lean` holds the four statements offered for audit:
 
 ```lean
 theorem ErdosStraus.mordell (n : Nat) (hn : 2 < n) (h : n % 840 ∉ [1, 121, 169, 289, 361, 529]) :
@@ -25,6 +26,10 @@ theorem ErdosStraus.ionascu_wilson_1320 (n : Nat) (hn : 2 < n)
 
 theorem ErdosStraus.ionascu_wilson_9240 (n : Nat) (hn : 2 < n)
     (h : n % 9240 ∉ [34 classes, listed in Challenge.lean]) : ...
+
+theorem ErdosStraus.mod_2762760 (n : Nat) (hn : 2 < n)
+    (hsq : ∀ a : Nat, a * a % 2762760 ≠ n % 2762760)
+    (h : n % 2762760 ∉ [249 classes, listed in Challenge.lean]) : ...
 ```
 
 In words: for every natural number n > 2 outside the listed classes, there are natural numbers
@@ -38,6 +43,15 @@ In words: for every natural number n > 2 outside the listed classes, there are n
   n; here they are proved for all n > 2. The library's own search found exactly their 34
   classes mod 9240 independently. Two of their 12 classes mod 1320 (721 and 1201) are not
   squares mod 1320; our search found no formula for them either.
+* **Modulo 2,762,760 = 840·11·13·23**: Ionascu and Wilson (Section 3) report a computer search
+  at this modulus leaving 2,299 exceptional classes, and note that their program may not be
+  optimal. Here it is a theorem with fewer exceptions: every n > 2 that is not a square mod
+  2,762,760 and not in 249 listed classes has a solution. Inside Mordell's six classes that
+  excludes 2,229 classes: 1,980 squares prime to 11·13·23, which no identity of these kinds
+  can cover, and the 249 listed classes, for which our search found no identity. That is 70
+  fewer than reported, now with a machine-checked proof. We are not aware of a published
+  count below 2,299 at this modulus, but have not searched beyond the sources listed below.
+  Whether the 249 can be reduced further is open.
 
 `Rat` is Lean core's rationals (Mathlib writes it `ℚ`), and `4 / n` is the rational number 4/n.
 The form is exactly that of `Erdos242.erdos_242` in
@@ -72,7 +86,13 @@ The Lean proof follows these steps; `Solution.lean` shows the top level.
    polynomial identity. Mod 9240, classes outside Mordell's six are Mordell's theorem; inside
    them, each class outside the list is divisible by 11 or is one of the subclasses proved in
    `Subclasses.lean`. Both reductions are single kernel checks over all residues.
-6. **Fractions**: internally the proofs use the division-free form
+6. **Modulo 2,762,760** (`BigCheck.lean`, `Big/`, `Big.lean`): each of the 19,734 hard
+   classes gets one entry: a divisor 11, 13 or 23 (3,894 classes), a Type I/II congruence
+   witness with modulus dividing 2,762,760 (12,111), one of 1,500 polynomial families
+   (checked as polynomial identities), or an exclusion: a square with its square root as
+   evidence (1,980), or one of the 249 listed classes. The kernel checks all entries in a single
+   pass per block of 100 rows.
+7. **Fractions**: internally the proofs use the division-free form
    4xyz = n(yz + xz + xy). `eq_iff_rat` (`Basic.lean`) proves it equivalent to the fraction
    form for positive n, x, y, z.
 
@@ -123,8 +143,8 @@ Notes on these, so none is read as more than it is:
   empirical evidence for the Erdős–Straus conjecture, arXiv:2509.00128 (2025).
 
 **Previous formalizations.** A search of public Lean projects on the conjecture (December
-2026) found the following. None contains a complete proof of Mordell's mod-840 theorem or of
-Ionascu and Wilson's theorems.
+2026) found the following. None contains a complete proof of Mordell's mod-840 theorem, of
+Ionascu and Wilson's theorems, or of a result modulo 2,762,760.
 
 * [formal-conjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/242.lean)
   states the conjecture; our main result uses its exact form.
@@ -160,7 +180,7 @@ lake build
 ```
 
 `ErdosStraus.lean` prints the axioms of the main theorems. A clean build takes about
-2½ minutes on one core, almost all of it the verified range, which needs a few GB of memory
+4 minutes on one core, almost all of it the large kernel checks, which need a few GB of memory
 per file. The repository follows the
 [Palomar](https://reservoir.lean-lang.org/@PalomarRegistry/PalomarTemplate) registry's layout:
 `Challenge.lean` (statement), `Solution.lean` (proof), `comparator.json` and
@@ -179,6 +199,7 @@ the scripts in `scripts/` and are re-checked by Lean, so the scripts need not be
   a witness checked against n mod M into a proof for n.
 * `Mordell.lean`: the 204 witnesses mod 840 and `mordell`.
 * `IonascuWilson.lean`: Ionascu and Wilson's theorems mod 1320 and mod 9240.
+* `BigCheck.lean`, `Big/`, `Big.lean`: the theorem modulo 2,762,760.
 * `Poly.lean`: a small verified polynomial library; a polynomial family is data checked by
   `decide`.
 * `Subclasses.lean`: subclasses mod 840·q and `ES_covered`.
@@ -198,7 +219,8 @@ format, prints the coverage figures above and runs `lake build`. It needs Python
 | `congruence.py` | Type I/II congruence witnesses for residue classes. |
 | `families.py` | Polynomial families for classes with no witness. |
 | `certs.py` | Compact certificates for individual n. |
-| `gen_mordell.py`, `gen_sub.py`, `gen_iw.py`, `gen_certs.py` | Write the Lean files. |
+| `big_modulus.py`, `big_families.py` | Classes mod 2,762,760 needing families, and the family search. |
+| `gen_mordell.py`, `gen_sub.py`, `gen_iw.py`, `gen_big.py`, `gen_certs.py` | Write the Lean files. |
 | `modulize.py` | Lean module headers, as Palomar requires. |
 | `coverage.py`, `typeii_cover.py` | The statistics quoted above. |
 
