@@ -18,6 +18,14 @@ done
 FILES=$(for q in $QS; do printf '%s/f%s.json ' "$DATA" "$q"; done)
 python3 gen_sub.py ../ErdosStraus/Subclasses.lean $FILES
 
+# 2b. Ionascu-Wilson mod 1320: polynomial families for 601 and 1129, then the Lean file.
+[ -f "$DATA/f1320.json" ] || python3 -c "
+import sys, json
+sys.argv = ['families.py', '11', '/dev/null', '1200', '1200']
+g = {}; exec(open('families.py').read().split('if __name__')[0], g); g['M'] = 1320
+json.dump([g['find'](r) for r in (601, 1129)], open('$DATA/f1320.json', 'w'))"
+python3 gen_iw.py ../ErdosStraus/IonascuWilson.lean "$DATA/f1320.json"
+
 # 3. Verified range: 239 chunks of 500 blocks of 840, i.e. n < 100,380,000.
 python3 gen_certs.py 239 ../ErdosStraus/Certificates.lean $FILES
 

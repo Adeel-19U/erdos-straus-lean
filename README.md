@@ -7,30 +7,42 @@ are positive integers x < y < z with
 
     4/n = 1/x + 1/y + 1/z.
 
-It is open. This repository does **not** prove it. It is a complete, machine-checked Lean 4
-proof of Mordell's classical partial result, together with further formal results described
-below. Everything builds on Lean core alone (no Mathlib), with no `sorry`, and depends only
+It is open. This repository does **not** prove it. It contains complete, machine-checked Lean 4
+proofs of Mordell's classical partial result and of Ionascu and Wilson's sharpenings of it,
+together with further formal results described below. Everything builds on Lean core alone (no Mathlib), with no `sorry`, and depends only
 on Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
-## The main result
+## The main results
 
-`Challenge.lean` holds the one statement offered for audit:
+`Challenge.lean` holds the three statements offered for audit:
 
 ```lean
 theorem ErdosStraus.mordell (n : Nat) (hn : 2 < n) (h : n % 840 ∉ [1, 121, 169, 289, 361, 529]) :
     ∃ x y z : Nat, 1 ≤ x ∧ x < y ∧ y < z ∧ (4 / n : Rat) = 1 / x + 1 / y + 1 / z
+
+theorem ErdosStraus.ionascu_wilson_1320 (n : Nat) (hn : 2 < n)
+    (h : n % 1320 ∉ [1, 49, 169, 289, 361, 529, 721, 841, 889, 961, 1081, 1201]) : ...
+
+theorem ErdosStraus.ionascu_wilson_9240 (n : Nat) (hn : 2 < n)
+    (h : n % 9240 ∉ [34 classes, listed in Challenge.lean]) : ...
 ```
 
-In words: for every natural number n > 2 whose remainder on division by 840 is not 1, 121,
-169, 289, 361 or 529, there are natural numbers 1 ≤ x < y < z with 4/n = 1/x + 1/y + 1/z.
+In words: for every natural number n > 2 outside the listed classes, there are natural numbers
+1 ≤ x < y < z with 4/n = 1/x + 1/y + 1/z.
+
+* **Mordell's theorem** (Mordell, 1969): six exceptional classes mod 840. All six are squares
+  mod 840, and an obstruction going back to Mordell shows that no polynomial identity of the
+  kinds used here can cover a square class, so this is where the method stops at modulus 840.
+* **Ionascu and Wilson, Theorems 2.1 and 2.2** (arXiv:1001.1100, 2010): 12 exceptional classes
+  mod 1320, and 34 mod 9240. Their theorems are phrased for primes, with a second part for all
+  n; here they are proved for all n > 2. The library's own search found exactly their 34
+  classes mod 9240 independently. Two of their 12 classes mod 1320 (721 and 1201) are not
+  squares mod 1320; our search found no formula for them either.
+
 `Rat` is Lean core's rationals (Mathlib writes it `ℚ`), and `4 / n` is the rational number 4/n.
 The form is exactly that of `Erdos242.erdos_242` in
 [Google DeepMind's formal-conjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/242.lean),
-with Mordell's residue condition added.
-
-The six excluded classes are all squares mod 840. They are exactly where this method has to
-stop: an obstruction going back to Mordell shows that no polynomial identity of the kinds used
-here can cover a square class.
+with the residue condition added.
 
 ## How the proof works
 
@@ -54,7 +66,13 @@ The Lean proof follows these steps; `Solution.lean` shows the top level.
    repeat are shown to be impossible. This equivalence is known (R. L. Graham, Paul Erdős and
    Egyptian fractions, 2013; D. Eppstein, Ten algorithms for Egyptian fractions, 1995); the
    Lean proof is self-contained.
-5. **Fractions**: internally the proofs use the division-free form
+5. **Ionascu–Wilson** (`IonascuWilson.lean`): mod 1320, each remaining class ≡ 1 (mod 4)
+   is covered by a divisor 3, 5 or 11 (a solution for a divisor scales up), by one of 146
+   congruence witnesses, or (classes 601 and 1129) by a polynomial family checked as a
+   polynomial identity. Mod 9240, classes outside Mordell's six are Mordell's theorem; inside
+   them, each class outside the list is divisible by 11 or is one of the subclasses proved in
+   `Subclasses.lean`. Both reductions are single kernel checks over all residues.
+6. **Fractions**: internally the proofs use the division-free form
    4xyz = n(yz + xz + xy). `eq_iff_rat` (`Basic.lean`) proves it equivalent to the fraction
    form for positive n, x, y, z.
 
@@ -76,10 +94,9 @@ Notes on these, so none is read as more than it is:
 * **`ES_covered`** splits each exceptional class mod 840·q and proves a subclass whenever a
   Type I/II witness or a polynomial family is found (`Subclasses.lean`). Together these cover
   about 99.24% of the integers in the six classes, leaving about 5.4 integers in every 100,000
-  unproved for infinitely many n (`scripts/coverage.py`). Ionascu and Wilson (2010) already
-  extended Mordell's result to moduli 1320 and 9240, and searched much larger moduli by
-  computer, so this extension is not new mathematics; it is a formal check of results of
-  that kind. Of the 39,391 primes below 20 million in the six classes, 334 are not covered;
+  unproved for infinitely many n (`scripts/coverage.py`). For q = 11 this gives Ionascu and
+  Wilson's theorem mod 9240; they also searched much larger moduli by computer, so the other
+  primes are a formal check of results of that kind rather than new mathematics. Of the 39,391 primes below 20 million in the six classes, 334 are not covered;
   the smallest is 21,841.
 * **The verified range** is far below the computer verifications in the literature (Salez,
   2014, to 10^17; Mihnea and Dumitru, 2025, primes to 10^18). Its point is that it is checked
@@ -106,7 +123,8 @@ Notes on these, so none is read as more than it is:
   empirical evidence for the Erdős–Straus conjecture, arXiv:2509.00128 (2025).
 
 **Previous formalizations.** A search of public Lean projects on the conjecture (December
-2026) found the following. None contains a complete proof of Mordell's mod-840 theorem.
+2026) found the following. None contains a complete proof of Mordell's mod-840 theorem or of
+Ionascu and Wilson's theorems.
 
 * [formal-conjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/242.lean)
   states the conjecture; our main result uses its exact form.
@@ -160,6 +178,7 @@ the scripts in `scripts/` and are re-checked by Lean, so the scripts need not be
 * `Congruence.lean`: Type I/II identities, their congruence tests, and `okW_sound`, which turns
   a witness checked against n mod M into a proof for n.
 * `Mordell.lean`: the 204 witnesses mod 840 and `mordell`.
+* `IonascuWilson.lean`: Ionascu and Wilson's theorems mod 1320 and mod 9240.
 * `Poly.lean`: a small verified polynomial library; a polynomial family is data checked by
   `decide`.
 * `Subclasses.lean`: subclasses mod 840·q and `ES_covered`.
@@ -179,7 +198,7 @@ format, prints the coverage figures above and runs `lake build`. It needs Python
 | `congruence.py` | Type I/II congruence witnesses for residue classes. |
 | `families.py` | Polynomial families for classes with no witness. |
 | `certs.py` | Compact certificates for individual n. |
-| `gen_mordell.py`, `gen_sub.py`, `gen_certs.py` | Write the Lean files. |
+| `gen_mordell.py`, `gen_sub.py`, `gen_iw.py`, `gen_certs.py` | Write the Lean files. |
 | `modulize.py` | Lean module headers, as Palomar requires. |
 | `coverage.py`, `typeii_cover.py` | The statistics quoted above. |
 

@@ -2,18 +2,19 @@
 version: "v0.4"
 
 project:
-  name: "Mordell's theorem on the Erdős–Straus equation, in Lean 4"
+  name: "Mordell's and Ionascu–Wilson's theorems on the Erdős–Straus equation, in Lean 4"
   description: >-
-    A formal proof of Mordell's theorem on the Erdős–Straus conjecture (Erdős problem 242):
-    for every natural number n > 2 whose remainder mod 840 is not 1, 121, 169, 289, 361 or
-    529, there are natural numbers 1 ≤ x < y < z with 4/n = 1/x + 1/y + 1/z. The statement
-    has the same form as Erdos242.erdos_242 in Google DeepMind's formal-conjectures. The
-    proof uses one Type I or Type II congruence witness for each of the 204 remaining classes
-    mod 840, checked by the kernel, and a formal proof that repeated denominators can be
-    removed for n ≥ 3. The conjecture itself remains open and is not claimed. The repository
-    also contains, outside the compared statement, an extension to subclasses mod 840q for
-    primes 11 ≤ q ≤ 43, a reduction to primes, and a kernel-checked verification for
-    n < 100,380,000. Lean core only, no Mathlib.
+    Formal proofs of three partial results on the Erdős–Straus conjecture (Erdős problem 242):
+    for every natural number n > 2 outside the listed residue classes there are natural numbers
+    1 ≤ x < y < z with 4/n = 1/x + 1/y + 1/z. Mordell's theorem excludes six classes mod 840;
+    Ionascu and Wilson's Theorems 2.1 and 2.2 (arXiv:1001.1100) exclude 12 classes mod 1320
+    and 34 classes mod 9240, and are proved here for all n rather than primes. The statements
+    have the same form as Erdos242.erdos_242 in Google DeepMind's formal-conjectures. The proofs
+    use kernel-checked Type I/II congruence witnesses, polynomial families checked as polynomial
+    identities, and a formal proof that repeated denominators can be removed for n ≥ 3. The
+    conjecture itself remains open and is not claimed. The repository also contains, outside
+    the compared statements, subclasses mod 840q for primes 11 ≤ q ≤ 43, a reduction to primes,
+    and a kernel-checked verification for n < 100,380,000. Lean core only, no Mathlib.
   authors:
     - "Adeel Husain"
   license: "Apache-2.0"
@@ -64,8 +65,11 @@ sources:
       - "A. Wilson"
     type: "preprint"
     id: "arXiv:1001.1100"
-    relationship: "background"
-    note: "Extends Mordell's result to moduli 1320 and 9240; relevant to the library's ES_covered, not to the compared statement."
+    relationship: "independently-proves"
+    note: >-
+      Theorems 2.1 and 2.2 (moduli 1320 and 9240), stated in the paper for primes with a second
+      part for all n, are proved here for all n > 2 with the paper's exceptional classes. The
+      paper's Theorem 2.2 table is printed with exponents; it is written out as numbers here.
   - title: "The Erdős–Straus conjecture: new modular equations and checking up to N = 10^17"
     authors:
       - "S. E. Salez"
@@ -96,15 +100,16 @@ related_formalizations:
 
 status:
   scope: >-
-    Compared statement: Mordell's theorem, for every n > 2 outside the six classes mod 840,
-    with distinct denominators. Also proved in the library but not compared: subclasses of the
+    Compared statements: Mordell's theorem (six classes mod 840) and Ionascu and Wilson's
+    Theorems 2.1 and 2.2 (12 classes mod 1320, 34 classes mod 9240), for every n > 2 outside
+    the listed classes, with distinct denominators. Also proved in the library but not compared: subclasses of the
     six classes modulo 840q for primes 11 ≤ q ≤ 43, covering about 99.24% of their integers
-    (not new mathematics; compare Ionascu–Wilson); the reduction to primes in the six classes;
+    (for q = 11 this is Ionascu–Wilson's Theorem 2.2; the rest is not claimed as new mathematics); the reduction to primes in the six classes;
     every 2 < n < 100,380,000 (far below published computer verifications); the Type I/II
     congruence tests; and the equivalence with the version allowing repeated denominators.
     Not formalized: the conjecture, and the obstruction for square classes. A search of public
-    Lean projects found no complete formal proof of Mordell's theorem; novelty beyond that
-    search is not established.
+    Lean projects found no complete formal proof of Mordell's or Ionascu and Wilson's theorems;
+    novelty beyond that search is not established.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -131,10 +136,13 @@ automation:
 
 fidelity:
   divergences: >-
-    None known for the compared statement. It asks for distinct denominators and n > 2, as in
-    formal-conjectures, which is the standard form; the equivalence with the form allowing
-    repeats is proved in the library. The proof uses its own computer-found witnesses rather
-    than Mordell's identities.
+    The compared statements ask for distinct denominators and n > 2, as in formal-conjectures,
+    which is the standard form; the equivalence with the form allowing repeats is proved in the
+    library. Ionascu and Wilson state their theorems for primes with a second part for all n;
+    the versions here are for all n. Their Theorem 2.2 table writes classes as squares or
+    products (for example 13² and 13·157); here they are written out as residues mod 9240, and
+    they agree with an independent computation. The proofs use their own computer-found witnesses rather than
+    the identities in the sources.
 
 review:
   status: "self-assessed"
@@ -154,5 +162,15 @@ alignment:
       module: "Challenge"
       status: "proved"
       note: "Distinct denominators and n > 2, as in formal-conjectures."
+    - source: "Ionascu and Wilson, arXiv:1001.1100, Theorem 2.1 (mod 1320)"
+      lean: "ErdosStraus.ionascu_wilson_1320"
+      module: "Challenge"
+      status: "proved"
+      note: "Stated for all n > 2; the paper states it for primes, with a second part for all n."
+    - source: "Ionascu and Wilson, arXiv:1001.1100, Theorem 2.2 (mod 9240)"
+      lean: "ErdosStraus.ionascu_wilson_9240"
+      module: "Challenge"
+      status: "proved"
+      note: "Stated for all n > 2. The 34 classes are the paper's table written out as residues."
 
 acknowledgements: "Lean 4 and its core library; Google DeepMind's Formal Conjectures for the statement form."
