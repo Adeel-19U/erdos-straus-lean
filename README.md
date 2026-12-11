@@ -82,7 +82,8 @@ In words: for every natural number n > 2 outside the listed classes, there are n
   mod 120,120 and not in 9 listed classes has a solution (189 classes excluded inside Mordell's
   six), and likewise mod 2,042,040 outside 49 listed classes (1,489 excluded). Before splitting,
   the Lean cover reproduces Salez's 192 and 1,507 exactly; splitting some classes modulo 2, 3
-  or 19 times the modulus (`Salez4Split.lean`, `Salez5Split.lean`) proves 3 and 18 more.
+  or 19 times the modulus (`Salez4Split.lean`, `Salez5Split.lean`) proves 3 and 18 more. The 180
+  and 1,440 square classes have no polynomial identity (proved on the `optimality` branch).
 
   **Relation to Salez's sieve at 2,762,760.** Salez (2014) lists seven modular equations, which are the
   same congruence conditions as Elsholtz and Tao's families, and tabulates how many classes
