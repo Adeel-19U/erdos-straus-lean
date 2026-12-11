@@ -112,7 +112,10 @@ status:
     Ionascu and Wilson's computation to 2,074 inside Mordell's classes. That no polynomial
     identity covers the square classes is proved separately (optimality branch, with Mathlib);
     no optimality is claimed for the listed classes: 63 classes that no single identity mod
-    2,762,760 covers are proved by splitting them modulo 2, 3, 6 or 17 times 2,762,760. Also proved in the library but not compared: subclasses of the
+    2,762,760 covers are proved by splitting them modulo 2, 3, 6 or 17 times 2,762,760. The
+    2,137 classes left before splitting are what Salez's published modular equations (2014)
+    give at this modulus, so the gain over Ionascu and Wilson is mostly theirs to credit; the
+    new parts are the formal proof and the splitting step. Also proved in the library but not compared: subclasses of the
     six classes modulo 840q for primes 11 ≤ q ≤ 43, covering about 99.24% of their integers
     (for q = 11 this is Ionascu–Wilson's Theorem 2.2; the rest is not claimed as new mathematics); the reduction to primes in the six classes;
     every 2 < n < 100,380,000 (far below published computer verifications); the Type I/II

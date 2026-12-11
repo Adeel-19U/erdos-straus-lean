@@ -68,6 +68,17 @@ In words: for every natural number n > 2 outside the listed classes, there are n
   Q = 4, 5, 9, 10, 12, 15, 18 and 34, and on the original 157 for the primes Q = 7, 11, 13, 19
   and 29 to 47, covered no further class (`scripts/split_search.py`).
 
+  **Relation to Salez's sieve.** Salez (2014) lists seven modular equations, which are the
+  same congruence conditions as Elsholtz and Tao's families, and tabulates how many classes
+  they leave modulo 840·11·13·…·m: 6 mod 840, 34 mod 9240, 192 mod 120,120, 1,507 mod
+  2,042,040, 13,380 mod 38,798,760 and 147,348 mod 892,371,480. `scripts/et_families.py`
+  reproduces his counts at 840, 9240, 120,120 and 2,042,040 exactly. At Ionascu and Wilson's
+  modulus, which is not in Salez's table, the same equations leave 2,137 classes. So most of
+  the improvement over the 2,299 Ionascu and Wilson reported comes from applying Salez's
+  published equations at their modulus. What is new here is the machine-checked proof, and the
+  further step from 2,137 to 2,074 by splitting classes modulo 2, 3, 6 or 17 times
+  2,762,760. Salez's sieve at larger moduli is stronger per class than anything proved here.
+
 `Rat` is Lean core's rationals (Mathlib writes it `ℚ`), and `4 / n` is the rational number 4/n.
 The form is exactly that of `Erdos242.erdos_242` in
 [Google DeepMind's formal-conjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/242.lean),
@@ -160,6 +171,11 @@ Notes on these, so none is read as more than it is:
 * S. E. Salez, The Erdős–Straus conjecture: new modular equations and checking up to
   N = 10^17, arXiv:1406.6307 (2014); S. Mihnea and B. C. Dumitru, Further verification and
   empirical evidence for the Erdős–Straus conjecture, arXiv:2509.00128 (2025).
+* Recent preprints we read and that do not overlap with the results here: A. Ventas, Modular
+  inversion in Mordell classes, arXiv:2610.41027 (2026); B. Dahan, Sieve dimension and search
+  depth for the Erdős–Straus conjecture, n ≡ 1 (mod 24), arXiv:2608.24035 (2026);
+  M. Bello-Hernández, M. Benito and E. Fernández, A divisor parametrization for the
+  Erdős–Straus conjecture, arXiv:2606.10922 (2026).
 
 **Previous formalizations.** A search of public Lean projects on the conjecture (December
 2026) found the following. None contains a complete proof of Mordell's mod-840 theorem, of
