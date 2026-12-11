@@ -1,0 +1,5 @@
+name = "erdos-straus-lean"
+defaultTargets = ["ErdosStraus"]
+
+[[lean_lib]]
+name = "ErdosStraus"
