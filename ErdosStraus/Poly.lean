@@ -1,4 +1,8 @@
-import ErdosStraus.Basic
+module
+
+public import ErdosStraus.Basic
+
+@[expose] public section
 
 /-!
 # Polynomial families as data

@@ -1,12 +1,16 @@
-import ErdosStraus.Basic
-import ErdosStraus.Distinct
-import ErdosStraus.Congruence
-import ErdosStraus.Poly
-import ErdosStraus.Check
-import ErdosStraus.Mordell
-import ErdosStraus.Subclasses
-import ErdosStraus.Certificates
-import ErdosStraus.Reduction
+module
+
+public import ErdosStraus.Basic
+public import ErdosStraus.Distinct
+public import ErdosStraus.Congruence
+public import ErdosStraus.Poly
+public import ErdosStraus.Check
+public import ErdosStraus.Mordell
+public import ErdosStraus.Subclasses
+public import ErdosStraus.Certificates
+public import ErdosStraus.Reduction
+
+@[expose] public section
 
 /-!
 # Erdős–Straus in Lean 4: summary of results

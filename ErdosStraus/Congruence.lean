@@ -1,4 +1,8 @@
-import ErdosStraus.Basic
+module
+
+public import ErdosStraus.Basic
+
+@[expose] public section
 
 /-!
 # The two parametric solution types and their congruence tests
@@ -45,7 +49,7 @@ theorem ES_typeI_cong {n a b c : Nat} (hn : 0 < n) (ha : 0 < a) (hb : 0 < b) (hc
 
 /-- **Type II congruence test.** If e divides a + b and n ≡ -e (mod 4ab), then `ES n`.
 One choice of (a, b, e) covers a whole residue class mod 4ab. -/
-theorem ES_typeII_cong {n a b e : Nat} (hn : 0 < n) (ha : 0 < a) (hb : 0 < b) (he : 0 < e)
+theorem ES_typeII_cong {n a b e : Nat} (hn : 0 < n) (ha : 0 < a) (hb : 0 < b) (_he : 0 < e)
     (hdiv : e ∣ a + b) (hm : (n + e) % (4 * a * b) = 0) : ES n := by
   obtain ⟨c, hc⟩ := hdiv
   obtain ⟨d, hd⟩ := Nat.dvd_of_mod_eq_zero hm

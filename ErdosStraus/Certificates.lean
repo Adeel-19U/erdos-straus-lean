@@ -1,15 +1,19 @@
-import ErdosStraus.Range.Part0
-import ErdosStraus.Range.Part1
-import ErdosStraus.Range.Part2
-import ErdosStraus.Range.Part3
-import ErdosStraus.Range.Part4
-import ErdosStraus.Range.Part5
-import ErdosStraus.Range.Part6
-import ErdosStraus.Range.Part7
-import ErdosStraus.Range.Part8
-import ErdosStraus.Range.Part9
-import ErdosStraus.Range.Part10
-import ErdosStraus.Range.Part11
+module
+
+public import ErdosStraus.Range.Part0
+public import ErdosStraus.Range.Part1
+public import ErdosStraus.Range.Part2
+public import ErdosStraus.Range.Part3
+public import ErdosStraus.Range.Part4
+public import ErdosStraus.Range.Part5
+public import ErdosStraus.Range.Part6
+public import ErdosStraus.Range.Part7
+public import ErdosStraus.Range.Part8
+public import ErdosStraus.Range.Part9
+public import ErdosStraus.Range.Part10
+public import ErdosStraus.Range.Part11
+
+@[expose] public section
 
 /-!
 # Verified range

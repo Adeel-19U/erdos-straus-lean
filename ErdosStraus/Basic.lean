@@ -1,3 +1,7 @@
+module
+
+@[expose] public section
+
 /-!
 # Erdős–Straus: core definitions and easy families
 

@@ -1,0 +1,47 @@
+From 01fe554f0f491104ee9a48ac103ffdda621cc092 Mon Sep 17 00:00:00 2001
+From: Adeel Husain <Adeel-19U@users.noreply.github.com>
+Date: Fri, 11 Dec 2026 15:34:42 +0530
+Subject: [PATCH] =?UTF-8?q?Erd=C5=91s=20242:=20add=20Mordell's=20theorem?=
+ =?UTF-8?q?=20as=20a=20solved=20variant?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ FormalConjectures/ErdosProblems/242.lean | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+diff --git a/FormalConjectures/ErdosProblems/242.lean b/FormalConjectures/ErdosProblems/242.lean
+index f93a77a..1576a19 100644
+--- a/FormalConjectures/ErdosProblems/242.lean
++++ b/FormalConjectures/ErdosProblems/242.lean
+@@ -24,6 +24,7 @@ public import FormalConjecturesUtil
+ - [erdosproblems.com/242](https://www.erdosproblems.com/242)
+ - [Si56] Sierpiński, W., Sur les décompositions de nombres rationnels en fractions primaires.
+   Mathesis (1956), 16--32.
++- [Mo69] Mordell, L. J., Diophantine Equations. Academic Press, London (1969).
+ -/
+ 
+ @[expose] public section
+@@ -42,6 +43,18 @@ theorem erdos_242 (n : ℕ) (hn : 2 < n) :
+       (4 / n : ℚ) = 1 / x + 1 / y + 1 / z := by
+   sorry
+ 
++/--
++Mordell showed (see [Mo69]) that the conjecture holds for every $n > 2$ outside the six residue
++classes $1, 121, 169, 289, 361, 529 \pmod{840}$.
++-/
++@[category research solved, AMS 11, formal_proof using lean4 at
++  "https://palomar-registry.org/entry.html?id=PALOMAR-YYYY-MM-DD-NNNNNN"]
++theorem erdos_242.variants.mordell (n : ℕ) (hn : 2 < n)
++    (h : n % 840 ∉ [1, 121, 169, 289, 361, 529]) :
++    ∃ x y z : ℕ, 1 ≤ x ∧ x < y ∧ y < z ∧
++      (4 / n : ℚ) = 1 / x + 1 / y + 1 / z := by
++  sorry
++
+ /--
+ Schinzel conjectured (see [Si56]) the generalisation that, for any fixed $a$, if $n$ is sufficiently
+ large in terms of $a$ then there exist distinct integers $1\leq x < y < z$ such that
+-- 
+2.43.0
+

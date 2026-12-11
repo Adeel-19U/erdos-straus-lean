@@ -1,4 +1,8 @@
-import ErdosStraus.Basic
+module
+
+public import ErdosStraus.Basic
+
+@[expose] public section
 
 /-! Certificate checking for a verified range of n in the six hard residue classes mod 840. -/
 

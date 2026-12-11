@@ -1,5 +1,9 @@
-import ErdosStraus.Check
-import ErdosStraus.Congruence
+module
+
+public import ErdosStraus.Check
+public import ErdosStraus.Congruence
+
+@[expose] public section
 
 /-!
 # Mordell's theorem

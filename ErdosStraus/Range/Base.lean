@@ -1,4 +1,8 @@
-import ErdosStraus.Subclasses
+module
+
+public import ErdosStraus.Subclasses
+
+@[expose] public section
 
 /-!
 # Verified range

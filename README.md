@@ -103,15 +103,25 @@ and then proved or checked in Lean; the scripts are not trusted.
 
 ## Building
 
-Requires Lean 4.24.0 (pinned in `lean-toolchain`; `elan` installs it automatically).
+Requires Lean 4.35.0-rc2 (pinned in `lean-toolchain`; `elan` installs it automatically).
 
 ```
 lake build
 ```
 
 The root file `ErdosStraus.lean` prints the axioms of the main theorems. A clean build takes
-about 6 minutes on one core, almost all of it the range checks. Each range file peaks at
-about 2.7 GB of memory, so on a small machine build with fewer parallel jobs.
+about 2½ minutes on one core, almost all of it the range checks, which need a few GB of memory
+per file; on a small machine, build with fewer parallel jobs.
+
+## Palomar layout
+
+The repository follows the [Palomar](https://reservoir.lean-lang.org/@PalomarRegistry/PalomarTemplate)
+registry's layout. `Challenge.lean` is the short file to audit: three statements in plain
+Lean (`ErdosStraus.mordell`, `ErdosStraus.verified_range`, `ErdosStraus.reduction_to_primes`).
+`Solution.lean` proves them from the library, `comparator.json` lists them, and
+`formalization.yaml` records provenance, including that the formalization was produced with
+an AI agent. `lake comparator` confirms that both the Lean kernel and the independent nanoda
+kernel accept the solution with only the standard axioms.
 
 ## Regenerating
 

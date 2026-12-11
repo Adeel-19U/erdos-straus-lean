@@ -21,7 +21,10 @@ python3 gen_sub.py ../ErdosStraus/Subclasses.lean $FILES
 # 3. Verified range: 239 chunks of 500 blocks of 840, i.e. n < 100,380,000.
 python3 gen_certs.py 239 ../ErdosStraus/Certificates.lean $FILES
 
-# 4. Coverage figures quoted in the README.
+# 4. Lean module format (required by Palomar) for the freshly generated files.
+python3 modulize.py
+
+# 5. Coverage figures quoted in the README.
 python3 coverage.py "$DATA"
 
 cd .. && lake build

@@ -1,5 +1,9 @@
-import ErdosStraus.Mordell
-import ErdosStraus.Poly
+module
+
+public import ErdosStraus.Mordell
+public import ErdosStraus.Poly
+
+@[expose] public section
 
 /-!
 # Subclasses of the six hard classes
