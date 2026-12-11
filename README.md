@@ -29,7 +29,7 @@ theorem ErdosStraus.ionascu_wilson_9240 (n : Nat) (hn : 2 < n)
 
 theorem ErdosStraus.mod_2762760 (n : Nat) (hn : 2 < n)
     (hsq : ∀ a : Nat, a * a % 2762760 ≠ n % 2762760)
-    (h : n % 2762760 ∉ [249 classes, listed in Challenge.lean]) : ...
+    (h : n % 2762760 ∉ [157 classes, listed in Challenge.lean]) : ...
 ```
 
 In words: for every natural number n > 2 outside the listed classes, there are natural numbers
@@ -46,12 +46,22 @@ In words: for every natural number n > 2 outside the listed classes, there are n
 * **Modulo 2,762,760 = 840·11·13·23**: Ionascu and Wilson (Section 3) report a computer search
   at this modulus leaving 2,299 exceptional classes, and note that their program may not be
   optimal. Here it is a theorem with fewer exceptions: every n > 2 that is not a square mod
-  2,762,760 and not in 249 listed classes has a solution. Inside Mordell's six classes that
-  excludes 2,229 classes: 1,980 squares prime to 11·13·23, which no identity of these kinds
-  can cover, and the 249 listed classes, for which our search found no identity. That is 70
-  fewer than reported, now with a machine-checked proof. We are not aware of a published
-  count below 2,299 at this modulus, but have not searched beyond the sources listed below.
-  Whether the 249 can be reduced further is open.
+  2,762,760 and not in 157 listed classes has a solution. Inside Mordell's six classes that
+  excludes 2,137 classes: 1,980 squares prime to 11·13·23 and the 157 listed classes. That is
+  162 fewer than reported, with a machine-checked proof. We are not aware of a published count
+  below 2,299 at this modulus, but have not searched beyond the sources listed below.
+
+  **Best possible for this method.** No polynomial identity covers the 1,980 square classes:
+  this is proved in Lean, using the obstruction formalized in
+  [xapqrt/erdos-tracka](https://github.com/xapqrt/erdos-tracka), on the
+  [`optimality` branch](https://github.com/Adeel-19U/erdos-straus-lean/tree/optimality). For
+  the 157 listed classes, Elsholtz and Tao's classification of the classes solvable by
+  polynomials (Proposition 1.9 of their paper) places none of them in any family whose modulus
+  divides 2,762,760, so if that classification is complete, as the paper states, they have no
+  polynomial identity either and 2,137 is the best count possible with identities at this
+  modulus. That step is computational (`scripts/et_families.py`), not formalized. The same
+  check reproduces Mordell's 6 classes mod 840 and Ionascu and Wilson's 12 and 34 classes mod
+  1320 and 9240 exactly, so their two lists are also best possible in this sense.
 
 `Rat` is Lean core's rationals (Mathlib writes it `ℚ`), and `4 / n` is the rational number 4/n.
 The form is exactly that of `Erdos242.erdos_242` in
@@ -88,10 +98,11 @@ The Lean proof follows these steps; `Solution.lean` shows the top level.
    `Subclasses.lean`. Both reductions are single kernel checks over all residues.
 6. **Modulo 2,762,760** (`BigCheck.lean`, `Big/`, `Big.lean`): each of the 19,734 hard
    classes gets one entry: a divisor 11, 13 or 23 (3,894 classes), a Type I/II congruence
-   witness with modulus dividing 2,762,760 (12,111), one of 1,500 polynomial families
+   witness with modulus dividing 2,762,760 (12,111), one of 1,592 polynomial families
    (checked as polynomial identities), or an exclusion: a square with its square root as
-   evidence (1,980), or one of the 249 listed classes. The kernel checks all entries in a single
-   pass per block of 100 rows.
+   evidence (1,980), or one of the 157 listed classes. The kernel checks all entries in a single
+   pass per block of 100 rows. 92 of the families were built from Elsholtz and Tao's families
+   (`scripts/et_construct.py`) after a blind search missed them.
 7. **Fractions**: internally the proofs use the division-free form
    4xyz = n(yz + xz + xy). `eq_iff_rat` (`Basic.lean`) proves it equivalent to the fraction
    form for positive n, x, y, z.
@@ -220,6 +231,7 @@ format, prints the coverage figures above and runs `lake build`. It needs Python
 | `families.py` | Polynomial families for classes with no witness. |
 | `certs.py` | Compact certificates for individual n. |
 | `big_modulus.py`, `big_families.py` | Classes mod 2,762,760 needing families, and the family search. |
+| `et_families.py`, `et_construct.py` | Elsholtz–Tao families: which classes they reach, and explicit identities for them. |
 | `gen_mordell.py`, `gen_sub.py`, `gen_iw.py`, `gen_big.py`, `gen_certs.py` | Write the Lean files. |
 | `modulize.py` | Lean module headers, as Palomar requires. |
 | `coverage.py`, `typeii_cover.py` | The statistics quoted above. |

@@ -5,11 +5,12 @@
 #   usage: et_families.py M [classes.json]
 import json, sys
 from math import gcd
+from sympy import divisors as sdiv
 
 M = int(sys.argv[1])
 D = sorted({d for i in range(1, int(M**0.5) + 1) if M % i == 0 for d in (i, M // i)})
 Dset = set(D)
-def divs(m): return [d for d in D if m % d == 0] if m in Dset else [d for d in range(1, m + 1) if m % d == 0]
+def divs(m): return [d for d in D if m % d == 0] if m in Dset else sdiv(m)
 def inv(a, m):
     try: return pow(a, -1, m)
     except ValueError: return None
@@ -26,12 +27,12 @@ for m in D:      # every family is a congruence modulo some m dividing M
             for d in divs(rest):
                 if a * d != q: continue
                 # Type I-1: n ≡ -f (mod 4ad), f | 4a²d + 1
-                for f in [x for x in range(1, 4 * a * a * d + 2) if (4 * a * a * d + 1) % x == 0]:
+                for f in sdiv(4 * a * a * d + 1):
                     for r in range((-f) % m, M, m): mark(r, ("I1", a, d, f))
             for b in divs(rest):
                 if b < 1 or a * b != q: continue
                 s = a + b
-                for e in [x for x in range(1, s + 1) if s % x == 0 and gcd(x, 4 * a * b) == 1]:
+                for e in [x for x in sdiv(s) if gcd(x, 4 * a * b) == 1]:
                     # Type II-1: n ≡ -e (mod 4ab)
                     for r in range((-e) % m, M, m): mark(r, ("II1", a, b, e))
                     # Type I-4: n ≡ -1/e (mod 4ab)
@@ -40,9 +41,9 @@ for m in D:      # every family is a congruence modulo some m dividing M
                         for r in range((-ie) % m, M, m): mark(r, ("I4", a, b, e))
     # Type II-2: n ≡ -4a²d (mod f) with f = m, 4ad | f + 1
     f = m
-    for t in [x for x in range(1, f + 2) if (f + 1) % x == 0 and x % 4 == 0]:
+    for t in [x for x in sdiv(f + 1) if x % 4 == 0]:
         ad = t // 4
-        for a in [x for x in range(1, ad + 1) if ad % x == 0]:
+        for a in sdiv(ad):
             d = ad // a
             for r in range((-4 * a * a * d) % f, M, f): mark(r, ("II2", a, d, f))
     # Type II-3: n ≡ -4a²d - e (mod 4ade), gcd(4ad, e) = 1
