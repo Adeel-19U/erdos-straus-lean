@@ -3,6 +3,7 @@ import ErdosStraus.Check
 import ErdosStraus.Mordell
 import ErdosStraus.Subclasses
 import ErdosStraus.Certificates
+import ErdosStraus.Reduction
 
 /-! Main results (see README):
 * `mordell`      : every n ≥ 2 outside six residue classes mod 840 satisfies `ES n`.
@@ -12,3 +13,4 @@ import ErdosStraus.Certificates
 #print axioms mordell
 #print axioms ES_covered
 #print axioms ES_upto
+#print axioms reduction_to_primes
