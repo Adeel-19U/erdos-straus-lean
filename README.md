@@ -10,7 +10,8 @@ are positive integers x < y < z with
 It is open. This repository does **not** prove it. It contains complete, machine-checked Lean 4
 proofs of Mordell's classical partial result, of Ionascu and Wilson's sharpenings of it, and of
 versions of Ionascu and Wilson's and Salez's computer sieves with fewer exceptional classes than
-those searches reported, together with further formal results described below. Everything builds on Lean core alone (no Mathlib), with no `sorry`, and depends only
+those searches reported, together with further formal results described below. Everything builds on Lean core alone (no Mathlib), with no `sorry` in any proof (the statement
+file `Challenge.lean` has them by design; see below), and depends only
 on Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## The main results
@@ -236,8 +237,13 @@ lake build
 per file. The repository follows the
 [Palomar](https://reservoir.lean-lang.org/@PalomarRegistry/PalomarTemplate) registry's layout:
 `Challenge.lean` (statement), `Solution.lean` (proof), `comparator.json` and
-`formalization.yaml`. `lake comparator` reports that both the Lean kernel and the independent
-nanoda kernel accept the solution with only the standard axioms.
+`formalization.yaml`. `Challenge.lean` is the statement-only surface that Palomar compares
+against: its six theorems end in `sorry` on purpose, as the registry's format requires, and the
+`sorry` count in `formalization.yaml` excludes them by the same convention. The proofs are the
+identically stated theorems in `Solution.lean`. `lake comparator` checks that the two match and
+reports that both the Lean kernel and the independent nanoda kernel accept the solution with only
+the standard axioms. CI also prints the axioms of the six theorems in `Solution.lean` and fails
+on `sorryAx` or any other axiom.
 
 What to read first: `Challenge.lean`, then `Basic.lean` and `Distinct.lean`, which connect the
 internal definition to the statement. All witnesses, families and certificates were found by

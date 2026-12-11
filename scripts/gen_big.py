@@ -14,45 +14,54 @@ PER = int(os.environ.get("PER", "6"))     # checks per file
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "ErdosStraus")
 
 t0 = time.time()
+ENTRIES = os.environ.get("ENTRIES")         # precomputed cover from big_pipeline.py (large M)
 hard = set(840 * t + e for t in range(ROWS) for e in EXC)
 fams = {}
 for path in sys.argv[1:]:
     for f in json.load(open(path)):
         fams.setdefault(f["r"], f)
 
-def divisors(m): return sorted({d for i in range(1, int(m**0.5) + 1) if m % i == 0 for d in (i, m // i)})
-D = divisors(M)
-wit = {}
-for m in D:                         # smallest moduli first, so witnesses stay small
-    if m % 4: continue
-    q = m // 4
-    for a in D:
-        if q % a: continue
-        r1 = q // a
-        for b in D:
-            if b < a or r1 % b: continue
-            c = r1 // b
-            if c == 1:              # Type II, modulus 4ab
-                s = a + b
-                for e in range(1, s + 1):
-                    if s % e == 0:
-                        for r in range((-e) % m, M, m):
-                            if r in hard and r not in wit: wit[r] = (2, a, b, e)
-            for n0 in range(m):     # Type I, modulus 4abc
-                if (n0 * (a + b) + c) % m == 0:
-                    for r in range(n0, M, m):
-                        if r in hard and r not in wit: wit[r] = (1, a, b, c)
-sqroot = {}
-for x in range(M):
-    sqroot.setdefault(x * x % M, x)
+if ENTRIES:
+    P = json.load(open(ENTRIES)); assert P["M"] == M
+    entries = {r: tuple(w) for r, *w in P["entries"]}; extra = P["extra"]
+    fams = {f["r"]: f for f in P["fams"]}
+    nd, nw, nf, nsq = (sum(1 for w in entries.values() if c(w)) for c in
+                       (lambda w: w[0] == 3, lambda w: w[0] in (1, 2), lambda w: w[0] == 4, lambda w: w[0] == 0 and w[1] > 0))
+    assert set(entries) == hard
+else:
+    def divisors(m): return sorted({d for i in range(1, int(m**0.5) + 1) if m % i == 0 for d in (i, m // i)})
+    D = divisors(M)
+    wit = {}
+    for m in D:                         # smallest moduli first, so witnesses stay small
+        if m % 4: continue
+        q = m // 4
+        for a in D:
+            if q % a: continue
+            r1 = q // a
+            for b in D:
+                if b < a or r1 % b: continue
+                c = r1 // b
+                if c == 1:              # Type II, modulus 4ab
+                    s = a + b
+                    for e in range(1, s + 1):
+                        if s % e == 0:
+                            for r in range((-e) % m, M, m):
+                                if r in hard and r not in wit: wit[r] = (2, a, b, e)
+                for n0 in range(m):     # Type I, modulus 4abc
+                    if (n0 * (a + b) + c) % m == 0:
+                        for r in range(n0, M, m):
+                            if r in hard and r not in wit: wit[r] = (1, a, b, c)
+    sqroot = {}
+    for x in range(M):
+        sqroot.setdefault(x * x % M, x)
 
-entries, extra, nsq, nd, nw, nf = {}, [], 0, 0, 0, 0
-for r in sorted(hard):
-    if any(r % p == 0 for p in DIVS): entries[r] = (3, 0, 0, 0); nd += 1
-    elif r in wit: entries[r] = wit[r]; nw += 1
-    elif r in fams: entries[r] = (4, 0, 0, 0); nf += 1
-    elif r in sqroot: entries[r] = (0, sqroot[r], 0, 0); nsq += 1
-    else: entries[r] = (0, 0, 0, 0); extra.append(r)
+    entries, extra, nsq, nd, nw, nf = {}, [], 0, 0, 0, 0
+    for r in sorted(hard):
+        if any(r % p == 0 for p in DIVS): entries[r] = (3, 0, 0, 0); nd += 1
+        elif r in wit: entries[r] = wit[r]; nw += 1
+        elif r in fams: entries[r] = (4, 0, 0, 0); nf += 1
+        elif r in sqroot: entries[r] = (0, sqroot[r], 0, 0); nsq += 1
+        else: entries[r] = (0, 0, 0, 0); extra.append(r)
 famlist = [fams[r] for r in sorted(fams) if entries.get(r, (0,))[0] == 4]
 print(f"divisor {nd}, witness {nw}, family {nf}, square {nsq}, listed {len(extra)}; "
       f"exceptions {nsq + len(extra)}; {time.time() - t0:.0f}s", flush=True)
@@ -64,7 +73,7 @@ import re as _re
 def put(path, text):
     if PFX != "big" or DIR != "Big":
         text = text.replace("ErdosStraus.Big.", f"ErdosStraus.{DIR}.")
-        text = _re.sub(r"\bbig(Extra|Divs|Fams|FamRs|Fam_sound|FamRs_eq|Rows)", lambda m: PFX + m.group(1), text)
+        text = _re.sub(r"\bbig(Extra|Divs|Fams|FamRs|Fam_sound|FamRs_eq|Rows|FamT_|FamRsT_)", lambda m: PFX + m.group(1), text)
         text = _re.sub(r"\bbig_cover\b", PFX + "_cover", text)
         text = _re.sub(r"\bES_big\b", "ES_" + PFX, text)
         text = text.replace("Cover mod 2,762,760", f"Cover mod {M:,}")
@@ -83,25 +92,57 @@ base = ["import ErdosStraus.BigCheck", "",
         f"def bigExtra : List Nat := [\n  {wrap([str(r) for r in extra])}]", "",
         f"def bigDivs : List Nat := {DIVS}", ""]
 FCH = 150
+FPF = 15                            # family chunks per file, when they do not fit in Base.lean
 fnames = []
+famfiles = {}                       # file index -> lines
+split_fams = len(famlist) > 20 * FCH
 for i in range(0, len(famlist), FCH):
     nm = f"bigFams{i // FCH}"; fnames.append(nm)
     body = ",\n  ".join(f"({f['r']}, {plist(f['x'])}, {plist(f['y'])}, {plist(f['z'])})" for f in famlist[i:i + FCH])
-    base.append(f"def {nm} : List Fam := [\n  {body}]")
-    base.append(f"theorem {nm}_ok : ∀ f ∈ {nm}, famOK {M} f.1 f.2.1 f.2.2.1 f.2.2.2 = true := by decide +kernel")
-    base.append("")
-base.append(f"def bigFamRs : List Nat := [\n  {wrap([str(f['r']) for f in famlist])}]")
-base.append(f"theorem bigFamRs_eq : bigFamRs = ({' ++ '.join(fnames)}).map Prod.fst := by decide +kernel")
-base.append("")
-base.append(f"theorem bigFam_sound (m : Nat) (h : m % {M} ∈ bigFamRs) : ES m := by")
-base.append("  rw [bigFamRs_eq] at h")
-if len(fnames) == 1:
-    base.append(f"  exact ES_of_fam {fnames[0]} {fnames[0]}_ok h")
+    tgt = famfiles.setdefault(i // FCH // FPF, ["import ErdosStraus.BigCheck", "",
+        f"/-! Polynomial families for the cover mod {M:,}. Generated by scripts/gen_big.py. -/", ""]) if split_fams else base
+    tgt.append(f"def {nm} : List Fam := [\n  {body}]")
+    tgt.append(f"theorem {nm}_ok : ∀ f ∈ {nm}, famOK {M} f.1 f.2.1 f.2.2.1 f.2.2.2 = true := by decide +kernel")
+    if split_fams:                  # per chunk: its residues and their soundness
+        k = i // FCH
+        tgt.append(f"def bigFamRs{k} : List Nat := [\n  {wrap([str(f['r']) for f in famlist[i:i + FCH]])}]")
+        tgt.append(f"theorem bigFamRs{k}_eq : bigFamRs{k} = {nm}.map Prod.fst := by decide +kernel")
+        tgt.append(f"theorem bigFamT_{k}_{k + 1}_sound (m : Nat) (h : m % {M} ∈ bigFamRs{k}) : ES m := by")
+        tgt.append(f"  rw [bigFamRs{k}_eq] at h; exact ES_of_fam {nm} {nm}_ok h")
+    tgt.append("")
+for k, lines in famfiles.items():
+    put(os.path.join(OUT, DIR, f"Fams{k}.lean"), "\n".join(lines) + "\n")
+if famfiles:
+    base[0:1] = ["import ErdosStraus.BigCheck"] + [f"import ErdosStraus.Big.Fams{k}" for k in sorted(famfiles)]
+if split_fams:
+    # A balanced tree of appends over the chunks, each node with its own soundness theorem, so
+    # that no single declaration is large.
+    def node(lo, hi):
+        if hi - lo == 1: return f"bigFamRs{lo}"
+        mid = (lo + hi) // 2
+        l, r = node(lo, mid), node(mid, hi)
+        nm = f"bigFamRsT_{lo}_{hi}"
+        base.append(f"def {nm} : List Nat := {l} ++ {r}")
+        ls = f"bigFamT_{lo}_{mid}_sound"; rs = f"bigFamT_{mid}_{hi}_sound"
+        base.append(f"theorem bigFamT_{lo}_{hi}_sound (m : Nat) (h : m % {M} ∈ {nm}) : ES m :=")
+        base.append(f"  (List.mem_append.mp h).elim ({ls} m) ({rs} m)")
+        return nm
+    top_ = node(0, len(fnames))
+    base.append(f"def bigFamRs : List Nat := {top_}")
+    base.append(f"theorem bigFam_sound (m : Nat) (h : m % {M} ∈ bigFamRs) : ES m := bigFamT_0_{len(fnames)}_sound m h")
 else:
-    base.append(f"  simp only [List.map_append, List.mem_append, or_assoc] at h")
-    base.append("  rcases h with " + " | ".join("h" for _ in fnames))
-    for nm in fnames:
-        base.append(f"  · exact ES_of_fam {nm} {nm}_ok h")
+    base.append(f"def bigFamRs : List Nat := [\n  {wrap([str(f['r']) for f in famlist])}]")
+    base.append(f"theorem bigFamRs_eq : bigFamRs = ({' ++ '.join(fnames)}).map Prod.fst := by decide +kernel")
+    base.append("")
+    base.append(f"theorem bigFam_sound (m : Nat) (h : m % {M} ∈ bigFamRs) : ES m := by")
+    base.append("  rw [bigFamRs_eq] at h")
+    if len(fnames) == 1:
+        base.append(f"  exact ES_of_fam {fnames[0]} {fnames[0]}_ok h")
+    else:
+        base.append(f"  simp only [List.map_append, List.mem_append, or_assoc] at h")
+        base.append("  rcases h with " + " | ".join("h" for _ in fnames))
+        for nm in fnames:
+            base.append(f"  · exact ES_of_fam {nm} {nm}_ok h")
 put(os.path.join(OUT, DIR, "Base.lean"), "\n".join(base) + "\n")
 
 chunks = []
