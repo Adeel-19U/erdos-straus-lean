@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
-# Regenerate the three data files in ErdosStraus/ from scratch, then rebuild.
-# Needs python3 with sympy (pip install sympy). The polynomial search takes a few minutes.
+# Regenerate every generated Lean file in ErdosStraus/ from scratch, then rebuild.
+# Needs python3 with sympy and numpy (pip install sympy numpy). The searches take about an hour
+# from an empty data directory; NOBUILD=1 skips the final `lake build`.
+# scripts/check_reproducible.sh runs this in a clean checkout and compares the result.
 # Nothing here is trusted: Lean re-checks every witness, family and certificate.
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -86,6 +88,21 @@ NAME=Salez4Split SPFX=salez4Split python3 gen_split.py "$DATA/split_s4_2.json" "
 NAME=Salez5Split SPFX=salez5Split python3 gen_split.py "$DATA/split_s5_2.json" "$DATA/split_s5_3.json" "$DATA/split_s5_19.json"
 M=120120 PFX=salez4 DIR=Salez4 SPFX=salez4Split NAME=Salez4Split SQ=180 python3 ../scripts/sync_big_statement.py
 M=2042040 PFX=salez5 DIR=Salez5 SPFX=salez5Split NAME=Salez5Split SQ=1440 python3 ../scripts/sync_big_statement.py
+# Salez's G6 = 38,798,760: the vectorized pipeline (big_pipeline.py, split_fast.py).
+python3 big_pipeline.py 38798760 "$DATA/pipe_38798760.json"
+python3 -c "import json; json.dump(json.load(open('$DATA/pipe_38798760.json'))['extra'], open('$DATA/list_38798760.json', 'w'))"
+ENTRIES="$DATA/pipe_38798760.json" M=38798760 DIVS=11,13,17,19 PFX=salez6 DIR=Salez6 DOC="$(cat doc_salez6.txt)" python3 gen_big.py
+python3 split_fast.py 38798760 2 "$DATA/list_38798760.json" "$DATA/split_s6_2.json"
+python3 split_fast.py 38798760 3 "$DATA/list_38798760.json" "$DATA/split_s6_3.json"
+python3 -c "
+import json
+L = json.load(open('$DATA/list_38798760.json'))
+a = set(json.load(open('$DATA/split_s6_2.json'))['classes']); b = set(json.load(open('$DATA/split_s6_3.json'))['classes'])
+json.dump(sorted(b - a), open('$DATA/only3.json', 'w')); json.dump([r for r in L if r not in a | b], open('$DATA/rem_38798760.json', 'w'))"
+python3 split_fast.py 38798760 3 "$DATA/only3.json" "$DATA/split_s6_3b.json"
+python3 split_fast.py 38798760 6 "$DATA/rem_38798760.json" "$DATA/split_s6_6.json"
+NAME=Salez6Split SPFX=salez6Split python3 gen_split.py "$DATA/split_s6_2.json" "$DATA/split_s6_3b.json" "$DATA/split_s6_6.json"
+M=38798760 PFX=salez6 DIR=Salez6 SPFX=salez6Split NAME=Salez6Split SQ=12960 python3 ../scripts/sync_big_statement.py
 
 # 3. Verified range: 239 chunks of 500 blocks of 840, i.e. n < 100,380,000.
 python3 gen_certs.py 239 ../ErdosStraus/Certificates.lean $FILES
@@ -96,4 +113,5 @@ python3 modulize.py
 # 5. Coverage figures quoted in the README.
 python3 coverage.py "$DATA"
 
-cd .. && lake build
+cd ..
+[ -n "${NOBUILD:-}" ] || lake build
