@@ -1,8 +1,9 @@
-# Generate a tree-shaped cover (ErdosStraus/Tree.lean format) of Mordell's six classes, refined
-# one prime at a time from 840 up to M = 840·p1·…·pL: ErdosStraus/<DIR>/*.lean and <DIR>.lean,
-# with the same top-level names as gen_big.py (<PFX>Extra, ES_<PFX>), so it is a drop-in
-# replacement. The classes left open at each level are exactly Salez's counts.
-#   usage: PRIMES=11,13,17,19 PFX=... DIR=... DOC="..." gen_tree.py
+# Generate a tree certificate (ErdosStraus/Tree.lean) for Mordell's six classes, refined one
+# prime at a time from 840 up to M = 840·p1·…·pL, followed by a final split of some of the
+# remaining non-square classes by an extra factor (SPLITS). Writes ErdosStraus/<DIR>/*.lean and
+# ErdosStraus/<DIR>.lean with the theorem ES_<PFX> and the list <PFX>Extra of excluded classes.
+# The classes left open at each level are exactly the counts of Salez's sieve.
+#   usage: PRIMES=11,13,17,19 SPLITS=2,3,6,17,19 PFX=... DIR=... DOC="..." gen_tree.py
 import os, sys
 import numpy as np
 sys.set_int_max_str_digits(0)
@@ -11,125 +12,182 @@ from big_pipeline import witnesses, family_tags, first_family, unit_sqrt
 
 EXC = [1, 121, 169, 289, 361, 529]
 PRIMES = [int(x) for x in os.environ["PRIMES"].split(",")]
+SPLITS = [int(x) for x in os.environ.get("SPLITS", "").split(",") if x]
 PFX = os.environ["PFX"]; DIR = os.environ["DIR"]; DOC = os.environ.get("DOC", "")
 ECH = int(os.environ.get("ECH", "600"))        # entries per chunk theorem
 PER = int(os.environ.get("PER", "8"))          # chunk theorems per file
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "ErdosStraus")
 K = {"I1": 5, "I2": 6, "I3": 7, "I4": 8, "II2": 9, "II3": 10}
 
-levels = []           # per level: (m, p, divs, parents, groups of entries)
-parents = list(EXC); m = 840; extra = []
+def prime_factors(n):
+    out, d = [], 2
+    while d * d <= n:
+        while n % d == 0:
+            if d not in out: out.append(d)
+            n //= d
+        d += 1
+    if n > 1 and n not in out: out.append(n)
+    return out
+
+def reasons(mod, vals):
+    """A reason for each class in vals (mod `mod`), or None: divisor, witness, family."""
+    kind = np.full(len(vals), -1, dtype=np.int64)
+    wa = np.zeros_like(kind); wb = np.zeros_like(kind); wx = np.zeros_like(kind)
+    for q in [q for q in prime_factors(mod) if q > 7]:
+        sel = (kind < 0) & (vals % q == 0); kind[sel] = 3; wa[sel] = q
+    witnesses(mod, vals, kind, wa, wb, wx)
+    ent = [(int(kind[i]), int(wa[i]), int(wb[i]), int(wx[i])) if kind[i] >= 0 else None
+           for i in range(len(vals))]
+    op = [i for i in range(len(vals)) if ent[i] is None]
+    if op:
+        for j, tl in family_tags(mod, vals[op]).items():
+            f = first_family(int(vals[op[j]]), tl, mod)
+            if f: ent[op[j]] = (K[f["family"][0]], *f["family"][1:])
+    return ent
+
+# The levels of the sieve.
+levels = []                     # (m, p, parents, groups, final)
+parents = list(EXC); m = 840; extra = []; split_of = {}
 for li, p in enumerate(PRIMES):
     fin = li == len(PRIMES) - 1
-    mp = m * p; divs = PRIMES[:li + 1]
+    mp = m * p
     kids = np.array([r + m * j for r in parents for j in range(p)], dtype=np.int64)
-    kind = np.full(len(kids), -1, dtype=np.int64); wa = np.zeros_like(kind); wb = np.zeros_like(kind); wx = np.zeros_like(kind)
-    for q in divs: kind[(kind < 0) & (kids % q == 0)] = 3
-    witnesses(mp, kids, kind, wa, wb, wx)
-    ent = [None] * len(kids)
-    for i in range(len(kids)):
-        if kind[i] >= 0: ent[i] = (int(kind[i]), int(wa[i]), int(wb[i]), int(wx[i]))
-    op = [i for i in range(len(kids)) if ent[i] is None]
-    tags = family_tags(mp, kids[op]) if op else {}
-    for j, tl in tags.items():
-        f = first_family(int(kids[op[j]]), tl, mp)
-        if f: ent[op[j]] = (K[f["family"][0]], *f["family"][1:])
+    ent = reasons(mp, kids)
     nxt = []
+    if fin:
+        listed = [int(kids[i]) for i in range(len(kids)) if ent[i] is None and unit_sqrt(int(kids[i]), mp) is None]
+        todo = list(listed)
+        for Q in SPLITS:        # last step: split listed classes by an extra factor
+            if not todo: break
+            vals = np.array([c + mp * j for c in todo for j in range(Q)], dtype=np.int64)
+            e2 = reasons(mp * Q, vals)
+            keep = []
+            for k, c in enumerate(todo):
+                g = e2[k * Q:(k + 1) * Q]
+                if all(x is not None for x in g): split_of[c] = g
+                else: keep.append(c)
+            todo = keep
+            print(f"  split by {Q}: {len(listed) - len(todo)} of {len(listed)} listed classes covered so far", flush=True)
     for i in range(len(kids)):
         if ent[i] is None:
             c = int(kids[i])
-            if fin:
+            if not fin:
+                ent[i] = (15, 0, 0, 0); nxt.append(c)
+            elif c in split_of:
+                ent[i] = (15, 0, 0, 0); nxt.append(c)
+            else:
                 s = unit_sqrt(c, mp)
                 if s is not None: ent[i] = (0, s, 0, 0)
                 else: ent[i] = (0, 0, 0, 0); extra.append(c)
-            else:
-                ent[i] = (15, 0, 0, 0); nxt.append(c)
-    groups = [ent[k * p:(k + 1) * p] for k in range(len(parents))]
-    levels.append((m, p, divs, parents, groups))
-    print(f"level {mp}: {len(kids)} classes, open {len(nxt)}" + (f", listed {len(extra)}" if fin else ""), flush=True)
+    levels.append((m, p, parents, [ent[k * p:(k + 1) * p] for k in range(len(parents))], fin))
+    print(f"level {mp}: {len(kids)} classes, open {len(nxt)}" + (f" (split), listed {len(extra)}" if fin else ""), flush=True)
     parents = nxt; m = mp
 M = m
-W = max(max(v.bit_length() for v in e[1:]) for lv in levels for g in lv[4] for e in g)
+splits = [(c, split_of[c]) for c in parents]          # the final split, in tree order
+
+allent = [e for lv in levels for g in lv[3] for e in g] + [e for _, g in splits for e in g]
+W = max(max(v.bit_length() for v in e[1:]) for e in allent)
 Q = 1 << W
 def pack(e):
     k, a, b, x = e; assert max(a, b, x) < Q
     return k + 16 * (a + Q * (b + Q * x))
 
 def wrap(items, per=12): return ",\n  ".join(", ".join(items[i:i + per]) for i in range(0, len(items), per))
+def lit(xs, name):              # a list literal, built from pieces when long
+    if len(xs) <= 1000: return [f"def {name} : List Nat := [\n  {wrap([str(r) for r in xs])}]"]
+    out = [f"def {name}{k} : List Nat := [\n  {wrap([str(r) for r in xs[i:i + 1000]])}]"
+           for k, i in enumerate(range(0, len(xs), 1000))]
+    return out + [f"def {name} : List Nat := " + " ++ ".join(f"{name}{k}" for k in range(len(out)))]
 hdr = ["module", ""]
 os.makedirs(os.path.join(OUT, DIR), exist_ok=True)
 for f in os.listdir(os.path.join(OUT, DIR)): os.remove(os.path.join(OUT, DIR, f))
 extra.sort()
 base = hdr + ["public import ErdosStraus.Tree", "", "@[expose] public section", "",
-              f"/-! Data for the tree cover mod {M:,}. Generated by scripts/gen_tree.py. -/", "",
-              f"/-- Classes mod {M:,} that are neither squares of units nor covered. -/",
-              f"def {PFX}Extra : List Nat := [\n  {wrap([str(r) for r in extra])}]", "",
-              f"/-- Field base Q = 2^{W} of the packed entries. -/", f"def {PFX}Q : Nat := {Q}", ""]
+              f"/-! Data for the tree certificate mod {M:,}. Generated by scripts/gen_tree.py. -/", "",
+              f"/-- Classes mod {M:,} that are neither squares of units nor proved. -/"] + lit(extra, f"{PFX}Extra") + \
+       ["", f"/-- Field base Q = 2^{W} of the packed entries. -/", f"def {PFX}Q : Nat := {Q}", ""]
 open(os.path.join(OUT, DIR, "Base.lean"), "w").write("\n".join(base) + "\n")
 
-# Chunk each level; P lists are literal, G lists of packed entries.
-files, cur, nfile = [], [], 0
+files, cur, nfile, cnt = [], [], 0, 0
 def flush():
     global cur, nfile
     if not cur: return
-    imp = [f"public import ErdosStraus.{DIR}.Base"]     # chunks are independent: build in parallel
-    open(os.path.join(OUT, DIR, f"L{nfile}.lean"), "w").write("\n".join(hdr + imp + ["", "@[expose] public section", ""] + cur) + "\n")
+    body = hdr + [f"public import ErdosStraus.{DIR}.Base", "", "@[expose] public section", ""] + cur
+    open(os.path.join(OUT, DIR, f"L{nfile}.lean"), "w").write("\n".join(body) + "\n")
     files.append(nfile); nfile += 1; cur = []
-chunknames = []        # per level: list of chunk ids
-cnt = 0
-for li, (m, p, divs, P, G) in enumerate(levels):
-    fin = li == len(levels) - 1
+def chunk(nm, P, G, stmt):
+    global cnt
+    cur.append(f"def {nm}P : List Nat := [\n  {wrap([str(r) for r in P])}]")
+    cur.append(f"def {nm}G : List (List Nat) := [\n  " +
+               ",\n  ".join("[" + ", ".join(str(pack(e)) for e in g) + "]" for g in G) + "]")
+    cur.append(f"theorem {nm}_ok : {stmt} = true := by\n  decide +kernel")
+    cur.append("")
+    cnt += 1
+    if cnt % PER == 0: flush()
+chunkids = []
+for li, (m, p, P, G, fin) in enumerate(levels):
     per = max(1, ECH // p); ids = []
     for c0 in range(0, len(P), per):
         i = len(ids); ids.append(i); nm = f"{PFX}L{li}C{i}"
-        cur.append(f"def {nm}P : List Nat := [\n  {wrap([str(r) for r in P[c0:c0 + per]])}]")
-        cur.append(f"def {nm}G : List (List Nat) := [\n  " +
-                   ",\n  ".join("[" + ", ".join(str(pack(e)) for e in g) + "]" for g in G[c0:c0 + per]) + "]")
-        cur.append(f"theorem {nm}_ok : levelOK {m} {p} {PFX}Extra {divs} {PFX}Q {'true' if fin else 'false'} {nm}P {nm}G = true := by\n  decide +kernel")
-        cur.append("")
-        cnt += 1
-        if cnt % PER == 0: flush()
-    chunknames.append(ids)
+        chunk(nm, P[c0:c0 + per], G[c0:c0 + per],
+              f"levelOK {m} {p} {PFX}Extra {PFX}Q {'true' if fin else 'false'} {nm}P {nm}G")
+    chunkids.append(ids)
+sids = []
+if splits:
+    c0 = 0
+    while c0 < len(splits):     # chunks of about ECH entries
+        size, c1 = 0, c0
+        while c1 < len(splits) and (c1 == c0 or size + len(splits[c1][1]) <= ECH):
+            size += len(splits[c1][1]); c1 += 1
+        i = len(sids); sids.append(i); nm = f"{PFX}SC{i}"
+        chunk(nm, [c for c, _ in splits[c0:c1]], [g for _, g in splits[c0:c1]], f"splitOK {M} {PFX}Q {nm}P {nm}G")
+        c0 = c1
 flush()
 
-def cat(xs):          # right-nested append, so that membership splits as a right-nested ∨
+def cat(xs):                    # right-nested append
     if not xs: return "([] : List Nat)"
     out = xs[-1]
     for x in reversed(xs[:-1]): out = f"{x} ++ ({out})"
     return out
-def injm(k, n):        # proof of membership in the k-th of n right-nested summands, from h'
+def injm(k, n):                 # membership in the k-th of n right-nested summands, from h'
     if n == 1: return "h'"
     if k == 0: return "List.mem_append.mpr (Or.inl h')"
     return f"List.mem_append.mpr (Or.inr ({injm(k - 1, n - 1)}))"
+L = len(levels)
 top = hdr + [f"public import ErdosStraus.{DIR}.L{k}" for k in files] + ["public import ErdosStraus.IonascuWilson", "",
              "@[expose] public section", "", DOC, ""]
-for li, (m, p, divs, P, G) in enumerate(levels):
-    ids = chunknames[li]
-    top.append(f"def {PFX}Open{li} : List Nat := {cat([f'{PFX}L{li}C{i}P' for i in ids])}")
-top.append(f"def {PFX}Open{len(levels)} : List Nat := []")
+for li in range(L):
+    top.append(f"def {PFX}Open{li} : List Nat := {cat([f'{PFX}L{li}C{i}P' for i in chunkids[li]])}")
+top.append(f"def {PFX}Open{L} : List Nat := {cat([f'{PFX}SC{i}P' for i in sids])}")
 top.append("")
-for li, (m, p, divs, P, G) in enumerate(levels):
-    ids = chunknames[li]; fin = li == len(levels) - 1
-    opens_cat = cat([f"opens {m} {PFX}L{li}C{i}P {PFX}L{li}C{i}G" for i in ids])
-    top.append(f"theorem {PFX}Link{li} : {opens_cat} = {PFX}Open{li + 1} := by decide +kernel")
-    finh = (f"(hfin : n % {m * p} ∉ {PFX}Extra ∧ ∀ a, Nat.gcd a {m * p} = 1 → a * a % {m * p} ≠ n % {m * p})"
-            if fin else "")
-    top.append(f"theorem {PFX}Step{li} {{n : Nat}} (hn : 0 < n) {finh} (h : n % {m} ∈ {PFX}Open{li}) :")
+for li, (m, p, P, G, fin) in enumerate(levels):
+    ids = chunkids[li]
+    top.append(f"theorem {PFX}Link{li} : {cat([f'opens {m} {PFX}L{li}C{i}P {PFX}L{li}C{i}G' for i in ids])} = {PFX}Open{li + 1} := by\n  decide +kernel")
+    finh = (f" (hfin : n % {m * p} ∉ {PFX}Extra ∧ ∀ a, Nat.gcd a {m * p} = 1 → a * a % {m * p} ≠ n % {m * p})" if fin else "")
+    top.append(f"/-- Level {li + 1}: from classes mod {m:,} to classes mod {m * p:,}. -/")
+    top.append(f"theorem {PFX}Step{li} {{n : Nat}} (hn : 0 < n){finh} (h : n % {m} ∈ {PFX}Open{li}) :")
     top.append(f"    ES n ∨ n % {m * p} ∈ {PFX}Open{li + 1} := by")
     top.append(f"  rw [← {PFX}Link{li}]")
     top.append(f"  simp only [{PFX}Open{li}{', List.mem_append' if len(ids) > 1 else ''}] at h")
     hf = "fun _ => hfin" if fin else "fun h => absurd h (by decide)"
-    alts = [(i, injm(k, len(ids))) for k, i in enumerate(ids)]
-    if len(ids) > 1:
-        top.append("  rcases h with " + " | ".join("h" for _ in ids))
-    for i, inj in alts:
-        lead = "  · " if len(ids) > 1 else "  "
-        ind = "    " if len(ids) > 1 else "  "
-        top.append(f"{lead}rcases levelOK_sound (m := {m}) (p := {p}) (by decide) (by decide) hn (by decide) ({hf}) _ _ {PFX}L{li}C{i}_ok h with h' | h'")
+    if len(ids) > 1: top.append("  rcases h with " + " | ".join("h" for _ in ids))
+    for k, i in enumerate(ids):
+        lead, ind = ("  · ", "    ") if len(ids) > 1 else ("  ", "  ")
+        top.append(f"{lead}rcases levelOK_sound (m := {m}) (p := {p}) (by decide) (by decide) hn ({hf}) _ _ {PFX}L{li}C{i}_ok h with h' | h'")
         top.append(f"{ind}· exact Or.inl h'")
-        top.append(f"{ind}· exact Or.inr ({inj})")
+        top.append(f"{ind}· exact Or.inr {injm(k, len(ids)) if len(ids) == 1 else "(" + injm(k, len(ids)) + ")"}")
     top.append("")
-L = len(levels)
+top.append(f"/-- The final split: every class left open at the last level has a solution. -/")
+top.append(f"theorem {PFX}Split {{n : Nat}} (hn : 0 < n) (h : n % {M} ∈ {PFX}Open{L}) : ES n := by")
+if not sids:
+    top.append(f"  simp [{PFX}Open{L}] at h")
+else:
+    top.append(f"  simp only [{PFX}Open{L}{', List.mem_append' if len(sids) > 1 else ''}] at h")
+    if len(sids) > 1: top.append("  rcases h with " + " | ".join("h" for _ in sids))
+    for i in sids:
+        lead = "  · " if len(sids) > 1 else "  "
+        top.append(f"{lead}exact splitOK_sound (by decide) hn _ _ {PFX}SC{i}_ok h")
+top.append("")
 top += [f"/-- Every n ≥ 2 that is not the square of a unit mod {M} and not in `{PFX}Extra` has a solution. -/",
         f"theorem ES_{PFX} (n : Nat) (h2 : 2 ≤ n) (hsq : ∀ a, Nat.gcd a {M} = 1 → a * a % {M} ≠ n % {M})",
         f"    (h : n % {M} ∉ {PFX}Extra) : ES n := by",
@@ -138,13 +196,11 @@ top += [f"/-- Every n ≥ 2 that is not the square of a unit mod {M} and not in 
         f"    have h0 : n % 840 ∈ {PFX}Open0 := by simpa [{PFX}Open0, {PFX}L0C0P, EXC] using he"]
 prev = "h0"
 for li in range(L):
-    fin = li == L - 1
-    args = f"hn {'⟨h, hsq⟩ ' if fin else ''}{prev}"
+    args = f"hn {'⟨h, hsq⟩ ' if li == L - 1 else ''}{prev}"
     top.append(f"    rcases {PFX}Step{li} {args} with h{li + 1} | h{li + 1}")
     top.append(f"    · exact h{li + 1}")
     prev = f"h{li + 1}"
-top[-1] = top[-1]  # last branch: membership in []
-top.append(f"    · simp [{PFX}Open{L}] at h{L}")
+top.append(f"    · exact {PFX}Split hn {prev}")
 top.append("  else exact mordell n h2 he")
 open(os.path.join(OUT, DIR + ".lean"), "w").write("\n".join(top) + "\n")
-print(f"M={M}: W={W}, {cnt} chunk theorems in {len(files)} files, listed {len(extra)}")
+print(f"M={M}: W={W}, {cnt} chunk theorems in {len(files)} files, listed {len(extra)}, split {len(splits)}")

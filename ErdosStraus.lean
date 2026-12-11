@@ -10,10 +10,10 @@ public import ErdosStraus.Subclasses
 public import ErdosStraus.Certificates
 public import ErdosStraus.Reduction
 public import ErdosStraus.IonascuWilson
-public import ErdosStraus.BigFinal
-public import ErdosStraus.Salez4Final
-public import ErdosStraus.Salez5Final
-public import ErdosStraus.Salez6Final
+public import ErdosStraus.Big
+public import ErdosStraus.Salez4
+public import ErdosStraus.Salez5
+public import ErdosStraus.Salez6
 
 @[expose] public section
 
@@ -69,7 +69,7 @@ theorem erdos_242_mod2762760 (n : Nat) (hn : 2 < n) (hsq : ∀ a : Nat, Nat.gcd 
       2395681, 2402401, 2421169, 2422921, 2487601, 2514961, 2537089, 2571529, 2585881, 2607721,
       2632249, 2634241, 2646001, 2655241]) :
     ∃ x y z : Nat, 1 ≤ x ∧ x < y ∧ y < z ∧ (4 / n : Rat) = 1 / x + 1 / y + 1 / z :=
-  (ES_iff_distinct_rat hn).mp (ES_bigFinal n (by omega) hsq h)
+  (ES_iff_distinct_rat hn).mp (ES_big n (by omega) hsq h)
 
 /-- **Salez's sieve modulo 120,120**: Salez (arXiv:1406.6307) reports 192 residue classes
 mod G₄ = 120,120 = 840·11·13 left by his modular equations. Here: the conjecture holds for every n > 2 that is
@@ -79,7 +79,7 @@ theorem erdos_242_salez120120 (n : Nat) (hn : 2 < n) (hsq : ∀ a : Nat, Nat.gcd
     (h : n % 120120 ∉
       [3361, 12601, 20521, 30241, 57961, 85201, 88321, 112561, 113401]) :
     ∃ x y z : Nat, 1 ≤ x ∧ x < y ∧ y < z ∧ (4 / n : Rat) = 1 / x + 1 / y + 1 / z :=
-  (ES_iff_distinct_rat hn).mp (ES_salez4Final n (by omega) hsq h)
+  (ES_iff_distinct_rat hn).mp (ES_salez4 n (by omega) hsq h)
 
 /-- **Salez's sieve modulo 2,042,040**: Salez (arXiv:1406.6307) reports 1,507 residue classes
 mod G₅ = 2,042,040 = 840·11·13·17 left by his modular equations. Here: the conjecture holds for every n > 2 that is
@@ -93,7 +93,7 @@ theorem erdos_242_salez2042040 (n : Nat) (hn : 2 < n) (hsq : ∀ a : Nat, Nat.gc
       1053361, 1101601, 1213801, 1313761, 1406521, 1433881, 1461769, 1499401, 1681681, 1685041,
       1702201, 1801801, 1814401, 1833049, 1887001, 1901761, 1914361, 1942441, 1987441]) :
     ∃ x y z : Nat, 1 ≤ x ∧ x < y ∧ y < z ∧ (4 / n : Rat) = 1 / x + 1 / y + 1 / z :=
-  (ES_iff_distinct_rat hn).mp (ES_salez5Final n (by omega) hsq h)
+  (ES_iff_distinct_rat hn).mp (ES_salez5 n (by omega) hsq h)
 
 /-- **Salez's sieve modulo 38,798,760**: Salez (arXiv:1406.6307) reports 13,380 residue classes
 mod G₆ = 38,798,760 = 840·11·13·17·19 left by his modular equations. Here: the conjecture holds
@@ -135,7 +135,7 @@ theorem erdos_242_salez38798760 (n : Nat) (hn : 2 < n) (hsq : ∀ a : Nat, Nat.g
       36924889, 37191001, 37256521, 37296169, 37349761, 37359001, 37420681, 37490041, 37581769, 37717681,
       37763881, 38234641, 38256121, 38392201, 38558521, 38643721, 38658481, 38671081]) :
     ∃ x y z : Nat, 1 ≤ x ∧ x < y ∧ y < z ∧ (4 / n : Rat) = 1 / x + 1 / y + 1 / z :=
-  (ES_iff_distinct_rat hn).mp (ES_salez6Final n (by omega) hsq h)
+  (ES_iff_distinct_rat hn).mp (ES_salez6 n (by omega) hsq h)
 
 /-- **Verified range**: the conjecture holds for every 2 < n < 100,380,000. -/
 theorem erdos_242_upto (n : Nat) (hn : 2 < n) (h : n < 100380000) :

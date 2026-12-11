@@ -1,85 +1,132 @@
 module
 
-public import ErdosStraus.Packed
+public import ErdosStraus.Families
 
 @[expose] public section
 
 /-!
-# Tree-shaped covers (Salez's sieve as a certificate)
+# Tree certificates for residue-class covers
 
-Instead of one entry per class modulo the final modulus, the classes are refined one prime at a
-time: an open class r mod m is split into the p classes r + m·j mod m·p, and each child either
-has a reason (an entry as in `Packed.lean`) or stays open (kind 15). A class settled at a coarse
-modulus is checked once, for all of its lifts. At the last level every child needs a reason, which
-may be an exclusion (kind 0: a listed class or the square of a unit).
+This is the checker behind the results modulo 2,762,760 and Salez's moduli. It formalizes the
+sieve: start from Mordell's six classes mod 840 and refine one prime at a time. A class r mod m
+is split into its p lifts r + m·j mod m·p (j < p). Each lift either has a *reason* (below) or
+stays *open* and is refined at the next level. A class settled at a coarse modulus is checked
+once, for all of its lifts.
 
-`kidsOK` checks the children of one parent, `levelOK` a list of parents with their groups of
-children, and `opens` lists the children left open, in order.
+**Entries.** A reason is a 4-tuple `(kind, a, b, x)` (`Wit`), stored packed as the number
+kind + 16·(a + Q·(b + Q·x)) and unpacked by `unpack`. For a class c mod m:
+
+* kind 0 (last level only): c is excluded by the final theorem: it is in the list `exc`, or it
+  is the square of the unit a mod m;
+* kind 1, 2: a Type I / Type II congruence witness, checked by `okW` (`Congruence.lean`);
+* kind 3: c is divisible by the prime a (a ∣ m, a ≥ 2, a outside Mordell's classes), so every
+  n ≡ c has a divisor with a solution;
+* kinds 5–10: an Elsholtz–Tao family with parameters a, b, x (`Families.lean`);
+* kind 15: open.
+
+**Soundness.** `levelOK_sound` says: if a level's data passes `levelOK`, then every n whose class
+mod m is one of the parents either has a solution or lies in a child left open. `splitOK_sound`
+does the same for a last refinement with no open children, where each parent may be split by
+its own factor (the length of its group). These two lemmas are the whole argument; the
+generated files only supply data that `decide` checks against them.
 -/
 
-/-- The reason in a packed entry, checked for the class c modulo `m` (`fin`: last level). -/
-def reasonOK (m : Nat) (exc divs : List Nat) (Q : Nat) (fin : Bool) (c e : Nat) : Bool :=
-  let w := unpack Q e
-  (fin || w.1 != 0) && entryOK2 m exc divs c w
+/-- Unpack one entry. -/
+def unpack (Q e : Nat) : Wit := (e % 16, e / 16 % Q, e / 16 / Q % Q, e / 16 / Q / Q)
 
-/-- The children r + m·j, j ≥ j₀, of the parent r, against the entries `g`. -/
-def kidsOK (m p : Nat) (exc divs : List Nat) (Q : Nat) (fin : Bool) (r : Nat) : List Nat → Nat → Bool
-  | [], j => j == p
-  | e :: g, j => (e % 16 == 15 && !fin || reasonOK (m * p) exc divs Q fin (r + m * j) e) &&
-      kidsOK m p exc divs Q fin r g (j + 1)
+/-- Is `w` a valid reason for the class c mod M? (`exc`: the listed exclusions.) -/
+def entryOK (M : Nat) (exc : List Nat) (c : Nat) (w : Wit) : Bool :=
+  if w.1 = 0 then exc.contains c || (w.2.1 * w.2.1 % M == c && Nat.gcd w.2.1 M == 1)
+  else if w.1 = 3 then
+    let q := w.2.1
+    2 ≤ q && !EXC.contains (q % 840) && M % q == 0 && c % q == 0
+  else if 5 ≤ w.1 then
+    match famOfTag M c w with
+    | some (x, y, z) => famOK M c x y z
+    | none => false
+  else okW c M w
 
-/-- The children left open (kind 15). -/
-def kidsOpen (m : Nat) (r : Nat) : List Nat → Nat → List Nat
-  | [], _ => []
-  | e :: g, j => (if e % 16 == 15 then [r + m * j] else []) ++ kidsOpen m r g (j + 1)
-
-def levelOK (m p : Nat) (exc divs : List Nat) (Q : Nat) (fin : Bool) : List Nat → List (List Nat) → Bool
-  | [], [] => true
-  | r :: P, g :: G => kidsOK m p exc divs Q fin r g 0 && levelOK m p exc divs Q fin P G
-  | _, _ => false
-
-def opens (m : Nat) : List Nat → List (List Nat) → List Nat
-  | r :: P, g :: G => kidsOpen m r g 0 ++ opens m P G
-  | _, _ => []
-
-/-! ### Soundness -/
-
-/-- An entry with a nonzero kind is a reason by itself, without the exclusion hypotheses. -/
-theorem entryOK2_sound_nz {M n : Nat} {exc divs : List Nat} {w : Wit} (hn : 0 < n)
-    (hdivs : ∀ p ∈ divs, 2 ≤ p ∧ p % 840 ∉ EXC ∧ p ∣ M) (hk : w.1 ≠ 0)
-    (h : entryOK2 M exc divs (n % M) w = true) : ES n := by
+/-- A reason of nonzero kind gives a solution for every n in the class. -/
+theorem entryOK_sound_nz {M n : Nat} {exc : List Nat} {w : Wit} (hn : 0 < n) (hk : w.1 ≠ 0)
+    (h : entryOK M exc (n % M) w = true) : ES n := by
   obtain ⟨k, a, b, x⟩ := w
-  unfold entryOK2 at h
+  unfold entryOK at h
   split at h
   · exact absurd ‹_› hk
   split at h
-  · obtain ⟨p, hp, hr⟩ := List.any_eq_true.mp h
-    obtain ⟨h2, hpe, hpM⟩ := hdivs p hp
-    have : n % p = 0 := by
-      have := Nat.mod_mod_of_dvd n hpM
-      simp only [beq_iff_eq] at hr; omega
-    exact ES_of_easy_divisor h2 hpe (Nat.dvd_of_mod_eq_zero this) hn
+  · simp only [Bool.and_eq_true, decide_eq_true_eq, Bool.not_eq_true', beq_iff_eq] at h
+    obtain ⟨⟨⟨h2, hq⟩, hM⟩, hc⟩ := h
+    have hdvd : a ∣ n := by
+      have := Nat.mod_mod_of_dvd n (Nat.dvd_of_mod_eq_zero hM)
+      exact Nat.dvd_of_mod_eq_zero (by omega)
+    exact ES_of_easy_divisor h2 (by simpa using hq) hdvd hn
   split at h
   · split at h
-    · rename_i x y z _
-      have := famOK_sound h (n / M)
-      rwa [Nat.div_add_mod] at this
+    · rename_i x y z hxyz
+      exact famOfTag_sound hxyz h rfl
     · contradiction
   · exact okW_sound hn h
 
-/-- What a valid child gives: a solution, or (last level) an excluded class. -/
-theorem reasonOK_sound {m n : Nat} {exc divs : List Nat} {Q : Nat} {fin : Bool} {e : Nat}
-    (hn : 0 < n) (hdivs : ∀ p ∈ divs, 2 ≤ p ∧ p % 840 ∉ EXC ∧ p ∣ m)
+/-- A reason, possibly an exclusion, gives a solution for every n in the class that the final
+theorem does not exclude. -/
+theorem entryOK_sound {M n : Nat} {exc : List Nat} {w : Wit} (hn : 0 < n)
+    (hexc : n % M ∉ exc) (hsq : ∀ a, Nat.gcd a M = 1 → a * a % M ≠ n % M)
+    (h : entryOK M exc (n % M) w = true) : ES n := by
+  by_cases hk : w.1 = 0
+  · obtain ⟨k, a, b, x⟩ := w
+    simp only at hk; subst hk
+    simp only [entryOK, ite_true, Bool.or_eq_true, Bool.and_eq_true, beq_iff_eq,
+      List.contains_iff_mem] at h
+    rcases h with h | ⟨h, hg⟩
+    · exact absurd h hexc
+    · exact absurd h (hsq a hg)
+  · exact entryOK_sound_nz hn hk h
+
+/-- The packed entry e as a reason for the class c mod m; exclusions only at the last level. -/
+def reasonOK (m : Nat) (exc : List Nat) (Q : Nat) (fin : Bool) (c e : Nat) : Bool :=
+  let w := unpack Q e
+  (fin || w.1 != 0) && entryOK m exc c w
+
+theorem reasonOK_sound {m n : Nat} {exc : List Nat} {Q : Nat} {fin : Bool} {e : Nat} (hn : 0 < n)
     (hfin : fin = true → n % m ∉ exc ∧ ∀ a, Nat.gcd a m = 1 → a * a % m ≠ n % m)
-    (h : reasonOK m exc divs Q fin (n % m) e = true) : ES n := by
+    (h : reasonOK m exc Q fin (n % m) e = true) : ES n := by
   unfold reasonOK at h
   simp only [Bool.and_eq_true, Bool.or_eq_true, bne_iff_ne, ne_eq] at h
   obtain ⟨hk, h⟩ := h
   cases fin with
-  | true => exact entryOK2_sound hn hdivs (hfin rfl).1 (hfin rfl).2 h
-  | false =>
-    simp at hk
-    exact entryOK2_sound_nz hn hdivs hk h
+  | true => exact entryOK_sound hn (hfin rfl).1 (hfin rfl).2 h
+  | false => exact entryOK_sound_nz hn (by simpa using hk) h
+
+/-- The children r + m·j (j ≥ j₀) of the class r mod m, at modulus m·p, against the entries g:
+each is open (kind 15) or has a reason. -/
+def kidsOK (m p : Nat) (exc : List Nat) (Q : Nat) (fin : Bool) (r : Nat) : List Nat → Nat → Bool
+  | [], j => j == p
+  | e :: g, j => (e % 16 == 15 || reasonOK (m * p) exc Q fin (r + m * j) e) &&
+      kidsOK m p exc Q fin r g (j + 1)
+
+/-- The children left open. -/
+def kidsOpen (m : Nat) (r : Nat) : List Nat → Nat → List Nat
+  | [], _ => []
+  | e :: g, j => (if e % 16 == 15 then [r + m * j] else []) ++ kidsOpen m r g (j + 1)
+
+/-- A level: parents P (classes mod m), each with its group of p children in G. -/
+def levelOK (m p : Nat) (exc : List Nat) (Q : Nat) (fin : Bool) : List Nat → List (List Nat) → Bool
+  | [], [] => true
+  | r :: P, g :: G => kidsOK m p exc Q fin r g 0 && levelOK m p exc Q fin P G
+  | _, _ => false
+
+/-- The classes mod m·p left open by a level. -/
+def opens (m : Nat) : List Nat → List (List Nat) → List Nat
+  | r :: P, g :: G => kidsOpen m r g 0 ++ opens m P G
+  | _, _ => []
+
+/-- A final split: each parent r mod m is split by its own factor p = (length of its group),
+and every child has a reason (no exclusions, nothing open). -/
+def splitOK (m : Nat) (Q : Nat) : List Nat → List (List Nat) → Bool
+  | [], [] => true
+  | r :: P, g :: G => 0 < g.length && kidsOK m g.length [] Q false r g 0 &&
+      kidsOpen m r g 0 == [] && splitOK m Q P G
+  | _, _ => false
 
 /-- The class of n modulo m·p is a child r + m·j, j < p, of its class r modulo m. -/
 theorem child_of {m p n : Nat} (hm : 0 < m) (hp : 0 < p) :
@@ -91,10 +138,10 @@ theorem child_of {m p n : Nat} (hm : 0 < m) (hp : 0 < p) :
     omega
   · exact (Nat.div_lt_iff_lt_mul hm).mpr (by rw [Nat.mul_comm p m]; exact h2)
 
-theorem kidsOK_sound {m p : Nat} {exc divs : List Nat} {Q : Nat} {fin : Bool} {r n : Nat}
-    (hn : 0 < n) (hdivs : ∀ q ∈ divs, 2 ≤ q ∧ q % 840 ∉ EXC ∧ q ∣ m * p)
-    (hfin : fin = true → n % (m * p) ∉ exc ∧ ∀ a, Nat.gcd a (m * p) = 1 → a * a % (m * p) ≠ n % (m * p)) :
-    ∀ (g : List Nat) (j₀ : Nat), kidsOK m p exc divs Q fin r g j₀ = true →
+theorem kidsOK_sound {m p : Nat} {exc : List Nat} {Q : Nat} {fin : Bool} {r n : Nat} (hn : 0 < n)
+    (hfin : fin = true → n % (m * p) ∉ exc ∧
+      ∀ a, Nat.gcd a (m * p) = 1 → a * a % (m * p) ≠ n % (m * p)) :
+    ∀ (g : List Nat) (j₀ : Nat), kidsOK m p exc Q fin r g j₀ = true →
       ∀ j, j₀ ≤ j → j < p → n % (m * p) = r + m * j → ES n ∨ n % (m * p) ∈ kidsOpen m r g j₀
   | [], j₀, h, j, hj0, hjp, _ => by simp [kidsOK] at h; omega
   | e :: g, j₀, h, j, hj0, hjp, hc => by
@@ -105,18 +152,20 @@ theorem kidsOK_sound {m p : Nat} {exc divs : List Nat} {Q : Nat} {fin : Bool} {r
       rcases he with he | he
       · right
         simp only [beq_iff_eq] at he
-        simp [kidsOpen, he.1, hc]
+        simp [kidsOpen, he, hc]
       · left
         rw [← hc] at he
-        exact reasonOK_sound hn hdivs hfin he
-    · rcases kidsOK_sound hn hdivs hfin g (j₀ + 1) hg j (by omega) hjp hc with h | h
+        exact reasonOK_sound hn hfin he
+    · rcases kidsOK_sound hn hfin g (j₀ + 1) hg j (by omega) hjp hc with h | h
       · exact Or.inl h
       · right; simp only [kidsOpen, List.mem_append]; exact Or.inr h
 
-theorem levelOK_sound {m p : Nat} {exc divs : List Nat} {Q : Nat} {fin : Bool} {n : Nat}
-    (hm : 0 < m) (hp : 0 < p) (hn : 0 < n) (hdivs : ∀ q ∈ divs, 2 ≤ q ∧ q % 840 ∉ EXC ∧ q ∣ m * p)
-    (hfin : fin = true → n % (m * p) ∉ exc ∧ ∀ a, Nat.gcd a (m * p) = 1 → a * a % (m * p) ≠ n % (m * p)) :
-    ∀ (P : List Nat) (G : List (List Nat)), levelOK m p exc divs Q fin P G = true →
+/-- **A level is sound**: every n in a parent class has a solution or lies in an open child. -/
+theorem levelOK_sound {m p : Nat} {exc : List Nat} {Q : Nat} {fin : Bool} {n : Nat}
+    (hm : 0 < m) (hp : 0 < p) (hn : 0 < n)
+    (hfin : fin = true → n % (m * p) ∉ exc ∧
+      ∀ a, Nat.gcd a (m * p) = 1 → a * a % (m * p) ≠ n % (m * p)) :
+    ∀ (P : List Nat) (G : List (List Nat)), levelOK m p exc Q fin P G = true →
       n % m ∈ P → ES n ∨ n % (m * p) ∈ opens m P G
   | [], [], _, hP => by simp at hP
   | [], _ :: _, h, _ => by simp [levelOK] at h
@@ -127,9 +176,27 @@ theorem levelOK_sound {m p : Nat} {exc divs : List Nat} {Q : Nat} {fin : Bool} {
     rcases List.mem_cons.mp hP with hr | hP
     · obtain ⟨hc, hj⟩ := child_of (n := n) hm hp
       rw [hr] at hc
-      rcases kidsOK_sound hn hdivs hfin g 0 hk _ (Nat.zero_le _) hj hc with h | h
+      rcases kidsOK_sound hn hfin g 0 hk _ (Nat.zero_le _) hj hc with h | h
       · exact Or.inl h
       · right; simp only [opens, List.mem_append]; exact Or.inl h
-    · rcases levelOK_sound hm hp hn hdivs hfin P G hl hP with h | h
+    · rcases levelOK_sound hm hp hn hfin P G hl hP with h | h
       · exact Or.inl h
       · right; simp only [opens, List.mem_append]; exact Or.inr h
+
+/-- **A final split is sound**: every n in a parent class has a solution. -/
+theorem splitOK_sound {m Q n : Nat} (hm : 0 < m) (hn : 0 < n) :
+    ∀ (P : List Nat) (G : List (List Nat)), splitOK m Q P G = true → n % m ∈ P → ES n
+  | [], [], _, hP => by simp at hP
+  | [], _ :: _, h, _ => by simp [splitOK] at h
+  | _ :: _, [], h, _ => by simp [splitOK] at h
+  | r :: P, g :: G, h, hP => by
+    simp only [splitOK, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at h
+    obtain ⟨⟨⟨hp, hk⟩, ho⟩, hs⟩ := h
+    rcases List.mem_cons.mp hP with hr | hP
+    · obtain ⟨hc, hj⟩ := child_of (n := n) (p := g.length) hm hp
+      rw [hr] at hc
+      rcases kidsOK_sound (exc := []) (Q := Q) (fin := false) hn (fun h => absurd h (by decide))
+          g 0 hk _ (Nat.zero_le _) hj hc with h | h
+      · exact h
+      · rw [ho] at h; simp at h
+    · exact splitOK_sound hm hn P G hs hP

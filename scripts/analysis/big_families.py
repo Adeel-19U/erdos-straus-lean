@@ -4,7 +4,7 @@ import json, sys, time
 M = int(sys.argv[1]); LEFT = sys.argv[2]; OUT = sys.argv[3]
 lim = sys.argv[4:6] or ['600', '600']
 sys.argv = ['families.py', '11', '/dev/null'] + lim
-g = {}; exec(open(__file__.replace('big_families.py', 'families.py')).read().split('if __name__')[0], g)
+g = {}; exec(open(__file__.replace('analysis/big_families.py', 'families.py')).read().split('if __name__')[0], g)
 g['M'] = M
 left = json.load(open(LEFT))
 sq = {x * x % M for x in range(M)}

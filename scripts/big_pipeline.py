@@ -1,10 +1,10 @@
-# Cover of the hard classes mod a large M (a multiple of 840) for gen_big.py, computed with numpy
+# Cover of the hard classes mod a large M (a multiple of 840) for gen_tree.py, computed with numpy
 # on the hard classes only, so it scales to M in the tens of millions. Each hard class r gets:
 #   (3,0,0,0) divisible by a prime p | M/840;  (1|2,a,b,x) a Type I/II congruence witness;
 #   (4,0,0,0) an Elsholtz–Tao family (built as an explicit polynomial identity);
 #   (0,a,0,0) the square of the unit a mod M;  (0,0,0,0) listed (no reason found).
-# Nothing here is trusted: gen_big.py writes it out and Lean checks every entry.
-#   usage: big_pipeline.py M out.json      (analyze() is also used by split_fast.py)
+# Nothing here is trusted: gen_tree.py writes it out and Lean checks every entry.
+#   usage: big_pipeline.py M out.json
 import json, os, sys, time
 from math import gcd
 import numpy as np
