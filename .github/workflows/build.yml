@@ -19,7 +19,7 @@ jobs:
         run: lake build
       - name: Show axioms of the main theorems
         run: lake env lean ErdosStraus.lean
-      - name: Audit the six public theorems in Solution.lean (no sorryAx, standard axioms only)
+      - name: Audit the seven public theorems in Solution.lean (no sorryAx, standard axioms only)
         run: |
           mkdir -p .audit
           {
