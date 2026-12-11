@@ -13,8 +13,8 @@ project:
     reported 2,299 exceptional classes: every n > 2 that is not the square of a unit mod 2,762,760 and not
     in 94 listed classes has a solution, which leaves 2,074 exceptional classes. Two more
     theorems sharpen the residue-class counts of Salez's sieve (arXiv:1406.6307): 189 classes
-    mod 120,120 against his 192, 1,489 mod 2,042,040 against his 1,507, and 13,278 mod
-    38,798,760 against his 13,380. The statements
+    mod 120,120 against his 192 and 1,489 mod 2,042,040 against his 1,507 (the library also
+    proves 13,278 mod 38,798,760 against his 13,380). The statements
     have the same form as Erdos242.erdos_242 in Google DeepMind's formal-conjectures. The proofs
     use kernel-checked Type I/II congruence witnesses, polynomial families checked as polynomial
     identities, and a formal proof that repeated denominators can be removed for n ≥ 3. The
@@ -87,7 +87,8 @@ sources:
     note: >-
       The paper's table of residue classes left by its modular equations includes 192 classes
       mod 120,120, 1,507 mod 2,042,040 and 13,380 mod 38,798,760, found by computer. The last
-      three compared theorems prove sharper versions (189, 1,489 and 13,278 classes). The same equations leave 2,137 classes
+      two compared theorems prove sharper versions (189 and 1,489 classes); the library also
+      proves 13,278 classes mod 38,798,760 (erdos_242_salez38798760), not compared here. The same equations leave 2,137 classes
       at Ionascu and Wilson's modulus 2,762,760, the starting point of the fourth theorem.
   - title: "Erdős Problem #242"
     type: "web page"
@@ -116,8 +117,8 @@ status:
     Compared statements: Mordell's theorem (six classes mod 840); Ionascu and Wilson's
     Theorems 2.1 and 2.2 (12 classes mod 1320, 34 classes mod 9240); and the theorem modulo
     2,762,760 (every n > 2 that is not the square of a unit and not in 94 listed classes); and
-    Salez's sieve counts modulo 120,120, 2,042,040 and 38,798,760 (189, 1,489 and 13,278
-    classes against his 192, 1,507 and 13,380), all with
+    Salez's sieve counts modulo 120,120 and 2,042,040 (189 and 1,489 classes against his 192
+    and 1,507), all with
     distinct denominators. The last improves on the 2,299 exceptional classes reported by
     Ionascu and Wilson's computation to 2,074 inside Mordell's classes. That no polynomial
     identity covers the square classes is proved separately (optimality branch, with Mathlib);
@@ -219,13 +220,5 @@ alignment:
         The source's count comes from a computer sieve, not a theorem. Here: every n > 2 that
         is neither the square of a unit mod 2,042,040 nor in 49 listed classes; inside
         Mordell's classes that excludes 1,440 squares and the 49, so 1,489 classes.
-    - source: "Salez, arXiv:1406.6307, table of residue classes (13,380 classes mod 38,798,760)"
-      lean: "ErdosStraus.salez_38798760"
-      module: "Challenge"
-      status: "proved; sharper than the source"
-      note: >-
-        The source's count comes from a computer sieve, not a theorem. Here: every n > 2 that
-        is neither the square of a unit mod 38,798,760 nor in 318 listed classes; inside
-        Mordell's classes that excludes 12,960 squares and the 318, so 13,278 classes.
 
 acknowledgements: "Lean 4 and its core library; Google DeepMind's Formal Conjectures for the statement form."

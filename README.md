@@ -16,7 +16,7 @@ on Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## The main results
 
-`Challenge.lean` holds the seven statements offered for audit:
+`Challenge.lean` holds the six statements offered for audit:
 
 ```lean
 theorem ErdosStraus.mordell (n : Nat) (hn : 2 < n) (h : n % 840 ∉ [1, 121, 169, 289, 361, 529]) :
@@ -39,10 +39,6 @@ theorem ErdosStraus.salez_120120 (n : Nat) (hn : 2 < n)
 theorem ErdosStraus.salez_2042040 (n : Nat) (hn : 2 < n)
     (hsq : ∀ a : Nat, Nat.gcd a 2042040 = 1 → a * a % 2042040 ≠ n % 2042040)
     (h : n % 2042040 ∉ [49 classes, listed in Challenge.lean]) : ...
-
-theorem ErdosStraus.salez_38798760 (n : Nat) (hn : 2 < n)
-    (hsq : ∀ a : Nat, Nat.gcd a 38798760 = 1 → a * a % 38798760 ≠ n % 38798760)
-    (h : n % 38798760 ∉ [318 classes, listed in Challenge.lean]) : ...
 ```
 
 In words: for every natural number n > 2 outside the listed classes, there are natural numbers
@@ -89,7 +85,12 @@ In words: for every natural number n > 2 outside the listed classes, there are n
   listed classes (1,489 excluded) and mod 38,798,760 outside 318 (13,278 excluded). Before
   splitting, the Lean covers reproduce Salez's 192, 1,507 and 13,380 exactly; splitting some
   classes modulo 2, 3, 6 or 19 times the modulus (`Salez4Split.lean`, `Salez5Split.lean`,
-  `Salez6Split.lean`) proves 3, 18 and 102 more. Salez's next modulus, 892,371,480, would need
+  `Salez6Split.lean`) proves 3, 18 and 102 more. The theorem modulo 38,798,760
+  (`erdos_242_salez38798760` in `ErdosStraus.lean`) is checked by Lean's kernel but is not one of
+  the compared statements in `Challenge.lean`: replaying it in the independent con-ron kernel
+  needed more than the 8 GB of memory available here, and an independent check of every compared
+  statement matters more than its size. Checked one generated file at a time
+  (`scripts/conron_pieces.sh`), con-ron accepts every chunk of the cover and of the split. Salez's next modulus, 892,371,480, would need
   about 23 times the kernel work of the largest one here and is not attempted. The 180
   and 1,440 square classes have no polynomial identity (proved on the `optimality` branch).
 
