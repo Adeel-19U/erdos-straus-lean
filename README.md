@@ -135,7 +135,7 @@ work yet. `formalization.yaml` records these details in structured form.
 
 ## Checking it
 
-Requires Lean 4.35.0-rc2 (pinned in `lean-toolchain`; `elan` installs it automatically).
+Requires Lean 4.36.0 (pinned in `lean-toolchain`; `elan` installs it automatically).
 
 ```
 lake build
