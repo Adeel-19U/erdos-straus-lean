@@ -11,6 +11,8 @@ erdos-tracka's sense, following Elsholtz–Tao):
 * the 10 square classes among Ionascu–Wilson's 12 exceptions mod 1320 (not 721, 1201);
 * the 30 square classes among their 34 exceptions mod 9240 (not 2041, 2521, 3361, 5161);
 * the 1,980 square classes, prime to the modulus, excluded by the main theorem modulo 2,762,760.
+* the 180 and 1,440 square classes, prime to the modulus, excluded by the main theorems modulo
+  120,120 and 2,042,040 (Salez's moduli).
 
 So the square part of each exception list cannot be improved by identities of this kind. The
 non-square exceptions are not covered by this obstruction.
