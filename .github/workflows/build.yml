@@ -19,6 +19,18 @@ jobs:
         run: lake build
       - name: Show axioms of the main theorems
         run: lake env lean ErdosStraus.lean
+      - name: Audit the seven public theorems in Solution.lean (no sorryAx, standard axioms only)
+        run: |
+          mkdir -p .audit
+          {
+            echo "import Solution"
+            for t in mordell ionascu_wilson_1320 ionascu_wilson_9240 mod_2762760 salez_120120 salez_2042040 salez_38798760; do
+              echo "#print axioms ErdosStraus.$t"
+            done
+          } > .audit/Audit.lean
+          lake env lean .audit/Audit.lean | tee .audit/out.txt
+          test "$(grep -c "depends on axioms: \[propext, Classical.choice, Quot.sound\]" .audit/out.txt)" = 7
+          ! grep -q sorryAx .audit/out.txt
 
   optimality:
     runs-on: ubuntu-latest

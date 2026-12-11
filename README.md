@@ -10,12 +10,13 @@ are positive integers x < y < z with
 It is open. This repository does **not** prove it. It contains complete, machine-checked Lean 4
 proofs of Mordell's classical partial result, of Ionascu and Wilson's sharpenings of it, and of
 versions of Ionascu and Wilson's and Salez's computer sieves with fewer exceptional classes than
-those searches reported, together with further formal results described below. Everything builds on Lean core alone (no Mathlib), with no `sorry`, and depends only
+those searches reported, together with further formal results described below. Everything builds on Lean core alone (no Mathlib), with no `sorry` in any proof (the statement
+file `Challenge.lean` has them by design; see below), and depends only
 on Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## The main results
 
-`Challenge.lean` holds the six statements offered for audit:
+`Challenge.lean` holds the seven statements offered for audit:
 
 ```lean
 theorem ErdosStraus.mordell (n : Nat) (hn : 2 < n) (h : n % 840 ∉ [1, 121, 169, 289, 361, 529]) :
@@ -38,6 +39,10 @@ theorem ErdosStraus.salez_120120 (n : Nat) (hn : 2 < n)
 theorem ErdosStraus.salez_2042040 (n : Nat) (hn : 2 < n)
     (hsq : ∀ a : Nat, Nat.gcd a 2042040 = 1 → a * a % 2042040 ≠ n % 2042040)
     (h : n % 2042040 ∉ [49 classes, listed in Challenge.lean]) : ...
+
+theorem ErdosStraus.salez_38798760 (n : Nat) (hn : 2 < n)
+    (hsq : ∀ a : Nat, Nat.gcd a 38798760 = 1 → a * a % 38798760 ≠ n % 38798760)
+    (h : n % 38798760 ∉ [318 classes, listed in Challenge.lean]) : ...
 ```
 
 In words: for every natural number n > 2 outside the listed classes, there are natural numbers
@@ -77,12 +82,15 @@ In words: for every natural number n > 2 outside the listed classes, there are n
   and 29 to 47, covered no further class (`scripts/split_search.py`).
 
 * **Salez's sieve** (arXiv:1406.6307, 2014): Salez tabulates the classes his modular equations
-  leave, found by computer: 192 mod 120,120 = 840·11·13 and 1,507 mod 2,042,040 = 840·11·13·17,
-  among others. Here both are theorems, sharpened: every n > 2 that is not the square of a unit
-  mod 120,120 and not in 9 listed classes has a solution (189 classes excluded inside Mordell's
-  six), and likewise mod 2,042,040 outside 49 listed classes (1,489 excluded). Before splitting,
-  the Lean cover reproduces Salez's 192 and 1,507 exactly; splitting some classes modulo 2, 3
-  or 19 times the modulus (`Salez4Split.lean`, `Salez5Split.lean`) proves 3 and 18 more. The 180
+  leave, found by computer: 192 mod 120,120 = 840·11·13, 1,507 mod 2,042,040 = 840·11·13·17 and
+  13,380 mod 38,798,760 = 840·11·13·17·19, among others. Here all three are theorems, sharpened:
+  every n > 2 that is not the square of a unit mod 120,120 and not in 9 listed classes has a
+  solution (189 classes excluded inside Mordell's six), and likewise mod 2,042,040 outside 49
+  listed classes (1,489 excluded) and mod 38,798,760 outside 318 (13,278 excluded). Before
+  splitting, the Lean covers reproduce Salez's 192, 1,507 and 13,380 exactly; splitting some
+  classes modulo 2, 3, 6 or 19 times the modulus (`Salez4Split.lean`, `Salez5Split.lean`,
+  `Salez6Split.lean`) proves 3, 18 and 102 more. Salez's next modulus, 892,371,480, is not
+  attempted. The 180
   and 1,440 square classes have no polynomial identity (proved on the `optimality` branch).
 
   **Relation to Salez's sieve at 2,762,760.** Salez (2014) lists seven modular equations, which are the
@@ -129,13 +137,18 @@ The Lean proof follows these steps; `Solution.lean` shows the top level.
    polynomial identity. Mod 9240, classes outside Mordell's six are Mordell's theorem; inside
    them, each class outside the list is divisible by 11 or is one of the subclasses proved in
    `Subclasses.lean`. Both reductions are single kernel checks over all residues.
-6. **Modulo 2,762,760** (`BigCheck.lean`, `Big/`, `Big.lean`): each of the 19,734 hard
-   classes gets one entry: a divisor 11, 13 or 23 (3,894 classes), a Type I/II congruence
-   witness with modulus dividing 2,762,760 (12,111), one of 1,592 polynomial families
-   (checked as polynomial identities), or an exclusion: a square with its square root as
-   evidence (1,980), or one of 157 remaining classes. The kernel checks all entries in a single
-   pass per block of 100 rows. 92 of the families were built from Elsholtz and Tao's families
-   (`scripts/et_construct.py`) after a blind search missed them. 63 of the 157 are then proved
+6. **Large moduli as trees** (`Tree.lean`, `Packed.lean`; `Big/`, `Salez4/`–`Salez6/`):
+   Mordell's six classes are refined one prime at a time (840·11, then ·13, then ·17 or ·23,
+   then ·19), as in Salez's sieve. Each child class either has a reason or stays open: a divisor
+   of the class, a Type I/II congruence witness, one of Elsholtz and Tao's families given by its
+   three parameters (Lean builds the polynomial identity from them and checks it), or, at the last
+   level, an exclusion (a listed class, or a square of a unit with its square root). A class
+   settled at a coarse modulus is checked once for all of its lifts, so 38,798,760 needs 32,411
+   checks instead of 277,134. The classes left open at each level are exactly the published
+   counts: 34 mod 9240, 192 mod 120,120, 1,507 mod 2,042,040, 13,380 mod 38,798,760. Entries are
+   packed into single numbers that the kernel unpacks with `/` and `%`. `levelOK_sound` proves a
+   level correct for any data, so only the generated data is checked per modulus. At 2,762,760
+   (840·11·13·23) 157 classes remain besides the squares; 63 of them are then proved
    by splitting them modulo Q·2,762,760 for Q = 2, 3, 6 or 17 (`Split.lean`, found by
    `scripts/split_search.py`, built by `split_build.py` and `gen_split.py`), each piece by a
    congruence witness or a polynomial identity; `BigFinal.lean` combines the two.
@@ -195,8 +208,9 @@ Notes on these, so none is read as more than it is:
   Erdős–Straus conjecture, arXiv:2606.10922 (2026).
 
 **Previous formalizations.** A search of public Lean projects on the conjecture (December
-2026) found the following. None contains a complete proof of Mordell's mod-840 theorem, of
-Ionascu and Wilson's theorems, or of a result modulo 2,762,760.
+2026) found the following. One (domainus/math) proves the prime form of Mordell's reduction;
+none proves Mordell's theorem for all n, Ionascu and Wilson's theorems, Salez's counts, or a
+result modulo 2,762,760.
 
 * [formal-conjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/242.lean)
   states the conjecture; our main result uses its exact form.
@@ -210,6 +224,13 @@ Ionascu and Wilson's theorems, or of a result modulo 2,762,760.
   many primes in the six classes escape given finite families of progressions.
 * [sushaan-k/erdos-straus-lean](https://github.com/sushaan-k/erdos-straus-lean) formalizes an
   exceptional-set bound that depends on cited results stated as hypotheses.
+* [domainus/math](https://github.com/domainus/math) (Lean 4.19 with Mathlib, December 2026)
+  proves that the conjecture is equivalent to its case for primes in Mordell's six classes mod
+  840, with further classical congruence families for those primes; it notes that it does not
+  supersede the literature.
+* Analytic bounds on the exceptional set have been formalized by Kandukoori, Ramesh and Kumar
+  and by Trybushnyi (arXiv:2611.14167, Lean with Mathlib); they do not overlap with the
+  residue-class results here.
 * [planicrand/erdos-straus-depth-lean](https://github.com/planicrand/erdos-straus-depth-lean)
   proves conditional bounds on Type II search depth.
 
@@ -232,12 +253,16 @@ lake build
 ```
 
 `ErdosStraus.lean` prints the axioms of the main theorems. A clean build takes about
-4 minutes on one core, almost all of it the large kernel checks, which need a few GB of memory
-per file. The repository follows the
+6 minutes on two cores, almost all of it the kernel checks of the generated certificates. The repository follows the
 [Palomar](https://reservoir.lean-lang.org/@PalomarRegistry/PalomarTemplate) registry's layout:
 `Challenge.lean` (statement), `Solution.lean` (proof), `comparator.json` and
-`formalization.yaml`. `lake comparator` reports that both the Lean kernel and the independent
-nanoda kernel accept the solution with only the standard axioms.
+`formalization.yaml`. `Challenge.lean` is the statement-only surface that Palomar compares
+against: its six theorems end in `sorry` on purpose, as the registry's format requires, and the
+`sorry` count in `formalization.yaml` excludes them by the same convention. The proofs are the
+identically stated theorems in `Solution.lean`. `lake comparator` checks that the two match and
+reports that both the Lean kernel and the independent nanoda kernel accept the solution with only
+the standard axioms. CI also prints the axioms of the six theorems in `Solution.lean` and fails
+on `sorryAx` or any other axiom.
 
 What to read first: `Challenge.lean`, then `Basic.lean` and `Distinct.lean`, which connect the
 internal definition to the statement. All witnesses, families and certificates were found by
@@ -251,10 +276,11 @@ the scripts in `scripts/` and are re-checked by Lean, so the scripts need not be
   a witness checked against n mod M into a proof for n.
 * `Mordell.lean`: the 204 witnesses mod 840 and `mordell`.
 * `IonascuWilson.lean`: Ionascu and Wilson's theorems mod 1320 and mod 9240.
-* `BigCheck.lean`, `Big/`, `Big.lean`: the cover modulo 2,762,760; `Split.lean` proves 63
-  more classes by splitting, and `BigFinal.lean` combines the two.
-* `Salez4/`, `Salez4.lean`, `Salez4Split.lean`, `Salez4Final.lean` and the same for `Salez5`:
-  Salez's moduli 120,120 and 2,042,040, built the same way.
+* `BigCheck.lean`, `Packed.lean`, `Tree.lean`: the cover checkers and their soundness proofs.
+* `Big/`, `Big.lean`: the tree cover modulo 2,762,760; `Split.lean` proves 63 more classes by
+  splitting, and `BigFinal.lean` combines the two.
+* `Salez4/`, `Salez4.lean`, `Salez4Split.lean`, `Salez4Final.lean` and the same for `Salez5`
+  and `Salez6`: Salez's moduli 120,120, 2,042,040 and 38,798,760, built the same way.
 * `Poly.lean`: a small verified polynomial library; a polynomial family is data checked by
   `decide`.
 * `Subclasses.lean`: subclasses mod 840·q and `ES_covered`.
@@ -267,7 +293,7 @@ the scripts in `scripts/` and are re-checked by Lean, so the scripts need not be
 
 `scripts/regenerate.sh` rebuilds the generated files from scratch, puts them in Lean's module
 format, prints the coverage figures above and runs `lake build`. It needs Python 3 with
-`sympy`; the polynomial search takes a few minutes.
+`sympy` and `numpy`; the polynomial search takes a few minutes.
 
 | Script | Purpose |
 |---|---|
@@ -276,7 +302,10 @@ format, prints the coverage figures above and runs `lake build`. It needs Python
 | `certs.py` | Compact certificates for individual n. |
 | `big_modulus.py`, `big_families.py` | Classes mod 2,762,760 needing families, and the family search. |
 | `et_families.py`, `et_construct.py` | Elsholtz–Tao families: which classes they reach, and explicit identities for them. |
-| `gen_mordell.py`, `gen_sub.py`, `gen_iw.py`, `gen_big.py`, `gen_certs.py` | Write the Lean files. |
+| `big_pipeline.py`, `split_fast.py` | Witnesses, family tags, squares and splits for large moduli (numpy). |
+| `gen_tree.py` | Writes the tree covers (`Big/`, `Salez4/`–`Salez6/`). |
+| `gen_mordell.py`, `gen_sub.py`, `gen_iw.py`, `gen_split.py`, `gen_certs.py` | Write the other Lean files. |
+| `gen_big.py`, `gen_packed.py` | Earlier flat cover formats, kept for comparison. |
 | `modulize.py` | Lean module headers, as Palomar requires. |
 | `coverage.py`, `typeii_cover.py` | The statistics quoted above. |
 
