@@ -9,13 +9,13 @@ are positive integers x < y < z with
 
 It is open. This repository does **not** prove it. It contains complete, machine-checked Lean 4
 proofs of Mordell's classical partial result, of Ionascu and Wilson's sharpenings of it, and of
-a version modulo 2,762,760 with fewer exceptional classes than Ionascu and Wilson's computer
-search reported, together with further formal results described below. Everything builds on Lean core alone (no Mathlib), with no `sorry`, and depends only
+versions of Ionascu and Wilson's and Salez's computer sieves with fewer exceptional classes than
+those searches reported, together with further formal results described below. Everything builds on Lean core alone (no Mathlib), with no `sorry`, and depends only
 on Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## The main results
 
-`Challenge.lean` holds the four statements offered for audit:
+`Challenge.lean` holds the six statements offered for audit:
 
 ```lean
 theorem ErdosStraus.mordell (n : Nat) (hn : 2 < n) (h : n % 840 ∉ [1, 121, 169, 289, 361, 529]) :
@@ -28,8 +28,16 @@ theorem ErdosStraus.ionascu_wilson_9240 (n : Nat) (hn : 2 < n)
     (h : n % 9240 ∉ [34 classes, listed in Challenge.lean]) : ...
 
 theorem ErdosStraus.mod_2762760 (n : Nat) (hn : 2 < n)
-    (hsq : ∀ a : Nat, a * a % 2762760 ≠ n % 2762760)
+    (hsq : ∀ a : Nat, Nat.gcd a 2762760 = 1 → a * a % 2762760 ≠ n % 2762760)
     (h : n % 2762760 ∉ [94 classes, listed in Challenge.lean]) : ...
+
+theorem ErdosStraus.salez_120120 (n : Nat) (hn : 2 < n)
+    (hsq : ∀ a : Nat, Nat.gcd a 120120 = 1 → a * a % 120120 ≠ n % 120120)
+    (h : n % 120120 ∉ [9 classes, listed in Challenge.lean]) : ...
+
+theorem ErdosStraus.salez_2042040 (n : Nat) (hn : 2 < n)
+    (hsq : ∀ a : Nat, Nat.gcd a 2042040 = 1 → a * a % 2042040 ≠ n % 2042040)
+    (h : n % 2042040 ∉ [49 classes, listed in Challenge.lean]) : ...
 ```
 
 In words: for every natural number n > 2 outside the listed classes, there are natural numbers
@@ -45,7 +53,7 @@ In words: for every natural number n > 2 outside the listed classes, there are n
   squares mod 1320; our search found no formula for them either.
 * **Modulo 2,762,760 = 840·11·13·23**: Ionascu and Wilson (Section 3) report a computer search
   at this modulus leaving 2,299 exceptional classes, and note that their program may not be
-  optimal. Here it is a theorem with fewer exceptions: every n > 2 that is not a square mod
+  optimal. Here it is a theorem with fewer exceptions: every n > 2 that is not the square of a unit mod
   2,762,760 and not in 94 listed classes has a solution. Inside Mordell's six classes that
   excludes 2,074 classes: 1,980 squares prime to 11·13·23 and the 94 listed classes. That is
   225 fewer than reported, with a machine-checked proof. We are not aware of a published count
@@ -67,6 +75,25 @@ In words: for every natural number n > 2 outside the listed classes, there are n
   Splitting further found nothing more: on the 94 classes, splitting modulo Q·2,762,760 for
   Q = 4, 5, 9, 10, 12, 15, 18 and 34, and on the original 157 for the primes Q = 7, 11, 13, 19
   and 29 to 47, covered no further class (`scripts/split_search.py`).
+
+* **Salez's sieve** (arXiv:1406.6307, 2014): Salez tabulates the classes his modular equations
+  leave, found by computer: 192 mod 120,120 = 840·11·13 and 1,507 mod 2,042,040 = 840·11·13·17,
+  among others. Here both are theorems, sharpened: every n > 2 that is not the square of a unit
+  mod 120,120 and not in 9 listed classes has a solution (189 classes excluded inside Mordell's
+  six), and likewise mod 2,042,040 outside 49 listed classes (1,489 excluded). Before splitting,
+  the Lean cover reproduces Salez's 192 and 1,507 exactly; splitting some classes modulo 2, 3
+  or 19 times the modulus (`Salez4Split.lean`, `Salez5Split.lean`) proves 3 and 18 more.
+
+  **Relation to Salez's sieve at 2,762,760.** Salez (2014) lists seven modular equations, which are the
+  same congruence conditions as Elsholtz and Tao's families, and tabulates how many classes
+  they leave modulo 840·11·13·…·m: 6 mod 840, 34 mod 9240, 192 mod 120,120, 1,507 mod
+  2,042,040, 13,380 mod 38,798,760 and 147,348 mod 892,371,480. `scripts/et_families.py`
+  reproduces his counts at 840, 9240, 120,120 and 2,042,040 exactly. At Ionascu and Wilson's
+  modulus, which is not in Salez's table, the same equations leave 2,137 classes. So most of
+  the improvement over the 2,299 Ionascu and Wilson reported comes from applying Salez's
+  published equations at their modulus. What is new here is the machine-checked proof, and the
+  further step from 2,137 to 2,074 by splitting classes modulo 2, 3, 6 or 17 times
+  2,762,760. Salez's sieve at larger moduli is stronger per class than anything proved here.
 
 `Rat` is Lean core's rationals (Mathlib writes it `ℚ`), and `4 / n` is the rational number 4/n.
 The form is exactly that of `Erdos242.erdos_242` in
@@ -160,6 +187,11 @@ Notes on these, so none is read as more than it is:
 * S. E. Salez, The Erdős–Straus conjecture: new modular equations and checking up to
   N = 10^17, arXiv:1406.6307 (2014); S. Mihnea and B. C. Dumitru, Further verification and
   empirical evidence for the Erdős–Straus conjecture, arXiv:2509.00128 (2025).
+* Recent preprints we read and that do not overlap with the results here: A. Ventas, Modular
+  inversion in Mordell classes, arXiv:2610.41027 (2026); B. Dahan, Sieve dimension and search
+  depth for the Erdős–Straus conjecture, n ≡ 1 (mod 24), arXiv:2608.24035 (2026);
+  M. Bello-Hernández, M. Benito and E. Fernández, A divisor parametrization for the
+  Erdős–Straus conjecture, arXiv:2606.10922 (2026).
 
 **Previous formalizations.** A search of public Lean projects on the conjecture (December
 2026) found the following. None contains a complete proof of Mordell's mod-840 theorem, of
@@ -218,7 +250,10 @@ the scripts in `scripts/` and are re-checked by Lean, so the scripts need not be
   a witness checked against n mod M into a proof for n.
 * `Mordell.lean`: the 204 witnesses mod 840 and `mordell`.
 * `IonascuWilson.lean`: Ionascu and Wilson's theorems mod 1320 and mod 9240.
-* `BigCheck.lean`, `Big/`, `Big.lean`: the theorem modulo 2,762,760.
+* `BigCheck.lean`, `Big/`, `Big.lean`: the cover modulo 2,762,760; `Split.lean` proves 63
+  more classes by splitting, and `BigFinal.lean` combines the two.
+* `Salez4/`, `Salez4.lean`, `Salez4Split.lean`, `Salez4Final.lean` and the same for `Salez5`:
+  Salez's moduli 120,120 and 2,042,040, built the same way.
 * `Poly.lean`: a small verified polynomial library; a polynomial family is data checked by
   `decide`.
 * `Subclasses.lean`: subclasses mod 840·q and `ES_covered`.

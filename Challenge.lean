@@ -18,12 +18,18 @@ here for all n > 2, with their exceptional classes written out.
 
 Ionascu and Wilson (Section 3) also report a computer search modulo 2,762,760 = 840·11·13·23
 that leaves 2,299 exceptional classes, noting their program may not be optimal. The fourth
-theorem proves a sharper version: every n > 2 that is not a square mod 2,762,760 and not in
+theorem proves a sharper version: every n > 2 that is not the square of a unit mod 2,762,760 and not in
 94 listed classes has a solution. Inside Mordell's six classes this excludes 2,074 classes
 mod 2,762,760: 1,980 squares prime to 11·13·23, which no identity of the kinds used can
 cover, and the 94 listed ones.
 
-This file states these four theorems, and nothing else is claimed. The statements use only
+Salez (*The Erdős–Straus conjecture: new modular equations and checking up to N = 10^17*,
+arXiv:1406.6307, 2014) tabulates the classes his modular equations leave: 192 mod 120,120 and
+1,507 mod 2,042,040, among others. The last two theorems prove sharper versions: outside the
+squares of units (180 and 1,440 classes) and 9 and 49 listed classes respectively, so 189 and
+1,489 classes are excluded inside Mordell's six.
+
+This file states these six theorems, and nothing else is claimed. The statements use only
 Lean core: `Nat` and `Rat`, Lean core's rationals (written `ℚ` in Mathlib), in the same form as
 `Erdos242.erdos_242` in Google DeepMind's formal-conjectures. `4 / n` is division in `Rat`
 with `n` cast from `Nat`, so it is the rational number 4/n. The proof is in `Solution.lean`
@@ -57,10 +63,10 @@ theorem ionascu_wilson_9240 (n : Nat) (hn : 2 < n)
     ∃ x y z : Nat, 1 ≤ x ∧ x < y ∧ y < z ∧ (4 / n : Rat) = 1 / x + 1 / y + 1 / z := by
   sorry
 
-/-- **Modulo 2,762,760.** For every natural number n > 2 that is not a square modulo 2,762,760
+/-- **Modulo 2,762,760.** For every natural number n > 2 that is not the square of a unit modulo 2,762,760
 and whose remainder on division by 2,762,760 is not in the list below, there are natural
 numbers 1 ≤ x < y < z with 4/n = 1/x + 1/y + 1/z. -/
-theorem mod_2762760 (n : Nat) (hn : 2 < n) (hsq : ∀ a : Nat, a * a % 2762760 ≠ n % 2762760)
+theorem mod_2762760 (n : Nat) (hn : 2 < n) (hsq : ∀ a : Nat, Nat.gcd a 2762760 = 1 → a * a % 2762760 ≠ n % 2762760)
     (h : n % 2762760 ∉
       [3361, 57961, 85201, 88321, 232681, 233809, 270481, 294529, 326881, 328561,
       353641, 361321, 372961, 380881, 393121, 411889, 431209, 481441, 483841, 491929,
@@ -72,6 +78,31 @@ theorem mod_2762760 (n : Nat) (hn : 2 < n) (hsq : ∀ a : Nat, a * a % 2762760 �
       2101009, 2151241, 2192401, 2207209, 2239561, 2282281, 2300281, 2313529, 2370601, 2394841,
       2395681, 2402401, 2421169, 2422921, 2487601, 2514961, 2537089, 2571529, 2585881, 2607721,
       2632249, 2634241, 2646001, 2655241]) :
+    ∃ x y z : Nat, 1 ≤ x ∧ x < y ∧ y < z ∧ (4 / n : Rat) = 1 / x + 1 / y + 1 / z := by
+  sorry
+
+
+/-- **Salez's sieve modulo 120,120.** Salez (arXiv:1406.6307, 2014) reports that his modular
+equations leave 192 residue classes mod 120,120. For every natural number n > 2 that is not the
+square of a unit modulo 120,120 and whose remainder on division by 120,120 is not in the list
+below, there are natural numbers 1 ≤ x < y < z with 4/n = 1/x + 1/y + 1/z. -/
+theorem salez_120120 (n : Nat) (hn : 2 < n) (hsq : ∀ a : Nat, Nat.gcd a 120120 = 1 → a * a % 120120 ≠ n % 120120)
+    (h : n % 120120 ∉
+      [3361, 12601, 20521, 30241, 57961, 85201, 88321, 112561, 113401]) :
+    ∃ x y z : Nat, 1 ≤ x ∧ x < y ∧ y < z ∧ (4 / n : Rat) = 1 / x + 1 / y + 1 / z := by
+  sorry
+
+/-- **Salez's sieve modulo 2,042,040.** Salez (arXiv:1406.6307, 2014) reports that his modular
+equations leave 1,507 residue classes mod 2,042,040. For every natural number n > 2 that is not the
+square of a unit modulo 2,042,040 and whose remainder on division by 2,042,040 is not in the list
+below, there are natural numbers 1 ≤ x < y < z with 4/n = 1/x + 1/y + 1/z. -/
+theorem salez_2042040 (n : Nat) (hn : 2 < n) (hsq : ∀ a : Nat, Nat.gcd a 2042040 = 1 → a * a % 2042040 ≠ n % 2042040)
+    (h : n % 2042040 ∉
+      [12601, 20521, 48049, 112561, 131041, 132721, 168169, 231001, 243601, 328561,
+      353809, 380881, 416641, 419329, 445561, 483841, 539449, 568801, 593041, 602281,
+      603961, 639409, 685801, 714001, 733321, 805921, 825049, 833281, 871081, 1010689,
+      1053361, 1101601, 1213801, 1313761, 1406521, 1433881, 1461769, 1499401, 1681681, 1685041,
+      1702201, 1801801, 1814401, 1833049, 1887001, 1901761, 1914361, 1942441, 1987441]) :
     ∃ x y z : Nat, 1 ≤ x ∧ x < y ∧ y < z ∧ (4 / n : Rat) = 1 / x + 1 / y + 1 / z := by
   sorry
 

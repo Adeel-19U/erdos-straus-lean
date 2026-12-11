@@ -3,7 +3,9 @@
 # polynomial family (famOK), or divisible by Q (only possible for a new prime Q).
 # usage: gen_split.py split_Q1.json [split_Q2.json ...]   (from split_build.py)
 import json, os, sys
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "ErdosStraus", "Split.lean")
+NAME = os.environ.get("NAME", "Split")    # ErdosStraus/<NAME>.lean
+P = os.environ.get("SPFX", "split")       # name prefix: splitClasses_Q, ES_split, ...
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "ErdosStraus", NAME + ".lean")
 def plist(cs): return "[" + ", ".join(map(str, cs)) + "]"
 groups = [json.load(open(p)) for p in sys.argv[1:]]
 M0 = groups[0]["M0"]
@@ -40,11 +42,17 @@ for g in groups:
 L += ["/-! ## All split classes -/", "",
       "def splitClasses : List Nat := " + " ++ ".join(f"splitClasses_{Q}" for Q in names), "",
       f"theorem ES_split (n : Nat) (hn : 0 < n) (h : n % {M0} ∈ splitClasses) : ES n := by",
-      "  simp only [splitClasses, List.mem_append, or_assoc] at h"]
+      "  simp only [splitClasses, List.mem_append" + (", or_assoc" if len(names) > 2 else "") + "] at h"]
 if len(names) == 1:
     L += [f"  exact ES_split_{names[0]} n hn h", ""]
 else:
     L += ["  rcases h with " + " | ".join(f"h" for _ in names)]
     L += [f"  · exact ES_split_{Q} n hn h" for Q in names] + [""]
-open(OUT, "w").write("\n".join(L))
+text = "\n".join(L)
+if P != "split":
+    import re
+    text = re.sub(r"\bsplit(Classes|Wit|Fam)", lambda m: P + m.group(1), text)
+    text = re.sub(r"\bsplit_pieces", P + "_pieces", text)
+    text = re.sub(r"\bES_split", "ES_" + P, text)
+open(OUT, "w").write(text)
 print("wrote", OUT, "groups", names, "classes", sum(len(g["classes"]) for g in groups))

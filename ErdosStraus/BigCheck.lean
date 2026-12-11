@@ -11,8 +11,8 @@ For M a multiple of 840, the hard classes mod M are r = 840·t + e with t < M/84
 A *cover* gives one entry per hard class, in order of t and then e, saying why that class is
 fine. Entries reuse the `Wit` type (kind, a, b, x):
 
-* kind 0: r is excluded by the final theorem: it is in the list `exc`, or it is a square mod M
-  (the entry's `a` satisfies a·a ≡ r);
+* kind 0: r is excluded by the final theorem: it is in the list `exc`, or it is the square of a
+  unit mod M (the entry's `a` is prime to M and satisfies a·a ≡ r);
 * kind 1 or 2: a Type I / Type II congruence witness, checked by `okW` (its modulus divides M);
 * kind 3: r is divisible by a prime p in `divs` with p ∣ M, so every n ≡ r is divisible by p;
 * kind 4: r is the residue of one of the polynomial families in `fams`, each checked once by
@@ -25,7 +25,7 @@ hard class that is not excluded.
 
 /-- Is the entry `w` a valid reason for the class `r`? -/
 def entryOK (M : Nat) (exc divs : List Nat) (famRs : List Nat) (r : Nat) (w : Wit) : Bool :=
-  if w.1 = 0 then exc.contains r || w.2.1 * w.2.1 % M == r
+  if w.1 = 0 then exc.contains r || (w.2.1 * w.2.1 % M == r && Nat.gcd w.2.1 M == 1)
   else if w.1 = 3 then divs.any (fun p => r % p == 0)
   else if w.1 = 4 then famRs.contains r
   else okW r M w
@@ -66,15 +66,15 @@ theorem coverRowsOK_sound {M : Nat} {exc divs famRs : List Nat} :
 theorem entryOK_sound {M n : Nat} {exc divs famRs : List Nat} {w : Wit} (hn : 0 < n)
     (hdivs : ∀ p ∈ divs, 2 ≤ p ∧ p % 840 ∉ EXC ∧ p ∣ M)
     (hfam : ∀ m, m % M ∈ famRs → ES m)
-    (hexc : n % M ∉ exc) (hsq : ∀ a, a * a % M ≠ n % M)
+    (hexc : n % M ∉ exc) (hsq : ∀ a, Nat.gcd a M = 1 → a * a % M ≠ n % M)
     (h : entryOK M exc divs famRs (n % M) w = true) : ES n := by
   obtain ⟨k, a, b, x⟩ := w
   unfold entryOK at h
   split at h
-  · simp only [Bool.or_eq_true, beq_iff_eq, List.contains_iff_mem] at h
-    rcases h with h | h
+  · simp only [Bool.or_eq_true, Bool.and_eq_true, beq_iff_eq, List.contains_iff_mem] at h
+    rcases h with h | ⟨h, hg⟩
     · exact absurd h hexc
-    · exact absurd h (hsq a)
+    · exact absurd h (hsq a hg)
   split at h
   · obtain ⟨p, hp, hr⟩ := List.any_eq_true.mp h
     obtain ⟨h2, hpe, hpM⟩ := hdivs p hp
