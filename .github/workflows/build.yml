@@ -19,3 +19,18 @@ jobs:
         run: lake build
       - name: Show axioms of the main theorems
         run: lake env lean ErdosStraus.lean
+
+  optimality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean (version from optimality/lean-toolchain)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build the optimality project (Mathlib)
+        working-directory: optimality
+        run: |
+          lake exe cache get
+          lake build

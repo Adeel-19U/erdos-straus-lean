@@ -1,0 +1,16 @@
+name = "optimality"
+version = "0.1.0"
+defaultTargets = ["Optimality"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[require]]
+name = "ErdosTrackA"
+git = "https://github.com/xapqrt/erdos-tracka.git"
+rev = "f1e74703e6d62a70378a46736c211b29e0c8fce0"
+
+[[lean_lib]]
+name = "Optimality"
