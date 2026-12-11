@@ -143,7 +143,7 @@ each level: 34 classes mod 9,240, 192 mod 120,120, 1,507 mod 2,042,040 and 13,38
   * `lake comparator` checks that `Solution.lean` proves exactly the statements of
     `Challenge.lean`, and runs a second kernel (nanoda) on the proofs.
   * The proofs have also been replayed by con-ron, the independent kernel the Palomar registry
-    requires: all seven theorems were accepted in about 7 minutes on two cores.
+    requires: all seven theorems were accepted in about 5 minutes on two cores.
   * The `independent-kernels` GitHub workflow repeats both checks on demand.
 
 To check it yourself: install Lean 4.36.0 (elan reads `lean-toolchain`), then run `lake build`.
