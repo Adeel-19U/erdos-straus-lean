@@ -144,16 +144,15 @@ if splits:
         c0 = c1
 flush()
 
-def cat(xs):                    # right-nested append
-    if not xs: return "([] : List Nat)"
-    out = xs[-1]
-    for x in reversed(xs[:-1]): out = f"{x} ++ ({out})"
-    return out
-def injm(k, n):                 # membership in the k-th of n right-nested summands, from h'
-    if n == 1: return "h'"
-    if k == 0: return "List.mem_append.mpr (Or.inl h')"
-    return f"List.mem_append.mpr (Or.inr ({injm(k - 1, n - 1)}))"
+def bal(xs, join, empty):     # a balanced binary combination, so proof terms stay shallow
+    if not xs: return empty
+    if len(xs) == 1: return xs[0]
+    h = len(xs) // 2
+    return join(bal(xs[:h], join, empty), bal(xs[h:], join, empty))
+def cat(xs): return bal(xs, lambda a, b: f"({a} ++ {b})", "([] : List Nat)")
+def app(xs): return bal(xs, lambda a, b: f"(Covers.append {a} {b})", None)
 L = len(levels)
+side = f"(fun n => n % {M} ∉ {PFX}Extra ∧ ∀ a, Nat.gcd a {M} = 1 → a * a % {M} ≠ n % {M})"
 top = hdr + [f"public import ErdosStraus.{DIR}.L{k}" for k in files] + ["public import ErdosStraus.IonascuWilson", "",
              "@[expose] public section", "", DOC, ""]
 for li in range(L):
@@ -162,45 +161,33 @@ top.append(f"def {PFX}Open{L} : List Nat := {cat([f'{PFX}SC{i}P' for i in sids])
 top.append("")
 for li, (m, p, P, G, fin) in enumerate(levels):
     ids = chunkids[li]
-    top.append(f"theorem {PFX}Link{li} : {cat([f'opens {m} {PFX}L{li}C{i}P {PFX}L{li}C{i}G' for i in ids])} = {PFX}Open{li + 1} := by\n  decide +kernel")
-    finh = (f" (hfin : n % {m * p} ∉ {PFX}Extra ∧ ∀ a, Nat.gcd a {m * p} = 1 → a * a % {m * p} ≠ n % {m * p})" if fin else "")
+    sd = side if fin else "(fun _ => True)"
+    hf = "(fun _ hs _ => hs)" if fin else "(fun _ _ h => absurd h (by decide))"
+    top.append(f"theorem {PFX}Link{li} :\n    {cat([f'opens {m} {PFX}L{li}C{i}P {PFX}L{li}C{i}G' for i in ids])} =\n    {PFX}Open{li + 1} := by\n  decide +kernel")
     top.append(f"/-- Level {li + 1}: from classes mod {m:,} to classes mod {m * p:,}. -/")
-    top.append(f"theorem {PFX}Step{li} {{n : Nat}} (hn : 0 < n){finh} (h : n % {m} ∈ {PFX}Open{li}) :")
-    top.append(f"    ES n ∨ n % {m * p} ∈ {PFX}Open{li + 1} := by")
+    top.append(f"theorem {PFX}Cov{li} : Covers {m} {m * p} {sd} {PFX}Open{li} {PFX}Open{li + 1} := by")
     top.append(f"  rw [← {PFX}Link{li}]")
-    top.append(f"  simp only [{PFX}Open{li}{', List.mem_append' if len(ids) > 1 else ''}] at h")
-    hf = "fun _ => hfin" if fin else "fun h => absurd h (by decide)"
-    if len(ids) > 1: top.append("  rcases h with " + " | ".join("h" for _ in ids))
-    for k, i in enumerate(ids):
-        lead, ind = ("  · ", "    ") if len(ids) > 1 else ("  ", "  ")
-        top.append(f"{lead}rcases levelOK_sound (m := {m}) (p := {p}) (by decide) (by decide) hn ({hf}) _ _ {PFX}L{li}C{i}_ok h with h' | h'")
-        top.append(f"{ind}· exact Or.inl h'")
-        top.append(f"{ind}· exact Or.inr {injm(k, len(ids)) if len(ids) == 1 else "(" + injm(k, len(ids)) + ")"}")
+    top.append(f"  exact {app([f'(levelOK_covers (by decide) (by decide) {hf} {PFX}L{li}C{i}_ok)' for i in ids])}")
     top.append("")
 top.append(f"/-- The final split: every class left open at the last level has a solution. -/")
-top.append(f"theorem {PFX}Split {{n : Nat}} (hn : 0 < n) (h : n % {M} ∈ {PFX}Open{L}) : ES n := by")
-if not sids:
-    top.append(f"  simp [{PFX}Open{L}] at h")
+if sids:
+    top.append(f"theorem {PFX}Cov{L} : Covers {M} {M} (fun _ => True) {PFX}Open{L} [] :=")
+    top.append(f"  {app([f'(splitOK_covers (by decide) {PFX}SC{i}_ok)' for i in sids])}")
 else:
-    top.append(f"  simp only [{PFX}Open{L}{', List.mem_append' if len(sids) > 1 else ''}] at h")
-    if len(sids) > 1: top.append("  rcases h with " + " | ".join("h" for _ in sids))
-    for i in sids:
-        lead = "  · " if len(sids) > 1 else "  "
-        top.append(f"{lead}exact splitOK_sound (by decide) hn _ _ {PFX}SC{i}_ok h")
+    top.append(f"theorem {PFX}Cov{L} : Covers {M} {M} (fun _ => True) {PFX}Open{L} [] := by")
+    top.append(f"  intro n _ _ h; simp [{PFX}Open{L}] at h")
 top.append("")
 top += [f"/-- Every n ≥ 2 that is not the square of a unit mod {M} and not in `{PFX}Extra` has a solution. -/",
         f"theorem ES_{PFX} (n : Nat) (h2 : 2 ≤ n) (hsq : ∀ a, Nat.gcd a {M} = 1 → a * a % {M} ≠ n % {M})",
         f"    (h : n % {M} ∉ {PFX}Extra) : ES n := by",
         "  have hn : 0 < n := by omega",
         "  if he : n % 840 ∈ EXC then",
-        f"    have h0 : n % 840 ∈ {PFX}Open0 := by simpa [{PFX}Open0, {PFX}L0C0P, EXC] using he"]
-prev = "h0"
-for li in range(L):
-    args = f"hn {'⟨h, hsq⟩ ' if li == L - 1 else ''}{prev}"
-    top.append(f"    rcases {PFX}Step{li} {args} with h{li + 1} | h{li + 1}")
-    top.append(f"    · exact h{li + 1}")
-    prev = f"h{li + 1}"
-top.append(f"    · exact {PFX}Split hn {prev}")
+        f"    have o0 : n % 840 ∈ {PFX}Open0 := by simpa [{PFX}Open0, {PFX}L0C0P, EXC] using he"]
+for li in range(L + 1):
+    arg = "⟨h, hsq⟩" if li == L - 1 else "trivial"
+    top.append(f"    rcases {PFX}Cov{li} n hn {arg} o{li} with e | o{li + 1}")
+    top.append("    · exact e")
+top.append(f"    · exact absurd o{L + 1} (by simp)")
 top.append("  else exact mordell n h2 he")
 open(os.path.join(OUT, DIR + ".lean"), "w").write("\n".join(top) + "\n")
 print(f"M={M}: W={W}, {cnt} chunk theorems in {len(files)} files, listed {len(extra)}, split {len(splits)}")

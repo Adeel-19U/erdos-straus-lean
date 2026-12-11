@@ -20,42 +20,39 @@ def salez4Open0 : List Nat := salez4L0C0P
 def salez4Open1 : List Nat := salez4L1C0P
 def salez4Open2 : List Nat := salez4SC0P
 
-theorem salez4Link0 : opens 840 salez4L0C0P salez4L0C0G = salez4Open1 := by
+theorem salez4Link0 :
+    opens 840 salez4L0C0P salez4L0C0G =
+    salez4Open1 := by
   decide +kernel
 /-- Level 1: from classes mod 840 to classes mod 9,240. -/
-theorem salez4Step0 {n : Nat} (hn : 0 < n) (h : n % 840 ∈ salez4Open0) :
-    ES n ∨ n % 9240 ∈ salez4Open1 := by
+theorem salez4Cov0 : Covers 840 9240 (fun _ => True) salez4Open0 salez4Open1 := by
   rw [← salez4Link0]
-  simp only [salez4Open0] at h
-  rcases levelOK_sound (m := 840) (p := 11) (by decide) (by decide) hn (fun h => absurd h (by decide)) _ _ salez4L0C0_ok h with h' | h'
-  · exact Or.inl h'
-  · exact Or.inr h'
+  exact (levelOK_covers (by decide) (by decide) (fun _ _ h => absurd h (by decide)) salez4L0C0_ok)
 
-theorem salez4Link1 : opens 9240 salez4L1C0P salez4L1C0G = salez4Open2 := by
+theorem salez4Link1 :
+    opens 9240 salez4L1C0P salez4L1C0G =
+    salez4Open2 := by
   decide +kernel
 /-- Level 2: from classes mod 9,240 to classes mod 120,120. -/
-theorem salez4Step1 {n : Nat} (hn : 0 < n) (hfin : n % 120120 ∉ salez4Extra ∧ ∀ a, Nat.gcd a 120120 = 1 → a * a % 120120 ≠ n % 120120) (h : n % 9240 ∈ salez4Open1) :
-    ES n ∨ n % 120120 ∈ salez4Open2 := by
+theorem salez4Cov1 : Covers 9240 120120 (fun n => n % 120120 ∉ salez4Extra ∧ ∀ a, Nat.gcd a 120120 = 1 → a * a % 120120 ≠ n % 120120) salez4Open1 salez4Open2 := by
   rw [← salez4Link1]
-  simp only [salez4Open1] at h
-  rcases levelOK_sound (m := 9240) (p := 13) (by decide) (by decide) hn (fun _ => hfin) _ _ salez4L1C0_ok h with h' | h'
-  · exact Or.inl h'
-  · exact Or.inr h'
+  exact (levelOK_covers (by decide) (by decide) (fun _ hs _ => hs) salez4L1C0_ok)
 
 /-- The final split: every class left open at the last level has a solution. -/
-theorem salez4Split {n : Nat} (hn : 0 < n) (h : n % 120120 ∈ salez4Open2) : ES n := by
-  simp only [salez4Open2] at h
-  exact splitOK_sound (by decide) hn _ _ salez4SC0_ok h
+theorem salez4Cov2 : Covers 120120 120120 (fun _ => True) salez4Open2 [] :=
+  (splitOK_covers (by decide) salez4SC0_ok)
 
 /-- Every n ≥ 2 that is not the square of a unit mod 120120 and not in `salez4Extra` has a solution. -/
 theorem ES_salez4 (n : Nat) (h2 : 2 ≤ n) (hsq : ∀ a, Nat.gcd a 120120 = 1 → a * a % 120120 ≠ n % 120120)
     (h : n % 120120 ∉ salez4Extra) : ES n := by
   have hn : 0 < n := by omega
   if he : n % 840 ∈ EXC then
-    have h0 : n % 840 ∈ salez4Open0 := by simpa [salez4Open0, salez4L0C0P, EXC] using he
-    rcases salez4Step0 hn h0 with h1 | h1
-    · exact h1
-    rcases salez4Step1 hn ⟨h, hsq⟩ h1 with h2 | h2
-    · exact h2
-    · exact salez4Split hn h2
+    have o0 : n % 840 ∈ salez4Open0 := by simpa [salez4Open0, salez4L0C0P, EXC] using he
+    rcases salez4Cov0 n hn trivial o0 with e | o1
+    · exact e
+    rcases salez4Cov1 n hn ⟨h, hsq⟩ o1 with e | o2
+    · exact e
+    rcases salez4Cov2 n hn trivial o2 with e | o3
+    · exact e
+    · exact absurd o3 (by simp)
   else exact mordell n h2 he

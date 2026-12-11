@@ -200,3 +200,39 @@ theorem splitOK_sound {m Q n : Nat} (hm : 0 < m) (hn : 0 < n) :
       · exact h
       · rw [ho] at h; simp at h
     · exact splitOK_sound hm hn P G hs hP
+
+/-! ## Combining chunks
+
+A certificate is cut into many small chunks so that each kernel check stays small. `Covers`
+states what a chunk proves, and `Covers.append` combines two chunks, so the chunks of a level
+are combined as a balanced binary tree of `Covers.append`. -/
+
+/-- Every n > 0 satisfying `side` whose class mod m is in P has a solution, or its class mod M
+is in O. (`side` is the hypothesis of the final theorem at the last level, and `True` before.) -/
+def Covers (m M : Nat) (side : Nat → Prop) (P O : List Nat) : Prop :=
+  ∀ n, 0 < n → side n → n % m ∈ P → ES n ∨ n % M ∈ O
+
+theorem Covers.append {m M : Nat} {side : Nat → Prop} {P₁ O₁ P₂ O₂ : List Nat}
+    (h₁ : Covers m M side P₁ O₁) (h₂ : Covers m M side P₂ O₂) :
+    Covers m M side (P₁ ++ P₂) (O₁ ++ O₂) := by
+  intro n hn hs hP
+  rcases List.mem_append.mp hP with h | h
+  · rcases h₁ n hn hs h with e | e
+    · exact Or.inl e
+    · exact Or.inr (List.mem_append.mpr (Or.inl e))
+  · rcases h₂ n hn hs h with e | e
+    · exact Or.inl e
+    · exact Or.inr (List.mem_append.mpr (Or.inr e))
+
+/-- A checked level chunk covers its parents. -/
+theorem levelOK_covers {m p : Nat} {exc : List Nat} {Q : Nat} {fin : Bool} {side : Nat → Prop}
+    {P : List Nat} {G : List (List Nat)} (hm : 0 < m) (hp : 0 < p)
+    (hfin : ∀ n, side n → fin = true → n % (m * p) ∉ exc ∧
+      ∀ a, Nat.gcd a (m * p) = 1 → a * a % (m * p) ≠ n % (m * p))
+    (h : levelOK m p exc Q fin P G = true) : Covers m (m * p) side P (opens m P G) :=
+  fun n hn hs hP => levelOK_sound hm hp hn (hfin n hs) P G h hP
+
+/-- A checked split chunk covers its parents, leaving nothing open. -/
+theorem splitOK_covers {m Q : Nat} {side : Nat → Prop} {P : List Nat} {G : List (List Nat)}
+    (hm : 0 < m) (h : splitOK m Q P G = true) : Covers m m side P [] :=
+  fun _n hn _ hP => Or.inl (splitOK_sound hm hn P G h hP)
