@@ -30,6 +30,12 @@ Please check this definition yourself: every theorem below is only as meaningful
 | `ES_covered` | In addition, every n ≥ 2 lying in one of the proved subclasses of those six classes modulo 840·q (q a prime from 11 to 43), or divisible by one of those primes, satisfies `ES n`. |
 | `ES_upto` | Every n with 2 ≤ n < 4,200,840 satisfies `ES n`. |
 | `ES.mul`, `ES_of_easy_divisor` | A solution for m gives one for every multiple of m. |
+| `reduction_to_primes` | The full conjecture follows from `ES p` for every prime p in the six hard classes. |
+| `ES_typeI`, `ES_typeII` | For all positive a, b, c, d: n(a+b) + c = 4abcd, or nc + a + b = 4abcd, implies `ES n`. |
+
+**What's left, concretely.** Of the 39,391 primes below 20 million in the six hard classes,
+442 (1.1%) are not covered by `ES_covered`; the smallest is 21,841, and all below 4,200,840
+are covered by `ES_upto` (`scripts/escapes.py`).
 
 **Coverage.** `mordell` leaves 6 of every 840 residue classes. `ES_covered` proves about
 99.06% of the integers in those six classes (computed exactly by `scripts/coverage.py`).
