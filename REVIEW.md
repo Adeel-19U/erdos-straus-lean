@@ -122,7 +122,11 @@ Two lemmas carry the whole argument, and both hold for arbitrary data:
   ES(n), or is excluded, or lies in an open lift.
 * `splitOK_sound`: if the split passes, every n in a split class satisfies ES(n).
 
-The final theorem `ES_<name>` chains these from 840 up to M. The open lists of consecutive
+The data is cut into chunks of a few hundred entries, so that each kernel check stays small.
+`Covers m M side P O` states what a chunk proves: every n > 0 with `side n` and n mod m in P has
+a solution, or n mod M is in O. `Covers.append` combines two chunks, and the chunks of a level
+are combined as a balanced binary tree. The final theorem `ES_<name>` chains the levels from 840
+up to M. The open lists of consecutive
 levels are linked by kernel-checked equalities (`<name>Link<i>`). Entries are stored as single
 numbers, kind + 16·(a + Q·(b + Q·x)). Lean unpacks them with / and %, so the packing needs no
 trust either.
