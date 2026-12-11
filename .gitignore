@@ -1,4 +1,4 @@
 .lake/
 __pycache__/
-*.json
+scripts/*.json
 *.zip

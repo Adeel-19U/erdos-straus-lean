@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ErdosStraus.mordell",
+    "ErdosStraus.ionascu_wilson_1320",
+    "ErdosStraus.ionascu_wilson_9240",
+    "ErdosStraus.mod_2762760"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
