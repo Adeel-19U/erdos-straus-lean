@@ -1,6 +1,6 @@
 import ErdosStraus.Basic
 
-/-! Certificate checker for the six hard residue classes mod 840. -/
+/-! Certificate checking for a verified range of n in the six hard residue classes mod 840. -/
 
 def EXC : List Nat := [1, 121, 169, 289, 361, 529]
 
@@ -25,33 +25,37 @@ def expand (n : Nat) (c : CCert) : Cert :=
   let y := (N + c.2) / (4 * x - n)
   (x, y, N * y / c.2)
 
-/-- One row: certificates for 840k+1, 840k+121, …, 840k+529, in that order. -/
-def okRow (k : Nat) : List Nat → List CCert → Bool
-  | [], [] => true
-  | r :: rs, c :: cs => okCert (840 * k + r) (expand (840 * k + r) c) && okRow k rs cs
-  | _, _ => false
+/-- n has a valid certificate in the list. -/
+def hasCert (cs : List (Nat × CCert)) (n : Nat) : Bool :=
+  cs.any fun p => p.1 == n && okCert n (expand n p.2)
 
-theorem okRow_sound {k : Nat} : ∀ {rs : List Nat} {cs : List CCert},
-    okRow k rs cs = true → ∀ r ∈ rs, ES (840 * k + r)
-  | [], _, _, r, hr => by simp at hr
-  | r' :: rs, [], h, _, _ => by simp [okRow] at h
-  | r' :: rs, c :: cs, h, r, hr => by
-    simp only [okRow, Bool.and_eq_true] at h
-    rcases List.mem_cons.mp hr with rfl | hr
-    · exact okCert_sound h.1
-    · exact okRow_sound h.2 r hr
+theorem hasCert_sound {cs : List (Nat × CCert)} {n : Nat} (h : hasCert cs n = true) : ES n := by
+  obtain ⟨p, -, hp⟩ := List.any_eq_true.mp h
+  simp only [Bool.and_eq_true, beq_iff_eq] at hp
+  exact hp.1 ▸ okCert_sound (hp.1 ▸ hp.2)
 
-def okRows (k : Nat) : List (List CCert) → Bool
-  | [] => true
-  | row :: rows => okRow k EXC row && okRows (k + 1) rows
+/-- Every hard n = 840k + r in block k is below 2, passes `cov`, or has a certificate. -/
+def rowOK (cov : Nat → Bool) (cs : List (Nat × CCert)) (k : Nat) : Bool :=
+  EXC.all fun r => decide (840 * k + r < 2) || cov (840 * k + r) || hasCert cs (840 * k + r)
 
-theorem okRows_sound : ∀ {k : Nat} {rows : List (List CCert)},
-    okRows k rows = true → ∀ i, i < rows.length → ∀ r ∈ EXC, ES (840 * (k + i) + r)
-  | _, [], _, i, hi, _, _ => by simp at hi
-  | k, row :: rows, h, i, hi, r, hr => by
-    simp only [okRows, Bool.and_eq_true] at h
-    cases i with
-    | zero => simpa using okRow_sound h.1 r hr
-    | succ i =>
-      have := okRows_sound h.2 i (by simpa using hi) r hr
-      rwa [show k + 1 + i = k + (i + 1) by omega] at this
+def rangeOK (cov : Nat → Bool) (cs : List (Nat × CCert)) (lo : Nat) : Nat → Bool
+  | 0 => true
+  | len + 1 => rowOK cov cs lo && rangeOK cov cs (lo + 1) len
+
+theorem rangeOK_sound {cov : Nat → Bool} {cs : List (Nat × CCert)}
+    (hcov : ∀ n, 2 ≤ n → cov n = true → ES n) :
+    ∀ {lo len : Nat}, rangeOK cov cs lo len = true →
+      ∀ k, lo ≤ k → k < lo + len → ∀ r ∈ EXC, 2 ≤ 840 * k + r → ES (840 * k + r)
+  | _, 0, _, k, h1, h2, _, _, _ => by omega
+  | lo, len + 1, h, k, h1, h2, r, hr, hn => by
+    simp only [rangeOK, Bool.and_eq_true] at h
+    if hk : k = lo then
+      subst hk
+      have := List.all_eq_true.mp h.1 r hr
+      simp only [Bool.or_eq_true, decide_eq_true_eq] at this
+      rcases this with (h0 | hc) | hc
+      · omega
+      · exact hcov _ hn hc
+      · exact hasCert_sound hc
+    else
+      exact rangeOK_sound hcov h.2 k (by omega) (by omega) r hr hn

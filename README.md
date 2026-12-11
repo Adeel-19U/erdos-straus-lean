@@ -62,11 +62,16 @@ Computer searches (not formal proofs) have verified the conjecture much further,
   turns a witness (kind, a, b, x) checked against n mod M into a proof of `ES n`.
 * `Mordell.lean`: one congruence witness per class mod 840 (204 classes), all checked by
   a single `decide`.
+* `Poly.lean`: a small verified polynomial library. A polynomial family is stored as
+  coefficient lists, and `famOK_sound` turns a `decide`-checked polynomial identity into
+  `ES (M·k + r)` for every k.
 * `Subclasses.lean`: subclasses mod 840·q. Congruence witnesses where they exist (363 classes),
-  polynomial identities proved by `grind` for the rest (159 classes); then `ES_covered`.
-* `Check.lean`, `Certificates.lean`: compact certificates (t, u) for each hard n below the
-  bound. Lean rebuilds x = n/4 + 1 + t, y = (nx + u)/(4x − n), z = nxy/u and checks
-  4xyz = n(yz + xz + xy) exactly, with `decide +kernel`.
+  polynomial families as data for the rest (159 classes); then `ES_covered`.
+* `Check.lean`, `Certificates.lean`: the verified range. Each hard n below the bound either
+  passes `covB`, a fast Boolean test (bitmasks on n/840 mod q) proved to imply the hypothesis
+  of `ES_covered`, or carries a compact certificate (t, u). Only 444 numbers need one. Lean
+  rebuilds x = n/4 + 1 + t, y = (nx + u)/(4x − n), z = nxy/u and checks
+  4xyz = n(yz + xz + xy) exactly.
 * `Reduction.lean`: every n ≥ 2 has a prime factor; `reduction_to_primes`.
 
 All witnesses, identities and certificates were found by the Python scripts in `scripts/`
@@ -92,8 +97,8 @@ python3 gen_mordell.py ../ErdosStraus/Mordell.lean
 for q in 11 13 17 19 23 29 31 37 41 43; do python3 families3.py $q f$q.json 600 600; done
 python3 gen_sub.py ../ErdosStraus/Subclasses.lean f11.json f13.json f17.json f19.json f23.json \
     f29.json f31.json f37.json f41.json f43.json
-python3 certs_compact.py 5001 c5001.json            # certificates for n < 840·5001
-python3 gen_certs.py c5001.json ../ErdosStraus/Certificates.lean 50
+python3 gen_certs.py 5001 ../ErdosStraus/Certificates.lean f11.json f13.json f17.json \
+    f19.json f23.json f29.json f31.json f37.json f41.json f43.json   # range n < 840·5001
 python3 coverage.py .                               # coverage figures above
 ```
 

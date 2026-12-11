@@ -1,5 +1,6 @@
 import ErdosStraus.Basic
 import ErdosStraus.Congruence
+import ErdosStraus.Poly
 import ErdosStraus.Check
 import ErdosStraus.Mordell
 import ErdosStraus.Subclasses
