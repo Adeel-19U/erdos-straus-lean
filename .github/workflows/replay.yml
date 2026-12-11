@@ -23,16 +23,13 @@ jobs:
         run: |
           BIN="$(dirname "$(lake env which lean)")"
           ls "$BIN"
-          test -x "$BIN/con-ron"
+          test -x "$BIN/con-ron" && test -x "$BIN/nanoda_bin"
           echo "BIN=$BIN" >> "$GITHUB_ENV"
+          echo "$BIN" >> "$GITHUB_PATH"   # comparator looks up nanoda_bin on PATH
           mkdir -p logs
-      - name: lake comparator (statement match, Lean kernel, and nanoda if the toolchain ships it)
+      - name: lake comparator (statement match, Lean kernel and nanoda)
         run: |
-          if [ ! -x "$BIN/nanoda_bin" ]; then
-            echo "nanoda_bin is not in this toolchain; running comparator without it" | tee logs/comparator.txt
-            sed -i 's/"enable_nanoda": true/"enable_nanoda": false/' comparator.json
-          fi
-          lake comparator --inadvisably-no-sandbox 2>&1 | tee -a logs/comparator.txt
+          lake comparator --inadvisably-no-sandbox 2>&1 | tee logs/comparator.txt
           grep -q "Your solution is okay" logs/comparator.txt
       - name: con-ron on the seven compared theorems
         run: |
