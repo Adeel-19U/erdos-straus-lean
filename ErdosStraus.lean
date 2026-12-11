@@ -14,3 +14,4 @@ import ErdosStraus.Reduction
 #print axioms ES_covered
 #print axioms ES_upto
 #print axioms reduction_to_primes
+#print axioms ES_typeII_cong

@@ -32,10 +32,17 @@ Please check this definition yourself: every theorem below is only as meaningful
 | `ES.mul`, `ES_of_easy_divisor` | A solution for m gives one for every multiple of m. |
 | `reduction_to_primes` | The full conjecture follows from `ES p` for every prime p in the six hard classes. |
 | `ES_typeI`, `ES_typeII` | For all positive a, b, c, d: n(a+b) + c = 4abcd, or nc + a + b = 4abcd, implies `ES n`. |
+| `ES_typeII_cong` | If e divides a + b and n ≡ −e (mod 4ab), then `ES n`. One test, no tables. |
 
 **What's left, concretely.** Of the 39,391 primes below 20 million in the six hard classes,
 442 (1.1%) are not covered by `ES_covered`; the smallest is 21,841, and all below 4,200,840
 are covered by `ES_upto` (`scripts/escapes.py`).
+
+The single test `ES_typeII_cong` does much better: with a·b ≤ 10,000 it covers every one of the
+179,468 hard-class primes below 10^8 (`scripts/typeii_cover.py`, computation only; not yet a Lean
+theorem over that range). It cannot finish the job by itself: for any finite bound on a·b, some
+primes are perfect squares modulo every 4ab in range, and those escape. Proving that every prime
+passes for *some* a, b is equivalent in difficulty to the conjecture for Type II solutions.
 
 **Coverage.** `mordell` leaves 6 of every 840 residue classes. `ES_covered` proves about
 99.06% of the integers in those six classes (computed exactly by `scripts/coverage.py`).

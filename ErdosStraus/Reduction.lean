@@ -62,3 +62,22 @@ theorem ES_typeII {n a b c d : Nat} (hn : 0 < n) (ha : 0 < a) (hb : 0 < b) (hc :
   · have : n * ((a * c * d * n) * (b * c * d * n) + (a * b * d) * (b * c * d * n) + (a * b * d) * (a * c * d * n))
         = (a * b * c * d * d * n * n) * (n * c + a + b) := by grind
     rw [this, h]; grind
+
+/-- **Type II congruence test.** If e divides a + b and n ≡ -e (mod 4ab), then `ES n`.
+(Take c = (a+b)/e and d = (n+e)/(4ab) in `ES_typeII`.) One choice of (a, b, e) covers a whole
+residue class mod 4ab, so finitely many choices cover infinitely many classes at once. -/
+theorem ES_typeII_cong {n a b e : Nat} (hn : 0 < n) (ha : 0 < a) (hb : 0 < b) (he : 0 < e)
+    (hdiv : e ∣ a + b) (hm : (n + e) % (4 * a * b) = 0) : ES n := by
+  obtain ⟨c, hc⟩ := hdiv
+  obtain ⟨d, hd⟩ := Nat.dvd_of_mod_eq_zero hm
+  have hc0 : 0 < c := by
+    rcases Nat.eq_zero_or_pos c with h | h
+    · subst h; omega
+    · exact h
+  have hd0 : 0 < d := by
+    rcases Nat.eq_zero_or_pos d with h | h
+    · subst h; simp at hd; omega
+    · exact h
+  apply ES_typeII hn ha hb hc0 hd0
+  have : 4 * a * b * c * d = c * (4 * a * b * d) := by grind
+  rw [this, ← hd, Nat.mul_add, Nat.add_assoc, hc]; grind
