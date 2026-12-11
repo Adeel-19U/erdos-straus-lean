@@ -41,7 +41,18 @@ done = {f['r'] for f in json.load(open('$DATA/f2762760.json'))}
 json.dump([r for r in json.load(open('$DATA/left_2762760.json')) if r not in sq and r not in done], open('$DATA/rest_2762760.json', 'w'))"
   python3 big_families.py 2762760 "$DATA/rest_2762760.json" "$DATA/f2762760_deep.json" 2500 2500
 fi
-python3 gen_big.py "$DATA/f2762760.json" "$DATA/f2762760_deep.json"
+# Classes still left: check them against Elsholtz–Tao's families and build identities for those.
+python3 -c "
+import json
+M = 2762760; sq = {x * x % M for x in range(M)}
+done = set()
+for f in ('f2762760.json', 'f2762760_deep.json'):
+    done |= {g['r'] for g in json.load(open('$DATA/' + f))}
+json.dump([r for r in json.load(open('$DATA/left_2762760.json')) if r not in sq and r not in done], open('$DATA/extra_2762760.json', 'w'))"
+python3 et_families.py 2762760 "$DATA/extra_2762760.json"
+python3 et_construct.py 2762760 "$DATA/extra_2762760_et.json" "$DATA/f2762760_et.json"
+python3 gen_big.py "$DATA/f2762760.json" "$DATA/f2762760_deep.json" "$DATA/f2762760_et.json"
+python3 ../scripts/sync_big_statement.py
 
 # 3. Verified range: 239 chunks of 500 blocks of 840, i.e. n < 100,380,000.
 python3 gen_certs.py 239 ../ErdosStraus/Certificates.lean $FILES
