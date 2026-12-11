@@ -42,7 +42,8 @@ The single test `ES_typeII_cong` does much better: with a·b ≤ 10,000 it cover
 179,468 hard-class primes below 10^8 (`scripts/typeii_cover.py`, computation only; not yet a Lean
 theorem over that range). It cannot finish the job by itself: for any finite bound on a·b, some
 primes are perfect squares modulo every 4ab in range, and those escape. Proving that every prime
-passes for *some* a, b is equivalent in difficulty to the conjecture for Type II solutions.
+passes for *some* a, b, e would prove the conjecture (via `reduction_to_primes`); it is
+expected to be true, but nobody knows how to prove it.
 
 **Coverage.** `mordell` leaves 6 of every 840 residue classes. `ES_covered` proves about
 99.06% of the integers in those six classes (computed exactly by `scripts/coverage.py`).
