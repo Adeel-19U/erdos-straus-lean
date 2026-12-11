@@ -48,117 +48,36 @@ theorem ErdosStraus.salez_38798760 (n : Nat) (hn : 2 < n)
 In words: for every natural number n > 2 outside the listed classes, there are natural numbers
 1 ≤ x < y < z with 4/n = 1/x + 1/y + 1/z.
 
-* **Mordell's theorem** (Mordell, 1969): six exceptional classes mod 840. All six are squares
-  mod 840, and an obstruction going back to Mordell shows that no polynomial identity of the
-  kinds used here can cover a square class, so this is where the method stops at modulus 840.
-* **Ionascu and Wilson, Theorems 2.1 and 2.2** (arXiv:1001.1100, 2010): 12 exceptional classes
-  mod 1320, and 34 mod 9240. Their theorems are phrased for primes, with a second part for all
-  n; here they are proved for all n > 2. The library's own search found exactly their 34
-  classes mod 9240 independently. Two of their 12 classes mod 1320 (721 and 1201) are not
-  squares mod 1320; our search found no formula for them either.
-* **Modulo 2,762,760 = 840·11·13·23**: Ionascu and Wilson (Section 3) report a computer search
-  at this modulus leaving 2,299 exceptional classes, and note that their program may not be
-  optimal. Here it is a theorem with fewer exceptions: every n > 2 that is not the square of a unit mod
-  2,762,760 and not in 94 listed classes has a solution. Inside Mordell's six classes that
-  excludes 2,074 classes: 1,980 squares prime to 11·13·23 and the 94 listed classes. That is
-  225 fewer than reported, with a machine-checked proof. We are not aware of a published count
-  below 2,299 at this modulus, but have not searched beyond the sources listed below.
+**For a reviewer: start with [REVIEW.md](REVIEW.md)**, which states what is claimed, the
+mathematics behind each step, what has to be trusted and what is new.
 
-  **How far this can go.** No polynomial identity covers the 1,980 square classes: this is
-  proved in Lean, using the obstruction formalized in
-  [xapqrt/erdos-tracka](https://github.com/xapqrt/erdos-tracka), on the
-  [`optimality` branch](https://github.com/Adeel-19U/erdos-straus-lean/tree/optimality). The
-  listed classes are different. 157 non-square classes have no identity found with modulus
-  dividing 2,762,760, and none of them lies in a single class of Elsholtz and Tao's families
-  (Proposition 1.9 of their paper) with modulus dividing 2,762,760 (`scripts/et_families.py`).
-  Yet 63 of them are still covered: split into 2, 3, 6 or 17 classes modulo 2, 3, 6 or 17
-  times 2,762,760, every piece has its own identity (`Split.lean`). So a single-identity count
-  at one modulus is not a hard limit, and we make no optimality claim for the 94 classes still
-  listed. (An earlier version of this README called 2,137 best possible; that was wrong in this
-  sense. Elsholtz and Tao's Proposition 1.9 places the primes of a solvable class in finitely
-  many family classes, not necessarily in one class whose modulus divides the original one.)
-  Splitting further found nothing more: on the 94 classes, splitting modulo Q·2,762,760 for
-  Q = 4, 5, 9, 10, 12, 15, 18 and 34, and on the original 157 for the primes Q = 7, 11, 13, 19
-  and 29 to 47, covered no further class (`scripts/split_search.py`).
+In brief:
 
-* **Salez's sieve** (arXiv:1406.6307, 2014): Salez tabulates the classes his modular equations
-  leave, found by computer: 192 mod 120,120 = 840·11·13, 1,507 mod 2,042,040 = 840·11·13·17 and
-  13,380 mod 38,798,760 = 840·11·13·17·19, among others. Here all three are theorems, sharpened:
-  every n > 2 that is not the square of a unit mod 120,120 and not in 9 listed classes has a
-  solution (189 classes excluded inside Mordell's six), and likewise mod 2,042,040 outside 49
-  listed classes (1,489 excluded) and mod 38,798,760 outside 318 (13,278 excluded). Before
-  splitting, the Lean covers reproduce Salez's 192, 1,507 and 13,380 exactly; splitting some
-  classes modulo 2, 3, 6 or 19 times the modulus (`Salez4Split.lean`, `Salez5Split.lean`,
-  `Salez6Split.lean`) proves 3, 18 and 102 more. Salez's next modulus, 892,371,480, is not
-  attempted. The 180
-  and 1,440 square classes have no polynomial identity (proved on the `optimality` branch).
+* **Mordell's theorem** (1969): six exceptional classes mod 840, all squares. No polynomial
+  identity of the kinds used here covers a square class, so the method stops there at 840.
+* **Ionascu and Wilson** (arXiv:1001.1100): 12 classes mod 1320 and 34 mod 9240, proved here for
+  all n > 2. The search found exactly their 34 classes independently.
+* **Modulo 2,762,760 = 840·11·13·23**: Ionascu and Wilson report 2,299 classes left by a
+  computer search. Here 2,074 are excluded inside Mordell's six classes: 1,980 squares of units
+  and 94 listed classes. Most of the gain (to 2,137) comes from applying Salez's published
+  equations at this modulus; 63 more classes are proved by splitting them by a factor 2, 3, 6 or
+  17. Further splits (Q = 4, 5, 9, 10, 12, 15, 18, 34 on the 94; the primes 7, 11, 13, 19 and 29 to 47 on the original 157)
+  proved nothing more (`scripts/analysis/split_search.py`). No optimality is claimed for the 94.
+* **Salez's sieve** (arXiv:1406.6307): he reports 192 classes mod 120,120, 1,507 mod 2,042,040
+  and 13,380 mod 38,798,760. The certificates here leave open exactly those counts before the
+  last split, and the theorems exclude 189, 1,489 and 13,278. His next modulus, 892,371,480, is
+  in progress.
+* **Squares**: no polynomial identity covers the square classes. This is proved in Lean on the
+  [`optimality` branch](https://github.com/Adeel-19U/erdos-straus-lean/tree/optimality), using
+  the obstruction formalized in [xapqrt/erdos-tracka](https://github.com/xapqrt/erdos-tracka).
 
-  **Relation to Salez's sieve at 2,762,760.** Salez (2014) lists seven modular equations, which are the
-  same congruence conditions as Elsholtz and Tao's families, and tabulates how many classes
-  they leave modulo 840·11·13·…·m: 6 mod 840, 34 mod 9240, 192 mod 120,120, 1,507 mod
-  2,042,040, 13,380 mod 38,798,760 and 147,348 mod 892,371,480. `scripts/et_families.py`
-  reproduces his counts at 840, 9240, 120,120 and 2,042,040 exactly. At Ionascu and Wilson's
-  modulus, which is not in Salez's table, the same equations leave 2,137 classes. So most of
-  the improvement over the 2,299 Ionascu and Wilson reported comes from applying Salez's
-  published equations at their modulus. What is new here is the machine-checked proof, and the
-  further step from 2,137 to 2,074 by splitting classes modulo 2, 3, 6 or 17 times
-  2,762,760. Salez's sieve at larger moduli is stronger per class than anything proved here.
-
-`Rat` is Lean core's rationals (Mathlib writes it `ℚ`), and `4 / n` is the rational number 4/n.
-The form is exactly that of `Erdos242.erdos_242` in
-[Google DeepMind's formal-conjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/242.lean),
+`Rat` is Lean core's rationals (Mathlib's `ℚ`). The form is exactly that of `Erdos242.erdos_242`
+in [Google DeepMind's formal-conjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/242.lean),
 with the residue condition added.
-
-## How the proof works
-
-The Lean proof follows these steps; `Solution.lean` shows the top level.
-
-1. **Even n**: 4/(2m) = 1/m + 1/(2m) + 1/(2m) (`ES_even`).
-2. **n ≡ 3 (mod 4)**: with n = 4k + 3 and a = n(k + 1),
-   4/n = 1/(k + 1) + 1/(a + 1) + 1/(a(a + 1)) (`ES_mod4_3`).
-3. **The other 210 classes with n ≡ 1 (mod 4)**: 204 of them are outside the six exceptions.
-   Each gets one witness for one of two classical parametric families (Type I and Type II,
-   `Congruence.lean`): positive a, b, c with n(a + b) ≡ −c (mod 4abc), or a, b and a divisor
-   e of a + b with n ≡ −e (mod 4ab). The congruence holds for the whole class because the
-   modulus divides 840. `ES_typeI_cong` and `ES_typeII_cong` turn a witness into an explicit
-   solution, and all 204 witnesses are checked together by the Lean kernel (`decide +kernel`
-   in `Mordell.lean`). The witnesses were found by a computer search and need not be Mordell's
-   own identities.
-4. **Distinct denominators**: steps 1–3 can give repeated denominators (as in step 1).
-   `ES_iff_distinct` (`Distinct.lean`) shows that for n ≥ 3 any solution yields one with
-   x < y < z: explicit formulas for even n, and for odd n a repeated term 2/y is rewritten as
-   1/(y/2) or as 1/p + 1/(yp) with p = (y + 1)/2. The cases where this would create a new
-   repeat are shown to be impossible. This equivalence is known (R. L. Graham, Paul Erdős and
-   Egyptian fractions, 2013; D. Eppstein, Ten algorithms for Egyptian fractions, 1995); the
-   Lean proof is self-contained.
-5. **Ionascu–Wilson** (`IonascuWilson.lean`): mod 1320, each remaining class ≡ 1 (mod 4)
-   is covered by a divisor 3, 5 or 11 (a solution for a divisor scales up), by one of 146
-   congruence witnesses, or (classes 601 and 1129) by a polynomial family checked as a
-   polynomial identity. Mod 9240, classes outside Mordell's six are Mordell's theorem; inside
-   them, each class outside the list is divisible by 11 or is one of the subclasses proved in
-   `Subclasses.lean`. Both reductions are single kernel checks over all residues.
-6. **Large moduli as trees** (`Tree.lean`, `Packed.lean`; `Big/`, `Salez4/`–`Salez6/`):
-   Mordell's six classes are refined one prime at a time (840·11, then ·13, then ·17 or ·23,
-   then ·19), as in Salez's sieve. Each child class either has a reason or stays open: a divisor
-   of the class, a Type I/II congruence witness, one of Elsholtz and Tao's families given by its
-   three parameters (Lean builds the polynomial identity from them and checks it), or, at the last
-   level, an exclusion (a listed class, or a square of a unit with its square root). A class
-   settled at a coarse modulus is checked once for all of its lifts, so 38,798,760 needs 32,411
-   checks instead of 277,134. The classes left open at each level are exactly the published
-   counts: 34 mod 9240, 192 mod 120,120, 1,507 mod 2,042,040, 13,380 mod 38,798,760. Entries are
-   packed into single numbers that the kernel unpacks with `/` and `%`. `levelOK_sound` proves a
-   level correct for any data, so only the generated data is checked per modulus. At 2,762,760
-   (840·11·13·23) 157 classes remain besides the squares; 63 of them are then proved
-   by splitting them modulo Q·2,762,760 for Q = 2, 3, 6 or 17 (`Split.lean`, found by
-   `scripts/split_search.py`, built by `split_build.py` and `gen_split.py`), each piece by a
-   congruence witness or a polynomial identity; `BigFinal.lean` combines the two.
-7. **Fractions**: internally the proofs use the division-free form
-   4xyz = n(yz + xz + xy). `eq_iff_rat` (`Basic.lean`) proves it equivalent to the fraction
-   form for positive n, x, y, z.
 
 ## Further results in the library
 
-These are proved in the same library but are not part of the submitted statement.
+These are proved in the same library but are not among the seven statements in `Challenge.lean`.
 
 | Theorem | Statement |
 |---|---|
@@ -253,7 +172,7 @@ lake build
 ```
 
 `ErdosStraus.lean` prints the axioms of the main theorems. A clean build takes about
-6 minutes on two cores, almost all of it the kernel checks of the generated certificates. The repository follows the
+5 minutes on two cores, almost all of it the kernel checks of the generated certificates. The repository follows the
 [Palomar](https://reservoir.lean-lang.org/@PalomarRegistry/PalomarTemplate) registry's layout:
 `Challenge.lean` (statement), `Solution.lean` (proof), `comparator.json` and
 `formalization.yaml`. `Challenge.lean` is the statement-only surface that Palomar compares
@@ -270,24 +189,7 @@ the scripts in `scripts/` and are re-checked by Lean, so the scripts need not be
 
 ## Files
 
-* `Basic.lean`: the internal definition `ES`, `eq_iff_rat`, scaling, even n and n ≡ 3 (mod 4).
-* `Distinct.lean`: `ES_iff_distinct`.
-* `Congruence.lean`: Type I/II identities, their congruence tests, and `okW_sound`, which turns
-  a witness checked against n mod M into a proof for n.
-* `Mordell.lean`: the 204 witnesses mod 840 and `mordell`.
-* `IonascuWilson.lean`: Ionascu and Wilson's theorems mod 1320 and mod 9240.
-* `BigCheck.lean`, `Packed.lean`, `Tree.lean`: the cover checkers and their soundness proofs.
-* `Big/`, `Big.lean`: the tree cover modulo 2,762,760; `Split.lean` proves 63 more classes by
-  splitting, and `BigFinal.lean` combines the two.
-* `Salez4/`, `Salez4.lean`, `Salez4Split.lean`, `Salez4Final.lean` and the same for `Salez5`
-  and `Salez6`: Salez's moduli 120,120, 2,042,040 and 38,798,760, built the same way.
-* `Poly.lean`: a small verified polynomial library; a polynomial family is data checked by
-  `decide`.
-* `Subclasses.lean`: subclasses mod 840·q and `ES_covered`.
-* `Check.lean`, `Range/`, `Certificates.lean`: the verified range. Each hard n either passes a
-  fast test proved to imply `ES_covered`'s hypothesis or carries a compact certificate
-  (5,947 in all), split over 12 files to keep memory low.
-* `Reduction.lean`: every n ≥ 2 has a prime factor; the reduction to primes.
+See section 6 of [REVIEW.md](REVIEW.md) for a map of the Lean files.
 
 ## Regenerating
 
@@ -302,17 +204,14 @@ committed files.
 
 | Script | Purpose |
 |---|---|
-| `congruence.py` | Type I/II congruence witnesses for residue classes. |
-| `families.py` | Polynomial families for classes with no witness. |
-| `certs.py` | Compact certificates for individual n. |
-| `big_modulus.py`, `big_families.py` | Classes mod 2,762,760 needing families, and the family search. |
-| `et_families.py`, `et_construct.py` | Elsholtz–Tao families: which classes they reach, and explicit identities for them. |
-| `big_pipeline.py`, `split_fast.py` | Witnesses, family tags, squares and splits for large moduli (numpy). |
-| `gen_tree.py` | Writes the tree covers (`Big/`, `Salez4/`–`Salez6/`). |
-| `gen_mordell.py`, `gen_sub.py`, `gen_iw.py`, `gen_split.py`, `gen_certs.py` | Write the other Lean files. |
-| `gen_big.py`, `gen_packed.py` | Earlier flat cover formats, kept for comparison. |
-| `modulize.py` | Lean module headers, as Palomar requires. |
-| `coverage.py`, `typeii_cover.py` | The statistics quoted above. |
+| `regenerate.sh` | The single regeneration path: runs everything below, then `lake build`. |
+| `congruence.py`, `families.py`, `certs.py` | Congruence witnesses, polynomial families, certificates for single n. |
+| `big_pipeline.py` | Witnesses, Elsholtz–Tao families and square roots for large moduli (numpy). |
+| `gen_tree.py`, `sync_statement.py` | Write the tree certificates, and copy each list of listed classes into the statements. |
+| `gen_mordell.py`, `gen_sub.py`, `gen_iw.py`, `gen_certs.py` | Write the other generated Lean files. |
+| `modulize.py`, `coverage.py` | Lean module headers (Palomar); the coverage figures quoted above. |
+| `check_reproducible.sh` | Regenerate in a clean checkout and compare. |
+| `analysis/` | Searches behind statistics quoted in the text (Elsholtz–Tao reach, split searches, Type II coverage). |
 
 ## License
 
