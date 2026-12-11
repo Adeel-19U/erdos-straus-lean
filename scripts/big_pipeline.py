@@ -5,7 +5,7 @@
 #   (0,a,0,0) the square of the unit a mod M;  (0,0,0,0) listed (no reason found).
 # Nothing here is trusted: gen_big.py writes it out and Lean checks every entry.
 #   usage: big_pipeline.py M out.json      (analyze() is also used by split_fast.py)
-import json, sys, time
+import json, os, sys, time
 from math import gcd
 import numpy as np
 from sympy import divisors as sdiv, factorint
@@ -18,16 +18,27 @@ def inv(a, m):
     try: return pow(a, -1, m)
     except ValueError: return None
 
+_roots = {}
+def _prime_power_roots(M):
+    """For each prime power p^k of M: residue -> one square root (units only). Computed once."""
+    if M not in _roots:
+        tabs = []
+        for p, k in factorint(M).items():
+            pk = p ** k; t = {}
+            for x in range(pk):
+                if x % p: t.setdefault(x * x % pk, x)
+            tabs.append((pk, t))
+        _roots[M] = tabs
+    return _roots[M]
+
 def unit_sqrt(r, M):
-    fac = factorint(M)
-    if any(r % p == 0 for p in fac): return None
+    """A unit a with a² ≡ r (mod M), assembled by CRT from prime-power roots, or None."""
     a, mod = 0, 1
-    for p, k in fac.items():
-        pk = p ** k
-        roots = [x for x in range(pk) if x * x % pk == r % pk]
-        if not roots: return None
-        t = ((roots[0] - a) * pow(mod, -1, pk)) % pk
-        a, mod = a + mod * t, mod * pk
+    for pk, t in _prime_power_roots(M):
+        x = t.get(r % pk)
+        if x is None: return None
+        u = ((x - a) * pow(mod, -1, pk)) % pk
+        a, mod = a + mod * u, mod * pk
     assert a * a % M == r % M and gcd(a, M) == 1
     return a
 
@@ -50,8 +61,12 @@ def witnesses(M, vals, kind, wa, wb, wx):
                 hit = ((R * (a + b) + c) % m == 0) & (kind[idx] < 0)
                 j = idx[hit]; kind[j] = 1; wa[j] = a; wb[j] = b; wx[j] = c
 
-def family_tags(M, L, cap=6):
-    """Elsholtz–Tao family classes (modulus dividing M) containing each value of L."""
+CAP = int(os.environ.get("FAMCAP", "64"))   # candidate families kept per class (search cap)
+
+def family_tags(M, L, cap=None):
+    """Elsholtz–Tao family classes (modulus dividing M) containing each value of L. At most
+    `cap` candidates are kept per value; classes whose candidates all fail to build are reported."""
+    cap = cap or CAP
     tags = {}
     def mark(mask, tag):
         for j in np.nonzero(mask)[0]:
@@ -162,11 +177,12 @@ if __name__ == "__main__":
     log("non-square open", len(L))
     tags = family_tags(M, L)
     log("family matches", len(tags))
-    fams = []
+    fams = []; capped = 0
     for j, tl in tags.items():
         f = first_family(int(L[j]), tl, M)
         if f: fams.append(f); kind[cand[j]] = 4
-    log("families built", len(fams))
+        elif len(tl) >= CAP: capped += 1
+    log("families built", len(fams), f"(classes whose {CAP} candidates all failed: {capped})")
     entries, extra = {}, []
     for i, r in enumerate(hard.tolist()):
         k = int(kind[i])
