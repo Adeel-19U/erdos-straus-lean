@@ -11,7 +11,7 @@ project:
     and 34 classes mod 9240, and are proved here for all n rather than primes. A fourth theorem
     sharpens Ionascu and Wilson's computer search modulo 2,762,760 = 840·11·13·23, which
     reported 2,299 exceptional classes: every n > 2 that is not a square mod 2,762,760 and not
-    in 157 listed classes has a solution, which leaves 2,137 exceptional classes. The statements
+    in 94 listed classes has a solution, which leaves 2,074 exceptional classes. The statements
     have the same form as Erdos242.erdos_242 in Google DeepMind's formal-conjectures. The proofs
     use kernel-checked Type I/II congruence witnesses, polynomial families checked as polynomial
     identities, and a formal proof that repeated denominators can be removed for n ≥ 3. The
@@ -74,7 +74,7 @@ sources:
       part for all n, are proved here for all n > 2 with the paper's exceptional classes. The
       paper's Theorem 2.2 table is printed with exponents; it is written out as numbers here.
       Its Section 3 reports, as a computation, 2,299 exceptional classes modulo 2,762,760; the
-      fourth compared theorem proves a version with 2,137.
+      fourth compared theorem proves a version with 2,074.
   - title: "The Erdős–Straus conjecture: new modular equations and checking up to N = 10^17"
     authors:
       - "S. E. Salez"
@@ -107,12 +107,12 @@ status:
   scope: >-
     Compared statements: Mordell's theorem (six classes mod 840); Ionascu and Wilson's
     Theorems 2.1 and 2.2 (12 classes mod 1320, 34 classes mod 9240); and the theorem modulo
-    2,762,760 (every n > 2 that is not a square and not in 157 listed classes), all with
+    2,762,760 (every n > 2 that is not a square and not in 94 listed classes), all with
     distinct denominators. The last improves on the 2,299 exceptional classes reported by
-    Ionascu and Wilson's computation to 2,137 inside Mordell's classes. That no polynomial
+    Ionascu and Wilson's computation to 2,074 inside Mordell's classes. That no polynomial
     identity covers the square classes is proved separately (optimality branch, with Mathlib);
-    that none covers the 157 listed classes follows from Elsholtz–Tao's Proposition 1.9 by a
-    computation that is not formalized. Also proved in the library but not compared: subclasses of the
+    no optimality is claimed for the listed classes: 63 classes that no single identity mod
+    2,762,760 covers are proved by splitting them modulo 2, 3, 6 or 17 times 2,762,760. Also proved in the library but not compared: subclasses of the
     six classes modulo 840q for primes 11 ≤ q ≤ 43, covering about 99.24% of their integers
     (for q = 11 this is Ionascu–Wilson's Theorem 2.2; the rest is not claimed as new mathematics); the reduction to primes in the six classes;
     every 2 < n < 100,380,000 (far below published computer verifications); the Type I/II
@@ -188,7 +188,7 @@ alignment:
       status: "proved; sharper than the source"
       note: >-
         The source reports 2,299 exceptional classes from a computer search, not a theorem.
-        Here: every n > 2 that is neither a square mod 2,762,760 nor in 157 listed classes;
-        inside Mordell's classes that excludes 1,980 squares prime to 11·13·23 and the 157.
+        Here: every n > 2 that is neither a square mod 2,762,760 nor in 94 listed classes;
+        inside Mordell's classes that excludes 1,980 squares prime to 11·13·23 and the 94.
 
 acknowledgements: "Lean 4 and its core library; Google DeepMind's Formal Conjectures for the statement form."

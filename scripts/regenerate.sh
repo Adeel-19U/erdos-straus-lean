@@ -52,6 +52,13 @@ json.dump([r for r in json.load(open('$DATA/left_2762760.json')) if r not in sq 
 python3 et_families.py 2762760 "$DATA/extra_2762760.json"
 python3 et_construct.py 2762760 "$DATA/extra_2762760_et.json" "$DATA/f2762760_et.json"
 python3 gen_big.py "$DATA/f2762760.json" "$DATA/f2762760_deep.json" "$DATA/f2762760_et.json"
+# Listed classes whose pieces mod Q·2,762,760 are all covered (found by split_search.py), then
+# the final list in the statements.
+python3 split_build.py 2 90721,175081,323569,451081,811441,813409,1173649,1238449,1412041,1532161,1598689,1663489,1811209,1892521,2010241,2088529,2252881,2493121,2752369 "$DATA/split2.json"
+python3 split_build.py 3 77281,169009,233521,317521,658561,688921,798001,871081,991201,1158361,1160161,1278481,1520521,1554841,1640641,1675969,1711921,1758961,1879081,1979881,2001001,2035321,2119321,2460361,2490721,2601601,2721721 "$DATA/split3.json"
+python3 split_build.py 6 103321,248161,605641,786361,964441,1179721,1359121,1432201,1682041,1969081,2184361,2220241,2363761,2471401,2614921 "$DATA/split6.json"
+python3 split_build.py 17 510721,2081689 "$DATA/split17.json"
+python3 gen_split.py "$DATA/split2.json" "$DATA/split3.json" "$DATA/split6.json" "$DATA/split17.json"
 python3 ../scripts/sync_big_statement.py
 
 # 3. Verified range: 239 chunks of 500 blocks of 840, i.e. n < 100,380,000.

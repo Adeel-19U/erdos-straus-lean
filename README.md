@@ -29,7 +29,7 @@ theorem ErdosStraus.ionascu_wilson_9240 (n : Nat) (hn : 2 < n)
 
 theorem ErdosStraus.mod_2762760 (n : Nat) (hn : 2 < n)
     (hsq : ∀ a : Nat, a * a % 2762760 ≠ n % 2762760)
-    (h : n % 2762760 ∉ [157 classes, listed in Challenge.lean]) : ...
+    (h : n % 2762760 ∉ [94 classes, listed in Challenge.lean]) : ...
 ```
 
 In words: for every natural number n > 2 outside the listed classes, there are natural numbers
@@ -46,22 +46,27 @@ In words: for every natural number n > 2 outside the listed classes, there are n
 * **Modulo 2,762,760 = 840·11·13·23**: Ionascu and Wilson (Section 3) report a computer search
   at this modulus leaving 2,299 exceptional classes, and note that their program may not be
   optimal. Here it is a theorem with fewer exceptions: every n > 2 that is not a square mod
-  2,762,760 and not in 157 listed classes has a solution. Inside Mordell's six classes that
-  excludes 2,137 classes: 1,980 squares prime to 11·13·23 and the 157 listed classes. That is
-  162 fewer than reported, with a machine-checked proof. We are not aware of a published count
+  2,762,760 and not in 94 listed classes has a solution. Inside Mordell's six classes that
+  excludes 2,074 classes: 1,980 squares prime to 11·13·23 and the 94 listed classes. That is
+  225 fewer than reported, with a machine-checked proof. We are not aware of a published count
   below 2,299 at this modulus, but have not searched beyond the sources listed below.
 
-  **Best possible for this method.** No polynomial identity covers the 1,980 square classes:
-  this is proved in Lean, using the obstruction formalized in
+  **How far this can go.** No polynomial identity covers the 1,980 square classes: this is
+  proved in Lean, using the obstruction formalized in
   [xapqrt/erdos-tracka](https://github.com/xapqrt/erdos-tracka), on the
-  [`optimality` branch](https://github.com/Adeel-19U/erdos-straus-lean/tree/optimality). For
-  the 157 listed classes, Elsholtz and Tao's classification of the classes solvable by
-  polynomials (Proposition 1.9 of their paper) places none of them in any family whose modulus
-  divides 2,762,760, so if that classification is complete, as the paper states, they have no
-  polynomial identity either and 2,137 is the best count possible with identities at this
-  modulus. That step is computational (`scripts/et_families.py`), not formalized. The same
-  check reproduces Mordell's 6 classes mod 840 and Ionascu and Wilson's 12 and 34 classes mod
-  1320 and 9240 exactly, so their two lists are also best possible in this sense.
+  [`optimality` branch](https://github.com/Adeel-19U/erdos-straus-lean/tree/optimality). The
+  listed classes are different. 157 non-square classes have no identity found with modulus
+  dividing 2,762,760, and none of them lies in a single class of Elsholtz and Tao's families
+  (Proposition 1.9 of their paper) with modulus dividing 2,762,760 (`scripts/et_families.py`).
+  Yet 63 of them are still covered: split into 2, 3, 6 or 17 classes modulo 2, 3, 6 or 17
+  times 2,762,760, every piece has its own identity (`Split.lean`). So a single-identity count
+  at one modulus is not a hard limit, and we make no optimality claim for the 94 classes still
+  listed. (An earlier version of this README called 2,137 best possible; that was wrong in this
+  sense. Elsholtz and Tao's Proposition 1.9 places the primes of a solvable class in finitely
+  many family classes, not necessarily in one class whose modulus divides the original one.)
+  Splitting further found nothing more: on the 94 classes, splitting modulo Q·2,762,760 for
+  Q = 4, 5, 9, 10, 12, 15, 18 and 34, and on the original 157 for the primes Q = 7, 11, 13, 19
+  and 29 to 47, covered no further class (`scripts/split_search.py`).
 
 `Rat` is Lean core's rationals (Mathlib writes it `ℚ`), and `4 / n` is the rational number 4/n.
 The form is exactly that of `Erdos242.erdos_242` in
@@ -100,9 +105,12 @@ The Lean proof follows these steps; `Solution.lean` shows the top level.
    classes gets one entry: a divisor 11, 13 or 23 (3,894 classes), a Type I/II congruence
    witness with modulus dividing 2,762,760 (12,111), one of 1,592 polynomial families
    (checked as polynomial identities), or an exclusion: a square with its square root as
-   evidence (1,980), or one of the 157 listed classes. The kernel checks all entries in a single
+   evidence (1,980), or one of 157 remaining classes. The kernel checks all entries in a single
    pass per block of 100 rows. 92 of the families were built from Elsholtz and Tao's families
-   (`scripts/et_construct.py`) after a blind search missed them.
+   (`scripts/et_construct.py`) after a blind search missed them. 63 of the 157 are then proved
+   by splitting them modulo Q·2,762,760 for Q = 2, 3, 6 or 17 (`Split.lean`, found by
+   `scripts/split_search.py`, built by `split_build.py` and `gen_split.py`), each piece by a
+   congruence witness or a polynomial identity; `BigFinal.lean` combines the two.
 7. **Fractions**: internally the proofs use the division-free form
    4xyz = n(yz + xz + xy). `eq_iff_rat` (`Basic.lean`) proves it equivalent to the fraction
    form for positive n, x, y, z.
