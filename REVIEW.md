@@ -115,7 +115,10 @@ the sieve that Salez describes.
    * a Type I/II witness;
    * an Elsholtz–Tao family;
    * at the last level only, an exclusion: the class is listed, or it is a² for a unit a, with
-     a given explicitly.
+     a given explicitly. To keep the data small, each parent r carries one root s, and a
+     square child stores only t, standing for a = s + m·t. A root of that form exists by the
+     Chinese remainder theorem, and Lean checks a² ≡ c and gcd(a, mp) = 1 directly, so the
+     encoding needs no trust.
 3. Open lifts are the parents at the next level. A class settled at a coarse modulus is checked
    once for all its lifts.
 4. Last, each class still open is split once more, by its own factor (2, 3, 6, 17 or 19). This
@@ -133,8 +136,8 @@ a solution, or n mod M is in O. `Covers.append` combines two chunks, and the chu
 are combined as a balanced binary tree. The final theorem `ES_<name>` chains the levels from 840
 up to M. The open lists of consecutive
 levels are linked by kernel-checked equalities (`<name>Link<i>`). Entries are stored as single
-numbers, kind + 16·(a + Q·(b + Q·x)). Lean unpacks them with / and %, so the packing needs no
-trust either.
+numbers, kind + 16·(a + A·(b + B·x)), with A and B sized to the data. Lean unpacks them with /
+and %, so the packing needs no trust either.
 
 **A check that the sieve is the published one.** The tree leaves open exactly Salez's counts at
 each level: 34 classes mod 9,240, 192 mod 120,120, 1,507 mod 2,042,040, 13,380 mod
