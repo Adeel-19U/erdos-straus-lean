@@ -46,7 +46,7 @@ theorem ErdosStraus.salez_38798760 (n : Nat) (hn : 2 < n)
 
 theorem ErdosStraus.salez_892371480 (n : Nat) (hn : 2 < n)
     (hsq : ∀ a : Nat, Nat.gcd a 892371480 = 1 → a * a % 892371480 ≠ n % 892371480)
-    (h : n % 892371480 ∉ [2,723 classes, listed in Challenge.lean]) : ...
+    (h : n % 892371480 ∉ [2,720 classes, listed in Challenge.lean]) : ...
 ```
 
 In words: for every natural number n > 2 outside the listed classes, there are natural numbers
@@ -72,7 +72,7 @@ In brief:
   2,042,040, 13,380 mod 38,798,760 and 147,348 mod 892,371,480 (his Section 4.1). The
   certificates here leave open exactly those counts; refining some classes once more (by 2, 3 or 6,
   which his sieve never does, or by 19, his next prime, ahead of time) proves a few more, so the theorems exclude 189, 1,489, 13,278 and
-  145,283. These are his counts made into theorems, plus that one refinement.
+  145,280. These are his counts made into theorems, plus that one refinement.
 * **Squares of units**: no polynomial identity covers a class that is the square of a unit,
   however finely it is split (REVIEW.md, section 1). This is proved in Lean in
   [`optimality/`](optimality/), a separate Mathlib project in this repository, for every class

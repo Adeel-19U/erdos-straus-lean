@@ -24,9 +24,9 @@ residue condition added.
 | `salez_120120` | 120,120 = 840·11·13 | squares of units, and 9 listed | Salez (2014): his sieve leaves 192 |
 | `salez_2042040` | 2,042,040 = 840·11·13·17 | squares of units, and 49 listed | Salez's sieve leaves 1,507 |
 | `salez_38798760` | 38,798,760 = 840·11·13·17·19 | squares of units, and 318 listed | Salez's sieve leaves 13,380 |
-| `salez_892371480` | 892,371,480 = 840·11·13·17·19·23 | squares of units, and 2,723 listed | Salez's sieve leaves 147,348 |
+| `salez_892371480` | 892,371,480 = 840·11·13·17·19·23 | squares of units, and 2,720 listed | Salez's sieve leaves 147,348 |
 
-The statement mod 892,371,480 lists 2,723 classes, so it is preceded by
+The statement mod 892,371,480 lists 2,720 classes, so it is preceded by
 `set_option maxRecDepth 10000 in`: Lean's default recursion limit is too small to parse a list
 literal that long. The option only affects parsing and elaboration, not what is stated.
 
@@ -36,7 +36,7 @@ literal that long. The option only affects parsing and elaboration, not what is 
 
 So a class that is a square of a unit mod M is excluded, while a square class sharing a factor
 with M is not. Counting inside Mordell's six classes, the last five theorems exclude 2,074, 189,
-1,489, 13,278 and 145,283 classes. The sources' counts (2,299, 192, 1,507, 13,380 and 147,348)
+1,489, 13,278 and 145,280 classes. The sources' counts (2,299, 192, 1,507, 13,380 and 147,348)
 are what their sieves leave at the same moduli. They are not claimed to be minimal there, and
 the theorems here use one further refinement (section 3), so the comparison shows how much that
 refinement adds, not an improvement on a theorem.
@@ -199,7 +199,7 @@ against; domainus/math proves the prime form of Mordell's reduction.
 
 * Salez's sieve counts at 120,120, 2,042,040, 38,798,760 and 892,371,480 were reported from a
   computer search. Here the corresponding statements become theorems: the tree leaves open
-  exactly his counts, and refining once more settles 3, 18, 102 and 2,065 further classes.
+  exactly his counts, and refining once more settles 3, 18, 102 and 2,068 further classes.
 * At Ionascu and Wilson's modulus 2,762,760, where their own search was not optimal, the same
   sieve that reproduces Salez's counts leaves 2,137 classes (2,299 in their report). Splitting
   63 of them by one more factor (2, 3, 6 or 17) leaves 2,074.

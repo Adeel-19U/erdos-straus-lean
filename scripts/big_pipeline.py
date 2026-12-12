@@ -49,6 +49,7 @@ def witnesses(M, vals, kind, wa, wb, wx):
         idx = np.nonzero(kind < 0)[0]
         if len(idx) == 0: break
         R = vals[idx] % m
+        if m > BIG: R = R.astype(object)      # exact integers: R·(a + b) would overflow int64
         q = m // 4
         for a in sdiv(q):
             for b in sdiv(q // a):
@@ -56,12 +57,13 @@ def witnesses(M, vals, kind, wa, wb, wx):
                 c = q // (a * b)
                 if c == 1:
                     for e in sdiv(a + b):
-                        hit = ((R + e) % m == 0) & (kind[idx] < 0)
+                        hit = ((R + e) % m == 0).astype(bool) & (kind[idx] < 0)
                         j = idx[hit]; kind[j] = 2; wa[j] = a; wb[j] = b; wx[j] = e
-                hit = ((R * (a + b) + c) % m == 0) & (kind[idx] < 0)
+                hit = ((R * (a + b) + c) % m == 0).astype(bool) & (kind[idx] < 0)
                 j = idx[hit]; kind[j] = 1; wa[j] = a; wb[j] = b; wx[j] = c
 
 CAP = int(os.environ.get("FAMCAP", "64"))   # candidate families kept per class (search cap)
+BIG = 2 * 10**9   # moduli above this use Python integers: products of residues could exceed 2^63
 
 def family_tags(M, L, cap=None):
     """Elsholtz–Tao family classes (modulus dividing M) containing each value of L. At most
@@ -69,10 +71,15 @@ def family_tags(M, L, cap=None):
     cap = cap or CAP
     tags = {}
     def mark(mask, tag):
-        for j in np.nonzero(mask)[0]:
+        for j in np.nonzero(np.asarray(mask, dtype=bool))[0]:
             lst = tags.setdefault(int(j), [])
             if len(lst) < cap: lst.append(tag)
+    L0 = L
     for m in sdiv(M):
+        # Every test below is modulo a divisor of m, so reduce first; exact integers are needed
+        # only when products of two residues mod m can exceed 2^63.
+        L = L0 % m
+        if m > BIG: L = L.astype(object)
         if m % 4 == 0:
             qq = m // 4
             Lm = L % m
@@ -90,6 +97,7 @@ def family_tags(M, L, cap=None):
                 g = qq // f
                 if f == 1 or gcd(4 * g, f) != 1: continue
                 base = (L + f) % (4 * g) == 0
+                base = np.asarray(base, dtype=bool)
                 if not base.any(): continue
                 for a in sdiv(g):
                     c = g // a

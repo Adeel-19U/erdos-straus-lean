@@ -15,7 +15,7 @@ project:
     theorems make Salez's sieve counts (arXiv:1406.6307, Section 4.1) into theorems at 120,120,
     2,042,040, 38,798,760 and 892,371,480. The certificates leave open exactly his 192, 1,507,
     13,380 and 147,348 classes; refining some classes once more leaves 189, 1,489, 13,278 and
-    145,283. The statements
+    145,280. The statements
     have the same form as Erdos242.erdos_242 in Google DeepMind's formal-conjectures. The proofs
     use kernel-checked Type I/II congruence witnesses, polynomial families checked as polynomial
     identities, and a formal proof that repeated denominators can be removed for n ≥ 3. The
@@ -91,7 +91,7 @@ sources:
       by computer and not claimed to be minimal. The certificates here use this repository's own
       witnesses and families, not the paper's equations, and leave open exactly those counts; the
       last four compared theorems then refine some classes once more (by 2, 3, 6 or 19), leaving
-      189, 1,489, 13,278 and 145,283. The same sieve leaves 2,137 classes at Ionascu and Wilson's
+      189, 1,489, 13,278 and 145,280. The same sieve leaves 2,137 classes at Ionascu and Wilson's
       modulus 2,762,760, the starting point of the fourth theorem.
   - title: "Erdős Problem #242"
     type: "web page"
@@ -138,7 +138,7 @@ status:
     Theorems 2.1 and 2.2 (12 classes mod 1320, 34 classes mod 9240); and the theorem modulo
     2,762,760 (every n > 2 that is not the square of a unit and not in 94 listed classes); and
     Salez's sieve counts modulo 120,120, 2,042,040, 38,798,760 and 892,371,480 made into
-    theorems, with one further refinement (189, 1,489, 13,278 and 145,283 classes excluded; his
+    theorems, with one further refinement (189, 1,489, 13,278 and 145,280 classes excluded; his
     sieve leaves 192, 1,507, 13,380 and 147,348, which the certificates reproduce), all with
     distinct denominators. At 2,762,760 the same sieve leaves 2,137 classes, against the 2,299
     of Ionascu and Wilson's non-optimal search, and splitting 63 of them by 2, 3, 6 or 17 leaves
@@ -256,7 +256,7 @@ alignment:
       status: "proved; the source's sieve count, refined once more"
       note: >-
         The source's count comes from a computer sieve, not a theorem. Here: every n > 2 that
-        is neither the square of a unit mod 892,371,480 nor in 2,723 listed classes; inside
-        Mordell's classes that excludes 142,560 squares and the 2,723, so 145,283 classes.
+        is neither the square of a unit mod 892,371,480 nor in 2,720 listed classes; inside
+        Mordell's classes that excludes 142,560 squares and the 2,720, so 145,280 classes.
 
 acknowledgements: "Lean 4 and its core library; Google DeepMind's Formal Conjectures for the statement form."
