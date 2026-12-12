@@ -105,7 +105,7 @@ A = q_a^α, α ≤ α_max (A = 1 included, which is the one-sided case), both ty
 | fixed part | range | other part | time |
 |---|---|---|---|
 | 7-part A | 7⁰ … 7⁵ (≤ 16807) | 23-part unbounded | 33 s to 7⁴; 7⁵ alone about 20 min (Type I) |
-| 23-part A | 23⁰ … 23³ (≤ 12167) | 7-part unbounded | 2 s to 23²; 23³ alone: see below |
+| 23-part A | 23⁰ … 23³ (≤ 12167) | 7-part unbounded | 2 s to 23²; 23³ alone about 17 min (Type I) |
 
 Together with Brief 27 (both T-parts ≤ 10⁷, all k, c, a₁, b₁), a split class containing x needs
 7-part ≥ 7⁶ = 117649 and 23-part ≥ 23⁴ = 279841, and max of the two > 10⁷.
