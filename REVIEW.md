@@ -50,10 +50,13 @@ a factor with the modulus can be covered, for example 0 mod 121 by scaling from 
 not help either. If r is the square of a unit a mod M, then for any multiple M·Q of M some lift
 a + M·t is a unit mod M·Q (choose t by the Chinese remainder theorem), and its square is a lift
 of r that is again the square of a unit. So every finite splitting of r keeps a piece that no
-identity covers, and these theorems cannot do better on squares of units by this method. That obstruction is proved in Lean in `optimality/`, a
-separate Mathlib project in this repository (main stays Lean core only). There,
-`no_poly_of_unit_square` states it in exactly the form of `hsq`, with one corollary per
-modulus. "Solvable by polynomials" is erdos-tracka's definition, following Elsholtz–Tao, so
+identity covers, and these theorems cannot do better on squares of units by this method. Both
+steps are proved in Lean in `optimality/`, a separate Mathlib project in this repository (main
+stays Lean core only). `no_poly_of_unit_square` states the obstruction at a modulus M in exactly
+the form of `hsq`, with one corollary per modulus. `not_covered_of_unit_square`
+(`Optimality/Limit.lean`) proves the splitting statement: no finite list of classes solvable by
+polynomials, with any moduli, covers a class that is the square of a unit. (Its proof takes the
+unit lift from Dirichlet's theorem in Mathlib: a prime p ≡ a (mod M) larger than M·Q.) "Solvable by polynomials" is erdos-tracka's definition, following Elsholtz–Tao, so
 that project's definition is part of what a reader has to accept for this remark. The same
 project proves Bright and Loughran's local constraint for prime n.
 
@@ -134,7 +137,7 @@ this repository's own search, not his equations.
    * an Elsholtz–Tao family;
    * at the last level only, an exclusion: the class is listed, or it is a² for a unit a, with
      a given explicitly. To keep the data small, each parent r carries one root s, and a
-     square child stores only t, standing for a = s + m·t. A root of that form exists by the
+     square child stores only t + 1, standing for a = s + m·t (0 marks a listed class). A root of that form exists by the
      Chinese remainder theorem, and Lean checks a² ≡ c and gcd(a, mp) = 1 directly, so the
      encoding needs no trust.
 3. Open lifts are the parents at the next level. A class settled at a coarse modulus is checked
@@ -155,7 +158,7 @@ are combined as a balanced binary tree. The final theorem `ES_<name>` chains the
 up to M. The open lists of consecutive
 levels are linked by kernel-checked equalities (`<name>Link<i>`). Entries are stored as single
 numbers, kind + 16·(a + A·(b + B·c)), with A and B sized to the data. A Type II witness stores
-only a and b: its last parameter is recomputed as the least e with c + e ≡ 0 (mod 4ab) for the
+only a and b: its last parameter is recomputed as the least positive e with c + e ≡ 0 (mod 4ab) for the
 class c, plus an offset that is always 0 here. Lean unpacks them with /
 and %, so the packing needs no trust either.
 
@@ -217,7 +220,11 @@ method cannot reach them.
 finite list of residue classes, each solvable by polynomials in Elsholtz and Tao's sense, with
 any moduli, infinitely many primes lie in none of them (`infinite_primes_not_covered`). The
 argument is classical (primes p ≡ 1 modulo the product of the moduli, and the square
-obstruction); to our knowledge this is its first formal statement.
+obstruction). derekblair/math-proofs (`es_crt_escape`) formalizes the same CRT-and-Dirichlet
+escape under explicit local quadratic hypotheses on each progression; the link from polynomial
+identities to those hypotheses is not formalized there. Here the hypothesis is
+`SolvableByPolynomials`, which, to our knowledge, makes this the first formal statement of the
+limit in terms of polynomial identities.
 
 `optimality/Optimality/Bridge.lean` proves that every reason the certificates here use gives
 such a class. It imports the main package's own definitions (`optimality/` requires the root

@@ -1,5 +1,7 @@
 import ErdosTrackA
 import Mathlib.NumberTheory.PrimesCongruentOne
+import Mathlib.NumberTheory.LSeries.PrimesInAP
+import Optimality.Squares
 
 /-!
 # The limit of the covering method
@@ -68,5 +70,50 @@ theorem infinite_primes_not_covered (L : List (ℕ × ℤ)) (hpos : ∀ c ∈ L,
   rintro ⟨N, hN⟩
   obtain ⟨p, hp, hNp, hc⟩ := exists_prime_not_covered L hpos hsol N
   exact absurd (hN ⟨hp, hc⟩) (not_le.mpr hNp)
+
+
+/-! ### Squares of units stay out of reach under every finite splitting -/
+
+/-- A refinement of a solvable class is solvable: if r mod M is solvable by polynomials and
+M ∣ M', then every class r' mod M' with r' ≡ r (mod M) is solvable by the same polynomials. -/
+theorem solvableByPolynomials_of_dvd {M M' : ℕ} {r r' : ℤ} (hd : M ∣ M')
+    (hr : r' ≡ r [ZMOD M]) (h : SolvableByPolynomials M r) : SolvableByPolynomials M' r' := by
+  obtain ⟨P₁, P₂, P₃, N₀, hN₀, hP⟩ := h
+  exact ⟨P₁, P₂, P₃, N₀, hN₀, fun n hn hn' =>
+    hP n hn ((hn'.of_dvd (Int.natCast_dvd_natCast.mpr hd)).trans hr)⟩
+
+/-- For every multiple M·Q of M, the class of a square of a unit a² mod M has a lift mod M·Q
+that is not solvable by polynomials: by Dirichlet's theorem take a prime p ≡ a (mod M) with
+p > M·Q, so p is a unit mod M·Q, and p² mod M·Q is a square of a unit lying over a² mod M. -/
+theorem exists_unsolvable_lift {M Q n : ℕ} (hM : 0 < M) (hQ : 0 < Q) (a : ℕ)
+    (hu : Nat.gcd a M = 1) (ha : a * a % M = n % M) :
+    ∃ r : ℕ, r % M = n % M ∧ ¬ SolvableByPolynomials (M * Q) (r : ℤ) := by
+  obtain ⟨p, hpn, hp, hpa⟩ :=
+    Nat.forall_exists_prime_gt_and_modEq (M * Q) (q := M) (a := a) hM.ne' hu
+  have hMQ : 0 < M * Q := Nat.mul_pos hM hQ
+  have hcop : Nat.gcd p (M * Q) = 1 :=
+    (Nat.Prime.coprime_iff_not_dvd hp).mpr fun hd => absurd (Nat.le_of_dvd hMQ hd) (by omega)
+  refine ⟨p * p % (M * Q), ?_, no_poly_of_unit_square hMQ p hcop rfl⟩
+  rw [Nat.mod_mod_of_dvd _ (Nat.dvd_mul_right M Q)]
+  exact (Nat.ModEq.mul hpa hpa).trans ha
+
+/-- **Squares of units are out of reach under every finite splitting.** If n ≡ a² (mod M) for
+a unit a, then no finite list of classes solvable by polynomials (with any positive moduli)
+covers the class of n mod M: some m ≡ n (mod M) lies in none of them. -/
+theorem not_covered_of_unit_square {M n : ℕ} (hM : 0 < M) (a : ℕ) (hu : Nat.gcd a M = 1)
+    (ha : a * a % M = n % M) (L : List (ℕ × ℤ)) (hpos : ∀ c ∈ L, 0 < c.1)
+    (hsol : ∀ c ∈ L, SolvableByPolynomials c.1 c.2) :
+    ∃ m : ℕ, m % M = n % M ∧ ∀ c ∈ L, ¬ ((m : ℤ) ≡ c.2 [ZMOD c.1]) := by
+  set Q := (L.map Prod.fst).prod with hQ
+  have hQ0 : 0 < Q := by
+    rw [hQ, Nat.pos_iff_ne_zero, Ne, List.prod_eq_zero_iff]
+    intro h0
+    obtain ⟨c, hc, h⟩ := List.mem_map.mp h0
+    exact (hpos c hc).ne' h
+  obtain ⟨r, hr, hns⟩ := exists_unsolvable_lift (Q := Q) hM hQ0 a hu ha
+  refine ⟨r, hr, fun c hc hrc => hns ?_⟩
+  have hd : c.1 ∣ M * Q :=
+    Dvd.dvd.mul_left (List.dvd_prod (List.mem_map.mpr ⟨c, hc, rfl⟩)) M
+  exact solvableByPolynomials_of_dvd hd hrc (hsol c hc)
 
 end ErdosStrausOptimality

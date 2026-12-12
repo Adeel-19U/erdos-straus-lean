@@ -114,7 +114,7 @@ related_formalizations:
     note: "Formalizes a reduction to primes congruent to 1 mod 24 and some classical identities; no complete mod-840 theorem."
   - id: "https://github.com/derekblair/math-proofs"
     relationship: "independent"
-    note: "Proves that infinitely many primes in the six classes escape finite families of progressions."
+    note: "Proves that infinitely many primes in the six classes escape finite families of progressions, under local quadratic hypotheses on each progression (es_crt_escape); the link to polynomial identities is not formalized there."
   - id: "https://github.com/domainus/math"
     relationship: "independent"
     note: >-
@@ -150,8 +150,14 @@ status:
     (for q = 11 this is Ionascu–Wilson's Theorem 2.2; the rest is not claimed as new mathematics); the reduction to primes in the six classes;
     every 2 < n < 100,380,000 (far below published computer verifications); the Type I/II
     congruence tests; and the equivalence with the version allowing repeated denominators.
-    Not formalized: the conjecture. The obstruction for squares of units is formalized only in
-    the separate optimality/ project, not in the compared library. A search of public
+    Not formalized: the conjecture. The separate optimality/ project (Mathlib, erdos-tracka)
+    proves, outside the compared library: the obstruction for squares of units at each modulus
+    and under every finite splitting (not_covered_of_unit_square); the limit of the method, that
+    no finite list of classes solvable by polynomials covers all primes
+    (infinite_primes_not_covered); that every reason the certificates use is such a class
+    (Bridge.lean, Reason.not_covers_all_primes); and an explicit density bound from the theorem
+    mod 892,371,480 (card_not_ES_le). "Solvable by polynomials" is erdos-tracka's definition,
+    following Elsholtz–Tao, and has to be accepted for these remarks. A search of public
     Lean projects found no complete formal proof of Mordell's or Ionascu and Wilson's theorems;
     novelty beyond that search is not established.
   sorry_count: 0

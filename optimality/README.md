@@ -30,6 +30,10 @@ classes, each solvable by polynomials (with any moduli), infinitely many primes 
 them. The primes p ≡ 1 modulo the product of the moduli are the ones left over (Mathlib's
 `Nat.exists_prime_gt_modEq_one`).
 
+`not_covered_of_unit_square` (in `Optimality/Limit.lean`) proves the splitting form of the
+square obstruction: no finite list of classes solvable by polynomials, with any moduli, covers
+a class that is the square of a unit (the unit lift comes from Dirichlet's theorem in Mathlib).
+
 `Optimality/Bridge.lean` proves that every reason the main project uses is such a class, for
 the main project's own checkers (this project requires the root package by path, so `witOK`,
 `famOK`, `entryOK`, `EXC` and `mordell` are imported, not restated):

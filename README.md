@@ -75,8 +75,9 @@ In brief:
   145,280. These are his counts made into theorems, plus that one refinement.
 * **Squares of units**: no polynomial identity covers a class that is the square of a unit,
   however finely it is split (REVIEW.md, section 1). This is proved in Lean in
-  [`optimality/`](optimality/), a separate Mathlib project in this repository, for every class
-  that the square hypothesis excludes at each modulus. It uses the obstruction formalized in
+  [`optimality/`](optimality/), a separate Mathlib project in this repository: at each modulus,
+  for every class the square hypothesis excludes, and under every finite splitting
+  (`not_covered_of_unit_square`). It uses the obstruction formalized in
   [xapqrt/erdos-tracka](https://github.com/xapqrt/erdos-tracka).
 
 `Rat` is Lean core's rationals (Mathlib's `ℚ`). The form is exactly that of `Erdos242.erdos_242`
@@ -116,7 +117,9 @@ Notes on these, so none is read as more than it is:
   or 2,720 listed classes, and each class has at most ⌊X / 892,371,480⌋ + 1 members up to X. That
   possible counterexamples have density zero is classical (Vaughan 1970), with far stronger
   bounds since; the fraction here, about 1.63·10⁻⁴, does not even tend to zero. What is new is
-  only that this explicit bound is checked by the Lean kernel from the certificate.
+  only that this explicit bound is checked by the Lean kernel from the certificate. The
+  subclasses of `ES_covered` would give a smaller constant (about 5.4·10⁻⁵, computed, not
+  proved); this one is simply the one `ES_salez7` gives directly.
 
 ## Literature and previous formalizations
 
@@ -156,7 +159,8 @@ result modulo 2,762,760.
 * [pottertech/erdos-straus-conjecture](https://github.com/pottertech/erdos-straus-conjecture)
   formalizes a reduction to primes ≡ 1 (mod 24) and some classical identities.
 * [derekblair/math-proofs](https://github.com/derekblair/math-proofs) proves that infinitely
-  many primes in the six classes escape given finite families of progressions.
+  many primes in the six classes escape given finite families of progressions, under explicit
+  local quadratic hypotheses on each progression (`es_crt_escape`).
 * [sushaan-k/erdos-straus-lean](https://github.com/sushaan-k/erdos-straus-lean) (S. Kandukoori,
   S. Ramesh and P. Kumar, [An improved bound for the exceptional set of the Erdős–Straus
   equation](https://sushaan-k.github.io/erdos-straus/)) formalizes an exceptional-set bound that

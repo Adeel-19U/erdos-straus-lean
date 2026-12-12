@@ -27,7 +27,8 @@ judges whatever tuple it unpacks. For a class r mod m:
 * kind 3: r is divisible by a (a ∣ m, a ≥ 2, a mod 840 outside Mordell's classes; a need not be
   prime), so every n ≡ r has a divisor with a solution;
 * kinds 5–10: an Elsholtz–Tao family with parameters a, b, c (`Families.lean`);
-* kind 15: open.
+* kind 15: open;
+* any other kind is rejected (`witOK` rejects kind 4, `famOfTag` kinds 11–14).
 
 **Soundness.** `levelOK_sound` says: if a level's data passes `levelOK`, then every n whose class
 mod m is one of the parents either has a solution or lies in a child left open. `splitOK_sound`
