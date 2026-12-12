@@ -44,3 +44,8 @@ target. -/
 #print axioms ErdosStrausOptimality.Parity.witI_parity
 #print axioms ErdosStrausOptimality.Parity.Lineage.not_covered_1801801
 #print axioms ErdosStrausOptimality.Parity.Lineage.not_covered_2521
+#print axioms ErdosStrausOptimality.ES_prime_iff_witness
+#print axioms ErdosStrausOptimality.ES_prime_iff_witness_le
+#print axioms ErdosStrausOptimality.ES_prime_iff_witSearch
+#print axioms ErdosStrausOptimality.conjecture_iff_witnesses
+#print axioms ErdosStrausOptimality.conjecture_iff_witSearch
