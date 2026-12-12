@@ -3,6 +3,9 @@
 A separate Lean project (Mathlib, and [xapqrt/erdos-tracka](https://github.com/xapqrt/erdos-tracka)
 for the polynomial obstruction). It is a separate project because the main one keeps to Lean
 core and to the module format that the Palomar registry requires; erdos-tracka is not a module.
+It requires the main package (the repository root) by path, for `Optimality/Bridge.lean`;
+building it builds only the root files that `ErdosStraus.Tree` imports (the checkers and
+`Mordell.lean`), not the large certificates.
 
 `Optimality/Squares.lean` proves that none of these classes is solvable by polynomials (in
 erdos-tracka's sense, following Elsholtz–Tao):
@@ -24,10 +27,21 @@ non-square exceptions are not covered by this obstruction.
 `Optimality/Limit.lean` proves the limit of the covering method
 (`exists_prime_not_covered`, `infinite_primes_not_covered`): for any finite list of residue
 classes, each solvable by polynomials (with any moduli), infinitely many primes lie in none of
-them. Every reason the main project uses (a Type I/II witness, an Elsholtz–Tao family, or
-scaling a solution for a divisor) is such a polynomial identity, so no refinement of this
-method, at any modulus, proves the conjecture. The primes p ≡ 1 modulo the product of the
-moduli are the ones left over (Mathlib's `Nat.exists_prime_gt_modEq_one`).
+them. The primes p ≡ 1 modulo the product of the moduli are the ones left over (Mathlib's
+`Nat.exists_prime_gt_modEq_one`).
+
+`Optimality/Bridge.lean` proves that every reason the main project uses is such a class, for
+the main project's own checkers (this project requires the root package by path, so `witOK`,
+`famOK`, `entryOK`, `EXC` and `mordell` are imported, not restated):
+
+* `solvable_of_witOK`: a Type I/II witness passing `witOK r M w`;
+* `solvable_of_famOK`: an Elsholtz–Tao family passing `famOK M r x y z` (M > 0);
+* `solvable_of_divisor`: a divisor q ≥ 2 of M and of r with q mod 840 outside `EXC`;
+* `solvable_of_entryOK`: any entry the tree checker accepts, other than an exclusion.
+
+The corollaries `Reason.not_covers_all_primes`, `Reason.infinite_primes_not_covered` and
+`entryOK_infinite_primes_not_covered` say that no finite set of such certificates, at any
+moduli, covers all primes. So no refinement of this method proves the conjecture.
 
 `Optimality/PrimeConstraint.lean` proves a quadratic constraint that every solution for a prime
 must satisfy (`prime_solution_constraint`): for an odd prime p and 4/p = 1/x + 1/y + 1/z, take
