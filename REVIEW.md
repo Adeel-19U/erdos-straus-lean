@@ -236,8 +236,8 @@ solutions, and "solvable by polynomials" is erdos-tracka's definition, which a r
 accept for this remark.
 
 **An explicit density bound, proved.** `optimality/Density.lean` derives from `ES_salez7`
-that for every X at most 145,283 · (⌊X / 892,371,480⌋ + 1) integers 1 ≤ n ≤ X have no solution
-(`card_not_ES_le`; 145,283 = 142,560 squares of units + 2,723 listed classes). Density zero is
+that for every X at most 145,280 · (⌊X / 892,371,480⌋ + 1) integers 1 ≤ n ≤ X have no solution
+(`card_not_ES_le`; 145,280 = 142,560 squares of units + 2,720 listed classes). Density zero is
 classical (Vaughan 1970) with much stronger bounds; this is only the explicit bound that the
 certificate gives, now formally checked.
 

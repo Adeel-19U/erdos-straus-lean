@@ -12,19 +12,15 @@ name = "ErdosTrackA"
 git = "https://github.com/xapqrt/erdos-tracka.git"
 rev = "f1e74703e6d62a70378a46736c211b29e0c8fce0"
 
-# The main package (repository root), for the definitions `witOK`, `famOK`, `EXC` and `ES`
-# that `Optimality/Bridge.lean` connects to erdos-tracka's `SolvableByPolynomials`.
+# The main package (repository root): the definitions `witOK`, `famOK`, `EXC` and `ES` that
+# `Optimality/Bridge.lean` connects to erdos-tracka's `SolvableByPolynomials`, and `ES_salez7`
+# for the `Density` library.
 [[require]]
 name = "erdos-straus-lean"
 path = ".."
 
 [[lean_lib]]
 name = "Optimality"
-
-# The main project, for `ES_salez7` (used only by the `Density` library).
-[[require]]
-name = "erdos-straus-lean"
-path = ".."
 
 [[lean_lib]]
 name = "Density"
