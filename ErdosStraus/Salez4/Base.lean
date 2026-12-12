@@ -10,6 +10,6 @@ public import ErdosStraus.Tree
 def salez4Extra : List Nat := [
   3361, 12601, 20521, 30241, 57961, 85201, 88321, 112561, 113401]
 
-/-- Field base Q = 2^17 of the packed entries. -/
-def salez4Q : Nat := 131072
+/-- Field bases (A, B) of the packed entries (`unpack`). -/
+def salez4Q : Nat × Nat := (128, 2048)
 

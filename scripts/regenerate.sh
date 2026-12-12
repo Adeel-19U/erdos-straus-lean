@@ -29,7 +29,7 @@ g = {}; exec(open('families.py').read().split('if __name__')[0], g); g['M'] = 13
 json.dump([g['find'](r) for r in (601, 1129)], open('$DATA/f1320.json', 'w'))"
 python3 gen_iw.py ../ErdosStraus/IonascuWilson.lean "$DATA/f1320.json"
 
-# 2c. Tree certificates for Ionascu and Wilson's modulus 2,762,760 and Salez's G4, G5, G6:
+# 2c. Tree certificates for Ionascu and Wilson's modulus 2,762,760 and Salez's G4 to G7:
 #     refine Mordell's six classes one prime at a time, then split the classes left at the last
 #     level by an extra factor where every piece is settled; the rest are the listed classes.
 #     sync_statement.py copies each list of listed classes into the theorem statements.
@@ -37,10 +37,12 @@ PRIMES=11,13,23 SPLITS=2,3,6,17 PFX=big DIR=Big DOC="$(cat doc_big.txt)" python3
 PRIMES=11,13 SPLITS=2,3 PFX=salez4 DIR=Salez4 DOC="$(cat doc_salez4.txt)" python3 gen_tree.py
 PRIMES=11,13,17 SPLITS=2,3,19 PFX=salez5 DIR=Salez5 DOC="$(cat doc_salez5.txt)" python3 gen_tree.py
 PRIMES=11,13,17,19 SPLITS=2,3,6 PFX=salez6 DIR=Salez6 DOC="$(cat doc_salez6.txt)" python3 gen_tree.py
+PRIMES=11,13,17,19,23 SPLITS=2,3,6 ECH=400 PER=4 PFX=salez7 DIR=Salez7 DOC="$(cat doc_salez7.txt)" python3 gen_tree.py
 M=2762760 PFX=big DIR=Big SQ=1980 python3 sync_statement.py
 M=120120 PFX=salez4 DIR=Salez4 SQ=180 python3 sync_statement.py
 M=2042040 PFX=salez5 DIR=Salez5 SQ=1440 python3 sync_statement.py
 M=38798760 PFX=salez6 DIR=Salez6 SQ=12960 python3 sync_statement.py
+M=892371480 PFX=salez7 DIR=Salez7 SQ=142560 python3 sync_statement.py
 
 # 3. Verified range: 239 chunks of 500 blocks of 840, i.e. n < 100,380,000.
 python3 gen_certs.py 239 ../ErdosStraus/Certificates.lean $FILES

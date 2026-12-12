@@ -16,7 +16,7 @@ on Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## The main results
 
-`Challenge.lean` holds the seven statements offered for audit:
+`Challenge.lean` holds the eight statements offered for audit:
 
 ```lean
 theorem ErdosStraus.mordell (n : Nat) (hn : 2 < n) (h : n % 840 ∉ [1, 121, 169, 289, 361, 529]) :
@@ -43,6 +43,10 @@ theorem ErdosStraus.salez_2042040 (n : Nat) (hn : 2 < n)
 theorem ErdosStraus.salez_38798760 (n : Nat) (hn : 2 < n)
     (hsq : ∀ a : Nat, Nat.gcd a 38798760 = 1 → a * a % 38798760 ≠ n % 38798760)
     (h : n % 38798760 ∉ [318 classes, listed in Challenge.lean]) : ...
+
+theorem ErdosStraus.salez_892371480 (n : Nat) (hn : 2 < n)
+    (hsq : ∀ a : Nat, Nat.gcd a 892371480 = 1 → a * a % 892371480 ≠ n % 892371480)
+    (h : n % 892371480 ∉ [2,723 classes, listed in Challenge.lean]) : ...
 ```
 
 In words: for every natural number n > 2 outside the listed classes, there are natural numbers
@@ -63,10 +67,9 @@ In brief:
   equations at this modulus; 63 more classes are proved by splitting them by a factor 2, 3, 6 or
   17. Further splits (Q = 4, 5, 9, 10, 12, 15, 18, 34 on the 94; the primes 7, 11, 13, 19 and 29 to 47 on the original 157)
   proved nothing more (`scripts/analysis/split_search.py`). No optimality is claimed for the 94.
-* **Salez's sieve** (arXiv:1406.6307): he reports 192 classes mod 120,120, 1,507 mod 2,042,040
-  and 13,380 mod 38,798,760. The certificates here leave open exactly those counts before the
-  last split, and the theorems exclude 189, 1,489 and 13,278. His next modulus, 892,371,480, is
-  in progress.
+* **Salez's sieve** (arXiv:1406.6307): he reports 192 classes mod 120,120, 1,507 mod 2,042,040,
+  13,380 mod 38,798,760 and 147,348 mod 892,371,480. The certificates here leave open exactly
+  those counts before the last split, and the theorems exclude 189, 1,489, 13,278 and 145,283.
 * **Squares**: no polynomial identity covers the square classes. This is proved in Lean on the
   [`optimality` branch](https://github.com/Adeel-19U/erdos-straus-lean/tree/optimality), using
   the obstruction formalized in [xapqrt/erdos-tracka](https://github.com/xapqrt/erdos-tracka).
@@ -77,7 +80,7 @@ with the residue condition added.
 
 ## Further results in the library
 
-These are proved in the same library but are not among the seven statements in `Challenge.lean`.
+These are proved in the same library but are not among the eight statements in `Challenge.lean`.
 
 | Theorem | Statement |
 |---|---|
@@ -176,11 +179,11 @@ lake build
 [Palomar](https://reservoir.lean-lang.org/@PalomarRegistry/PalomarTemplate) registry's layout:
 `Challenge.lean` (statement), `Solution.lean` (proof), `comparator.json` and
 `formalization.yaml`. `Challenge.lean` is the statement-only surface that Palomar compares
-against: its seven theorems end in `sorry` on purpose, as the registry's format requires, and the
+against: its eight theorems end in `sorry` on purpose, as the registry's format requires, and the
 `sorry` count in `formalization.yaml` excludes them by the same convention. The proofs are the
 identically stated theorems in `Solution.lean`. `lake comparator` checks that the two match and
 reports that both the Lean kernel and the independent nanoda kernel accept the solution with only
-the standard axioms. CI also prints the axioms of the seven theorems in `Solution.lean` and fails
+the standard axioms. CI also prints the axioms of the eight theorems in `Solution.lean` and fails
 on `sorryAx` or any other axiom.
 
 What to read first: `Challenge.lean`, then `Basic.lean` and `Distinct.lean`, which connect the

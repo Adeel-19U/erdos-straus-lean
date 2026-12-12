@@ -1,6 +1,6 @@
 name: independent-kernels
 
-# Replays the seven compared theorems in the independent kernels: `lake comparator` (Lean's kernel
+# Replays the eight compared theorems in the independent kernels: `lake comparator` (Lean's kernel
 # and nanoda, with the statement-matching check) and con-ron, the second kernel Palomar requires.
 # Logs are kept as artifacts. Run by hand from the Actions tab.
 on:
@@ -31,12 +31,13 @@ jobs:
         run: |
           lake comparator --inadvisably-no-sandbox 2>&1 | tee logs/comparator.txt
           grep -q "Your solution is okay" logs/comparator.txt
-      - name: con-ron on the seven compared theorems
+      - name: con-ron on the eight compared theorems
         run: |
           lake env "$BIN/leanexport" Solution -- ErdosStraus.mordell ErdosStraus.ionascu_wilson_1320 \
             ErdosStraus.ionascu_wilson_9240 ErdosStraus.mod_2762760 ErdosStraus.salez_120120 \
-            ErdosStraus.salez_2042040 ErdosStraus.salez_38798760 > all7.export
-          ( time "$BIN/con-ron" --jobs=2 all7.export ) 2>&1 | tee logs/con-ron.txt
+            ErdosStraus.salez_2042040 ErdosStraus.salez_38798760 \
+            ErdosStraus.salez_892371480 > all.export
+          ( time "$BIN/con-ron" --jobs=2 all.export ) 2>&1 | tee logs/con-ron.txt
           grep -q "con-ron: accepted" logs/con-ron.txt
       - uses: actions/upload-artifact@v4
         if: always()

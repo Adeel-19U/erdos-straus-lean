@@ -9,6 +9,7 @@ import numpy as np
 sys.set_int_max_str_digits(0)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from big_pipeline import witnesses, family_tags, first_family, unit_sqrt
+from math import gcd
 
 EXC = [1, 121, 169, 289, 361, 529]
 PRIMES = [int(x) for x in os.environ["PRIMES"].split(",")]
@@ -46,51 +47,74 @@ def reasons(mod, vals):
     return ent
 
 # The levels of the sieve.
-levels = []                     # (m, p, parents, groups, final)
-parents = list(EXC); m = 840; extra = []; split_of = {}
-for li, p in enumerate(PRIMES):
-    fin = li == len(PRIMES) - 1
-    mp = m * p
-    kids = np.array([r + m * j for r in parents for j in range(p)], dtype=np.int64)
-    ent = reasons(mp, kids)
-    nxt = []
-    if fin:
-        listed = [int(kids[i]) for i in range(len(kids)) if ent[i] is None and unit_sqrt(int(kids[i]), mp) is None]
-        todo = list(listed)
-        for Q in SPLITS:        # last step: split listed classes by an extra factor
-            if not todo: break
-            vals = np.array([c + mp * j for c in todo for j in range(Q)], dtype=np.int64)
-            e2 = reasons(mp * Q, vals)
-            keep = []
-            for k, c in enumerate(todo):
-                g = e2[k * Q:(k + 1) * Q]
-                if all(x is not None for x in g): split_of[c] = g
-                else: keep.append(c)
-            todo = keep
-            print(f"  split by {Q}: {len(listed) - len(todo)} of {len(listed)} listed classes covered so far", flush=True)
-    for i in range(len(kids)):
-        if ent[i] is None:
-            c = int(kids[i])
-            if not fin:
-                ent[i] = (15, 0, 0, 0); nxt.append(c)
-            elif c in split_of:
-                ent[i] = (15, 0, 0, 0); nxt.append(c)
-            else:
-                s = unit_sqrt(c, mp)
-                if s is not None: ent[i] = (0, s, 0, 0)
-                else: ent[i] = (0, 0, 0, 0); extra.append(c)
-    levels.append((m, p, parents, [ent[k * p:(k + 1) * p] for k in range(len(parents))], fin))
-    print(f"level {mp}: {len(kids)} classes, open {len(nxt)}" + (f" (split), listed {len(extra)}" if fin else ""), flush=True)
-    parents = nxt; m = mp
-M = m
+import pickle
+CACHE = os.environ.get("CACHE")   # optional: reuse the search results of an identical earlier run
+if CACHE and os.path.exists(CACHE):
+    levels, extra, split_of, M, parents = pickle.load(open(CACHE, "rb"))
+else:
+    levels = []                     # (m, p, parents, groups, final)
+    parents = list(EXC); m = 840; extra = []; split_of = {}
+    for li, p in enumerate(PRIMES):
+        fin = li == len(PRIMES) - 1
+        mp = m * p
+        kids = np.array([r + m * j for r in parents for j in range(p)], dtype=np.int64)
+        ent = reasons(mp, kids)
+        nxt = []
+        if fin:
+            listed = [int(kids[i]) for i in range(len(kids)) if ent[i] is None and unit_sqrt(int(kids[i]), mp) is None]
+            todo = list(listed)
+            for Q in SPLITS:        # last step: split listed classes by an extra factor
+                if not todo: break
+                vals = np.array([c + mp * j for c in todo for j in range(Q)], dtype=np.int64)
+                e2 = reasons(mp * Q, vals)
+                keep = []
+                for k, c in enumerate(todo):
+                    g = e2[k * Q:(k + 1) * Q]
+                    if all(x is not None for x in g): split_of[c] = g
+                    else: keep.append(c)
+                todo = keep
+                print(f"  split by {Q}: {len(listed) - len(todo)} of {len(listed)} listed classes covered so far", flush=True)
+        for i in range(len(kids)):
+            if ent[i] is None:
+                c = int(kids[i])
+                if not fin:
+                    ent[i] = (15, 0, 0, 0); nxt.append(c)
+                elif c in split_of:
+                    ent[i] = (15, 0, 0, 0); nxt.append(c)
+                else:
+                    s = unit_sqrt(c, mp)
+                    if s is not None: ent[i] = (0, s, 0, 0)
+                    else: ent[i] = (0, 0, 0, 0); extra.append(c)
+        levels.append((m, p, parents, [ent[k * p:(k + 1) * p] for k in range(len(parents))], fin))
+        print(f"level {mp}: {len(kids)} classes, open {len(nxt)}" + (f" (split), listed {len(extra)}" if fin else ""), flush=True)
+        parents = nxt; m = mp
+    M = m
+    if CACHE: pickle.dump((levels, extra, split_of, M, parents), open(CACHE, "wb"))
 splits = [(c, split_of[c]) for c in parents]          # the final split, in tree order
 
+# Square roots at the last level: each parent r mod m gets one root s (list S), and a square
+# child c = r + m·j stores t + 1 for its root s + m·t (by CRT such a t < p exists).
+fm, fp, fP, fG, _ = levels[-1]
+S = []
+for r, g in zip(fP, fG):
+    sq = [j for j, e in enumerate(g) if e[0] == 0 and e[1] > 0]
+    s0 = unit_sqrt(r, fm) if sq else 0
+    S.append(s0 or 0)
+    for j in sq:
+        c = r + fm * j
+        t = next(t for t in range(fp) if (s0 + fm * t) ** 2 % (fm * fp) == c and gcd(s0 + fm * t, fm * fp) == 1)
+        g[j] = (0, t + 1, 0, 0)
 allent = [e for lv in levels for g in lv[3] for e in g] + [e for _, g in splits for e in g]
-W = max(max(v.bit_length() for v in e[1:]) for e in allent)
-Q = 1 << W
+# Packing: a square-root entry (kind 0) is stored as 16·(t + 1); any other entry as kind + 16·(a + A·(b + B·x)),
+# with A and B just large enough for the parameters a and b that occur.
+A = 1 << max(1, max(e[1].bit_length() for e in allent if e[0] != 0))
+B = 1 << max(1, max(e[2].bit_length() for e in allent if e[0] != 0))
+assert all(e[2] == e[3] == 0 for e in allent if e[0] == 0)
 def pack(e):
-    k, a, b, x = e; assert max(a, b, x) < Q
-    return k + 16 * (a + Q * (b + Q * x))
+    k, a, b, x = e
+    if k == 0: return 16 * a
+    assert a < A and b < B
+    return k + 16 * (a + A * (b + B * x))
 
 def wrap(items, per=12): return ",\n  ".join(", ".join(items[i:i + per]) for i in range(0, len(items), per))
 def lit(xs, name):              # a list literal, built from pieces when long
@@ -105,7 +129,7 @@ extra.sort()
 base = hdr + ["public import ErdosStraus.Tree", "", "@[expose] public section", "",
               f"/-! Data for the tree certificate mod {M:,}. Generated by scripts/gen_tree.py. -/", "",
               f"/-- Classes mod {M:,} that are neither squares of units nor proved. -/"] + lit(extra, f"{PFX}Extra") + \
-       ["", f"/-- Field base Q = 2^{W} of the packed entries. -/", f"def {PFX}Q : Nat := {Q}", ""]
+       ["", f"/-- Field bases (A, B) of the packed entries (`unpack`). -/", f"def {PFX}Q : Nat × Nat := ({A}, {B})", ""]
 open(os.path.join(OUT, DIR, "Base.lean"), "w").write("\n".join(base) + "\n")
 
 files, cur, nfile, cnt = [], [], 0, 0
@@ -133,8 +157,10 @@ for li, (m, p, P, G, fin) in enumerate(levels):
     per = max(1, ECH // p); ids = []
     for c0 in range(0, len(P), per):
         i = len(ids); ids.append(i); nm = f"{PFX}L{li}C{i}"
+        if fin:
+            cur.append(f"def {nm}S : List Nat := [\n  {wrap([str(x) for x in S[c0:c0 + per]])}]")
         chunk(nm, P[c0:c0 + per], G[c0:c0 + per],
-              f"levelOK {m} {p} {PFX}Extra {PFX}Q {'true' if fin else 'false'} {nm}P {nm}G", m)
+              f"levelOK {m} {p} {PFX}Extra {PFX}Q {'true' if fin else 'false'} {nm}P {nm + 'S' if fin else '[]'} {nm}G", m)
     chunkids.append(ids)
 sids = []
 if splits:
@@ -194,4 +220,4 @@ for li in range(L + 1):
 top.append(f"    · exact absurd o{L + 1} (by simp)")
 top.append("  else exact mordell n h2 he")
 open(os.path.join(OUT, DIR + ".lean"), "w").write("\n".join(top) + "\n")
-print(f"M={M}: W={W}, {cnt} chunk theorems in {len(files)} files, listed {len(extra)}, split {len(splits)}")
+print(f"M={M}: A=2^{A.bit_length() - 1}, B=2^{B.bit_length() - 1}, {cnt} chunk theorems in {len(files)} files, listed {len(extra)}, split {len(splits)}")

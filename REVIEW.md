@@ -10,7 +10,7 @@ everything large is generated data that a short, general checker verifies.
 Write ES(n) for "4/n = 1/x + 1/y + 1/z has a solution in positive integers". The Erdős–Straus
 conjecture says ES(n) for all n ≥ 2. It is **open, and not proved here**.
 
-`Challenge.lean` states seven theorems. Each one says: for every n > 2 outside some residue
+`Challenge.lean` states eight theorems. Each one says: for every n > 2 outside some residue
 classes, there are natural numbers 1 ≤ x < y < z with `(4 / n : Rat) = 1 / x + 1 / y + 1 / z`.
 That is exactly the form of `Erdos242.erdos_242` in Google DeepMind's formal-conjectures, with a
 residue condition added.
@@ -24,14 +24,19 @@ residue condition added.
 | `salez_120120` | 120,120 = 840·11·13 | squares of units, and 9 listed | Salez (2014) reports 192 |
 | `salez_2042040` | 2,042,040 = 840·11·13·17 | squares of units, and 49 listed | Salez reports 1,507 |
 | `salez_38798760` | 38,798,760 = 840·11·13·17·19 | squares of units, and 318 listed | Salez reports 13,380 |
+| `salez_892371480` | 892,371,480 = 840·11·13·17·19·23 | squares of units, and 2,723 listed | Salez reports 147,348 |
+
+The statement mod 892,371,480 lists 2,723 classes, so it is preceded by
+`set_option maxRecDepth 10000 in`: Lean's default recursion limit is too small to parse a list
+literal that long. The option only affects parsing and elaboration, not what is stated.
 
 "Squares of units" is the hypothesis
 
     hsq : ∀ a, gcd(a, M) = 1 → a² mod M ≠ n mod M.
 
 So a class that is a square of a unit mod M is excluded, while a square class sharing a factor
-with M is not. Counting inside Mordell's six classes, the last four theorems exclude 2,074, 189,
-1,489 and 13,278 classes, against the 2,299, 192, 1,507 and 13,380 reported.
+with M is not. Counting inside Mordell's six classes, the last five theorems exclude 2,074, 189,
+1,489, 13,278 and 145,283 classes, against the 2,299, 192, 1,507, 13,380 and 147,348 reported.
 
 Why squares are excluded: no polynomial identity of the kind used here can cover a class that
 is a square mod its modulus (Mordell; see Elsholtz–Tao 2013). So these theorems cannot do
@@ -100,7 +105,7 @@ one of three ways:
 Mod 9240, the classes outside Mordell's six follow from Mordell. Inside them, each class
 outside the 34 is divisible by 11 or is a proved subclass.
 
-**The tree certificates** (`Tree.lean`) are the core of the four large results. They formalize
+**The tree certificates** (`Tree.lean`) are the core of the five large results. They formalize
 the sieve that Salez describes.
 
 1. Start from Mordell's six classes mod 840. Refine one prime at a time: a class r mod m splits
@@ -132,14 +137,14 @@ numbers, kind + 16·(a + Q·(b + Q·x)). Lean unpacks them with / and %, so the 
 trust either.
 
 **A check that the sieve is the published one.** The tree leaves open exactly Salez's counts at
-each level: 34 classes mod 9,240, 192 mod 120,120, 1,507 mod 2,042,040 and 13,380 mod
-38,798,760. That is a consistency check of the generator, not part of the proof.
+each level: 34 classes mod 9,240, 192 mod 120,120, 1,507 mod 2,042,040, 13,380 mod
+38,798,760 and 147,348 mod 892,371,480. That is a consistency check of the generator, not part of the proof.
 
 ## 4. What has to be trusted
 
 * **The Lean kernel**, and the statement of each theorem in `Challenge.lean`.
 * **Standard axioms only.** The audit in CI prints `propext`, `Classical.choice` and
-  `Quot.sound` for all seven theorems, and fails on `sorryAx` or anything else.
+  `Quot.sound` for all eight theorems, and fails on `sorryAx` or anything else.
 * **Not trusted:**
   * the Python scripts that found the witnesses, families and trees;
   * `decide +kernel`. It makes the kernel evaluate the checker; it is not an oracle.
@@ -168,12 +173,12 @@ against; domainus/math proves the prime form of Mordell's reduction.
 
 **Computational results stated as theorems:**
 
-* Salez's counts at 120,120, 2,042,040 and 38,798,760 were reported from a computer search. Here
+* Salez's counts at 120,120, 2,042,040, 38,798,760 and 892,371,480 were reported from a computer search. Here
   they become theorems, and slightly sharper ones.
 * At Ionascu and Wilson's modulus 2,762,760, the 2,299 classes they reported come down to 2,074.
   Most of that gain (2,299 to 2,137) comes simply from applying Salez's published equations at
   their modulus. The rest (2,137 to 2,074) comes from splitting 63 classes by one more factor.
-  The same splitting gives 3, 18 and 102 more classes at Salez's three moduli.
+  The same splitting gives 3, 18, 102 and 2,065 more classes at Salez's four moduli.
 * None of this is new mathematics about Erdős–Straus. Splitting a class is the same as working at
   a larger modulus, where Salez's own counts already fall. What is new is that these counts are
   proved, and the certificate format that makes such proofs small enough to check.
@@ -186,7 +191,7 @@ cannot reach them.
 
 | File | Contents |
 |---|---|
-| `Challenge.lean`, `Solution.lean` | The seven statements, and their one-line proofs. |
+| `Challenge.lean`, `Solution.lean` | The eight statements, and their one-line proofs. |
 | `ErdosStraus.lean` | The same theorems inside the library, with `#print axioms`. |
 | `Basic.lean`, `Distinct.lean` | `ES`, the fraction form, distinct denominators. |
 | `Congruence.lean` | Type I/II identities and tests, `okW_sound`. |
@@ -194,8 +199,8 @@ cannot reach them.
 | `Mordell.lean`, `IonascuWilson.lean` | The classical theorems. |
 | `Subclasses.lean` | Subclasses mod 840·q (q prime ≤ 43), `ES_of_easy_divisor`. |
 | `Tree.lean` | The tree checker and `levelOK_sound`, `splitOK_sound`. |
-| `Big/`, `Salez4/`, `Salez5/`, `Salez6/` and their top files | Generated tree data and the final theorems `ES_big`, `ES_salez4`, `ES_salez5`, `ES_salez6`. |
-| `Check.lean`, `Range/`, `Certificates.lean` | Every 2 < n < 100,380,000 (not one of the seven statements). |
+| `Big/`, `Salez4/` to `Salez7/` and their top files | Generated tree data and the final theorems `ES_big`, `ES_salez4` to `ES_salez7`. |
+| `Check.lean`, `Range/`, `Certificates.lean` | Every 2 < n < 100,380,000 (not one of the eight statements). |
 | `Reduction.lean` | The conjecture follows from its case for primes. |
 
 The generated files are written by `scripts/regenerate.sh`; `scripts/analysis/` holds the

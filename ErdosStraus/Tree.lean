@@ -14,7 +14,11 @@ stays *open* and is refined at the next level. A class settled at a coarse modul
 once, for all of its lifts.
 
 **Entries.** A reason is a 4-tuple `(kind, a, b, x)` (`Wit`), stored packed as the number
-kind + 16·(a + Q·(b + Q·x)) and unpacked by `unpack`. For a class c mod m:
+kind + 16·(a + A·(b + B·x)), with Q = (A, B), except square roots: each parent class r mod m
+carries one square root s (list S), and a square child stores only t + 1, standing for the root
+s + m·t (by the Chinese remainder theorem a root of this form exists when s is a root of r).
+`unpack` reverses this. Nothing about the packing needs to be trusted: the checker
+judges whatever tuple it unpacks. For a class c mod m:
 
 * kind 0 (last level only): c is excluded by the final theorem: it is the square of the unit
   a mod m, or (a = 0) it is in the list `exc`. The square test comes first, so the list is only
@@ -32,8 +36,11 @@ its own factor (the length of its group). These two lemmas are the whole argumen
 generated files only supply data that `decide` checks against them.
 -/
 
-/-- Unpack one entry. -/
-def unpack (Q e : Nat) : Wit := (e % 16, e / 16 % Q, e / 16 / Q % Q, e / 16 / Q / Q)
+/-- Unpack one entry. A square-root entry 16·(t + 1) stands for the root s + k·t, where s is a
+root of the parent class mod k (given once per parent); 0 stands for a listed class. -/
+def unpack (Q : Nat × Nat) (s k e : Nat) : Wit :=
+  if e % 16 = 0 then (0, if e / 16 = 0 then 0 else s + k * (e / 16 - 1), 0, 0)
+  else (e % 16, e / 16 % Q.1, e / 16 / Q.1 % Q.2, e / 16 / Q.1 / Q.2)
 
 /-- Is `w` a valid reason for the class c mod M? (`exc`: the listed exclusions.) -/
 def entryOK (M : Nat) (exc : List Nat) (c : Nat) (w : Wit) : Bool :=
@@ -84,13 +91,13 @@ theorem entryOK_sound {M n : Nat} {exc : List Nat} {w : Wit} (hn : 0 < n)
   · exact entryOK_sound_nz hn hk h
 
 /-- The packed entry e as a reason for the class c mod m; exclusions only at the last level. -/
-def reasonOK (m : Nat) (exc : List Nat) (Q : Nat) (fin : Bool) (c e : Nat) : Bool :=
-  let w := unpack Q e
+def reasonOK (m : Nat) (exc : List Nat) (Q : Nat × Nat) (fin : Bool) (s k c e : Nat) : Bool :=
+  let w := unpack Q s k e
   (fin || w.1 != 0) && entryOK m exc c w
 
-theorem reasonOK_sound {m n : Nat} {exc : List Nat} {Q : Nat} {fin : Bool} {e : Nat} (hn : 0 < n)
+theorem reasonOK_sound {m n : Nat} {exc : List Nat} {Q : Nat × Nat} {fin : Bool} {s k e : Nat} (hn : 0 < n)
     (hfin : fin = true → n % m ∉ exc ∧ ∀ a, Nat.gcd a m = 1 → a * a % m ≠ n % m)
-    (h : reasonOK m exc Q fin (n % m) e = true) : ES n := by
+    (h : reasonOK m exc Q fin s k (n % m) e = true) : ES n := by
   unfold reasonOK at h
   simp only [Bool.and_eq_true, Bool.or_eq_true, bne_iff_ne, ne_eq] at h
   obtain ⟨hk, h⟩ := h
@@ -99,22 +106,24 @@ theorem reasonOK_sound {m n : Nat} {exc : List Nat} {Q : Nat} {fin : Bool} {e : 
   | false => exact entryOK_sound_nz hn (by simpa using hk) h
 
 /-- The children r + m·j (j ≥ j₀) of the class r mod m, at modulus m·p, against the entries g:
-each is open (kind 15) or has a reason. -/
-def kidsOK (m p : Nat) (exc : List Nat) (Q : Nat) (fin : Bool) (r : Nat) : List Nat → Nat → Bool
+each is open (kind 15) or has a reason. s is a square root of r mod m (or anything). -/
+def kidsOK (m p : Nat) (exc : List Nat) (Q : Nat × Nat) (fin : Bool) (r s : Nat) : List Nat → Nat → Bool
   | [], j => j == p
-  | e :: g, j => (e % 16 == 15 || reasonOK (m * p) exc Q fin (r + m * j) e) &&
-      kidsOK m p exc Q fin r g (j + 1)
+  | e :: g, j => (e % 16 == 15 || reasonOK (m * p) exc Q fin s m (r + m * j) e) &&
+      kidsOK m p exc Q fin r s g (j + 1)
 
 /-- The children left open. -/
 def kidsOpen (m : Nat) (r : Nat) : List Nat → Nat → List Nat
   | [], _ => []
   | e :: g, j => (if e % 16 == 15 then [r + m * j] else []) ++ kidsOpen m r g (j + 1)
 
-/-- A level: parents P (classes mod m), each with its group of p children in G. -/
-def levelOK (m p : Nat) (exc : List Nat) (Q : Nat) (fin : Bool) : List Nat → List (List Nat) → Bool
-  | [], [] => true
-  | r :: P, g :: G => kidsOK m p exc Q fin r g 0 && levelOK m p exc Q fin P G
-  | _, _ => false
+/-- A level: parents P (classes mod m) with square roots S (missing ones count as 0), each with
+its group of p children in G. -/
+def levelOK (m p : Nat) (exc : List Nat) (Q : Nat × Nat) (fin : Bool) :
+    List Nat → List Nat → List (List Nat) → Bool
+  | [], _, [] => true
+  | r :: P, S, g :: G => kidsOK m p exc Q fin r (S.headD 0) g 0 && levelOK m p exc Q fin P S.tail G
+  | _, _, _ => false
 
 /-- The classes mod m·p left open by a level. -/
 def opens (m : Nat) : List Nat → List (List Nat) → List Nat
@@ -123,9 +132,9 @@ def opens (m : Nat) : List Nat → List (List Nat) → List Nat
 
 /-- A final split: each parent r mod m is split by its own factor p = (length of its group),
 and every child has a reason (no exclusions, nothing open). -/
-def splitOK (m : Nat) (Q : Nat) : List Nat → List (List Nat) → Bool
+def splitOK (m : Nat) (Q : Nat × Nat) : List Nat → List (List Nat) → Bool
   | [], [] => true
-  | r :: P, g :: G => 0 < g.length && kidsOK m g.length [] Q false r g 0 &&
+  | r :: P, g :: G => 0 < g.length && kidsOK m g.length [] Q false r 0 g 0 &&
       kidsOpen m r g 0 == [] && splitOK m Q P G
   | _, _ => false
 
@@ -139,10 +148,10 @@ theorem child_of {m p n : Nat} (hm : 0 < m) (hp : 0 < p) :
     omega
   · exact (Nat.div_lt_iff_lt_mul hm).mpr (by rw [Nat.mul_comm p m]; exact h2)
 
-theorem kidsOK_sound {m p : Nat} {exc : List Nat} {Q : Nat} {fin : Bool} {r n : Nat} (hn : 0 < n)
+theorem kidsOK_sound {m p : Nat} {exc : List Nat} {Q : Nat × Nat} {fin : Bool} {r s n : Nat} (hn : 0 < n)
     (hfin : fin = true → n % (m * p) ∉ exc ∧
       ∀ a, Nat.gcd a (m * p) = 1 → a * a % (m * p) ≠ n % (m * p)) :
-    ∀ (g : List Nat) (j₀ : Nat), kidsOK m p exc Q fin r g j₀ = true →
+    ∀ (g : List Nat) (j₀ : Nat), kidsOK m p exc Q fin r s g j₀ = true →
       ∀ j, j₀ ≤ j → j < p → n % (m * p) = r + m * j → ES n ∨ n % (m * p) ∈ kidsOpen m r g j₀
   | [], j₀, h, j, hj0, hjp, _ => by simp [kidsOK] at h; omega
   | e :: g, j₀, h, j, hj0, hjp, hc => by
@@ -162,16 +171,16 @@ theorem kidsOK_sound {m p : Nat} {exc : List Nat} {Q : Nat} {fin : Bool} {r n : 
       · right; simp only [kidsOpen, List.mem_append]; exact Or.inr h
 
 /-- **A level is sound**: every n in a parent class has a solution or lies in an open child. -/
-theorem levelOK_sound {m p : Nat} {exc : List Nat} {Q : Nat} {fin : Bool} {n : Nat}
+theorem levelOK_sound {m p : Nat} {exc : List Nat} {Q : Nat × Nat} {fin : Bool} {n : Nat}
     (hm : 0 < m) (hp : 0 < p) (hn : 0 < n)
     (hfin : fin = true → n % (m * p) ∉ exc ∧
       ∀ a, Nat.gcd a (m * p) = 1 → a * a % (m * p) ≠ n % (m * p)) :
-    ∀ (P : List Nat) (G : List (List Nat)), levelOK m p exc Q fin P G = true →
+    ∀ (P S : List Nat) (G : List (List Nat)), levelOK m p exc Q fin P S G = true →
       n % m ∈ P → ES n ∨ n % (m * p) ∈ opens m P G
-  | [], [], _, hP => by simp at hP
-  | [], _ :: _, h, _ => by simp [levelOK] at h
-  | _ :: _, [], h, _ => by simp [levelOK] at h
-  | r :: P, g :: G, h, hP => by
+  | [], _, [], _, hP => by simp at hP
+  | [], _, _ :: _, h, _ => by simp [levelOK] at h
+  | _ :: _, _, [], h, _ => by simp [levelOK] at h
+  | r :: P, S, g :: G, h, hP => by
     simp only [levelOK, Bool.and_eq_true] at h
     obtain ⟨hk, hl⟩ := h
     rcases List.mem_cons.mp hP with hr | hP
@@ -180,12 +189,12 @@ theorem levelOK_sound {m p : Nat} {exc : List Nat} {Q : Nat} {fin : Bool} {n : N
       rcases kidsOK_sound hn hfin g 0 hk _ (Nat.zero_le _) hj hc with h | h
       · exact Or.inl h
       · right; simp only [opens, List.mem_append]; exact Or.inl h
-    · rcases levelOK_sound hm hp hn hfin P G hl hP with h | h
+    · rcases levelOK_sound hm hp hn hfin P S.tail G hl hP with h | h
       · exact Or.inl h
       · right; simp only [opens, List.mem_append]; exact Or.inr h
 
 /-- **A final split is sound**: every n in a parent class has a solution. -/
-theorem splitOK_sound {m Q n : Nat} (hm : 0 < m) (hn : 0 < n) :
+theorem splitOK_sound {m n : Nat} {Q : Nat × Nat} (hm : 0 < m) (hn : 0 < n) :
     ∀ (P : List Nat) (G : List (List Nat)), splitOK m Q P G = true → n % m ∈ P → ES n
   | [], [], _, hP => by simp at hP
   | [], _ :: _, h, _ => by simp [splitOK] at h
@@ -226,22 +235,22 @@ theorem Covers.append {m M : Nat} {side : Nat → Prop} {P₁ O₁ P₂ O₂ : L
     · exact Or.inr (List.mem_append.mpr (Or.inr e))
 
 /-- A checked level chunk covers its parents. -/
-theorem levelOK_covers {m p : Nat} {exc : List Nat} {Q : Nat} {fin : Bool} {side : Nat → Prop}
-    {P : List Nat} {G : List (List Nat)} (hm : 0 < m) (hp : 0 < p)
+theorem levelOK_covers {m p : Nat} {exc : List Nat} {Q : Nat × Nat} {fin : Bool} {side : Nat → Prop}
+    {P S : List Nat} {G : List (List Nat)} (hm : 0 < m) (hp : 0 < p)
     (hfin : ∀ n, side n → fin = true → n % (m * p) ∉ exc ∧
       ∀ a, Nat.gcd a (m * p) = 1 → a * a % (m * p) ≠ n % (m * p))
-    (h : levelOK m p exc Q fin P G = true) : Covers m (m * p) side P (opens m P G) :=
-  fun n hn hs hP => levelOK_sound hm hp hn (hfin n hs) P G h hP
+    (h : levelOK m p exc Q fin P S G = true) : Covers m (m * p) side P (opens m P G) :=
+  fun n hn hs hP => levelOK_sound hm hp hn (hfin n hs) P S G h hP
 
 /-- A checked split chunk covers its parents, leaving nothing open. -/
-theorem splitOK_covers {m Q : Nat} {side : Nat → Prop} {P : List Nat} {G : List (List Nat)}
+theorem splitOK_covers {m : Nat} {Q : Nat × Nat} {side : Nat → Prop} {P : List Nat} {G : List (List Nat)}
     (hm : 0 < m) (h : splitOK m Q P G = true) : Covers m m side P [] :=
   fun _n hn _ hP => Or.inl (splitOK_sound hm hn P G h hP)
 
 /-- `levelOK_covers`, with the open children given as a list checked separately. -/
-theorem levelOK_covers_of {m p : Nat} {exc : List Nat} {Q : Nat} {fin : Bool} {side : Nat → Prop}
-    {P O : List Nat} {G : List (List Nat)} (hm : 0 < m) (hp : 0 < p)
+theorem levelOK_covers_of {m p : Nat} {exc : List Nat} {Q : Nat × Nat} {fin : Bool} {side : Nat → Prop}
+    {P S O : List Nat} {G : List (List Nat)} (hm : 0 < m) (hp : 0 < p)
     (hfin : ∀ n, side n → fin = true → n % (m * p) ∉ exc ∧
       ∀ a, Nat.gcd a (m * p) = 1 → a * a % (m * p) ≠ n % (m * p))
-    (h : levelOK m p exc Q fin P G = true) (ho : opens m P G = O) : Covers m (m * p) side P O :=
+    (h : levelOK m p exc Q fin P S G = true) (ho : opens m P G = O) : Covers m (m * p) side P O :=
   ho ▸ levelOK_covers hm hp hfin h

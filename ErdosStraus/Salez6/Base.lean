@@ -36,6 +36,6 @@ def salez6Extra : List Nat := [
   36924889, 37191001, 37256521, 37296169, 37349761, 37359001, 37420681, 37490041, 37581769, 37717681, 37763881, 38234641,
   38256121, 38392201, 38558521, 38643721, 38658481, 38671081]
 
-/-- Field base Q = 2^26 of the packed entries. -/
-def salez6Q : Nat := 67108864
+/-- Field bases (A, B) of the packed entries (`unpack`). -/
+def salez6Q : Nat × Nat := (8192, 524288)
 

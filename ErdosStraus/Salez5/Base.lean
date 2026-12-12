@@ -14,6 +14,6 @@ def salez5Extra : List Nat := [
   1461769, 1499401, 1681681, 1685041, 1702201, 1801801, 1814401, 1833049, 1887001, 1901761, 1914361, 1942441,
   1987441]
 
-/-- Field base Q = 2^21 of the packed entries. -/
-def salez5Q : Nat := 2097152
+/-- Field bases (A, B) of the packed entries (`unpack`). -/
+def salez5Q : Nat × Nat := (256, 16384)
 
