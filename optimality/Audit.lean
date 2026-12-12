@@ -49,3 +49,12 @@ target. -/
 #print axioms ErdosStrausOptimality.ES_prime_iff_witSearch
 #print axioms ErdosStrausOptimality.conjecture_iff_witnesses
 #print axioms ErdosStrausOptimality.conjecture_iff_witSearch
+#print axioms ErdosStrausDensity.witOK_family
+#print axioms ErdosStrausDensity.ES_prime_family
+#print axioms ErdosStrausDensity.not_ES_imp
+#print axioms ErdosStrausDensity.card_not_ES_le_sieve
+#print axioms ErdosStrausDensity.totient_prod_primes
+#print axioms ErdosStrausDensity.not_summable_prime_mod_three_eq_two
+#print axioms ErdosStrausDensity.exists_primes_prod_lt
+#print axioms ErdosStrausDensity.card_not_ES_eventually_le
+#print axioms ErdosStrausDensity.density_not_ES_zero
