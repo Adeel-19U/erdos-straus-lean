@@ -70,3 +70,13 @@ target. -/
 #print axioms Xi5.LimitCert.mem_of_cert
 #print axioms Xi5.LimitCert.easy_direction_17_11
 #print axioms Xi5.LimitCert.easy_direction_17_13
+#print axioms ErdosStrausOptimality.CondFamilies.witOK_of_condII
+#print axioms ErdosStrausOptimality.CondFamilies.witOK_of_condI
+#print axioms ErdosStrausOptimality.CondFamilies.ES_of_condII
+#print axioms ErdosStrausOptimality.CondFamilies.ES_of_condI
+#print axioms ErdosStrausOptimality.CondFamilies.noWitness_of_mod4
+#print axioms ErdosStrausOptimality.CondFamilies.not_dvd_add
+#print axioms ErdosStrausOptimality.CondFamilies.noWitness_of_cofactors
+#print axioms ErdosStrausOptimality.CondFamilies.forms_admissible
+#print axioms ErdosStrausOptimality.CondFamilies.prop3
+#print axioms ErdosStrausOptimality.CondFamilies.prop3_no_cond
