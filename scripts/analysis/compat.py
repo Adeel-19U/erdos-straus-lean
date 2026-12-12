@@ -12,8 +12,9 @@ import sys
 from math import gcd
 from sympy import divisors, factorint, sqrt_mod
 
+import os
 h, p, B = int(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3])
-H = 840 * p
+H = int(os.environ.get("H", 840 * p))   # modulus of the fixed class h (default 840·p)
 
 def qr(r, q): return r % q != 0 and pow(r % q, (q - 1) // 2, q) == 1
 
