@@ -99,6 +99,17 @@ near-square class R mod M at an odd prime p with 8 | M (so R ≡ 1 mod 8 and gcd
   (p divides the reason's own modulus) is Lemma A for the tree. The parts are ab (Type I, II, I4),
   d (I1, I3), acf (I2), f (II2), de (II3).
 
+`Optimality/FamLink.lean` (Brief 29) links the tree's encoding to `Xi5.Fam`: `Wit.toFam` is the
+family class of a reason (kind 1 ↦ I4 (a, b, (a + b)/c), 2 ↦ II1, 5–10 ↦ I1, I2, I3, I4, II2, II3),
+and `famOfTag_fam` (kinds 5–10), `witOK_fam` (kinds 1, 2), `entryOK_toFam` (every nonzero kind)
+say that a reason accepted on a residue r prime to M puts r in a `Fam` class with positive
+parameters and modulus dividing M. Corollaries: `entryOK_not_of_family` (a point ξ(u) in no family
+class is covered by no reason), and `entryOK_not_xi_ab` / `entryOK_not_xi_inv_ab`: for
+1 ≤ τ ≤ 7, no reason of type ab (kinds 1, 2, 8, and 6 with 17 ∤ f) covers a class agreeing with
+ξ(τ) or ξ(τ⁻¹), at any modulus. `Xi5/TreeLink.lean` (Xi5 library, built by the xi5 workflow):
+`entryOK_not_xi5`, `entryOK_not_xi7`: no reason of nonzero kind covers a class agreeing with ξ₅ or
+ξ₇ at any modulus with v₁₇ ≤ 5.
+
 `Optimality/Lineage.lean` uses this to explain a listed class: `not_covered_1801801` says that at
 every modulus m | 2,042,040 no reason of nonzero kind accepted by `entryOK` covers 1801801 mod m
 (the ξ₅ lineage of `notes/frontier-theory.md`), and `not_covered_2521` the same for 2521 mod m,

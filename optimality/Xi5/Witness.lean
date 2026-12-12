@@ -15,7 +15,7 @@ modulo M is prime to M, and then:
 So `no_witness`: no witness passes `witOK` on the class of such an n, whenever
 v₁₇(M) ≤ `maxLevel`. (The Elsholtz–Tao families of `famOK`, kinds 5–10, are covered by
 `xi5_not_in_family` as families; the link from their polynomial encoding `famOfTag` to `Fam` is
-not formalized here.) `Xi5/WitnessAll.lean` removes the level bound, for Type I and II.
+`Optimality/FamLink.lean`, and the tree corollary `Xi5/TreeLink.lean`.) `Xi5/WitnessAll.lean` removes the level bound, for Type I and II.
 -/
 
 namespace Xi5

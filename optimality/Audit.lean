@@ -78,3 +78,10 @@ target. -/
 #print axioms ErdosStrausOptimality.GFamily.ES_neg_two
 #print axioms ErdosStrausOptimality.GFamily.ES_neg_three
 #print axioms ErdosStrausOptimality.GFamily.ES_neg_seven
+#print axioms ErdosStrausOptimality.FamLink.famConds_toFam
+#print axioms ErdosStrausOptimality.FamLink.entryOK_toFam
+#print axioms ErdosStrausOptimality.FamLink.famOfTag_fam
+#print axioms ErdosStrausOptimality.FamLink.witOK_fam
+#print axioms ErdosStrausOptimality.FamLink.entryOK_not_of_family
+#print axioms ErdosStrausOptimality.FamLink.entryOK_not_xi_ab
+#print axioms ErdosStrausOptimality.FamLink.entryOK_not_xi_inv_ab
