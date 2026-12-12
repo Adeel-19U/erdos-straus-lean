@@ -1,0 +1,35 @@
+name: xi5
+
+# Builds the Xi5 library of optimality/ (about 2,600 kernel-checked certificate chunks; about
+# 70 minutes on 2 cores), which is not a default target, and audits its main theorems' axioms.
+# Runs when Xi5 or its generator changes, and by hand from the Actions tab.
+on:
+  push:
+    paths:
+      - "optimality/Xi5/**"
+      - "scripts/xi5/**"
+      - ".github/workflows/xi5.yml"
+  workflow_dispatch:
+
+jobs:
+  xi5:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean (version from optimality/lean-toolchain)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build Xi5
+        working-directory: optimality
+        run: |
+          lake exe cache get
+          lake build Xi5 2>&1 | tee xi5.log
+          test "$(grep -c 'depends on axioms: \[propext, Classical.choice, Quot.sound\]' xi5.log)" -ge 5
+          ! grep -q sorryAx xi5.log
+      - name: Certificates regenerate identically
+        run: |
+          python3 scripts/xi5/gen.py 5
+          git diff --exit-code optimality/Xi5

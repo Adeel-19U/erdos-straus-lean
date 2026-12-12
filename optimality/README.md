@@ -137,3 +137,20 @@ cd optimality
 lake exe cache get
 lake build
 ```
+
+## ξ₅ and ξ₇ at 17 (`Xi5/`, brief 8)
+
+A separate library, not a default target: `lake build Xi5` (about an hour on two cores at
+level 5; see `notes/xi5-lean.md`). ξ(u) is the profinite point that is u at 17 and 1 at every
+other prime.
+
+* `Xi5.xi5_not_in_family`, `Xi5.xi7_not_in_family`: no family class of Elsholtz–Tao
+  Prop. 1.9 (all seven families, `Xi5.Fam`) whose modulus m has v₁₇(m) ≤ 5 contains ξ₅ (or ξ₇).
+* `Xi5.not_union_2521`, `Xi5.not_union_10921`: 2521 mod 14280 (n ≡ 5 mod 17) and
+  10921 mod 14280 (n ≡ 7 mod 17) are not finite unions of family classes with v₁₇ ≤ 5.
+* `Xi5.no_witness`: the main project's Type I/II witnesses (`witOK`) never pass on such a
+  class at a modulus with v₁₇ ≤ 5.
+
+The families are reduced to three cores (`Xi5/Reduce.lean`), each ruled out by a checker with a
+soundness lemma (`Xi5/Cores.lean`), run by `decide +kernel` on generated chunks
+(`scripts/xi5/gen.py`).
