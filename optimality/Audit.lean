@@ -39,3 +39,8 @@ target. -/
 #print axioms ErdosStrausOptimality.Parity.I3_class
 #print axioms ErdosStrausDensity.card_not_ES_le
 #print axioms ErdosStrausDensity.card_not_ES_le'
+#print axioms ErdosStrausOptimality.Parity.entryOK_parity
+#print axioms ErdosStrausOptimality.Parity.entryOK_dvd_ownModulus
+#print axioms ErdosStrausOptimality.Parity.witI_parity
+#print axioms ErdosStrausOptimality.Parity.Lineage.not_covered_1801801
+#print axioms ErdosStrausOptimality.Parity.Lineage.not_covered_2521
