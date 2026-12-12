@@ -1,0 +1,4 @@
+start: 141090 classes mod 23265016855080 whose only non-square prime is 13 (resumed); steps [31]
+  starting from a random sample of 3000
+after 31 (q-part 961): 88167 of 93000 lifts survive mod 721215522507480 (rate 0.9480); squares at 31: 65623 of 68231, others: 22544 of 24769 [from a sample]; 1416.1s
+  continuing from a random sample of 3000
