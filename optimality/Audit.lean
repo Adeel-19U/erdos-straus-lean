@@ -70,3 +70,11 @@ target. -/
 #print axioms Xi5.LimitCert.mem_of_cert
 #print axioms Xi5.LimitCert.easy_direction_17_11
 #print axioms Xi5.LimitCert.easy_direction_17_13
+#print axioms ErdosStrausOptimality.GFamily.G_family_II
+#print axioms ErdosStrausOptimality.GFamily.G_family_I
+#print axioms ErdosStrausOptimality.GFamily.G_family_II_witOK_of_coprime
+#print axioms ErdosStrausOptimality.GFamily.G_family_I_witOK_of_coprime
+#print axioms ErdosStrausOptimality.GFamily.ES_neg_one
+#print axioms ErdosStrausOptimality.GFamily.ES_neg_two
+#print axioms ErdosStrausOptimality.GFamily.ES_neg_three
+#print axioms ErdosStrausOptimality.GFamily.ES_neg_seven

@@ -138,6 +138,18 @@ non-residue n₂(p):
   six classes have no witness with 0 < M ≤ C. Uses `Nat.exists_prime_gt_modEq_one` (primes
   ≡ 1 mod k, elementary), not Dirichlet's theorem.
 
+`Optimality/GFamily.lean` (Brief 26) proves Theorem 1 of `notes/hard-primes.md` (branch
+research-notes) for every prime ℓ ≥ 5 at once:
+
+* `G_family_II`, `G_family_I`: for k ∈ {1, 2, 3, 6}, a·b = k·ℓ, e ∣ a + b, e ≡ −1 (mod 4k), every
+  n ≡ 1 (mod 24) with n ≡ −e (mod ℓ) passes `witOK` with `(2, a, b, e)` at modulus 4ab, and every
+  n ≡ 1 (mod 24) with n·e ≡ −1 (mod ℓ) passes with `(1, a, b, (a+b)/e)`; so `ES n`. The
+  `…_of_coprime` forms need only gcd(ℓ, 4k) = 1. The note's gcd(e, 4ab) = 1 is not needed.
+* `ES_neg_one`, `ES_neg_two`, `ES_neg_three`, `ES_neg_seven`: for c = 1, 2, 3, 7 and every prime
+  ℓ with −c a non-residue mod ℓ (`¬ IsSquare (-c : ZMod ℓ)`), `ES n` for every n ≡ 1 (mod 24) with
+  n ≡ −c (mod ℓ), with the note's explicit witnesses (`…_of_mod` give the witness and the
+  congruence condition on ℓ). −3 and −7 use quadratic reciprocity (`isSquare_neg_prime_iff`).
+
 `Density.lean` (a separate library, `Density`, which imports the main project) proves an
 explicit density bound from `ES_salez7` (`card_not_ES_le`): for every X, at most
 145,280 · (⌊X / 892,371,480⌋ + 1) integers 1 ≤ n ≤ X have no solution, where 145,280 = 142,560
