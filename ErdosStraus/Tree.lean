@@ -36,11 +36,18 @@ its own factor (the length of its group). These two lemmas are the whole argumen
 generated files only supply data that `decide` checks against them.
 -/
 
-/-- Unpack one entry. A square-root entry 16·(t + 1) stands for the root s + k·t, where s is a
-root of the parent class mod k (given once per parent); 0 stands for a listed class. -/
-def unpack (Q : Nat × Nat) (s k e : Nat) : Wit :=
+/-- Unpack the entry e for the class c. A square-root entry 16·(t + 1) stands for the root
+s + k·t, where s is a root of the parent class mod k (given once per parent); 0 stands for a
+listed class. In a Type II witness (2, a, b, t) the last field is t ≥ 0 standing for
+e = 4ab − (c mod 4ab) + 4ab·t, the values of e with c + e ≡ 0 (mod 4ab); in practice t = 0. -/
+def unpack (Q : Nat × Nat) (s k c e : Nat) : Wit :=
   if e % 16 = 0 then (0, if e / 16 = 0 then 0 else s + k * (e / 16 - 1), 0, 0)
-  else (e % 16, e / 16 % Q.1, e / 16 / Q.1 % Q.2, e / 16 / Q.1 / Q.2)
+  else
+    let a := e / 16 % Q.1
+    let b := e / 16 / Q.1 % Q.2
+    let t := e / 16 / Q.1 / Q.2
+    if e % 16 = 2 then (2, a, b, 4 * a * b - c % (4 * a * b) + 4 * a * b * t)
+    else (e % 16, a, b, t)
 
 /-- Is `w` a valid reason for the class c mod M? (`exc`: the listed exclusions.) -/
 def entryOK (M : Nat) (exc : List Nat) (c : Nat) (w : Wit) : Bool :=
@@ -92,7 +99,7 @@ theorem entryOK_sound {M n : Nat} {exc : List Nat} {w : Wit} (hn : 0 < n)
 
 /-- The packed entry e as a reason for the class c mod m; exclusions only at the last level. -/
 def reasonOK (m : Nat) (exc : List Nat) (Q : Nat × Nat) (fin : Bool) (s k c e : Nat) : Bool :=
-  let w := unpack Q s k e
+  let w := unpack Q s k c e
   (fin || w.1 != 0) && entryOK m exc c w
 
 /-- A child with a reason, at the final level possibly an exclusion, gives a solution for every n in

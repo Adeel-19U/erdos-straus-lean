@@ -154,7 +154,9 @@ a solution, or n mod M is in O. `Covers.append` combines two chunks, and the chu
 are combined as a balanced binary tree. The final theorem `ES_<name>` chains the levels from 840
 up to M. The open lists of consecutive
 levels are linked by kernel-checked equalities (`<name>Link<i>`). Entries are stored as single
-numbers, kind + 16·(a + A·(b + B·x)), with A and B sized to the data. Lean unpacks them with /
+numbers, kind + 16·(a + A·(b + B·c)), with A and B sized to the data. A Type II witness stores
+only a and b: its last parameter is recomputed as the least e with c + e ≡ 0 (mod 4ab) for the
+class c, plus an offset that is always 0 here. Lean unpacks them with /
 and %, so the packing needs no trust either.
 
 **A check that the sieve is the published one.** The tree leaves open exactly Salez's counts at

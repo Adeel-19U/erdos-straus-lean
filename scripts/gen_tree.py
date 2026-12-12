@@ -110,10 +110,14 @@ allent = [e for lv in levels for g in lv[3] for e in g] + [e for _, g in splits 
 A = 1 << max(1, max(e[1].bit_length() for e in allent if e[0] != 0))
 B = 1 << max(1, max(e[2].bit_length() for e in allent if e[0] != 0))
 assert all(e[2] == e[3] == 0 for e in allent if e[0] == 0)
-def pack(e):
+def pack(e, c):                 # the entry e for the class c (see `unpack`)
     k, a, b, x = e
     if k == 0: return 16 * a
     assert a < A and b < B
+    if k == 2:                  # Type II: store t for e = 4ab - (c mod 4ab) + 4ab·t
+        m4 = 4 * a * b
+        x, rem = divmod(x - (m4 - c % m4), m4)
+        assert rem == 0 and x >= 0
     return k + 16 * (a + A * (b + B * x))
 
 def wrap(items, per=12): return ",\n  ".join(", ".join(items[i:i + per]) for i in range(0, len(items), per))
@@ -139,13 +143,14 @@ def flush():
     body = hdr + [f"public import ErdosStraus.{DIR}.Base", "", "@[expose] public section", ""] + cur
     open(os.path.join(OUT, DIR, f"L{nfile}.lean"), "w").write("\n".join(body) + "\n")
     files.append(nfile); nfile += 1; cur = []
-def chunk(nm, P, G, stmt, m=None):
+def chunk(nm, P, G, stmt, m, level=True):
     global cnt
     cur.append(f"def {nm}P : List Nat := [\n  {wrap([str(r) for r in P])}]")
     cur.append(f"def {nm}G : List (List Nat) := [\n  " +
-               ",\n  ".join("[" + ", ".join(str(pack(e)) for e in g) + "]" for g in G) + "]")
+               ",\n  ".join("[" + ", ".join(str(pack(e, r + m * j)) for j, e in enumerate(g)) + "]"
+                             for r, g in zip(P, G)) + "]")
     cur.append(f"theorem {nm}_ok : {stmt} = true := by\n  decide +kernel")
-    if m is not None:           # the open children, so the top file never recomputes them
+    if level:           # the open children, so the top file never recomputes them
         O = [r + m * j for r, g in zip(P, G) for j, e in enumerate(g) if e[0] == 15]
         cur.append(f"def {nm}O : List Nat := [\n  {wrap([str(r) for r in O])}]" if O else f"def {nm}O : List Nat := []")
         cur.append(f"theorem {nm}_open : opens {m} {nm}P {nm}G = {nm}O := by\n  decide +kernel")
@@ -170,7 +175,7 @@ if splits:
         while c1 < len(splits) and (c1 == c0 or size + len(splits[c1][1]) <= ECH):
             size += len(splits[c1][1]); c1 += 1
         i = len(sids); sids.append(i); nm = f"{PFX}SC{i}"
-        chunk(nm, [c for c, _ in splits[c0:c1]], [g for _, g in splits[c0:c1]], f"splitOK {M} {PFX}Q {nm}P {nm}G")
+        chunk(nm, [c for c, _ in splits[c0:c1]], [g for _, g in splits[c0:c1]], f"splitOK {M} {PFX}Q {nm}P {nm}G", M, level=False)
         c0 = c1
 flush()
 
