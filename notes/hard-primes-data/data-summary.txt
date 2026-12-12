@@ -1,0 +1,37 @@
+== 1. least ab by the class of p mod n2 (p < 1e9) ==
+     primes  max_ab  max_ab_over_n2  median_ab_over_n2
+tag                                                   
+G    803859     354        6.000000           1.000000
+P     19859    3657      159.000000           2.695652
+W    763840    2632      218.636364           3.090909
+share of primes (n2 <= 61) with p mod n2 in G: 0.5063
+top 5% by least ab, per n2, share in W+P:
+  n2=11: 42802 primes, share in W+P 1.000, share in S 1.000
+  n2=13: 19873 primes, share in W+P 1.000, share in S 0.353
+  n2=17: 10541 primes, share in W+P 1.000, share in S 0.667
+  n2=19: 4994 primes, share in W+P 1.000, share in S 1.000
+  n2=23: 2501 primes, share in W+P 1.000, share in S 0.381
+  n2=29: 1244 primes, share in W+P 1.000, share in S 1.000
+  n2=31: 630 primes, share in W+P 1.000, share in S 0.916
+  n2=37: 310 primes, share in W+P 1.000, share in S 0.619
+  n2=41: 141 primes, share in W+P 1.000, share in S 1.000
+  n2=43: 66 primes, share in W+P 1.000, share in S 1.000
+  n2=47: 31 primes, share in W+P 1.000, share in S 0.516
+  n2=53: 12 primes, share in W+P 1.000, share in S 0.750
+  n2=59: 5 primes, share in W+P 1.000, share in S 0.800
+  n2=61: 2 primes, share in W+P 1.000, share in S 1.000
+== 2. structure of the least witness (p < 1e9) ==
+non-residue primes with odd exponent in ab: {1: 1587581}
+cofactor k = ab/(non-residue part), most common: [(1, 1056015), (2, 390640), (3, 54547), (5, 40624), (4, 12786), (10, 8598), (6, 7015), (14, 5745), (9, 4948), (7, 2283), (18, 860), (20, 841)] ; 7-smooth share 0.99904
+hard at n2 (p mod n2 in W or P, n2 <= 61): least witness {'avoids n2': 742232, 'uses n2': 41467}
+== 3. two levels: p hard at l = n2, next non-residue q2 (level2.json) ==
+        count        mean   50%     max
+cat                                    
+?     31846.0  117.093104  86.0  2388.0
+G    336215.0   33.506048  29.0   318.0
+H    401465.0   74.901242  59.0  3657.0
+J     14173.0   80.789882  65.0   785.0
+least ab <= the level-2 covering bound in every G/J case: True
+== 4. extremes 1e9..1e11 (least ab >= 1500) ==
+4113 primes; class of p mod n2: {'W': 3795, 'P': 296, '>61': 22}
+class of p mod q2: {'W': 3662, 'P': 245, '>61': 206}
