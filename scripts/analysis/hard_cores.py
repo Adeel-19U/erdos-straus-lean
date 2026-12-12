@@ -86,4 +86,4 @@ if __name__ == "__main__":
               f" chain2357={res[p]['chain_2357']} chain{nxt}={res[p]['chain_next']['sizes']}"
               f"  ({time.time() - t:.1f}s)", flush=True)
         print("   H =", H, flush=True)
-        if OUT: json.dump(res, open(OUT, "w"), indent=1)
+        if OUT: json.dump(res, open(OUT, "w"), separators=(",", ":"))
