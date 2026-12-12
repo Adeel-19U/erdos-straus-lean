@@ -1,0 +1,2 @@
+tau=5 d1<=60 s<=10: 47 orbits, 2 useful
+N' tested 4: 0 reached; failures [72, 120, 126, 144]; hits []

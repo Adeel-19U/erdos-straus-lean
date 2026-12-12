@@ -1,0 +1,32 @@
+tau=5: 28 base solutions, 22 (d1,s,D) classes
+(1, 1, 7) base (633, 11) (-d1 tau D/17)=+1 ord17=17 zeros mod 17: 1; 17^20 classes: 1
+(1, 1, 7) base (17, 39) (-d1 tau D/17)=+1 ord17=17 zeros mod 17: 1; 17^20 classes: 1
+(1, 1, 12) base (4, 8) (-d1 tau D/17)=+1 ord17=17 zeros mod 17: 1; 17^20 classes: 1
+(1, 1, 12) base (5296, 92) (-d1 tau D/17)=+1 ord17=17 zeros mod 17: 1; 17^20 classes: 1
+(1, 6, 28) base (4, 388) (-d1 tau D/17)=+1 ord17=17 zeros mod 17: 1; 17^20 classes: 1
+(1, 6, 88) base (16641718, 6826) (-d1 tau D/17)=+1 ord17=17 zeros mod 17: 1; 17^20 classes: 1
+(1, 7, 31) base (1, 123) (-d1 tau D/17)=+1 ord17=17 zeros mod 17: 1; 17^20 classes: 1
+(1, 7, 108) base (8823212, 2656) (-d1 tau D/17)=+1 ord17=17 zeros mod 17: 1; 17^20 classes: 1
+(2, 2, 7) base (1083391, 2029) (-d1 tau D/17)=+1 ord17=17 zeros mod 17: 1; 17^20 classes: 1
+(2, 2, 20) base (34, 726) (-d1 tau D/17)=+1 ord17=17 zeros mod 17: 1; 17^20 classes: 1
+(2, 2, 28) base (2166782, 4058) (-d1 tau D/17)=+1 ord17=17 zeros mod 17: 1; 17^20 classes: 1
+(2, 2, 80) base (68, 1452) (-d1 tau D/17)=+1 ord17=17 zeros mod 17: 1; 17^20 classes: 1
+(3, 1, 4) base (16, 124) (-d1 tau D/17)=+1 ord17=17 zeros mod 17: 1; 17^20 classes: 1
+(3, 1, 4) base (932132, 4808) (-d1 tau D/17)=+1 ord17=17 zeros mod 17: 1; 17^20 classes: 1
+(3, 1, 55) base (263083, 1357) (-d1 tau D/17)=+1 ord17=17 zeros mod 17: 1; 17^20 classes: 1
+(3, 1, 55) base (779, 6041) (-d1 tau D/17)=+1 ord17=17 zeros mod 17: 1; 17^20 classes: 1
+(3, 2, 16) base (2, 62) (-d1 tau D/17)=+1 ord17=17 zeros mod 17: 1; 17^20 classes: 1
+(3, 2, 52) base (519044, 644) (-d1 tau D/17)=+1 ord17=17 zeros mod 17: 1; 17^20 classes: 1
+(3, 11, 100) base (8, 7892) (-d1 tau D/17)=+1 ord17=17 zeros mod 17: 1; 17^20 classes: 1
+(8, 1, 7) base (1083391, 2029) (-d1 tau D/17)=+1 ord17=17 zeros mod 17: 1; 17^20 classes: 1
+(8, 1, 80) base (68, 1452) (-d1 tau D/17)=+1 ord17=17 zeros mod 17: 1; 17^20 classes: 1
+(9, 2, 28) base (4, 388) (-d1 tau D/17)=+1 ord17=17 zeros mod 17: 1; 17^20 classes: 1
+(9, 2, 88) base (16641718, 6826) (-d1 tau D/17)=+1 ord17=17 zeros mod 17: 1; 17^20 classes: 1
+(11, 1, 4) base (8, 236) (-d1 tau D/17)=+1 ord17=17 zeros mod 17: 1; 17^20 classes: 1
+(11, 1, 4) base (25704836, 34832) (-d1 tau D/17)=+1 ord17=17 zeros mod 17: 1; 17^20 classes: 1
+(11, 1, 191) base (6643909, 9003) (-d1 tau D/17)=+1 ord17=17 zeros mod 17: 1; 17^20 classes: 1
+(11, 1, 191) base (1477, 43599) (-d1 tau D/17)=+1 ord17=17 zeros mod 17: 1; 17^20 classes: 1
+(53, 2, 44) base (84, 48404) (-d1 tau D/17)=+1 ord17=17 zeros mod 17: 1; 17^20 classes: 1
+
+orbits with a 17-adic zero (17^20 | R on the class): 28
+N' <= 200 prime to 17 with a class element meeting every side condition and R = 17^i (mod N'): 185 of 189; failures: [72, 120, 126, 144]
