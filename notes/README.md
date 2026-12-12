@@ -12,6 +12,7 @@ the compared theorems. Labels in each note: Lean, paper, computed, heuristic.
 | `per-prime.md`, `per-prime-data/` | 15 | least witnesses of all hard-class primes below 10¹¹ (computed); witness ab ≥ least non-residue (paper); literature on per-prime attacks |
 | `limit-set.md`, `limit-set-data/` | 13 | the set X: two-prime points, single-prime slices p ≤ 43, conjectured shape, certificates for the easy direction, integer criterion (computed; `least_witness13.c` is Brief 13's version) |
 | `xi5-ab-all.md` | 17 | type ab at every level for ξ(τ), 1 ≤ τ ≤ 7: now Lean on main (`Xi5/ABAll.lean`) |
+| `hard-primes.md`, `hard-primes-data/` | 22 | explicit witness family G_ℓ (ab ≤ 6ℓ, paper); exact obstruction W_ℓ via (★) (paper + computed); ℓ ≤ 61 split G ⊔ W ⊔ P; check on all primes < 10¹¹ |
 | `prime-powers.md`, `prime-powers-data/` | 2 | refining the p = 13 survivors by prime powers (computed, bounded) |
 
 The scripts are in `scripts/analysis/`. The parity rules of `frontier-theory.md` §3 are proved
