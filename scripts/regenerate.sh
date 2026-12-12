@@ -2,7 +2,7 @@
 # Regenerate every generated Lean file in ErdosStraus/ from scratch, then rebuild.
 #
 #   scripts/regenerate.sh              all stages, then `lake build`
-#   scripts/regenerate.sh tree certs   only the named stages (in the order below)
+#   scripts/regenerate.sh tree iw      only the named stages (in the order below)
 #   NOBUILD=1 scripts/regenerate.sh    skip the final `lake build`
 #   CACHE7=file scripts/regenerate.sh  reuse (or save) the search results mod 892,371,480
 #
@@ -19,7 +19,6 @@
 #   iw        families.py, gen_iw.py       -> IonascuWilson.lean the theorems mod 1320 and 9240
 #   tree      gen_tree.py, sync_statement.py -> Big/, Salez4/ … Salez7/ and their top files,
 #                                             and the listed classes in the three statement files
-#   certs     gen_certs.py                 -> Certificates.lean, Range/   every n < 100,380,000
 #   modules   modulize.py                  -> module headers (required by Palomar); always runs
 #   coverage  coverage.py                  -> the coverage figure quoted in the README
 set -euo pipefail
@@ -69,11 +68,6 @@ stage_tree() {
   M=892371480 PFX=salez7 DIR=Salez7 SQ=142560 python3 sync_statement.py
 }
 
-stage_certs() {
-  # 239 chunks of 500 blocks of 840, i.e. n < 100,380,000.
-  python3 gen_certs.py 239 ../ErdosStraus/Certificates.lean $FILES
-}
-
 stage_modules() {
   python3 modulize.py
 }
@@ -82,7 +76,7 @@ stage_coverage() {
   python3 coverage.py "$DATA"
 }
 
-ALL="mordell families sub iw tree certs modules coverage"
+ALL="mordell families sub iw tree modules coverage"
 WANT=${*:-$ALL}
 for s in $WANT; do
   case " $ALL " in *" $s "*) ;; *) echo "unknown stage: $s (stages: $ALL)" >&2; exit 2 ;; esac

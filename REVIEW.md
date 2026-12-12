@@ -250,7 +250,7 @@ certificate gives, now formally checked.
 
 ## 6. Map of the files
 
-**Hand-written: these are the files to read.** The nine files in `ErdosStraus/` are under 1,000
+**Hand-written: these are the files to read.** The eight files in `ErdosStraus/` are about 900
 lines together, and every definition and theorem in them has a docstring. The three statement
 files are longer only because they spell out the lists of listed classes.
 
@@ -265,7 +265,6 @@ files are longer only because they spell out the lists of listed classes.
 | `ErdosStraus/Covering.lean` | Divisors, tables of witnesses and of families: `ES_of_easy_divisor` and others. |
 | `ErdosStraus/Families.lean` | The Elsholtz–Tao families as constructions from three parameters. |
 | `ErdosStraus/Tree.lean` | The tree checker: `levelOK_sound`, `splitOK_sound`, `Covers.append`. |
-| `ErdosStraus/Check.lean` | The checker for single solutions, used for the verified range. |
 | `ErdosStraus/Reduction.lean` | The conjecture follows from its case for primes. |
 
 **Generated: data plus `decide`.** Each file states what it proves in a docstring at its top.
@@ -278,10 +277,9 @@ the generator writes from a fixed template.
 | `Subclasses.lean` | Subclasses mod 840·q for primes 11 ≤ q ≤ 43. |
 | `IonascuWilson.lean` | `ES_iw1320`, `ES_iw9240`. |
 | `Big/`, `Salez4/` to `Salez7/` and their top files | Tree data and the final theorems `ES_big`, `ES_salez4` to `ES_salez7`. |
-| `Range/`, `Certificates.lean` | Every 2 < n < 100,380,000 (not one of the eight statements). |
 
 `scripts/regenerate.sh` writes every generated file, in named stages: `mordell`, `families`,
-`sub`, `iw`, `tree`, `certs`, `modules` and `coverage`. `scripts/check_reproducible.sh` runs it
+`sub`, `iw`, `tree`, `modules` and `coverage`. `scripts/check_reproducible.sh` runs it
 in a clean checkout and fails unless the result is identical to the committed files.
 `scripts/analysis/` holds the searches behind statistics quoted in the README. None of the
 scripts has to be read to check the proofs.

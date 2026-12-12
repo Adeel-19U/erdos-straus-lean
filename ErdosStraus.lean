@@ -4,11 +4,9 @@ public import ErdosStraus.Basic
 public import ErdosStraus.Distinct
 public import ErdosStraus.Congruence
 public import ErdosStraus.Poly
-public import ErdosStraus.Check
 public import ErdosStraus.Mordell
 public import ErdosStraus.Covering
 public import ErdosStraus.Subclasses
-public import ErdosStraus.Certificates
 public import ErdosStraus.Reduction
 public import ErdosStraus.IonascuWilson
 public import ErdosStraus.Big
@@ -422,11 +420,6 @@ theorem erdos_242_salez892371480 (n : Nat) (hn : 2 < n) (hsq : ∀ a : Nat, Nat.
     ∃ x y z : Nat, 1 ≤ x ∧ x < y ∧ y < z ∧ (4 / n : Rat) = 1 / x + 1 / y + 1 / z :=
   (ES_iff_distinct_rat hn).mp (ES_salez7 n (by omega) hsq h)
 
-/-- **Verified range**: the conjecture holds for every 2 < n < 100,380,000. -/
-theorem erdos_242_upto (n : Nat) (hn : 2 < n) (h : n < 100380000) :
-    ∃ x y z : Nat, 1 ≤ x ∧ x < y ∧ y < z ∧ (4 / n : Rat) = 1 / x + 1 / y + 1 / z :=
-  (ES_iff_distinct_rat hn).mp (ES_upto n (by omega) h)
-
 /-- **Reduction to primes**: the conjecture follows from the case of primes in the six
 residue classes mod 840 left by Mordell's theorem. -/
 theorem erdos_242_of_primes
@@ -460,7 +453,6 @@ theorem conjecture_iff_erdos_242 : ErdosStrausConjecture ↔
 #print axioms erdos_242_salez2042040
 #print axioms erdos_242_salez38798760
 #print axioms erdos_242_salez892371480
-#print axioms erdos_242_upto
 #print axioms erdos_242_of_primes
 #print axioms conjecture_iff_erdos_242
 #print axioms ES_covered

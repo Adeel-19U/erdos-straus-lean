@@ -20,8 +20,8 @@ project:
     use kernel-checked Type I/II congruence witnesses, polynomial families checked as polynomial
     identities, and a formal proof that repeated denominators can be removed for n ≥ 3. The
     conjecture itself remains open and is not claimed. The repository also contains, outside
-    the compared statements, subclasses mod 840q for primes 11 ≤ q ≤ 43, a reduction to primes,
-    and a kernel-checked verification for n < 100,380,000. Lean core only, no Mathlib.
+    the compared statements, subclasses mod 840q for primes 11 ≤ q ≤ 43 and a reduction to
+    primes. Lean core only, no Mathlib.
   authors:
     - "Adeel Husain"
   license: "Apache-2.0"
@@ -147,8 +147,7 @@ status:
     listed classes. The new parts are the formal proofs and the one-step refinement, not new
     mathematics about the conjecture. Also proved in the library but not compared: subclasses of the
     six classes modulo 840q for primes 11 ≤ q ≤ 43, covering about 99.24% of their integers
-    (for q = 11 this is Ionascu–Wilson's Theorem 2.2; the rest is not claimed as new mathematics); the reduction to primes in the six classes;
-    every 2 < n < 100,380,000 (far below published computer verifications); the Type I/II
+    (for q = 11 this is Ionascu–Wilson's Theorem 2.2; the rest is not claimed as new mathematics); the reduction to primes in the six classes; the Type I/II
     congruence tests; and the equivalence with the version allowing repeated denominators.
     Not formalized: the conjecture. The separate optimality/ project (Mathlib, erdos-tracka)
     proves, outside the compared library: the obstruction for squares of units at each modulus
