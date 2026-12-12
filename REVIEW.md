@@ -215,11 +215,25 @@ method cannot reach them.
 
 **The limit of the method, proved.** `optimality/Optimality/Limit.lean` proves that for any
 finite list of residue classes, each solvable by polynomials in Elsholtz and Tao's sense, with
-any moduli, infinitely many primes lie in none of them (`infinite_primes_not_covered`). Every
-reason used here (a congruence witness, a family, or scaling a divisor's solution) is such a
-polynomial identity, so no refinement of this method proves the conjecture. The argument is
-classical (primes p ≡ 1 modulo the product of the moduli, and the square obstruction); to our
-knowledge this is its first formal statement.
+any moduli, infinitely many primes lie in none of them (`infinite_primes_not_covered`). The
+argument is classical (primes p ≡ 1 modulo the product of the moduli, and the square
+obstruction); to our knowledge this is its first formal statement.
+
+`optimality/Optimality/Bridge.lean` proves that every reason the certificates here use gives
+such a class. It imports the main package's own definitions (`optimality/` requires the root
+package by path), so nothing is restated. A witness passing `witOK r M w`, Type I or II, makes
+r mod M solvable by polynomials (`solvable_of_witOK`): with d = (n(a + b) + c)/(4abc), or
+d = (n + e)/(4ab), the identities of section 3 are identities of polynomials in n. A family
+passing `famOK` does the same once M > 0 (`solvable_of_famOK`): substitute k = (n − r)/M. A
+divisor q ≥ 2 with q mod 840 outside `EXC`, q | M and q | r does too (`solvable_of_divisor`):
+scale `mordell`'s solution for q by n/q. `solvable_of_entryOK` covers every entry the tree
+checker accepts other than an exclusion (kind 0). The corollaries `Reason.not_covers_all_primes`,
+`Reason.infinite_primes_not_covered` and `entryOK_infinite_primes_not_covered` then say that no
+finite set of such certificates, at any moduli, covers all primes; all use only the standard
+axioms. So no refinement of this method proves the conjecture. This is a statement about the
+method, not about the conjecture: it says nothing about whether the escaping primes have
+solutions, and "solvable by polynomials" is erdos-tracka's definition, which a reader has to
+accept for this remark.
 
 ## 6. Map of the files
 
