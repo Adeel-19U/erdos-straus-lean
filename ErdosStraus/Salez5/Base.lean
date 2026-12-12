@@ -18,10 +18,11 @@ noncomputable def salez5Listed : List Nat := [
 def salez5Q : Nat × Nat := (256, 16384)
 
 set_option maxRecDepth 100000 in
-/-- The listed classes as a balanced search tree, for `entryOK`. -/
+/-- The listed classes as a balanced search tree, for `entryOK` (`salez5ListedT_toList`). -/
 noncomputable def salez5ListedT : NatTree :=
   (.node (.node (.node (.node (.node (.node .leaf 12601 .leaf) 20521 (.node .leaf 48049 .leaf)) 112561 (.node (.node .leaf 131041 .leaf) 132721 .leaf)) 168169 (.node (.node (.node .leaf 231001 .leaf) 243601 .leaf) 328561 (.node (.node .leaf 353809 .leaf) 380881 .leaf))) 416641 (.node (.node (.node (.node .leaf 419329 .leaf) 445561 .leaf) 483841 (.node (.node .leaf 539449 .leaf) 568801 .leaf)) 593041 (.node (.node (.node .leaf 602281 .leaf) 603961 .leaf) 639409 (.node (.node .leaf 685801 .leaf) 714001 .leaf)))) 733321 (.node (.node (.node (.node (.node .leaf 805921 .leaf) 825049 (.node .leaf 833281 .leaf)) 871081 (.node (.node .leaf 1010689 .leaf) 1053361 .leaf)) 1101601 (.node (.node (.node .leaf 1213801 .leaf) 1313761 .leaf) 1406521 (.node (.node .leaf 1433881 .leaf) 1461769 .leaf))) 1499401 (.node (.node (.node (.node .leaf 1681681 .leaf) 1685041 .leaf) 1702201 (.node (.node .leaf 1801801 .leaf) 1814401 .leaf)) 1833049 (.node (.node (.node .leaf 1887001 .leaf) 1901761 .leaf) 1914361 (.node (.node .leaf 1942441 .leaf) 1987441 .leaf)))))
 
-theorem salez5ListedT_toList : salez5ListedT.toList = salez5Listed := by
-  decide +kernel
+/-- The hypothesis of the final theorem, with the listed classes as a tree. -/
+abbrev salez5Side (n : Nat) : Prop :=
+  n % 2042040 ∉ salez5ListedT.toList ∧ ∀ a, Nat.gcd a 2042040 = 1 → a * a % 2042040 ≠ n % 2042040
 

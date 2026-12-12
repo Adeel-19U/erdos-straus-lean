@@ -4,337 +4,157 @@ public import ErdosStraus.Big.Base
 
 @[expose] public section
 
-noncomputable def bigL0C0P : List Nat := [
-  1, 121, 169, 289, 361, 529]
-noncomputable def bigL0C0G : List (List Nat) := [
-  [nat_lit 15, nat_lit 15, nat_lit 15, nat_lit 15, nat_lit 15, nat_lit 360466, nat_lit 15, nat_lit 738213913, nat_lit 179, nat_lit 15, nat_lit 180242],
-  [nat_lit 179, nat_lit 15, nat_lit 180242, nat_lit 15, nat_lit 15, nat_lit 15, nat_lit 15, nat_lit 338067473, nat_lit 360466, nat_lit 15, nat_lit 402833521],
-  [nat_lit 15, nat_lit 180242, nat_lit 15, nat_lit 15, nat_lit 15, nat_lit 68190289, nat_lit 1081426, nat_lit 360466, nat_lit 15, nat_lit 738213913, nat_lit 179],
-  [nat_lit 15, nat_lit 402833521, nat_lit 179, nat_lit 15, nat_lit 180242, nat_lit 15, nat_lit 15, nat_lit 15, nat_lit 68190289, nat_lit 1081426, nat_lit 360466],
-  [nat_lit 15, nat_lit 2523154, nat_lit 15, nat_lit 360466, nat_lit 15, nat_lit 67649761, nat_lit 179, nat_lit 15, nat_lit 180242, nat_lit 15, nat_lit 15],
-  [nat_lit 15, nat_lit 15, nat_lit 15, nat_lit 2523154, nat_lit 1081426, nat_lit 360466, nat_lit 15, nat_lit 67649761, nat_lit 179, nat_lit 15, nat_lit 180242]]
-theorem bigL0C0_ok : levelOK 840 11 bigListedT bigQ false bigL0C0P [] bigL0C0G = true := by
-  decide +kernel
-noncomputable def bigL0C0O : List Nat := [
-  nat_lit 1, nat_lit 841, nat_lit 1681, nat_lit 2521, nat_lit 3361, nat_lit 5041, nat_lit 7561, nat_lit 961, nat_lit 2641, nat_lit 3481, nat_lit 4321, nat_lit 5161,
-  nat_lit 7681, nat_lit 169, nat_lit 1849, nat_lit 2689, nat_lit 3529, nat_lit 6889, nat_lit 289, nat_lit 2809, nat_lit 4489, nat_lit 5329, nat_lit 6169, nat_lit 361,
-  nat_lit 2041, nat_lit 3721, nat_lit 6241, nat_lit 7921, nat_lit 8761, nat_lit 529, nat_lit 1369, nat_lit 2209, nat_lit 5569, nat_lit 8089]
-theorem bigL0C0_open : opens 840 bigL0C0P bigL0C0G = bigL0C0O := by
-  decide +kernel
-
-noncomputable def bigL1C0P : List Nat := [
-  1, 841, 1681, 2521, 3361, 5041, 7561, 961, 2641, 3481, 4321, 5161,
-  7681, 169, 1849, 2689, 3529, 6889, 289, 2809, 4489, 5329, 6169, 361,
-  2041, 3721, 6241, 7921, 8761, 529, 1369, 2209, 5569, 8089]
-noncomputable def bigL1C0G : List (List Nat) := [
-  [nat_lit 15, nat_lit 134430737, nat_lit 2617278553, nat_lit 2617278489, nat_lit 9596600473, nat_lit 15, nat_lit 15, nat_lit 213010, nat_lit 15, nat_lit 211, nat_lit 15, nat_lit 9596600361, nat_lit 15],
-  [nat_lit 15, nat_lit 213010, nat_lit 15, nat_lit 211, nat_lit 15, nat_lit 69632209, nat_lit 15, nat_lit 15, nat_lit 134430737, nat_lit 2617278553, nat_lit 2617278489, nat_lit 738410519, nat_lit 15],
-  [nat_lit 15, nat_lit 15, nat_lit 134430737, nat_lit 2617278553, nat_lit 2617278489, nat_lit 16400402, nat_lit 15, nat_lit 15, nat_lit 213010, nat_lit 15, nat_lit 211, nat_lit 15, nat_lit 15],
-  [nat_lit 905634301365, nat_lit 16400434, nat_lit 213010, nat_lit 15, nat_lit 211, nat_lit 3691004330, nat_lit 15, nat_lit 9596584233, nat_lit 9596584009, nat_lit 134430737, nat_lit 2617278553, nat_lit 2617278489, nat_lit 15],
-  [nat_lit 15, nat_lit 15, nat_lit 9596584089, nat_lit 134430737, nat_lit 2617278553, nat_lit 2617278489, nat_lit 738214106, nat_lit 1812121013, nat_lit 15, nat_lit 213010, nat_lit 9596616777, nat_lit 211, nat_lit 23429138],
-  [nat_lit 15, nat_lit 1065138, nat_lit 15, nat_lit 15, nat_lit 134430737, nat_lit 11714594, nat_lit 2617278489, nat_lit 738410522, nat_lit 15, nat_lit 15, nat_lit 213010, nat_lit 15, nat_lit 211],
-  [nat_lit 2617278553, nat_lit 11714610, nat_lit 738410551, nat_lit 15, nat_lit 15, nat_lit 213010, nat_lit 15, nat_lit 211, nat_lit 15, nat_lit 15, nat_lit 15, nat_lit 15, nat_lit 134430737],
-  [nat_lit 15, nat_lit 15, nat_lit 213010, nat_lit 15, nat_lit 211, nat_lit 15, nat_lit 7454738, nat_lit 15, nat_lit 15, nat_lit 134430737, nat_lit 2617278553, nat_lit 1490994, nat_lit 738410551],
-  [nat_lit 9596600473, nat_lit 15, nat_lit 15, nat_lit 213010, nat_lit 15, nat_lit 211, nat_lit 15, nat_lit 7454738, nat_lit 15, nat_lit 15, nat_lit 134430737, nat_lit 2617278553, nat_lit 1490994],
-  [nat_lit 15, nat_lit 7454738, nat_lit 15, nat_lit 15, nat_lit 134430737, nat_lit 2617278553, nat_lit 1490994, nat_lit 738410519, nat_lit 15, nat_lit 15, nat_lit 213010, nat_lit 15, nat_lit 211],
-  [nat_lit 1490994, nat_lit 9596665881, nat_lit 15, nat_lit 15, nat_lit 213010, nat_lit 15, nat_lit 211, nat_lit 15, nat_lit 7454738, nat_lit 15, nat_lit 15, nat_lit 134430737, nat_lit 2617278553],
-  [nat_lit 211, nat_lit 3691004330, nat_lit 7454738, nat_lit 9596584233, nat_lit 9596584009, nat_lit 134430737, nat_lit 2617278553, nat_lit 1490994, nat_lit 15, nat_lit 15, nat_lit 9596616761, nat_lit 213010, nat_lit 2343026],
-  [nat_lit 134430737, nat_lit 11714594, nat_lit 1490994, nat_lit 738410522, nat_lit 15, nat_lit 15, nat_lit 213010, nat_lit 15, nat_lit 211, nat_lit 15, nat_lit 7454738, nat_lit 15, nat_lit 15],
-  [nat_lit 211, nat_lit 15, nat_lit 403718161, nat_lit 15, nat_lit 15, nat_lit 134430737, nat_lit 426066, nat_lit 67534929, nat_lit 1064978, nat_lit 15, nat_lit 15, nat_lit 213010, nat_lit 15],
-  [nat_lit 15, nat_lit 211, nat_lit 15, nat_lit 403718161, nat_lit 15, nat_lit 15, nat_lit 134430737, nat_lit 426066, nat_lit 67534929, nat_lit 1064978, nat_lit 15, nat_lit 15, nat_lit 213010],
-  [nat_lit 134430737, nat_lit 426066, nat_lit 67534929, nat_lit 1064978, nat_lit 15, nat_lit 15, nat_lit 213010, nat_lit 15, nat_lit 211, nat_lit 15, nat_lit 403718161, nat_lit 15, nat_lit 15],
-  [nat_lit 213010, nat_lit 15, nat_lit 211, nat_lit 15, nat_lit 403718161, nat_lit 15, nat_lit 15, nat_lit 134430737, nat_lit 426066, nat_lit 67534929, nat_lit 1064978, nat_lit 15, nat_lit 15],
-  [nat_lit 15, nat_lit 15, nat_lit 213010, nat_lit 15, nat_lit 211, nat_lit 15, nat_lit 403718161, nat_lit 15, nat_lit 15, nat_lit 134430737, nat_lit 426066, nat_lit 67534929, nat_lit 1064978],
-  [nat_lit 15, nat_lit 211, nat_lit 15, nat_lit 403718161, nat_lit 15, nat_lit 15, nat_lit 134430737, nat_lit 426066, nat_lit 67534929, nat_lit 1064978, nat_lit 15, nat_lit 15, nat_lit 213010],
-  [nat_lit 15, nat_lit 134430737, nat_lit 426066, nat_lit 67534929, nat_lit 1064978, nat_lit 15, nat_lit 15, nat_lit 213010, nat_lit 15, nat_lit 211, nat_lit 15, nat_lit 403718161, nat_lit 15],
-  [nat_lit 15, nat_lit 15, nat_lit 134430737, nat_lit 426066, nat_lit 67534929, nat_lit 1064978, nat_lit 15, nat_lit 15, nat_lit 213010, nat_lit 15, nat_lit 211, nat_lit 15, nat_lit 403718161],
-  [nat_lit 15, nat_lit 15, nat_lit 213010, nat_lit 15, nat_lit 211, nat_lit 15, nat_lit 403718161, nat_lit 15, nat_lit 15, nat_lit 134430737, nat_lit 426066, nat_lit 67534929, nat_lit 1064978],
-  [nat_lit 403718161, nat_lit 15, nat_lit 15, nat_lit 134430737, nat_lit 426066, nat_lit 67534929, nat_lit 1064978, nat_lit 15, nat_lit 15, nat_lit 213010, nat_lit 15, nat_lit 211, nat_lit 15],
-  [nat_lit 15, nat_lit 9596616822, nat_lit 15, nat_lit 15, nat_lit 134430737, nat_lit 1490978, nat_lit 2617278489, nat_lit 9596665881, nat_lit 15, nat_lit 15, nat_lit 213010, nat_lit 15, nat_lit 211],
-  [nat_lit 211, nat_lit 23429138, nat_lit 15, nat_lit 9596584614, nat_lit 9596584089, nat_lit 134430737, nat_lit 1490978, nat_lit 2617278489, nat_lit 30534631449, nat_lit 15, nat_lit 136560753, nat_lit 213010, nat_lit 9596616777],
-  [nat_lit 15, nat_lit 211, nat_lit 15, nat_lit 1065138, nat_lit 15, nat_lit 15, nat_lit 134430737, nat_lit 1490978, nat_lit 2617278489, nat_lit 30534631449, nat_lit 15, nat_lit 15, nat_lit 213010],
-  [nat_lit 15, nat_lit 134430737, nat_lit 1490978, nat_lit 11714610, nat_lit 30534631449, nat_lit 15, nat_lit 15, nat_lit 213010, nat_lit 15, nat_lit 211, nat_lit 15, nat_lit 9596911642, nat_lit 15],
-  [nat_lit 15, nat_lit 15, nat_lit 134430737, nat_lit 1490978, nat_lit 2617278489, nat_lit 9596600473, nat_lit 15, nat_lit 15, nat_lit 213010, nat_lit 15, nat_lit 211, nat_lit 15, nat_lit 9596600361],
-  [nat_lit 15, nat_lit 15, nat_lit 213010, nat_lit 15, nat_lit 211, nat_lit 15, nat_lit 9596665961, nat_lit 15, nat_lit 15, nat_lit 134430737, nat_lit 1490978, nat_lit 2617278489, nat_lit 23429234],
-  [nat_lit 15, nat_lit 213010, nat_lit 15, nat_lit 211, nat_lit 15, nat_lit 403718161, nat_lit 15, nat_lit 15, nat_lit 134430737, nat_lit 426066, nat_lit 67534929, nat_lit 1064978, nat_lit 15],
-  [nat_lit 15, nat_lit 15, nat_lit 134430737, nat_lit 426066, nat_lit 67534929, nat_lit 1064978, nat_lit 15, nat_lit 15, nat_lit 213010, nat_lit 15, nat_lit 211, nat_lit 15, nat_lit 403718161],
-  [nat_lit 15, nat_lit 15, nat_lit 213010, nat_lit 15, nat_lit 211, nat_lit 15, nat_lit 403718161, nat_lit 15, nat_lit 15, nat_lit 134430737, nat_lit 426066, nat_lit 67534929, nat_lit 1064978],
-  [nat_lit 67534929, nat_lit 1064978, nat_lit 15, nat_lit 15, nat_lit 213010, nat_lit 15, nat_lit 211, nat_lit 15, nat_lit 403718161, nat_lit 15, nat_lit 15, nat_lit 134430737, nat_lit 426066],
-  [nat_lit 15, nat_lit 211, nat_lit 15, nat_lit 403718161, nat_lit 15, nat_lit 15, nat_lit 134430737, nat_lit 426066, nat_lit 67534929, nat_lit 1064978, nat_lit 15, nat_lit 15, nat_lit 213010]]
-theorem bigL1C0_ok : levelOK 9240 13 bigListedT bigQ false bigL1C0P [] bigL1C0G = true := by
-  decide +kernel
-noncomputable def bigL1C0O : List Nat := [
-  nat_lit 1, nat_lit 46201, nat_lit 55441, nat_lit 73921, nat_lit 92401, nat_lit 110881, nat_lit 841, nat_lit 19321, nat_lit 37801, nat_lit 56281, nat_lit 65521, nat_lit 111721,
-  nat_lit 1681, nat_lit 10921, nat_lit 57121, nat_lit 66361, nat_lit 84841, nat_lit 103321, nat_lit 112561, nat_lit 30241, nat_lit 57961, nat_lit 113401, nat_lit 3361, nat_lit 12601,
-  nat_lit 77281, nat_lit 5041, nat_lit 23521, nat_lit 32761, nat_lit 78961, nat_lit 88201, nat_lit 106681, nat_lit 35281, nat_lit 44521, nat_lit 63001, nat_lit 81481, nat_lit 90721,
-  nat_lit 99961, nat_lit 109201, nat_lit 961, nat_lit 10201, nat_lit 28681, nat_lit 47161, nat_lit 65641, nat_lit 74881, nat_lit 11881, nat_lit 21121, nat_lit 39601, nat_lit 58081,
-  nat_lit 76561, nat_lit 85801, nat_lit 3481, nat_lit 21961, nat_lit 31201, nat_lit 77401, nat_lit 86641, nat_lit 105121, nat_lit 22801, nat_lit 32041, nat_lit 50521, nat_lit 69001,
-  nat_lit 87481, nat_lit 96721, nat_lit 79081, nat_lit 88321, nat_lit 44641, nat_lit 53881, nat_lit 72361, nat_lit 90841, nat_lit 109321, nat_lit 118561, nat_lit 9409, nat_lit 27889,
-  nat_lit 37129, nat_lit 83329, nat_lit 92569, nat_lit 111049, nat_lit 1849, nat_lit 20329, nat_lit 38809, nat_lit 48049, nat_lit 94249, nat_lit 103489, nat_lit 39649, nat_lit 48889,
-  nat_lit 67369, nat_lit 85849, nat_lit 104329, nat_lit 113569, nat_lit 12769, nat_lit 31249, nat_lit 49729, nat_lit 58969, nat_lit 105169, nat_lit 114409, nat_lit 6889, nat_lit 16129,
-  nat_lit 34609, nat_lit 53089, nat_lit 71569, nat_lit 80809, nat_lit 289, nat_lit 18769, nat_lit 37249, nat_lit 46489, nat_lit 92689, nat_lit 101929, nat_lit 2809, nat_lit 49009,
-  nat_lit 58249, nat_lit 76729, nat_lit 95209, nat_lit 113689, nat_lit 4489, nat_lit 13729, nat_lit 59929, nat_lit 69169, nat_lit 87649, nat_lit 106129, nat_lit 5329, nat_lit 14569,
-  nat_lit 33049, nat_lit 51529, nat_lit 70009, nat_lit 79249, nat_lit 15409, nat_lit 24649, nat_lit 70849, nat_lit 80089, nat_lit 98569, nat_lit 117049, nat_lit 361, nat_lit 18841,
-  nat_lit 28081, nat_lit 74281, nat_lit 83521, nat_lit 102001, nat_lit 20521, nat_lit 85201, nat_lit 3721, nat_lit 22201, nat_lit 40681, nat_lit 49921, nat_lit 96121, nat_lit 105361,
-  nat_lit 6241, nat_lit 52441, nat_lit 61681, nat_lit 80161, nat_lit 98641, nat_lit 117121, nat_lit 7921, nat_lit 17161, nat_lit 63361, nat_lit 72601, nat_lit 91081, nat_lit 109561,
-  nat_lit 8761, nat_lit 18001, nat_lit 36481, nat_lit 54961, nat_lit 73441, nat_lit 82681, nat_lit 529, nat_lit 19009, nat_lit 37489, nat_lit 55969, nat_lit 65209, nat_lit 111409,
-  nat_lit 1369, nat_lit 10609, nat_lit 56809, nat_lit 66049, nat_lit 84529, nat_lit 103009, nat_lit 2209, nat_lit 11449, nat_lit 29929, nat_lit 48409, nat_lit 66889, nat_lit 76129,
-  nat_lit 24049, nat_lit 33289, nat_lit 51769, nat_lit 70249, nat_lit 88729, nat_lit 97969, nat_lit 8089, nat_lit 26569, nat_lit 45049, nat_lit 54289, nat_lit 100489, nat_lit 109729]
-theorem bigL1C0_open : opens 9240 bigL1C0P bigL1C0G = bigL1C0O := by
+noncomputable def bigSC0P : List Nat := [
+  2614921, 1432201, 1359121, 103321, 510721, 871081, 991201, 1711921, 658561, 1979881, 2460361, 233521,
+  1554841, 2035321, 77281, 317521, 798001, 1158361, 1278481, 1758961, 1879081, 2119321, 605641]
+noncomputable def bigSC0G : List (List Nat) := [
+  [nat_lit 203964481, nat_lit 289844326597, nat_lit 203964481, nat_lit 70877329, nat_lit 203964481, nat_lit 116097169],
+  [nat_lit 2637890, nat_lit 48988306, nat_lit 2637890, nat_lit 3768466, nat_lit 2637890, nat_lit 2609126666437],
+  [nat_lit 116097169, nat_lit 203964481, nat_lit 289844326597, nat_lit 203964481, nat_lit 70877329, nat_lit 203964481],
+  [nat_lit 203964481, nat_lit 116097169, nat_lit 203964481, nat_lit 289844326597, nat_lit 203964481, nat_lit 70877329],
+  [nat_lit 15502426533, nat_lit 336101393, nat_lit 275, nat_lit 753938, nat_lit 557074, nat_lit 7986495511, nat_lit 7986004009, nat_lit 62747213977, nat_lit 3692937238, nat_lit 1177293866069, nat_lit 7986004057, nat_lit 402931729, nat_lit 62746804649, nat_lit 7986495514, nat_lit 7986004150, nat_lit 278546, nat_lit 7986495511],
+  [nat_lit 1802386, nat_lit 86369484921, nat_lit 13891551414],
+  [nat_lit 6643859834, nat_lit 1802386, nat_lit 86369484921],
+  [nat_lit 13891715114, nat_lit 1802386, nat_lit 86369484921],
+  [nat_lit 134430865, nat_lit 1802386, nat_lit 13891715098],
+  [nat_lit 1802386, nat_lit 13891715095, nat_lit 134430865],
+  [nat_lit 134430865, nat_lit 1802386, nat_lit 13891715095],
+  [nat_lit 213138, nat_lit 13891715098, nat_lit 4228284442],
+  [nat_lit 13891715095, nat_lit 4228284442, nat_lit 213138],
+  [nat_lit 213138, nat_lit 13891715095, nat_lit 1543520406],
+  [nat_lit 738214042, nat_lit 86369484841, nat_lit 68911249],
+  [nat_lit 86369484841, nat_lit 68911249, nat_lit 738214042],
+  [nat_lit 738214042, nat_lit 86369484841, nat_lit 68911249],
+  [nat_lit 738214042, nat_lit 86369484841, nat_lit 68911249],
+  [nat_lit 68911249, nat_lit 738214042, nat_lit 86369484841],
+  [nat_lit 86369484841, nat_lit 68911249, nat_lit 738214042],
+  [nat_lit 738214042, nat_lit 86369484841, nat_lit 68911249],
+  [nat_lit 86369484841, nat_lit 68911249, nat_lit 738214042],
+  [nat_lit 203964481, nat_lit 70877329, nat_lit 203964481, nat_lit 116097169, nat_lit 203964481, nat_lit 289844326597]]
+theorem bigSC0_ok : splitOK 2762760 bigQ bigSC0P bigSC0G = true := by
   decide +kernel
 
-noncomputable def bigL2C0S : List Nat := [
-  nat_lit 1, nat_lit 27721, nat_lit 73921, nat_lit 110881, nat_lit 64681, nat_lit 36961, nat_lit 63001, nat_lit 99961, nat_lit 53761, nat_lit 26041, nat_lit 109201, nat_lit 16801,
-  nat_lit 69721, nat_lit 32761, nat_lit 60481, nat_lit 106681, nat_lit 23521, nat_lit 97441, nat_lit 0, nat_lit 0, nat_lit 0, nat_lit 0, nat_lit 0, nat_lit 0,
-  nat_lit 0, nat_lit 10081]
-noncomputable def bigL2C0P : List Nat := [
-  1, 46201, 55441, 73921, 92401, 110881, 841, 19321, 37801, 56281, 65521, 111721,
-  1681, 10921, 57121, 66361, 84841, 103321, 112561, 30241, 57961, 113401, 3361, 12601,
-  77281, 5041]
-noncomputable def bigL2C0G : List (List Nat) := [
-  [nat_lit 16, nat_lit 1543536665, nat_lit 80, nat_lit 376850, nat_lit 1130514, nat_lit 272, nat_lit 256, nat_lit 1884194, nat_lit 135348241, nat_lit 288, nat_lit 112, nat_lit 405291025, nat_lit 240, nat_lit 753682, nat_lit 48, nat_lit 96, nat_lit 32, nat_lit 64, nat_lit 371, nat_lit 0, nat_lit 0, nat_lit 2637842, nat_lit 1884210],
-  [nat_lit 405291025, nat_lit 208, nat_lit 753682, nat_lit 16, nat_lit 64, nat_lit 176, nat_lit 32, nat_lit 371, nat_lit 0, nat_lit 0, nat_lit 2637842, nat_lit 1884210, nat_lit 192, nat_lit 1543536665, nat_lit 48, nat_lit 376850, nat_lit 1130514, nat_lit 240, nat_lit 224, nat_lit 1884194, nat_lit 135348241, nat_lit 256, nat_lit 80],
-  [nat_lit 1130514, nat_lit 64, nat_lit 48, nat_lit 1884194, nat_lit 135348241, nat_lit 80, nat_lit 272, nat_lit 405291025, nat_lit 32, nat_lit 753682, nat_lit 208, nat_lit 256, nat_lit 192, nat_lit 224, nat_lit 371, nat_lit 139870417, nat_lit 30535663638, nat_lit 2637842, nat_lit 1884210, nat_lit 16, nat_lit 1543536665, nat_lit 240, nat_lit 376850],
-  [nat_lit 753682, nat_lit 64, nat_lit 16, nat_lit 80, nat_lit 48, nat_lit 371, nat_lit 1543520474, nat_lit 5652690, nat_lit 2637842, nat_lit 1884210, nat_lit 96, nat_lit 68239777, nat_lit 32, nat_lit 376850, nat_lit 1130514, nat_lit 144, nat_lit 128, nat_lit 1884194, nat_lit 135348241, nat_lit 160, nat_lit 352, nat_lit 4898834, nat_lit 112],
-  [nat_lit 1884210, nat_lit 64, nat_lit 1543536665, nat_lit 128, nat_lit 376850, nat_lit 1130514, nat_lit 16, nat_lit 32, nat_lit 1884194, nat_lit 135348241, nat_lit 336, nat_lit 160, nat_lit 405291025, nat_lit 48, nat_lit 753682, nat_lit 96, nat_lit 144, nat_lit 80, nat_lit 112, nat_lit 371, nat_lit 9797746, nat_lit 15, nat_lit 2637842],
-  [nat_lit 135348241, nat_lit 32, nat_lit 192, nat_lit 405291025, nat_lit 80, nat_lit 753682, nat_lit 128, nat_lit 176, nat_lit 112, nat_lit 144, nat_lit 371, nat_lit 15, nat_lit 9797810, nat_lit 2637842, nat_lit 1884210, nat_lit 96, nat_lit 1543536665, nat_lit 160, nat_lit 376850, nat_lit 1130514, nat_lit 48, nat_lit 64, nat_lit 1884194],
-  [nat_lit 176, nat_lit 224, nat_lit 160, nat_lit 192, nat_lit 371, nat_lit 139870417, nat_lit 30535663638, nat_lit 2637842, nat_lit 1884210, nat_lit 144, nat_lit 1543536665, nat_lit 208, nat_lit 376850, nat_lit 1130514, nat_lit 32, nat_lit 16, nat_lit 1884194, nat_lit 135348241, nat_lit 48, nat_lit 240, nat_lit 405291025, nat_lit 128, nat_lit 753682],
-  [nat_lit 64, nat_lit 68239777, nat_lit 288, nat_lit 376850, nat_lit 1130514, nat_lit 112, nat_lit 96, nat_lit 1884194, nat_lit 135348241, nat_lit 128, nat_lit 320, nat_lit 4898834, nat_lit 80, nat_lit 753682, nat_lit 32, nat_lit 304, nat_lit 48, nat_lit 16, nat_lit 371, nat_lit 1543520474, nat_lit 5652690, nat_lit 2637842, nat_lit 1884210],
-  [nat_lit 304, nat_lit 128, nat_lit 405291025, nat_lit 16, nat_lit 753682, nat_lit 64, nat_lit 112, nat_lit 48, nat_lit 80, nat_lit 371, nat_lit 9797746, nat_lit 15, nat_lit 2637842, nat_lit 1884210, nat_lit 32, nat_lit 1543536665, nat_lit 96, nat_lit 376850, nat_lit 1130514, nat_lit 288, nat_lit 272, nat_lit 1884194, nat_lit 135348241],
-  [nat_lit 371, nat_lit 3691741207, nat_lit 747995249, nat_lit 2637842, nat_lit 1884210, nat_lit 64, nat_lit 1543536665, nat_lit 128, nat_lit 376850, nat_lit 1130514, nat_lit 16, nat_lit 32, nat_lit 1884194, nat_lit 135348241, nat_lit 336, nat_lit 160, nat_lit 405291025, nat_lit 48, nat_lit 753682, nat_lit 96, nat_lit 144, nat_lit 80, nat_lit 112],
-  [nat_lit 405291025, nat_lit 192, nat_lit 753682, nat_lit 144, nat_lit 48, nat_lit 160, nat_lit 16, nat_lit 371, nat_lit 3691741207, nat_lit 0, nat_lit 2637842, nat_lit 1884210, nat_lit 176, nat_lit 1543536665, nat_lit 32, nat_lit 376850, nat_lit 1130514, nat_lit 224, nat_lit 208, nat_lit 1884194, nat_lit 135348241, nat_lit 240, nat_lit 64],
-  [nat_lit 1884210, nat_lit 160, nat_lit 1543536665, nat_lit 16, nat_lit 376850, nat_lit 1130514, nat_lit 208, nat_lit 192, nat_lit 1884194, nat_lit 135348241, nat_lit 224, nat_lit 48, nat_lit 405291025, nat_lit 176, nat_lit 753682, nat_lit 128, nat_lit 32, nat_lit 144, nat_lit 112, nat_lit 371, nat_lit 3691741207, nat_lit 0, nat_lit 2637842],
-  [nat_lit 80, nat_lit 64, nat_lit 1884194, nat_lit 135348241, nat_lit 96, nat_lit 288, nat_lit 405291025, nat_lit 48, nat_lit 753682, nat_lit 224, nat_lit 272, nat_lit 16, nat_lit 240, nat_lit 371, nat_lit 3691020662, nat_lit 747995249, nat_lit 2637842, nat_lit 1884210, nat_lit 32, nat_lit 1543536665, nat_lit 256, nat_lit 376850, nat_lit 1130514],
-  [nat_lit 2637842, nat_lit 1884210, nat_lit 112, nat_lit 1543536665, nat_lit 176, nat_lit 376850, nat_lit 1130514, nat_lit 64, nat_lit 80, nat_lit 1884194, nat_lit 135348241, nat_lit 16, nat_lit 208, nat_lit 405291025, nat_lit 96, nat_lit 753682, nat_lit 144, nat_lit 192, nat_lit 128, nat_lit 160, nat_lit 371, nat_lit 3691020662, nat_lit 20065569370],
-  [nat_lit 16, nat_lit 176, nat_lit 405291025, nat_lit 64, nat_lit 753682, nat_lit 112, nat_lit 160, nat_lit 96, nat_lit 128, nat_lit 371, nat_lit 3691020662, nat_lit 0, nat_lit 2637842, nat_lit 1884210, nat_lit 80, nat_lit 1543536665, nat_lit 144, nat_lit 376850, nat_lit 1130514, nat_lit 32, nat_lit 48, nat_lit 1884194, nat_lit 135348241],
-  [nat_lit 48, nat_lit 376850, nat_lit 1130514, nat_lit 160, nat_lit 144, nat_lit 1884194, nat_lit 135348241, nat_lit 176, nat_lit 16, nat_lit 405291025, nat_lit 128, nat_lit 753682, nat_lit 80, nat_lit 32, nat_lit 96, nat_lit 64, nat_lit 371, nat_lit 139870417, nat_lit 30535663638, nat_lit 2637842, nat_lit 1884210, nat_lit 112, nat_lit 1543536665],
-  [nat_lit 4898834, nat_lit 224, nat_lit 753682, nat_lit 32, nat_lit 80, nat_lit 16, nat_lit 48, nat_lit 371, nat_lit 1543520474, nat_lit 5652690, nat_lit 2637842, nat_lit 1884210, nat_lit 208, nat_lit 68239777, nat_lit 64, nat_lit 376850, nat_lit 1130514, nat_lit 256, nat_lit 240, nat_lit 1884194, nat_lit 135348241, nat_lit 272, nat_lit 96],
-  [nat_lit 15, nat_lit 2637842, nat_lit 1884210, nat_lit 160, nat_lit 1543536665, nat_lit 224, nat_lit 376850, nat_lit 1130514, nat_lit 48, nat_lit 32, nat_lit 1884194, nat_lit 135348241, nat_lit 64, nat_lit 256, nat_lit 405291025, nat_lit 16, nat_lit 753682, nat_lit 192, nat_lit 240, nat_lit 176, nat_lit 208, nat_lit 371, nat_lit 9797746],
-  [nat_lit 753682, nat_lit 0, nat_lit 4898898, nat_lit 20065730618, nat_lit 0, nat_lit 371, nat_lit 3691020662, nat_lit 0, nat_lit 2637842, nat_lit 1884210, nat_lit 0, nat_lit 1543536665, nat_lit 20065632345, nat_lit 376850, nat_lit 1130514, nat_lit 20065566902, nat_lit 0, nat_lit 1884194, nat_lit 135348241, nat_lit 0, nat_lit 0, nat_lit 405291025, nat_lit 20065796282],
-  [nat_lit 2637842, nat_lit 1884210, nat_lit 0, nat_lit 68239777, nat_lit 15, nat_lit 376850, nat_lit 1130514, nat_lit 15, nat_lit 15, nat_lit 1884194, nat_lit 135348241, nat_lit 982406844005, nat_lit 50935709721, nat_lit 4898834, nat_lit 15, nat_lit 753682, nat_lit 0, nat_lit 0, nat_lit 0, nat_lit 50936250393, nat_lit 371, nat_lit 1543520474, nat_lit 5652690],
-  [nat_lit 0, nat_lit 1543536665, nat_lit 20065632345, nat_lit 376850, nat_lit 1130514, nat_lit 15, nat_lit 0, nat_lit 1884194, nat_lit 135348241, nat_lit 982406844005, nat_lit 50935709721, nat_lit 405291025, nat_lit 25703069717, nat_lit 753682, nat_lit 0, nat_lit 4898898, nat_lit 15, nat_lit 50936250393, nat_lit 371, nat_lit 3691006490, nat_lit 15, nat_lit 2637842, nat_lit 1884210],
-  [nat_lit 1130514, nat_lit 15, nat_lit 0, nat_lit 1884194, nat_lit 135348241, nat_lit 982406844005, nat_lit 50935709721, nat_lit 405291025, nat_lit 0, nat_lit 753682, nat_lit 67042824149, nat_lit 20065632313, nat_lit 15, nat_lit 50936250393, nat_lit 371, nat_lit 3691006490, nat_lit 15, nat_lit 2637842, nat_lit 1884210, nat_lit 0, nat_lit 1543536665, nat_lit 4232757269, nat_lit 376850],
-  [nat_lit 0, nat_lit 405291025, nat_lit 50935710313, nat_lit 753682, nat_lit 0, nat_lit 4898898, nat_lit 50936250457, nat_lit 0, nat_lit 371, nat_lit 3691004650, nat_lit 7717699607, nat_lit 2637842, nat_lit 1884210, nat_lit 0, nat_lit 1543536665, nat_lit 20065632345, nat_lit 376850, nat_lit 1130514, nat_lit 7717699610, nat_lit 1117967634389, nat_lit 1884194, nat_lit 135348241, nat_lit 0],
-  [nat_lit 376850, nat_lit 1130514, nat_lit 7717699610, nat_lit 0, nat_lit 1884194, nat_lit 135348241, nat_lit 0, nat_lit 0, nat_lit 405291025, nat_lit 50935710313, nat_lit 753682, nat_lit 0, nat_lit 0, nat_lit 50936250457, nat_lit 0, nat_lit 371, nat_lit 3691004650, nat_lit 747995249, nat_lit 2637842, nat_lit 1884210, nat_lit 382722041189, nat_lit 1543536665, nat_lit 0],
-  [nat_lit 15, nat_lit 1543536665, nat_lit 15, nat_lit 376850, nat_lit 1130514, nat_lit 7717699610, nat_lit 15, nat_lit 1884194, nat_lit 135348241, nat_lit 15, nat_lit 15, nat_lit 405291025, nat_lit 50935710313, nat_lit 753682, nat_lit 15, nat_lit 15, nat_lit 50936250457, nat_lit 15, nat_lit 371, nat_lit 139870417, nat_lit 7717699607, nat_lit 2637842, nat_lit 1884210],
-  [nat_lit 32, nat_lit 96, nat_lit 64, nat_lit 371, nat_lit 9797746, nat_lit 15, nat_lit 2637842, nat_lit 1884210, nat_lit 112, nat_lit 1543536665, nat_lit 48, nat_lit 376850, nat_lit 1130514, nat_lit 160, nat_lit 144, nat_lit 1884194, nat_lit 135348241, nat_lit 176, nat_lit 16, nat_lit 405291025, nat_lit 128, nat_lit 753682, nat_lit 80]]
-theorem bigL2C0_ok : levelOK 120120 23 bigListedT bigQ true bigL2C0P bigL2C0S bigL2C0G = true := by
-  decide +kernel
-noncomputable def bigL2C0O : List Nat := [
-  nat_lit 2614921, nat_lit 1432201, nat_lit 1359121, nat_lit 103321, nat_lit 510721, nat_lit 871081, nat_lit 991201, nat_lit 1711921, nat_lit 658561, nat_lit 1979881, nat_lit 2460361, nat_lit 233521,
-  nat_lit 1554841, nat_lit 2035321, nat_lit 77281, nat_lit 317521, nat_lit 798001, nat_lit 1158361, nat_lit 1278481, nat_lit 1758961, nat_lit 1879081, nat_lit 2119321, nat_lit 605641]
-theorem bigL2C0_open : opens 120120 bigL2C0P bigL2C0G = bigL2C0O := by
+theorem bigSC0_cov3 : Covers 2762760 2762760 (fun _ => True)
+    bigSC0P
+    ([] : List Nat) :=
+  (splitOK_covers (by decide) bigSC0_ok)
+
+noncomputable def bigSC1P : List Nat := [
+  2363761, 90721, 451081, 811441, 1412041, 1532161, 1892521, 2252881, 2493121, 1969081, 786361, 2220241,
+  964441]
+noncomputable def bigSC1G : List (List Nat) := [
+  [nat_lit 289844326597, nat_lit 203964481, nat_lit 70877329, nat_lit 203964481, nat_lit 116097169, nat_lit 203964481],
+  [nat_lit 67961009, nat_lit 2617278506],
+  [nat_lit 203964481, nat_lit 67961009],
+  [nat_lit 67961009, nat_lit 2617278506],
+  [nat_lit 86704305, nat_lit 67961009],
+  [nat_lit 67961009, nat_lit 2617278506],
+  [nat_lit 2617278506, nat_lit 67961009],
+  [nat_lit 67961009, nat_lit 2617278506],
+  [nat_lit 67961009, nat_lit 2617278506],
+  [nat_lit 70877329, nat_lit 289844326597, nat_lit 116097169, nat_lit 70877329, nat_lit 1543520330, nat_lit 116097169],
+  [nat_lit 3768466, nat_lit 48988306, nat_lit 1543536682, nat_lit 3768466, nat_lit 48988306, nat_lit 2609126666437],
+  [nat_lit 116097169, nat_lit 70877329, nat_lit 289844326597, nat_lit 116097169, nat_lit 70877329, nat_lit 1543520330],
+  [nat_lit 1543520330, nat_lit 116097169, nat_lit 70877329, nat_lit 289844326597, nat_lit 116097169, nat_lit 70877329]]
+theorem bigSC1_ok : splitOK 2762760 bigQ bigSC1P bigSC1G = true := by
   decide +kernel
 
-noncomputable def bigL2C1S : List Nat := [
-  nat_lit 102481, nat_lit 65521, nat_lit 93241, nat_lit 19321, nat_lit 56281, nat_lit 104161, nat_lit 30241, nat_lit 67201, nat_lit 21001, nat_lit 0, nat_lit 113401, nat_lit 76441,
-  nat_lit 35521, nat_lit 81721, nat_lit 118681, nat_lit 72481, nat_lit 44761, nat_lit 7801, nat_lit 79201, nat_lit 5281, nat_lit 42241, nat_lit 116161, nat_lit 88441, nat_lit 51481,
-  nat_lit 105241, nat_lit 77521]
-noncomputable def bigL2C1P : List Nat := [
-  23521, 32761, 78961, 88201, 106681, 35281, 44521, 63001, 81481, 90721, 99961, 109201,
-  961, 10201, 28681, 47161, 65641, 74881, 11881, 21121, 39601, 58081, 76561, 85801,
-  3481, 21961]
-noncomputable def bigL2C1G : List (List Nat) := [
-  [nat_lit 1543536665, nat_lit 64, nat_lit 376850, nat_lit 1130514, nat_lit 176, nat_lit 160, nat_lit 1884194, nat_lit 135348241, nat_lit 192, nat_lit 16, nat_lit 405291025, nat_lit 144, nat_lit 753682, nat_lit 96, nat_lit 48, nat_lit 112, nat_lit 80, nat_lit 371, nat_lit 3691741210, nat_lit 747995249, nat_lit 2637842, nat_lit 1884210, nat_lit 128],
-  [nat_lit 256, nat_lit 371, nat_lit 3691741210, nat_lit 0, nat_lit 2637842, nat_lit 1884210, nat_lit 48, nat_lit 1543536665, nat_lit 272, nat_lit 376850, nat_lit 1130514, nat_lit 96, nat_lit 80, nat_lit 1884194, nat_lit 135348241, nat_lit 112, nat_lit 304, nat_lit 405291025, nat_lit 64, nat_lit 753682, nat_lit 16, nat_lit 288, nat_lit 32],
-  [nat_lit 64, nat_lit 48, nat_lit 1884194, nat_lit 135348241, nat_lit 80, nat_lit 272, nat_lit 405291025, nat_lit 32, nat_lit 753682, nat_lit 208, nat_lit 256, nat_lit 192, nat_lit 224, nat_lit 371, nat_lit 3691741210, nat_lit 0, nat_lit 2637842, nat_lit 1884210, nat_lit 16, nat_lit 1543536665, nat_lit 240, nat_lit 376850, nat_lit 1130514],
-  [nat_lit 2637842, nat_lit 1884210, nat_lit 16, nat_lit 1543536665, nat_lit 80, nat_lit 376850, nat_lit 1130514, nat_lit 272, nat_lit 256, nat_lit 1884194, nat_lit 135348241, nat_lit 288, nat_lit 112, nat_lit 405291025, nat_lit 240, nat_lit 753682, nat_lit 48, nat_lit 96, nat_lit 32, nat_lit 64, nat_lit 371, nat_lit 139870417, nat_lit 30535663638],
-  [nat_lit 1884194, nat_lit 135348241, nat_lit 32, nat_lit 192, nat_lit 4898834, nat_lit 80, nat_lit 753682, nat_lit 128, nat_lit 176, nat_lit 112, nat_lit 144, nat_lit 371, nat_lit 1543520474, nat_lit 5652690, nat_lit 2637842, nat_lit 1884210, nat_lit 96, nat_lit 68239777, nat_lit 160, nat_lit 376850, nat_lit 1130514, nat_lit 48, nat_lit 64],
-  [nat_lit 753682, nat_lit 16, nat_lit 288, nat_lit 32, nat_lit 256, nat_lit 371, nat_lit 3693625367, nat_lit 0, nat_lit 2637842, nat_lit 1884210, nat_lit 48, nat_lit 1543536665, nat_lit 272, nat_lit 376850, nat_lit 1130514, nat_lit 96, nat_lit 80, nat_lit 1884194, nat_lit 135348241, nat_lit 112, nat_lit 304, nat_lit 405291025, nat_lit 64],
-  [nat_lit 16, nat_lit 1884194, nat_lit 135348241, nat_lit 320, nat_lit 144, nat_lit 405291025, nat_lit 32, nat_lit 753682, nat_lit 80, nat_lit 128, nat_lit 64, nat_lit 96, nat_lit 371, nat_lit 139870417, nat_lit 30535663638, nat_lit 2637842, nat_lit 1884210, nat_lit 48, nat_lit 1543536665, nat_lit 112, nat_lit 376850, nat_lit 1130514, nat_lit 304],
-  [nat_lit 208, nat_lit 144, nat_lit 176, nat_lit 371, nat_lit 1543520474, nat_lit 5652690, nat_lit 2637842, nat_lit 1884210, nat_lit 128, nat_lit 68239777, nat_lit 192, nat_lit 376850, nat_lit 1130514, nat_lit 16, nat_lit 96, nat_lit 1884194, nat_lit 135348241, nat_lit 32, nat_lit 224, nat_lit 4898834, nat_lit 112, nat_lit 753682, nat_lit 160],
-  [nat_lit 1543536665, nat_lit 80, nat_lit 376850, nat_lit 1130514, nat_lit 192, nat_lit 176, nat_lit 1884194, nat_lit 135348241, nat_lit 208, nat_lit 32, nat_lit 405291025, nat_lit 160, nat_lit 753682, nat_lit 112, nat_lit 16, nat_lit 128, nat_lit 96, nat_lit 371, nat_lit 9797746, nat_lit 15, nat_lit 2637842, nat_lit 1884210, nat_lit 144],
-  [nat_lit 15, nat_lit 371, nat_lit 3693625367, nat_lit 15, nat_lit 2637842, nat_lit 1884210, nat_lit 15, nat_lit 1543536665, nat_lit 20065632345, nat_lit 376850, nat_lit 1130514, nat_lit 15, nat_lit 15, nat_lit 1884194, nat_lit 135348241, nat_lit 15, nat_lit 14696626, nat_lit 405291025, nat_lit 15, nat_lit 753682, nat_lit 15, nat_lit 4898898, nat_lit 9596617446],
-  [nat_lit 48, nat_lit 405291025, nat_lit 176, nat_lit 753682, nat_lit 128, nat_lit 32, nat_lit 144, nat_lit 112, nat_lit 371, nat_lit 3693625367, nat_lit 747995249, nat_lit 2637842, nat_lit 1884210, nat_lit 160, nat_lit 1543536665, nat_lit 16, nat_lit 376850, nat_lit 1130514, nat_lit 208, nat_lit 192, nat_lit 1884194, nat_lit 135348241, nat_lit 224],
-  [nat_lit 376850, nat_lit 1130514, nat_lit 128, nat_lit 112, nat_lit 1884194, nat_lit 135348241, nat_lit 144, nat_lit 336, nat_lit 405291025, nat_lit 96, nat_lit 753682, nat_lit 48, nat_lit 320, nat_lit 64, nat_lit 32, nat_lit 371, nat_lit 3693625367, nat_lit 0, nat_lit 2637842, nat_lit 1884210, nat_lit 80, nat_lit 1543536665, nat_lit 16],
-  [nat_lit 128, nat_lit 160, nat_lit 371, nat_lit 0, nat_lit 0, nat_lit 1543520281, nat_lit 1884210, nat_lit 112, nat_lit 671465585, nat_lit 176, nat_lit 376850, nat_lit 1130514, nat_lit 64, nat_lit 80, nat_lit 1884194, nat_lit 135348241, nat_lit 16, nat_lit 208, nat_lit 1543520361, nat_lit 96, nat_lit 753682, nat_lit 144, nat_lit 192],
-  [nat_lit 208, nat_lit 32, nat_lit 1543520361, nat_lit 160, nat_lit 753682, nat_lit 112, nat_lit 16, nat_lit 128, nat_lit 96, nat_lit 371, nat_lit 139870417, nat_lit 0, nat_lit 1543520281, nat_lit 1884210, nat_lit 144, nat_lit 671465585, nat_lit 80, nat_lit 376850, nat_lit 1130514, nat_lit 192, nat_lit 176, nat_lit 1884194, nat_lit 135348241],
-  [nat_lit 371, nat_lit 1543520474, nat_lit 5652690, nat_lit 1543520281, nat_lit 1884210, nat_lit 16, nat_lit 671465585, nat_lit 80, nat_lit 376850, nat_lit 1130514, nat_lit 272, nat_lit 256, nat_lit 1884194, nat_lit 135348241, nat_lit 288, nat_lit 112, nat_lit 4898834, nat_lit 240, nat_lit 753682, nat_lit 48, nat_lit 96, nat_lit 32, nat_lit 64],
-  [nat_lit 1130514, nat_lit 80, nat_lit 64, nat_lit 1884194, nat_lit 135348241, nat_lit 96, nat_lit 288, nat_lit 1543520361, nat_lit 48, nat_lit 753682, nat_lit 224, nat_lit 272, nat_lit 16, nat_lit 240, nat_lit 371, nat_lit 136855761, nat_lit 15, nat_lit 1543520281, nat_lit 1884210, nat_lit 32, nat_lit 671465585, nat_lit 256, nat_lit 376850],
-  [nat_lit 753682, nat_lit 32, nat_lit 304, nat_lit 48, nat_lit 16, nat_lit 371, nat_lit 15, nat_lit 5843370021, nat_lit 1543520281, nat_lit 1884210, nat_lit 64, nat_lit 671465585, nat_lit 288, nat_lit 376850, nat_lit 1130514, nat_lit 112, nat_lit 96, nat_lit 1884194, nat_lit 135348241, nat_lit 128, nat_lit 320, nat_lit 1543520361, nat_lit 80],
-  [nat_lit 16, nat_lit 1884194, nat_lit 135348241, nat_lit 48, nat_lit 240, nat_lit 1543520361, nat_lit 128, nat_lit 753682, nat_lit 176, nat_lit 224, nat_lit 160, nat_lit 192, nat_lit 371, nat_lit 20065632598, nat_lit 20066123834, nat_lit 1543520281, nat_lit 1884210, nat_lit 144, nat_lit 671465585, nat_lit 208, nat_lit 376850, nat_lit 1130514, nat_lit 32],
-  [nat_lit 48, nat_lit 320, nat_lit 64, nat_lit 32, nat_lit 371, nat_lit 1683023579557, nat_lit 0, nat_lit 1543520281, nat_lit 1884210, nat_lit 80, nat_lit 671465585, nat_lit 16, nat_lit 376850, nat_lit 1130514, nat_lit 128, nat_lit 112, nat_lit 1884194, nat_lit 135348241, nat_lit 144, nat_lit 336, nat_lit 1543520361, nat_lit 96, nat_lit 753682],
-  [nat_lit 1884194, nat_lit 135348241, nat_lit 16, nat_lit 176, nat_lit 1543520361, nat_lit 64, nat_lit 753682, nat_lit 112, nat_lit 160, nat_lit 96, nat_lit 128, nat_lit 371, nat_lit 139870417, nat_lit 0, nat_lit 1543520281, nat_lit 1884210, nat_lit 80, nat_lit 671465585, nat_lit 144, nat_lit 376850, nat_lit 1130514, nat_lit 32, nat_lit 48],
-  [nat_lit 176, nat_lit 208, nat_lit 371, nat_lit 1543520474, nat_lit 5652690, nat_lit 1543520281, nat_lit 1884210, nat_lit 160, nat_lit 671465585, nat_lit 224, nat_lit 376850, nat_lit 1130514, nat_lit 48, nat_lit 32, nat_lit 1884194, nat_lit 135348241, nat_lit 64, nat_lit 256, nat_lit 4898834, nat_lit 16, nat_lit 753682, nat_lit 192, nat_lit 240],
-  [nat_lit 16, nat_lit 376850, nat_lit 1130514, nat_lit 208, nat_lit 192, nat_lit 1884194, nat_lit 135348241, nat_lit 224, nat_lit 48, nat_lit 1543520361, nat_lit 176, nat_lit 753682, nat_lit 128, nat_lit 32, nat_lit 144, nat_lit 112, nat_lit 371, nat_lit 136855761, nat_lit 15, nat_lit 1543520281, nat_lit 1884210, nat_lit 160, nat_lit 671465585],
-  [nat_lit 1543520361, nat_lit 208, nat_lit 753682, nat_lit 16, nat_lit 64, nat_lit 176, nat_lit 32, nat_lit 371, nat_lit 1683023579557, nat_lit 9797810, nat_lit 1543520281, nat_lit 1884210, nat_lit 192, nat_lit 671465585, nat_lit 48, nat_lit 376850, nat_lit 1130514, nat_lit 240, nat_lit 224, nat_lit 1884194, nat_lit 135348241, nat_lit 256, nat_lit 80],
-  [nat_lit 1130514, nat_lit 160, nat_lit 144, nat_lit 1884194, nat_lit 135348241, nat_lit 176, nat_lit 16, nat_lit 1543520361, nat_lit 128, nat_lit 753682, nat_lit 80, nat_lit 32, nat_lit 96, nat_lit 64, nat_lit 371, nat_lit 1683023579557, nat_lit 20066123834, nat_lit 1543520281, nat_lit 1884210, nat_lit 112, nat_lit 671465585, nat_lit 48, nat_lit 376850],
-  [nat_lit 144, nat_lit 753682, nat_lit 96, nat_lit 48, nat_lit 112, nat_lit 80, nat_lit 371, nat_lit 136855761, nat_lit 15, nat_lit 1543520281, nat_lit 1884210, nat_lit 128, nat_lit 671465585, nat_lit 64, nat_lit 376850, nat_lit 1130514, nat_lit 176, nat_lit 160, nat_lit 1884194, nat_lit 135348241, nat_lit 192, nat_lit 16, nat_lit 1543520361],
-  [nat_lit 1543520281, nat_lit 1884210, nat_lit 160, nat_lit 671465585, nat_lit 16, nat_lit 376850, nat_lit 1130514, nat_lit 208, nat_lit 192, nat_lit 1884194, nat_lit 135348241, nat_lit 224, nat_lit 48, nat_lit 1543520361, nat_lit 176, nat_lit 753682, nat_lit 128, nat_lit 32, nat_lit 144, nat_lit 112, nat_lit 371, nat_lit 3691741207, nat_lit 5843370021]]
-theorem bigL2C1_ok : levelOK 120120 23 bigListedT bigQ true bigL2C1P bigL2C1S bigL2C1G = true := by
-  decide +kernel
-noncomputable def bigL2C1O : List Nat := [
-  nat_lit 2363761, nat_lit 90721, nat_lit 451081, nat_lit 811441, nat_lit 1412041, nat_lit 1532161, nat_lit 1892521, nat_lit 2252881, nat_lit 2493121, nat_lit 1969081, nat_lit 786361, nat_lit 2220241,
-  nat_lit 964441]
-theorem bigL2C1_open : opens 120120 bigL2C1P bigL2C1G = bigL2C1O := by
+theorem bigSC1_cov3 : Covers 2762760 2762760 (fun _ => True)
+    bigSC1P
+    ([] : List Nat) :=
+  (splitOK_covers (by decide) bigSC1_ok)
+
+noncomputable def bigSC2P : List Nat := [
+  2471401, 1160161, 1520521, 1640641, 2001001, 2601601, 2721721, 688921, 2010241, 2490721, 1811209, 1598689,
+  323569, 1173649]
+noncomputable def bigSC2G : List (List Nat) := [
+  [nat_lit 1543520330, nat_lit 116097169, nat_lit 70877329, nat_lit 289844326597, nat_lit 116097169, nat_lit 70877329],
+  [nat_lit 213138, nat_lit 4228284438, nat_lit 4227891414],
+  [nat_lit 213138, nat_lit 4228284438, nat_lit 3768466],
+  [nat_lit 1543520406, nat_lit 213138, nat_lit 4228284438],
+  [nat_lit 4227891414, nat_lit 213138, nat_lit 4228284438],
+  [nat_lit 213138, nat_lit 4228284438, nat_lit 4227891414],
+  [nat_lit 4227891414, nat_lit 213138, nat_lit 4228284438],
+  [nat_lit 1802386, nat_lit 13891715098, nat_lit 13891551414],
+  [nat_lit 9597698118, nat_lit 3691003978],
+  [nat_lit 1802386, nat_lit 13891715095, nat_lit 1543520406],
+  [nat_lit 203964481, nat_lit 18186882501],
+  [nat_lit 18186882501, nat_lit 203964481],
+  [nat_lit 18186882501, nat_lit 203964481],
+  [nat_lit 18186882501, nat_lit 203964481]]
+theorem bigSC2_ok : splitOK 2762760 bigQ bigSC2P bigSC2G = true := by
   decide +kernel
 
-noncomputable def bigL2C2S : List Nat := [
-  nat_lit 40561, nat_lit 68281, nat_lit 114481, nat_lit 31321, nat_lit 111961, nat_lit 38041, nat_lit 75001, nat_lit 28801, nat_lit 1081, nat_lit 84241, nat_lit 0, nat_lit 0,
-  nat_lit 24601, nat_lit 70801, nat_lit 107761, nat_lit 61561, nat_lit 33841, nat_lit 117001, nat_lit 117097, nat_lit 89377, nat_lit 52417, nat_lit 80137, nat_lit 6217, nat_lit 43177,
-  nat_lit 86857, nat_lit 40657]
-noncomputable def bigL2C2P : List Nat := [
-  31201, 77401, 86641, 105121, 22801, 32041, 50521, 69001, 87481, 96721, 79081, 88321,
-  44641, 53881, 72361, 90841, 109321, 118561, 9409, 27889, 37129, 83329, 92569, 111049,
-  1849, 20329]
-noncomputable def bigL2C2G : List (List Nat) := [
-  [nat_lit 48, nat_lit 320, nat_lit 64, nat_lit 32, nat_lit 371, nat_lit 3691741207, nat_lit 20066123834, nat_lit 1543520281, nat_lit 1884210, nat_lit 80, nat_lit 671465585, nat_lit 16, nat_lit 376850, nat_lit 1130514, nat_lit 128, nat_lit 112, nat_lit 1884194, nat_lit 135348241, nat_lit 144, nat_lit 336, nat_lit 1543520361, nat_lit 96, nat_lit 753682],
-  [nat_lit 272, nat_lit 376850, nat_lit 1130514, nat_lit 96, nat_lit 80, nat_lit 1884194, nat_lit 135348241, nat_lit 112, nat_lit 304, nat_lit 1543520361, nat_lit 64, nat_lit 753682, nat_lit 16, nat_lit 288, nat_lit 32, nat_lit 256, nat_lit 371, nat_lit 3691741207, nat_lit 0, nat_lit 1543520281, nat_lit 1884210, nat_lit 48, nat_lit 671465585],
-  [nat_lit 371, nat_lit 139870417, nat_lit 0, nat_lit 1543520281, nat_lit 1884210, nat_lit 32, nat_lit 671465585, nat_lit 96, nat_lit 376850, nat_lit 1130514, nat_lit 288, nat_lit 272, nat_lit 1884194, nat_lit 135348241, nat_lit 304, nat_lit 128, nat_lit 1543520361, nat_lit 16, nat_lit 753682, nat_lit 64, nat_lit 112, nat_lit 48, nat_lit 80],
-  [nat_lit 1130514, nat_lit 16, nat_lit 96, nat_lit 1884194, nat_lit 135348241, nat_lit 32, nat_lit 224, nat_lit 4898834, nat_lit 112, nat_lit 753682, nat_lit 160, nat_lit 208, nat_lit 144, nat_lit 176, nat_lit 371, nat_lit 1543520474, nat_lit 5652690, nat_lit 1543520281, nat_lit 1884210, nat_lit 128, nat_lit 671465585, nat_lit 192, nat_lit 376850],
-  [nat_lit 192, nat_lit 753682, nat_lit 144, nat_lit 48, nat_lit 160, nat_lit 16, nat_lit 371, nat_lit 3691020662, nat_lit 20065605658, nat_lit 1543520281, nat_lit 1884210, nat_lit 176, nat_lit 671465585, nat_lit 32, nat_lit 376850, nat_lit 1130514, nat_lit 224, nat_lit 208, nat_lit 1884194, nat_lit 135348241, nat_lit 240, nat_lit 64, nat_lit 1543520361],
-  [nat_lit 64, nat_lit 48, nat_lit 1884194, nat_lit 135348241, nat_lit 80, nat_lit 272, nat_lit 1543520361, nat_lit 32, nat_lit 753682, nat_lit 208, nat_lit 256, nat_lit 192, nat_lit 224, nat_lit 371, nat_lit 139870417, nat_lit 20066811958, nat_lit 1543520281, nat_lit 1884210, nat_lit 16, nat_lit 671465585, nat_lit 240, nat_lit 376850, nat_lit 1130514],
-  [nat_lit 64, nat_lit 16, nat_lit 80, nat_lit 48, nat_lit 371, nat_lit 1543520474, nat_lit 5652690, nat_lit 1543520281, nat_lit 1884210, nat_lit 96, nat_lit 671465585, nat_lit 32, nat_lit 376850, nat_lit 1130514, nat_lit 144, nat_lit 128, nat_lit 1884194, nat_lit 135348241, nat_lit 160, nat_lit 352, nat_lit 4898834, nat_lit 112, nat_lit 753682],
-  [nat_lit 64, nat_lit 671465585, nat_lit 128, nat_lit 376850, nat_lit 1130514, nat_lit 16, nat_lit 32, nat_lit 1884194, nat_lit 135348241, nat_lit 336, nat_lit 160, nat_lit 1543520361, nat_lit 48, nat_lit 753682, nat_lit 96, nat_lit 144, nat_lit 80, nat_lit 112, nat_lit 371, nat_lit 136855761, nat_lit 15, nat_lit 1543520281, nat_lit 1884210],
-  [nat_lit 32, nat_lit 192, nat_lit 1543520361, nat_lit 80, nat_lit 753682, nat_lit 128, nat_lit 176, nat_lit 112, nat_lit 144, nat_lit 371, nat_lit 3691020662, nat_lit 5843370021, nat_lit 1543520281, nat_lit 1884210, nat_lit 96, nat_lit 671465585, nat_lit 160, nat_lit 376850, nat_lit 1130514, nat_lit 48, nat_lit 64, nat_lit 1884194, nat_lit 135348241],
-  [nat_lit 64, nat_lit 376850, nat_lit 1130514, nat_lit 256, nat_lit 240, nat_lit 1884194, nat_lit 135348241, nat_lit 272, nat_lit 96, nat_lit 1543520361, nat_lit 224, nat_lit 753682, nat_lit 32, nat_lit 80, nat_lit 16, nat_lit 48, nat_lit 371, nat_lit 3691020662, nat_lit 20066123834, nat_lit 1543520281, nat_lit 1884210, nat_lit 208, nat_lit 671465585],
-  [nat_lit 1884194, nat_lit 135348241, nat_lit 982406844005, nat_lit 50935709721, nat_lit 1543520361, nat_lit 12435570, nat_lit 753682, nat_lit 48988274, nat_lit 20065632313, nat_lit 15, nat_lit 50936250393, nat_lit 371, nat_lit 15, nat_lit 15, nat_lit 1543520281, nat_lit 1884210, nat_lit 15, nat_lit 671465585, nat_lit 4232757269, nat_lit 376850, nat_lit 1130514, nat_lit 15, nat_lit 15],
-  [nat_lit 0, nat_lit 671465585, nat_lit 0, nat_lit 376850, nat_lit 1130514, nat_lit 15, nat_lit 0, nat_lit 1884194, nat_lit 135348241, nat_lit 982406844005, nat_lit 50935709721, nat_lit 1543520361, nat_lit 12435570, nat_lit 753682, nat_lit 0, nat_lit 0, nat_lit 15, nat_lit 50936250393, nat_lit 371, nat_lit 0, nat_lit 15, nat_lit 1543520281, nat_lit 1884210],
-  [nat_lit 135348241, nat_lit 16, nat_lit 176, nat_lit 1543520361, nat_lit 64, nat_lit 753682, nat_lit 112, nat_lit 160, nat_lit 96, nat_lit 128, nat_lit 371, nat_lit 3691741210, nat_lit 104662286693, nat_lit 1543520281, nat_lit 1884210, nat_lit 80, nat_lit 671465585, nat_lit 144, nat_lit 376850, nat_lit 1130514, nat_lit 32, nat_lit 48, nat_lit 1884194],
-  [nat_lit 671465585, nat_lit 48, nat_lit 376850, nat_lit 1130514, nat_lit 160, nat_lit 144, nat_lit 1884194, nat_lit 135348241, nat_lit 176, nat_lit 16, nat_lit 1543520361, nat_lit 128, nat_lit 753682, nat_lit 80, nat_lit 32, nat_lit 96, nat_lit 64, nat_lit 371, nat_lit 139870417, nat_lit 104662286693, nat_lit 1543520281, nat_lit 1884210, nat_lit 112],
-  [nat_lit 80, nat_lit 4898834, nat_lit 208, nat_lit 753682, nat_lit 16, nat_lit 64, nat_lit 176, nat_lit 32, nat_lit 371, nat_lit 1543520474, nat_lit 5652690, nat_lit 1543520281, nat_lit 1884210, nat_lit 192, nat_lit 671465585, nat_lit 48, nat_lit 376850, nat_lit 1130514, nat_lit 240, nat_lit 224, nat_lit 1884194, nat_lit 135348241, nat_lit 256],
-  [nat_lit 136855761, nat_lit 104662286693, nat_lit 1543520281, nat_lit 1884210, nat_lit 160, nat_lit 671465585, nat_lit 224, nat_lit 376850, nat_lit 1130514, nat_lit 48, nat_lit 32, nat_lit 1884194, nat_lit 135348241, nat_lit 64, nat_lit 256, nat_lit 1543520361, nat_lit 16, nat_lit 753682, nat_lit 192, nat_lit 240, nat_lit 176, nat_lit 208, nat_lit 371],
-  [nat_lit 80, nat_lit 64, nat_lit 1884194, nat_lit 135348241, nat_lit 96, nat_lit 288, nat_lit 1543520361, nat_lit 48, nat_lit 753682, nat_lit 224, nat_lit 272, nat_lit 16, nat_lit 240, nat_lit 371, nat_lit 3691741210, nat_lit 5843370021, nat_lit 1543520281, nat_lit 1884210, nat_lit 32, nat_lit 671465585, nat_lit 256, nat_lit 376850, nat_lit 1130514],
-  [nat_lit 1543520281, nat_lit 1884210, nat_lit 96, nat_lit 671465585, nat_lit 160, nat_lit 376850, nat_lit 1130514, nat_lit 48, nat_lit 64, nat_lit 1884194, nat_lit 135348241, nat_lit 32, nat_lit 192, nat_lit 1543520361, nat_lit 80, nat_lit 753682, nat_lit 128, nat_lit 176, nat_lit 112, nat_lit 144, nat_lit 371, nat_lit 3691741210, nat_lit 49202994],
-  [nat_lit 32, nat_lit 16, nat_lit 1543520297, nat_lit 135348241, nat_lit 48, nat_lit 240, nat_lit 405291025, nat_lit 128, nat_lit 753682, nat_lit 176, nat_lit 224, nat_lit 160, nat_lit 192, nat_lit 371, nat_lit 9797746, nat_lit 15, nat_lit 2637842, nat_lit 1543520313, nat_lit 144, nat_lit 1543536665, nat_lit 208, nat_lit 376850, nat_lit 1130514],
-  [nat_lit 208, nat_lit 256, nat_lit 192, nat_lit 224, nat_lit 371, nat_lit 594249089081, nat_lit 747995249, nat_lit 2637842, nat_lit 1543520313, nat_lit 16, nat_lit 1543536665, nat_lit 240, nat_lit 376850, nat_lit 1130514, nat_lit 64, nat_lit 48, nat_lit 1543520297, nat_lit 135348241, nat_lit 80, nat_lit 272, nat_lit 405291025, nat_lit 32, nat_lit 753682],
-  [nat_lit 1543520297, nat_lit 135348241, nat_lit 32, nat_lit 192, nat_lit 405291025, nat_lit 80, nat_lit 753682, nat_lit 128, nat_lit 176, nat_lit 112, nat_lit 144, nat_lit 371, nat_lit 594249089081, nat_lit 15, nat_lit 2637842, nat_lit 1543520313, nat_lit 96, nat_lit 1543536665, nat_lit 160, nat_lit 376850, nat_lit 1130514, nat_lit 48, nat_lit 64],
-  [nat_lit 371, nat_lit 594249089081, nat_lit 15, nat_lit 2637842, nat_lit 1543520313, nat_lit 64, nat_lit 1543536665, nat_lit 128, nat_lit 376850, nat_lit 1130514, nat_lit 16, nat_lit 32, nat_lit 1543520297, nat_lit 135348241, nat_lit 336, nat_lit 160, nat_lit 405291025, nat_lit 48, nat_lit 753682, nat_lit 96, nat_lit 144, nat_lit 80, nat_lit 112],
-  [nat_lit 405291025, nat_lit 128, nat_lit 753682, nat_lit 80, nat_lit 32, nat_lit 96, nat_lit 64, nat_lit 371, nat_lit 594249089081, nat_lit 15, nat_lit 2637842, nat_lit 1543520313, nat_lit 112, nat_lit 1543536665, nat_lit 48, nat_lit 376850, nat_lit 1130514, nat_lit 160, nat_lit 144, nat_lit 72384721, nat_lit 135348241, nat_lit 176, nat_lit 16],
-  [nat_lit 1543536858, nat_lit 2637842, nat_lit 5275858, nat_lit 192, nat_lit 68239777, nat_lit 48, nat_lit 376850, nat_lit 1130514, nat_lit 240, nat_lit 224, nat_lit 1543520297, nat_lit 135348241, nat_lit 256, nat_lit 80, nat_lit 4898834, nat_lit 208, nat_lit 753682, nat_lit 16, nat_lit 64, nat_lit 176, nat_lit 32, nat_lit 371, nat_lit 1543520474],
-  [nat_lit 160, nat_lit 371, nat_lit 1543520474, nat_lit 1543536858, nat_lit 2637842, nat_lit 5275858, nat_lit 112, nat_lit 68239777, nat_lit 176, nat_lit 376850, nat_lit 1130514, nat_lit 64, nat_lit 80, nat_lit 1543520297, nat_lit 135348241, nat_lit 16, nat_lit 208, nat_lit 4898834, nat_lit 96, nat_lit 753682, nat_lit 144, nat_lit 192, nat_lit 128],
-  [nat_lit 376850, nat_lit 1130514, nat_lit 176, nat_lit 160, nat_lit 1543520297, nat_lit 135348241, nat_lit 192, nat_lit 16, nat_lit 405291025, nat_lit 144, nat_lit 753682, nat_lit 96, nat_lit 48, nat_lit 112, nat_lit 80, nat_lit 371, nat_lit 9797746, nat_lit 141669073781, nat_lit 2637842, nat_lit 1543520313, nat_lit 128, nat_lit 1543536665, nat_lit 64]]
-theorem bigL2C2_ok : levelOK 120120 23 bigListedT bigQ true bigL2C2P bigL2C2S bigL2C2G = true := by
-  decide +kernel
-noncomputable def bigL2C2O : List Nat := [
-  nat_lit 2471401, nat_lit 1160161, nat_lit 1520521, nat_lit 1640641, nat_lit 2001001, nat_lit 2601601, nat_lit 2721721, nat_lit 688921, nat_lit 2010241, nat_lit 2490721, nat_lit 1811209, nat_lit 1598689,
-  nat_lit 323569, nat_lit 1173649]
-theorem bigL2C2_open : opens 120120 bigL2C2P bigL2C2G = bigL2C2O := by
+theorem bigSC2_cov3 : Covers 2762760 2762760 (fun _ => True)
+    bigSC2P
+    ([] : List Nat) :=
+  (splitOK_covers (by decide) bigSC2_ok)
+
+noncomputable def bigSC3P : List Nat := [
+  2081689, 169009, 1675969, 1238449, 2088529]
+noncomputable def bigSC3G : List (List Nat) := [
+  [nat_lit 1813430552, nat_lit 557074, nat_lit 12812306, nat_lit 134496337, nat_lit 26239598810, nat_lit 26239746166, nat_lit 26240827482, nat_lit 278610, nat_lit 402931729, nat_lit 26239648102, nat_lit 203277025, nat_lit 26241368086, nat_lit 278546, nat_lit 26239778854, nat_lit 1491218, nat_lit 336101393, nat_lit 275],
+  [nat_lit 13891567833, nat_lit 456541991733, nat_lit 1543520406],
+  [nat_lit 13891567833, nat_lit 456541991733, nat_lit 1543520406],
+  [nat_lit 1102666124741, nat_lit 1543536682],
+  [nat_lit 1102666124741, nat_lit 1543536682]]
+theorem bigSC3_ok : splitOK 2762760 bigQ bigSC3P bigSC3G = true := by
   decide +kernel
 
-noncomputable def bigL2C3S : List Nat := [
-  nat_lit 12937, nat_lit 96097, nat_lit 3697, nat_lit 49897, nat_lit 112897, nat_lit 38977, nat_lit 75937, nat_lit 29737, nat_lit 2017, nat_lit 85177, nat_lit 119617, nat_lit 73417,
-  nat_lit 45697, nat_lit 8737, nat_lit 36457, nat_lit 82657, nat_lit 69217, nat_lit 115417, nat_lit 32257, nat_lit 106177, nat_lit 78457, nat_lit 41497, nat_lit 83737, nat_lit 37537,
-  nat_lit 9817, nat_lit 92977]
-noncomputable def bigL2C3P : List Nat := [
-  38809, 48049, 94249, 103489, 39649, 48889, 67369, 85849, 104329, 113569, 12769, 31249,
-  49729, 58969, 105169, 114409, 6889, 16129, 34609, 53089, 71569, 80809, 289, 18769,
-  37249, 46489]
-noncomputable def bigL2C3G : List (List Nat) := [
-  [nat_lit 176, nat_lit 753682, nat_lit 128, nat_lit 32, nat_lit 144, nat_lit 112, nat_lit 371, nat_lit 53085373301, nat_lit 9797810, nat_lit 2637842, nat_lit 1543520313, nat_lit 160, nat_lit 1543536665, nat_lit 16, nat_lit 376850, nat_lit 1130514, nat_lit 208, nat_lit 192, nat_lit 1543520297, nat_lit 135348241, nat_lit 224, nat_lit 48, nat_lit 405291025],
-  [nat_lit 112, nat_lit 96, nat_lit 1543520297, nat_lit 135348241, nat_lit 128, nat_lit 320, nat_lit 405291025, nat_lit 80, nat_lit 753682, nat_lit 32, nat_lit 304, nat_lit 48, nat_lit 16, nat_lit 371, nat_lit 53085373301, nat_lit 141669073781, nat_lit 2637842, nat_lit 1543520313, nat_lit 64, nat_lit 1543536665, nat_lit 288, nat_lit 376850, nat_lit 1130514],
-  [nat_lit 32, nat_lit 256, nat_lit 371, nat_lit 53085373301, nat_lit 141669073781, nat_lit 2637842, nat_lit 1543520313, nat_lit 48, nat_lit 1543536665, nat_lit 272, nat_lit 376850, nat_lit 1130514, nat_lit 96, nat_lit 80, nat_lit 1543520297, nat_lit 135348241, nat_lit 112, nat_lit 304, nat_lit 405291025, nat_lit 64, nat_lit 753682, nat_lit 16, nat_lit 288],
-  [nat_lit 304, nat_lit 128, nat_lit 405291025, nat_lit 16, nat_lit 753682, nat_lit 64, nat_lit 112, nat_lit 48, nat_lit 80, nat_lit 371, nat_lit 53085373301, nat_lit 141669073781, nat_lit 2637842, nat_lit 1543520313, nat_lit 32, nat_lit 1543536665, nat_lit 96, nat_lit 376850, nat_lit 1130514, nat_lit 288, nat_lit 272, nat_lit 72384721, nat_lit 135348241],
-  [nat_lit 376850, nat_lit 1130514, nat_lit 48, nat_lit 32, nat_lit 8290322, nat_lit 135348241, nat_lit 64, nat_lit 256, nat_lit 405291025, nat_lit 16, nat_lit 753682, nat_lit 192, nat_lit 240, nat_lit 176, nat_lit 208, nat_lit 371, nat_lit 3691741207, nat_lit 15, nat_lit 2637842, nat_lit 1543520313, nat_lit 160, nat_lit 1543536665, nat_lit 224],
-  [nat_lit 3691741207, nat_lit 15, nat_lit 2637842, nat_lit 1543520313, nat_lit 208, nat_lit 1543536665, nat_lit 64, nat_lit 376850, nat_lit 1130514, nat_lit 256, nat_lit 240, nat_lit 8290322, nat_lit 135348241, nat_lit 272, nat_lit 96, nat_lit 405291025, nat_lit 224, nat_lit 753682, nat_lit 32, nat_lit 80, nat_lit 16, nat_lit 48, nat_lit 371],
-  [nat_lit 32, nat_lit 48, nat_lit 8290322, nat_lit 135348241, nat_lit 16, nat_lit 176, nat_lit 4898834, nat_lit 64, nat_lit 753682, nat_lit 112, nat_lit 160, nat_lit 96, nat_lit 128, nat_lit 371, nat_lit 1543520474, nat_lit 1543536858, nat_lit 2637842, nat_lit 5275858, nat_lit 80, nat_lit 68239777, nat_lit 144, nat_lit 376850, nat_lit 1130514],
-  [nat_lit 64, nat_lit 16, nat_lit 80, nat_lit 48, nat_lit 371, nat_lit 9797746, nat_lit 0, nat_lit 2637842, nat_lit 1543520313, nat_lit 96, nat_lit 1543536665, nat_lit 32, nat_lit 376850, nat_lit 1130514, nat_lit 144, nat_lit 128, nat_lit 8290322, nat_lit 135348241, nat_lit 160, nat_lit 352, nat_lit 405291025, nat_lit 112, nat_lit 753682],
-  [nat_lit 128, nat_lit 1543536665, nat_lit 64, nat_lit 376850, nat_lit 1130514, nat_lit 176, nat_lit 160, nat_lit 8290322, nat_lit 135348241, nat_lit 192, nat_lit 16, nat_lit 405291025, nat_lit 144, nat_lit 753682, nat_lit 96, nat_lit 48, nat_lit 112, nat_lit 80, nat_lit 371, nat_lit 3691741207, nat_lit 747995249, nat_lit 2637842, nat_lit 1543520313],
-  [nat_lit 16, nat_lit 240, nat_lit 371, nat_lit 3691741207, nat_lit 0, nat_lit 2637842, nat_lit 1543520313, nat_lit 32, nat_lit 1543536665, nat_lit 256, nat_lit 376850, nat_lit 1130514, nat_lit 80, nat_lit 64, nat_lit 8290322, nat_lit 135348241, nat_lit 96, nat_lit 288, nat_lit 405291025, nat_lit 48, nat_lit 753682, nat_lit 224, nat_lit 272],
-  [nat_lit 288, nat_lit 32, nat_lit 256, nat_lit 371, nat_lit 1543520474, nat_lit 1543536858, nat_lit 2637842, nat_lit 5275858, nat_lit 48, nat_lit 68239777, nat_lit 272, nat_lit 376850, nat_lit 1130514, nat_lit 96, nat_lit 80, nat_lit 1543520297, nat_lit 135348241, nat_lit 112, nat_lit 304, nat_lit 4898834, nat_lit 64, nat_lit 753682, nat_lit 16],
-  [nat_lit 1543536665, nat_lit 80, nat_lit 376850, nat_lit 1130514, nat_lit 272, nat_lit 256, nat_lit 1543520297, nat_lit 135348241, nat_lit 288, nat_lit 112, nat_lit 405291025, nat_lit 240, nat_lit 753682, nat_lit 48, nat_lit 96, nat_lit 32, nat_lit 64, nat_lit 371, nat_lit 9797746, nat_lit 0, nat_lit 2637842, nat_lit 880705553, nat_lit 16],
-  [nat_lit 144, nat_lit 405291025, nat_lit 32, nat_lit 753682, nat_lit 80, nat_lit 128, nat_lit 64, nat_lit 96, nat_lit 371, nat_lit 3691741206, nat_lit 747995249, nat_lit 2637842, nat_lit 880705553, nat_lit 48, nat_lit 1543536665, nat_lit 112, nat_lit 376850, nat_lit 1130514, nat_lit 304, nat_lit 16, nat_lit 1543520297, nat_lit 135348241, nat_lit 320],
-  [nat_lit 376850, nat_lit 1130514, nat_lit 224, nat_lit 208, nat_lit 1543520297, nat_lit 135348241, nat_lit 240, nat_lit 64, nat_lit 405291025, nat_lit 192, nat_lit 753682, nat_lit 144, nat_lit 48, nat_lit 160, nat_lit 16, nat_lit 371, nat_lit 3691741206, nat_lit 0, nat_lit 2637842, nat_lit 880705553, nat_lit 176, nat_lit 1543536665, nat_lit 32],
-  [nat_lit 112, nat_lit 16, nat_lit 128, nat_lit 96, nat_lit 371, nat_lit 3691741206, nat_lit 0, nat_lit 2637842, nat_lit 880705553, nat_lit 144, nat_lit 1543536665, nat_lit 80, nat_lit 376850, nat_lit 1130514, nat_lit 192, nat_lit 176, nat_lit 1543520297, nat_lit 135348241, nat_lit 208, nat_lit 32, nat_lit 405291025, nat_lit 160, nat_lit 753682],
-  [nat_lit 72384721, nat_lit 135348241, nat_lit 32, nat_lit 224, nat_lit 405291025, nat_lit 112, nat_lit 753682, nat_lit 160, nat_lit 208, nat_lit 144, nat_lit 176, nat_lit 371, nat_lit 3691741206, nat_lit 15, nat_lit 2637842, nat_lit 880705553, nat_lit 128, nat_lit 1543536665, nat_lit 192, nat_lit 376850, nat_lit 1130514, nat_lit 16, nat_lit 96],
-  [nat_lit 304, nat_lit 128, nat_lit 405291025, nat_lit 16, nat_lit 753682, nat_lit 64, nat_lit 112, nat_lit 48, nat_lit 80, nat_lit 371, nat_lit 3691006486, nat_lit 594249091001, nat_lit 2637842, nat_lit 1543520313, nat_lit 32, nat_lit 1543536665, nat_lit 96, nat_lit 376850, nat_lit 1130514, nat_lit 288, nat_lit 272, nat_lit 1543520297, nat_lit 135348241],
-  [nat_lit 288, nat_lit 376850, nat_lit 1130514, nat_lit 112, nat_lit 96, nat_lit 72384721, nat_lit 135348241, nat_lit 128, nat_lit 320, nat_lit 405291025, nat_lit 80, nat_lit 753682, nat_lit 32, nat_lit 304, nat_lit 48, nat_lit 16, nat_lit 371, nat_lit 3691006486, nat_lit 594249091001, nat_lit 2637842, nat_lit 1543520313, nat_lit 64, nat_lit 1543536665],
-  [nat_lit 4898834, nat_lit 176, nat_lit 753682, nat_lit 128, nat_lit 32, nat_lit 144, nat_lit 112, nat_lit 371, nat_lit 1543520474, nat_lit 1543536858, nat_lit 2637842, nat_lit 5275858, nat_lit 160, nat_lit 68239777, nat_lit 16, nat_lit 376850, nat_lit 1130514, nat_lit 208, nat_lit 192, nat_lit 1543520297, nat_lit 135348241, nat_lit 224, nat_lit 48],
-  [nat_lit 594249091001, nat_lit 2637842, nat_lit 1543520313, nat_lit 112, nat_lit 1543536665, nat_lit 176, nat_lit 376850, nat_lit 1130514, nat_lit 64, nat_lit 80, nat_lit 1543520297, nat_lit 135348241, nat_lit 16, nat_lit 208, nat_lit 405291025, nat_lit 96, nat_lit 753682, nat_lit 144, nat_lit 192, nat_lit 128, nat_lit 160, nat_lit 371, nat_lit 9797746],
-  [nat_lit 16, nat_lit 1543520297, nat_lit 135348241, nat_lit 48, nat_lit 240, nat_lit 405291025, nat_lit 128, nat_lit 753682, nat_lit 176, nat_lit 224, nat_lit 160, nat_lit 192, nat_lit 371, nat_lit 3691006486, nat_lit 747995249, nat_lit 2637842, nat_lit 1543520313, nat_lit 144, nat_lit 1543536665, nat_lit 208, nat_lit 376850, nat_lit 1130514, nat_lit 32],
-  [nat_lit 1543520313, nat_lit 64, nat_lit 1543536665, nat_lit 128, nat_lit 376850, nat_lit 1130514, nat_lit 16, nat_lit 32, nat_lit 1543520297, nat_lit 135348241, nat_lit 336, nat_lit 160, nat_lit 405291025, nat_lit 48, nat_lit 753682, nat_lit 96, nat_lit 144, nat_lit 80, nat_lit 112, nat_lit 371, nat_lit 3691006486, nat_lit 594249091001, nat_lit 2637842],
-  [nat_lit 16, nat_lit 288, nat_lit 32, nat_lit 256, nat_lit 371, nat_lit 1543520474, nat_lit 1543536858, nat_lit 1543520281, nat_lit 1543520313, nat_lit 48, nat_lit 671465585, nat_lit 272, nat_lit 376850, nat_lit 1130514, nat_lit 96, nat_lit 80, nat_lit 1543520297, nat_lit 135348241, nat_lit 112, nat_lit 304, nat_lit 4898834, nat_lit 64, nat_lit 753682],
-  [nat_lit 16, nat_lit 671465585, nat_lit 80, nat_lit 376850, nat_lit 1130514, nat_lit 272, nat_lit 256, nat_lit 1543520297, nat_lit 135348241, nat_lit 288, nat_lit 112, nat_lit 1543520361, nat_lit 240, nat_lit 753682, nat_lit 48, nat_lit 96, nat_lit 32, nat_lit 64, nat_lit 371, nat_lit 136855761, nat_lit 0, nat_lit 1543520281, nat_lit 1543520313],
-  [nat_lit 320, nat_lit 144, nat_lit 1543520361, nat_lit 32, nat_lit 753682, nat_lit 80, nat_lit 128, nat_lit 64, nat_lit 96, nat_lit 371, nat_lit 15, nat_lit 5843370021, nat_lit 1543520281, nat_lit 1543520313, nat_lit 48, nat_lit 671465585, nat_lit 112, nat_lit 376850, nat_lit 1130514, nat_lit 304, nat_lit 16, nat_lit 1543520297, nat_lit 135348241],
-  [nat_lit 16, nat_lit 376850, nat_lit 1130514, nat_lit 208, nat_lit 192, nat_lit 1543520297, nat_lit 135348241, nat_lit 224, nat_lit 48, nat_lit 1543520361, nat_lit 176, nat_lit 753682, nat_lit 128, nat_lit 32, nat_lit 144, nat_lit 112, nat_lit 371, nat_lit 15, nat_lit 30534582646, nat_lit 1543520281, nat_lit 1543520313, nat_lit 160, nat_lit 671465585]]
-theorem bigL2C3_ok : levelOK 120120 23 bigListedT bigQ true bigL2C3P bigL2C3S bigL2C3G = true := by
-  decide +kernel
-noncomputable def bigL2C3O : List Nat := [
-  nat_lit 2081689, nat_lit 169009, nat_lit 1675969, nat_lit 1238449, nat_lit 2088529]
-theorem bigL2C3_open : opens 120120 bigL2C3P bigL2C3G = bigL2C3O := by
+theorem bigSC3_cov3 : Covers 2762760 2762760 (fun _ => True)
+    bigSC3P
+    ([] : List Nat) :=
+  (splitOK_covers (by decide) bigSC3_ok)
+
+noncomputable def bigSC4P : List Nat := [
+  813409, 1663489]
+noncomputable def bigSC4G : List (List Nat) := [
+  [nat_lit 1102666124741, nat_lit 1543536682],
+  [nat_lit 1102666124741, nat_lit 1543536682]]
+theorem bigSC4_ok : splitOK 2762760 bigQ bigSC4P bigSC4G = true := by
   decide +kernel
 
-noncomputable def bigL2C4S : List Nat := [
-  nat_lit 577, nat_lit 46777, nat_lit 103897, nat_lit 11497, nat_lit 57697, nat_lit 94657, nat_lit 48457, nat_lit 20737, nat_lit 64417, nat_lit 27457, nat_lit 55177, nat_lit 101377,
-  nat_lit 18217, nat_lit 92137, nat_lit 44257, nat_lit 90457, nat_lit 7297, nat_lit 81217, nat_lit 53497, nat_lit 16537, nat_lit 97177, nat_lit 60217, nat_lit 87937, nat_lit 14017,
-  nat_lit 50977, nat_lit 4777]
-noncomputable def bigL2C4P : List Nat := [
-  92689, 101929, 2809, 49009, 58249, 76729, 95209, 113689, 4489, 13729, 59929, 69169,
-  87649, 106129, 5329, 14569, 33049, 51529, 70009, 79249, 15409, 24649, 70849, 80089,
-  98569, 117049]
-noncomputable def bigL2C4G : List (List Nat) := [
-  [nat_lit 753682, nat_lit 112, nat_lit 16, nat_lit 128, nat_lit 96, nat_lit 371, nat_lit 15, nat_lit 0, nat_lit 1543520281, nat_lit 1543520313, nat_lit 144, nat_lit 671465585, nat_lit 80, nat_lit 376850, nat_lit 1130514, nat_lit 192, nat_lit 176, nat_lit 34291762, nat_lit 135348241, nat_lit 208, nat_lit 32, nat_lit 1543520361, nat_lit 160],
-  [nat_lit 96, nat_lit 1543520297, nat_lit 135348241, nat_lit 32, nat_lit 224, nat_lit 1543520361, nat_lit 112, nat_lit 753682, nat_lit 160, nat_lit 208, nat_lit 144, nat_lit 176, nat_lit 371, nat_lit 15, nat_lit 0, nat_lit 1543520281, nat_lit 1543520313, nat_lit 128, nat_lit 671465585, nat_lit 192, nat_lit 376850, nat_lit 1130514, nat_lit 16],
-  [nat_lit 80, nat_lit 1543520361, nat_lit 208, nat_lit 753682, nat_lit 16, nat_lit 64, nat_lit 176, nat_lit 32, nat_lit 371, nat_lit 0, nat_lit 2639586, nat_lit 1543520281, nat_lit 29016114, nat_lit 192, nat_lit 671465585, nat_lit 48, nat_lit 376850, nat_lit 1130514, nat_lit 240, nat_lit 224, nat_lit 1543520297, nat_lit 135348241, nat_lit 256],
-  [nat_lit 1543520281, nat_lit 29016114, nat_lit 176, nat_lit 671465585, nat_lit 32, nat_lit 376850, nat_lit 1130514, nat_lit 224, nat_lit 208, nat_lit 34291762, nat_lit 135348241, nat_lit 240, nat_lit 64, nat_lit 1543520361, nat_lit 192, nat_lit 753682, nat_lit 144, nat_lit 48, nat_lit 160, nat_lit 16, nat_lit 371, nat_lit 0, nat_lit 2639586],
-  [nat_lit 192, nat_lit 240, nat_lit 176, nat_lit 208, nat_lit 371, nat_lit 0, nat_lit 2639586, nat_lit 1543520281, nat_lit 29016114, nat_lit 160, nat_lit 671465585, nat_lit 224, nat_lit 376850, nat_lit 1130514, nat_lit 48, nat_lit 32, nat_lit 1543520297, nat_lit 135348241, nat_lit 64, nat_lit 256, nat_lit 1543520361, nat_lit 16, nat_lit 753682],
-  [nat_lit 80, nat_lit 671465585, nat_lit 16, nat_lit 376850, nat_lit 1130514, nat_lit 128, nat_lit 112, nat_lit 1543520297, nat_lit 135348241, nat_lit 144, nat_lit 336, nat_lit 4898834, nat_lit 96, nat_lit 753682, nat_lit 48, nat_lit 320, nat_lit 64, nat_lit 32, nat_lit 371, nat_lit 1543520474, nat_lit 2639586, nat_lit 1543520281, nat_lit 29016114],
-  [nat_lit 320, nat_lit 144, nat_lit 1543520361, nat_lit 32, nat_lit 753682, nat_lit 80, nat_lit 128, nat_lit 64, nat_lit 96, nat_lit 371, nat_lit 136855761, nat_lit 2639586, nat_lit 1543520281, nat_lit 29016114, nat_lit 48, nat_lit 671465585, nat_lit 112, nat_lit 376850, nat_lit 1130514, nat_lit 304, nat_lit 16, nat_lit 1543520297, nat_lit 135348241],
-  [nat_lit 371, nat_lit 0, nat_lit 2639586, nat_lit 1543520281, nat_lit 29016114, nat_lit 80, nat_lit 671465585, nat_lit 144, nat_lit 376850, nat_lit 1130514, nat_lit 32, nat_lit 48, nat_lit 1543520297, nat_lit 135348241, nat_lit 16, nat_lit 176, nat_lit 1543520361, nat_lit 64, nat_lit 753682, nat_lit 112, nat_lit 160, nat_lit 96, nat_lit 128],
-  [nat_lit 288, nat_lit 32, nat_lit 256, nat_lit 371, nat_lit 1683023579557, nat_lit 9797810, nat_lit 1543520281, nat_lit 1543520313, nat_lit 48, nat_lit 671465585, nat_lit 272, nat_lit 376850, nat_lit 1130514, nat_lit 96, nat_lit 80, nat_lit 1543520297, nat_lit 135348241, nat_lit 112, nat_lit 304, nat_lit 1543520361, nat_lit 64, nat_lit 753682, nat_lit 16],
-  [nat_lit 135348241, nat_lit 32, nat_lit 224, nat_lit 1543520361, nat_lit 112, nat_lit 753682, nat_lit 160, nat_lit 208, nat_lit 144, nat_lit 176, nat_lit 371, nat_lit 1683023579557, nat_lit 141669073781, nat_lit 1543520281, nat_lit 1543520313, nat_lit 128, nat_lit 671465585, nat_lit 192, nat_lit 376850, nat_lit 1130514, nat_lit 16, nat_lit 96, nat_lit 1543520297],
-  [nat_lit 1683023579557, nat_lit 141669073781, nat_lit 1543520281, nat_lit 1543520313, nat_lit 96, nat_lit 671465585, nat_lit 160, nat_lit 376850, nat_lit 1130514, nat_lit 48, nat_lit 64, nat_lit 34291762, nat_lit 135348241, nat_lit 32, nat_lit 192, nat_lit 1543520361, nat_lit 80, nat_lit 753682, nat_lit 128, nat_lit 176, nat_lit 112, nat_lit 144, nat_lit 371],
-  [nat_lit 144, nat_lit 753682, nat_lit 96, nat_lit 48, nat_lit 112, nat_lit 80, nat_lit 371, nat_lit 1683023579557, nat_lit 141669073781, nat_lit 1543520281, nat_lit 1543520313, nat_lit 128, nat_lit 671465585, nat_lit 64, nat_lit 376850, nat_lit 1130514, nat_lit 176, nat_lit 160, nat_lit 1543520297, nat_lit 135348241, nat_lit 192, nat_lit 16, nat_lit 1543520361],
-  [nat_lit 1543520281, nat_lit 1543520313, nat_lit 16, nat_lit 671465585, nat_lit 80, nat_lit 376850, nat_lit 1130514, nat_lit 272, nat_lit 256, nat_lit 1543520297, nat_lit 135348241, nat_lit 288, nat_lit 112, nat_lit 4898834, nat_lit 240, nat_lit 753682, nat_lit 48, nat_lit 96, nat_lit 32, nat_lit 64, nat_lit 371, nat_lit 1543520474, nat_lit 1543536858],
-  [nat_lit 1543520297, nat_lit 135348241, nat_lit 80, nat_lit 272, nat_lit 1543520361, nat_lit 32, nat_lit 753682, nat_lit 208, nat_lit 256, nat_lit 192, nat_lit 224, nat_lit 371, nat_lit 136855761, nat_lit 141669073781, nat_lit 1543520281, nat_lit 1543520313, nat_lit 16, nat_lit 671465585, nat_lit 240, nat_lit 376850, nat_lit 1130514, nat_lit 64, nat_lit 48],
-  [nat_lit 32, nat_lit 8290322, nat_lit 135348241, nat_lit 336, nat_lit 160, nat_lit 423378961, nat_lit 48, nat_lit 753682, nat_lit 96, nat_lit 144, nat_lit 80, nat_lit 112, nat_lit 371, nat_lit 3691741207, nat_lit 0, nat_lit 1543520281, nat_lit 1543520313, nat_lit 64, nat_lit 671465585, nat_lit 128, nat_lit 376850, nat_lit 1130514, nat_lit 16],
-  [nat_lit 1543520313, nat_lit 96, nat_lit 671465585, nat_lit 32, nat_lit 376850, nat_lit 1130514, nat_lit 144, nat_lit 128, nat_lit 8290322, nat_lit 135348241, nat_lit 160, nat_lit 352, nat_lit 423378961, nat_lit 112, nat_lit 753682, nat_lit 64, nat_lit 16, nat_lit 80, nat_lit 48, nat_lit 371, nat_lit 3691741207, nat_lit 0, nat_lit 1543520281],
-  [nat_lit 135348241, nat_lit 256, nat_lit 80, nat_lit 4898834, nat_lit 208, nat_lit 753682, nat_lit 16, nat_lit 64, nat_lit 176, nat_lit 32, nat_lit 371, nat_lit 1543520474, nat_lit 1543536858, nat_lit 1543520281, nat_lit 1543520313, nat_lit 192, nat_lit 671465585, nat_lit 48, nat_lit 376850, nat_lit 1130514, nat_lit 240, nat_lit 224, nat_lit 8290322],
-  [nat_lit 192, nat_lit 371, nat_lit 136855761, nat_lit 0, nat_lit 1543520281, nat_lit 1543520313, nat_lit 144, nat_lit 671465585, nat_lit 208, nat_lit 376850, nat_lit 1130514, nat_lit 32, nat_lit 16, nat_lit 8290322, nat_lit 135348241, nat_lit 48, nat_lit 240, nat_lit 423378961, nat_lit 128, nat_lit 753682, nat_lit 176, nat_lit 224, nat_lit 160],
-  [nat_lit 376850, nat_lit 1130514, nat_lit 64, nat_lit 48, nat_lit 8290322, nat_lit 135348241, nat_lit 80, nat_lit 272, nat_lit 423378961, nat_lit 32, nat_lit 753682, nat_lit 208, nat_lit 256, nat_lit 192, nat_lit 224, nat_lit 371, nat_lit 3691741207, nat_lit 5843370021, nat_lit 1543520281, nat_lit 1543520313, nat_lit 16, nat_lit 671465585, nat_lit 240],
-  [nat_lit 3691741207, nat_lit 30534582646, nat_lit 1543520281, nat_lit 1543520313, nat_lit 96, nat_lit 671465585, nat_lit 160, nat_lit 376850, nat_lit 1130514, nat_lit 48, nat_lit 64, nat_lit 8290322, nat_lit 135348241, nat_lit 32, nat_lit 192, nat_lit 423378961, nat_lit 80, nat_lit 753682, nat_lit 128, nat_lit 176, nat_lit 112, nat_lit 144, nat_lit 371],
-  [nat_lit 753682, nat_lit 112, nat_lit 16, nat_lit 128, nat_lit 96, nat_lit 371, nat_lit 3691741206, nat_lit 5843370021, nat_lit 20725778, nat_lit 880705553, nat_lit 144, nat_lit 671465585, nat_lit 80, nat_lit 376850, nat_lit 1130514, nat_lit 192, nat_lit 176, nat_lit 1543520297, nat_lit 135348241, nat_lit 208, nat_lit 32, nat_lit 1543520361, nat_lit 160],
-  [nat_lit 96, nat_lit 1543520297, nat_lit 135348241, nat_lit 128, nat_lit 320, nat_lit 1543520361, nat_lit 80, nat_lit 753682, nat_lit 32, nat_lit 304, nat_lit 48, nat_lit 16, nat_lit 371, nat_lit 3691741206, nat_lit 30534582646, nat_lit 20725778, nat_lit 880705553, nat_lit 64, nat_lit 671465585, nat_lit 288, nat_lit 376850, nat_lit 1130514, nat_lit 112],
-  [nat_lit 240, nat_lit 371, nat_lit 3691741206, nat_lit 0, nat_lit 20725778, nat_lit 880705553, nat_lit 32, nat_lit 671465585, nat_lit 256, nat_lit 376850, nat_lit 1130514, nat_lit 80, nat_lit 64, nat_lit 34291762, nat_lit 135348241, nat_lit 96, nat_lit 288, nat_lit 1543520361, nat_lit 48, nat_lit 753682, nat_lit 224, nat_lit 272, nat_lit 16],
-  [nat_lit 128, nat_lit 1543520361, nat_lit 16, nat_lit 753682, nat_lit 64, nat_lit 112, nat_lit 48, nat_lit 80, nat_lit 371, nat_lit 3691741206, nat_lit 20066811958, nat_lit 20725778, nat_lit 880705553, nat_lit 32, nat_lit 671465585, nat_lit 96, nat_lit 376850, nat_lit 1130514, nat_lit 288, nat_lit 272, nat_lit 1543520297, nat_lit 135348241, nat_lit 304],
-  [nat_lit 1543520474, nat_lit 1543536858, nat_lit 20725778, nat_lit 880705553, nat_lit 112, nat_lit 671465585, nat_lit 176, nat_lit 376850, nat_lit 1130514, nat_lit 64, nat_lit 80, nat_lit 1543520297, nat_lit 135348241, nat_lit 16, nat_lit 208, nat_lit 4898834, nat_lit 96, nat_lit 753682, nat_lit 144, nat_lit 192, nat_lit 128, nat_lit 160, nat_lit 371],
-  [nat_lit 176, nat_lit 160, nat_lit 1543520297, nat_lit 135348241, nat_lit 192, nat_lit 16, nat_lit 1543520361, nat_lit 144, nat_lit 753682, nat_lit 96, nat_lit 48, nat_lit 112, nat_lit 80, nat_lit 371, nat_lit 136855761, nat_lit 0, nat_lit 20725778, nat_lit 880705553, nat_lit 128, nat_lit 671465585, nat_lit 64, nat_lit 376850, nat_lit 1130514]]
-theorem bigL2C4_ok : levelOK 120120 23 bigListedT bigQ true bigL2C4P bigL2C4S bigL2C4G = true := by
-  decide +kernel
-noncomputable def bigL2C4O : List Nat := [
-  nat_lit 813409, nat_lit 1663489]
-theorem bigL2C4_open : opens 120120 bigL2C4P bigL2C4G = bigL2C4O := by
+theorem bigSC4_cov3 : Covers 2762760 2762760 (fun _ => True)
+    bigSC4P
+    ([] : List Nat) :=
+  (splitOK_covers (by decide) bigSC4_ok)
+
+noncomputable def bigSC5P : List Nat := [
+  1682041, 2184361, 1179721, 248161]
+noncomputable def bigSC5G : List (List Nat) := [
+  [nat_lit 116097169, nat_lit 70877329, nat_lit 1543520330, nat_lit 116097169, nat_lit 70877329, nat_lit 289844326597],
+  [nat_lit 70877329, nat_lit 289844326597, nat_lit 116097169, nat_lit 70877329, nat_lit 1543520330, nat_lit 116097169],
+  [nat_lit 1543520330, nat_lit 116097169, nat_lit 70877329, nat_lit 289844326597, nat_lit 116097169, nat_lit 70877329],
+  [nat_lit 3768466, nat_lit 48988306, nat_lit 2609126666437, nat_lit 3768466, nat_lit 48988306, nat_lit 1543536682]]
+theorem bigSC5_ok : splitOK 2762760 bigQ bigSC5P bigSC5G = true := by
   decide +kernel
 
-noncomputable def bigL2C5S : List Nat := [
-  nat_lit 63121, nat_lit 35401, nat_lit 118561, nat_lit 26161, nat_lit 72361, nat_lit 109321, nat_lit 0, nat_lit 0, nat_lit 21961, nat_lit 95881, nat_lit 68161, nat_lit 31201,
-  nat_lit 58921, nat_lit 105121, nat_lit 42121, nat_lit 69841, nat_lit 116041, nat_lit 32881, nat_lit 106801, nat_lit 79081, nat_lit 2641, nat_lit 85801, nat_lit 113521, nat_lit 39601,
-  nat_lit 76561, nat_lit 30361]
-noncomputable def bigL2C5P : List Nat := [
-  361, 18841, 28081, 74281, 83521, 102001, 20521, 85201, 3721, 22201, 40681, 49921,
-  96121, 105361, 6241, 52441, 61681, 80161, 98641, 117121, 7921, 17161, 63361, 72601,
-  91081, 109561]
-noncomputable def bigL2C5G : List (List Nat) := [
-  [nat_lit 80, nat_lit 1884194, nat_lit 135348241, nat_lit 16, nat_lit 208, nat_lit 1543520361, nat_lit 96, nat_lit 753682, nat_lit 144, nat_lit 192, nat_lit 128, nat_lit 160, nat_lit 371, nat_lit 3695886373, nat_lit 15, nat_lit 1543520281, nat_lit 1884210, nat_lit 112, nat_lit 1543536665, nat_lit 176, nat_lit 376850, nat_lit 1130514, nat_lit 64],
-  [nat_lit 224, nat_lit 160, nat_lit 192, nat_lit 371, nat_lit 3691020662, nat_lit 2638034, nat_lit 1543520281, nat_lit 1884210, nat_lit 144, nat_lit 1543536665, nat_lit 208, nat_lit 376850, nat_lit 1130514, nat_lit 32, nat_lit 16, nat_lit 1884194, nat_lit 135348241, nat_lit 48, nat_lit 240, nat_lit 1543520361, nat_lit 128, nat_lit 753682, nat_lit 176],
-  [nat_lit 135348241, nat_lit 320, nat_lit 144, nat_lit 1543520361, nat_lit 32, nat_lit 753682, nat_lit 80, nat_lit 128, nat_lit 64, nat_lit 96, nat_lit 371, nat_lit 3691020662, nat_lit 20065569370, nat_lit 1543520281, nat_lit 1884210, nat_lit 48, nat_lit 1543536665, nat_lit 112, nat_lit 376850, nat_lit 1130514, nat_lit 304, nat_lit 16, nat_lit 1884194],
-  [nat_lit 3691020662, nat_lit 30535663655, nat_lit 1543520281, nat_lit 1884210, nat_lit 32, nat_lit 1543536665, nat_lit 96, nat_lit 376850, nat_lit 1130514, nat_lit 288, nat_lit 272, nat_lit 1884194, nat_lit 135348241, nat_lit 304, nat_lit 128, nat_lit 1543520361, nat_lit 16, nat_lit 753682, nat_lit 64, nat_lit 112, nat_lit 48, nat_lit 80, nat_lit 371],
-  [nat_lit 80, nat_lit 753682, nat_lit 32, nat_lit 304, nat_lit 48, nat_lit 16, nat_lit 371, nat_lit 139870417, nat_lit 0, nat_lit 1543520281, nat_lit 1884210, nat_lit 64, nat_lit 1543536665, nat_lit 288, nat_lit 376850, nat_lit 1130514, nat_lit 112, nat_lit 96, nat_lit 1884194, nat_lit 135348241, nat_lit 128, nat_lit 320, nat_lit 1543520361],
-  [nat_lit 1543520281, nat_lit 1884210, nat_lit 144, nat_lit 68239777, nat_lit 80, nat_lit 376850, nat_lit 1130514, nat_lit 192, nat_lit 176, nat_lit 1884194, nat_lit 135348241, nat_lit 208, nat_lit 32, nat_lit 4898834, nat_lit 160, nat_lit 753682, nat_lit 112, nat_lit 16, nat_lit 128, nat_lit 96, nat_lit 371, nat_lit 1543520474, nat_lit 5652690],
-  [nat_lit 7717699607, nat_lit 1543520281, nat_lit 1884210, nat_lit 0, nat_lit 1543536665, nat_lit 20065632345, nat_lit 376850, nat_lit 1130514, nat_lit 7717699610, nat_lit 250314865, nat_lit 1884194, nat_lit 135348241, nat_lit 0, nat_lit 146653297, nat_lit 1543520361, nat_lit 50935710313, nat_lit 753682, nat_lit 0, nat_lit 4898898, nat_lit 50936250457, nat_lit 0, nat_lit 371, nat_lit 3691004650],
-  [nat_lit 0, nat_lit 371, nat_lit 3691004650, nat_lit 7717699607, nat_lit 1543520281, nat_lit 1884210, nat_lit 0, nat_lit 1543536665, nat_lit 0, nat_lit 376850, nat_lit 1130514, nat_lit 7717699610, nat_lit 0, nat_lit 1884194, nat_lit 135348241, nat_lit 0, nat_lit 146653297, nat_lit 1543520361, nat_lit 50935710313, nat_lit 753682, nat_lit 0, nat_lit 0, nat_lit 50936250457],
-  [nat_lit 64, nat_lit 96, nat_lit 371, nat_lit 1543520474, nat_lit 5652690, nat_lit 1543520281, nat_lit 1884210, nat_lit 48, nat_lit 68239777, nat_lit 112, nat_lit 376850, nat_lit 1130514, nat_lit 304, nat_lit 16, nat_lit 1884194, nat_lit 135348241, nat_lit 320, nat_lit 144, nat_lit 4898834, nat_lit 32, nat_lit 753682, nat_lit 80, nat_lit 128],
-  [nat_lit 272, nat_lit 376850, nat_lit 1130514, nat_lit 96, nat_lit 80, nat_lit 1884194, nat_lit 135348241, nat_lit 112, nat_lit 304, nat_lit 1543520361, nat_lit 64, nat_lit 753682, nat_lit 16, nat_lit 288, nat_lit 32, nat_lit 256, nat_lit 371, nat_lit 3695886373, nat_lit 15, nat_lit 1543520281, nat_lit 1884210, nat_lit 48, nat_lit 1543536665],
-  [nat_lit 1543520361, nat_lit 96, nat_lit 753682, nat_lit 48, nat_lit 320, nat_lit 64, nat_lit 32, nat_lit 371, nat_lit 3691741210, nat_lit 2638034, nat_lit 1543520281, nat_lit 1884210, nat_lit 80, nat_lit 1543536665, nat_lit 16, nat_lit 376850, nat_lit 1130514, nat_lit 128, nat_lit 112, nat_lit 1884194, nat_lit 135348241, nat_lit 144, nat_lit 336],
-  [nat_lit 1130514, nat_lit 48, nat_lit 32, nat_lit 1884194, nat_lit 135348241, nat_lit 64, nat_lit 256, nat_lit 1543520361, nat_lit 16, nat_lit 753682, nat_lit 192, nat_lit 240, nat_lit 176, nat_lit 208, nat_lit 371, nat_lit 3691741210, nat_lit 30535663655, nat_lit 1543520281, nat_lit 1884210, nat_lit 160, nat_lit 1543536665, nat_lit 224, nat_lit 376850],
-  [nat_lit 208, nat_lit 144, nat_lit 176, nat_lit 371, nat_lit 3691741210, nat_lit 30535663655, nat_lit 1543520281, nat_lit 1884210, nat_lit 128, nat_lit 1543536665, nat_lit 192, nat_lit 376850, nat_lit 1130514, nat_lit 16, nat_lit 96, nat_lit 1884194, nat_lit 135348241, nat_lit 32, nat_lit 224, nat_lit 1543520361, nat_lit 112, nat_lit 753682, nat_lit 160],
-  [nat_lit 135348241, nat_lit 224, nat_lit 48, nat_lit 1543520361, nat_lit 176, nat_lit 753682, nat_lit 128, nat_lit 32, nat_lit 144, nat_lit 112, nat_lit 371, nat_lit 139870417, nat_lit 0, nat_lit 1543520281, nat_lit 1884210, nat_lit 160, nat_lit 1543536665, nat_lit 16, nat_lit 376850, nat_lit 1130514, nat_lit 208, nat_lit 192, nat_lit 1884194],
-  [nat_lit 48, nat_lit 753682, nat_lit 224, nat_lit 272, nat_lit 16, nat_lit 240, nat_lit 371, nat_lit 183420721, nat_lit 30535663655, nat_lit 1543520281, nat_lit 1884210, nat_lit 32, nat_lit 1543536665, nat_lit 256, nat_lit 376850, nat_lit 1130514, nat_lit 80, nat_lit 64, nat_lit 1884194, nat_lit 135348241, nat_lit 96, nat_lit 288, nat_lit 1543520361],
-  [nat_lit 160, nat_lit 1543536665, nat_lit 224, nat_lit 376850, nat_lit 1130514, nat_lit 48, nat_lit 32, nat_lit 1884194, nat_lit 135348241, nat_lit 64, nat_lit 256, nat_lit 1543520361, nat_lit 16, nat_lit 753682, nat_lit 192, nat_lit 240, nat_lit 176, nat_lit 208, nat_lit 371, nat_lit 201299050853, nat_lit 30535663655, nat_lit 1543520281, nat_lit 1884210],
-  [nat_lit 176, nat_lit 32, nat_lit 371, nat_lit 139870417, nat_lit 0, nat_lit 1543520281, nat_lit 1884210, nat_lit 192, nat_lit 1543536665, nat_lit 48, nat_lit 376850, nat_lit 1130514, nat_lit 240, nat_lit 224, nat_lit 1884194, nat_lit 135348241, nat_lit 256, nat_lit 80, nat_lit 1543520361, nat_lit 208, nat_lit 753682, nat_lit 16, nat_lit 64],
-  [nat_lit 144, nat_lit 376850, nat_lit 1130514, nat_lit 32, nat_lit 48, nat_lit 1884194, nat_lit 135348241, nat_lit 16, nat_lit 176, nat_lit 4898834, nat_lit 64, nat_lit 753682, nat_lit 112, nat_lit 160, nat_lit 96, nat_lit 128, nat_lit 371, nat_lit 1543520474, nat_lit 5652690, nat_lit 1543520281, nat_lit 1884210, nat_lit 80, nat_lit 68239777],
-  [nat_lit 1543520361, nat_lit 96, nat_lit 753682, nat_lit 48, nat_lit 320, nat_lit 64, nat_lit 32, nat_lit 371, nat_lit 3695886373, nat_lit 15, nat_lit 1543520281, nat_lit 1884210, nat_lit 80, nat_lit 1543536665, nat_lit 16, nat_lit 376850, nat_lit 1130514, nat_lit 128, nat_lit 112, nat_lit 1884194, nat_lit 135348241, nat_lit 144, nat_lit 336],
-  [nat_lit 2638034, nat_lit 1543520281, nat_lit 1884210, nat_lit 112, nat_lit 1543536665, nat_lit 48, nat_lit 376850, nat_lit 1130514, nat_lit 160, nat_lit 144, nat_lit 1884194, nat_lit 135348241, nat_lit 176, nat_lit 16, nat_lit 1543520361, nat_lit 128, nat_lit 753682, nat_lit 80, nat_lit 32, nat_lit 96, nat_lit 64, nat_lit 371, nat_lit 201299050853],
-  [nat_lit 96, nat_lit 371, nat_lit 15, nat_lit 2638034, nat_lit 1543520281, nat_lit 1884210, nat_lit 48, nat_lit 1543536665, nat_lit 112, nat_lit 376850, nat_lit 1130514, nat_lit 304, nat_lit 16, nat_lit 1884194, nat_lit 135348241, nat_lit 320, nat_lit 144, nat_lit 1543520361, nat_lit 32, nat_lit 753682, nat_lit 80, nat_lit 128, nat_lit 64],
-  [nat_lit 48, nat_lit 1543520361, nat_lit 176, nat_lit 753682, nat_lit 128, nat_lit 32, nat_lit 144, nat_lit 112, nat_lit 371, nat_lit 0, nat_lit 5838850469, nat_lit 1543520281, nat_lit 1884210, nat_lit 160, nat_lit 1543536665, nat_lit 16, nat_lit 376850, nat_lit 1130514, nat_lit 208, nat_lit 192, nat_lit 1884194, nat_lit 135348241, nat_lit 224],
-  [nat_lit 1543520281, nat_lit 1884210, nat_lit 128, nat_lit 1543536665, nat_lit 64, nat_lit 376850, nat_lit 1130514, nat_lit 176, nat_lit 160, nat_lit 1884194, nat_lit 135348241, nat_lit 192, nat_lit 16, nat_lit 1543520361, nat_lit 144, nat_lit 753682, nat_lit 96, nat_lit 48, nat_lit 112, nat_lit 80, nat_lit 371, nat_lit 0, nat_lit 5838850469],
-  [nat_lit 160, nat_lit 208, nat_lit 144, nat_lit 176, nat_lit 371, nat_lit 139870417, nat_lit 5838850469, nat_lit 1543520281, nat_lit 1884210, nat_lit 128, nat_lit 1543536665, nat_lit 192, nat_lit 376850, nat_lit 1130514, nat_lit 16, nat_lit 96, nat_lit 1884194, nat_lit 135348241, nat_lit 32, nat_lit 224, nat_lit 1543520361, nat_lit 112, nat_lit 753682],
-  [nat_lit 48, nat_lit 68239777, nat_lit 272, nat_lit 376850, nat_lit 1130514, nat_lit 96, nat_lit 80, nat_lit 1884194, nat_lit 135348241, nat_lit 112, nat_lit 304, nat_lit 4898834, nat_lit 64, nat_lit 753682, nat_lit 16, nat_lit 288, nat_lit 32, nat_lit 256, nat_lit 371, nat_lit 1543520474, nat_lit 5652690, nat_lit 1543520281, nat_lit 1884210],
-  [nat_lit 288, nat_lit 112, nat_lit 1543520361, nat_lit 240, nat_lit 753682, nat_lit 48, nat_lit 96, nat_lit 32, nat_lit 64, nat_lit 371, nat_lit 479559857, nat_lit 5838850469, nat_lit 1543520281, nat_lit 1884210, nat_lit 16, nat_lit 1543536665, nat_lit 80, nat_lit 376850, nat_lit 1130514, nat_lit 272, nat_lit 256, nat_lit 1884194, nat_lit 135348241]]
-theorem bigL2C5_ok : levelOK 120120 23 bigListedT bigQ true bigL2C5P bigL2C5S bigL2C5G = true := by
+theorem bigSC5_cov3 : Covers 2762760 2762760 (fun _ => True)
+    bigSC5P
+    ([] : List Nat) :=
+  (splitOK_covers (by decide) bigSC5_ok)
+
+noncomputable def bigSC6P : List Nat := [
+  175081]
+noncomputable def bigSC6G : List (List Nat) := [
+  [nat_lit 1543520330, nat_lit 72159921]]
+theorem bigSC6_ok : splitOK 2762760 bigQ bigSC6P bigSC6G = true := by
   decide +kernel
-noncomputable def bigL2C5O : List Nat := [
-  nat_lit 1682041, nat_lit 2184361, nat_lit 1179721, nat_lit 248161]
-theorem bigL2C5_open : opens 120120 bigL2C5P bigL2C5G = bigL2C5O := by
+
+theorem bigSC6_cov3 : Covers 2762760 2762760 (fun _ => True)
+    bigSC6P
+    ([] : List Nat) :=
+  (splitOK_covers (by decide) bigSC6_ok)
+
+noncomputable def bigSC7P : List Nat := [
+  2752369]
+noncomputable def bigSC7G : List (List Nat) := [
+  [nat_lit 18186882501, nat_lit 1543520330]]
+theorem bigSC7_ok : splitOK 2762760 bigQ bigSC7P bigSC7G = true := by
   decide +kernel
+
+theorem bigSC7_cov3 : Covers 2762760 2762760 (fun _ => True)
+    bigSC7P
+    ([] : List Nat) :=
+  (splitOK_covers (by decide) bigSC7_ok)
 

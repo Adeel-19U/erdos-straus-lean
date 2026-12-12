@@ -21,10 +21,11 @@ noncomputable def bigListed : List Nat := [
 def bigQ : Nat × Nat := (1024, 4096)
 
 set_option maxRecDepth 100000 in
-/-- The listed classes as a balanced search tree, for `entryOK`. -/
+/-- The listed classes as a balanced search tree, for `entryOK` (`bigListedT_toList`). -/
 noncomputable def bigListedT : NatTree :=
   (.node (.node (.node (.node (.node (.node (.node .leaf 3361 .leaf) 57961 .leaf) 85201 (.node (.node .leaf 88321 .leaf) 232681 .leaf)) 233809 (.node (.node (.node .leaf 270481 .leaf) 294529 .leaf) 326881 (.node (.node .leaf 328561 .leaf) 353641 .leaf))) 361321 (.node (.node (.node (.node .leaf 372961 .leaf) 380881 .leaf) 393121 (.node (.node .leaf 411889 .leaf) 431209 .leaf)) 481441 (.node (.node (.node .leaf 483841 .leaf) 491929 .leaf) 542161 (.node (.node .leaf 593041 .leaf) 594049 .leaf)))) 658849 (.node (.node (.node (.node (.node .leaf 732601 .leaf) 733321 .leaf) 778681 (.node (.node .leaf 805921 .leaf) 806569 .leaf)) 809041 (.node (.node (.node .leaf 825889 .leaf) 844201 .leaf) 853441 (.node (.node .leaf 876121 .leaf) 933529 .leaf))) 953401 (.node (.node (.node (.node .leaf 994249 .leaf) 1007161 .leaf) 1044481 (.node (.node .leaf 1046161 .leaf) 1074361 .leaf)) 1083889 (.node (.node (.node .leaf 1098241 .leaf) 1127281 .leaf) 1146601 (.node (.node .leaf 1313761 .leaf) 1331521 .leaf))))) 1333921 (.node (.node (.node (.node (.node (.node .leaf 1378441 .leaf) 1454041 .leaf) 1461961 (.node (.node .leaf 1526641 .leaf) 1546801 .leaf)) 1564921 (.node (.node (.node .leaf 1582681 .leaf) 1687009 .leaf) 1694281 (.node (.node .leaf 1739641 .leaf) 1747729 .leaf))) 1770001 (.node (.node (.node (.node .leaf 1782169 .leaf) 1783609 .leaf) 1880761 (.node (.node .leaf 1887001 .leaf) 1890121 .leaf)) 1918849 (.node (.node (.node .leaf 1952161 .leaf) 2034481 .leaf) 2062561 (.node (.node .leaf 2072281 .leaf) 2101009 .leaf)))) 2151241 (.node (.node (.node (.node (.node .leaf 2192401 .leaf) 2207209 .leaf) 2239561 (.node (.node .leaf 2282281 .leaf) 2300281 .leaf)) 2313529 (.node (.node (.node .leaf 2370601 .leaf) 2394841 .leaf) 2395681 (.node (.node .leaf 2402401 .leaf) 2421169 .leaf))) 2422921 (.node (.node (.node (.node .leaf 2487601 .leaf) 2514961 .leaf) 2537089 (.node (.node .leaf 2571529 .leaf) 2585881 .leaf)) 2607721 (.node (.node (.node .leaf 2632249 .leaf) 2634241 .leaf) 2646001 (.node .leaf 2655241 .leaf))))))
 
-theorem bigListedT_toList : bigListedT.toList = bigListed := by
-  decide +kernel
+/-- The hypothesis of the final theorem, with the listed classes as a tree. -/
+abbrev bigSide (n : Nat) : Prop :=
+  n % 2762760 ∉ bigListedT.toList ∧ ∀ a, Nat.gcd a 2762760 = 1 → a * a % 2762760 ≠ n % 2762760
 

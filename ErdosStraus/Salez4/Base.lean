@@ -14,10 +14,11 @@ noncomputable def salez4Listed : List Nat := [
 def salez4Q : Nat × Nat := (128, 2048)
 
 set_option maxRecDepth 100000 in
-/-- The listed classes as a balanced search tree, for `entryOK`. -/
+/-- The listed classes as a balanced search tree, for `entryOK` (`salez4ListedT_toList`). -/
 noncomputable def salez4ListedT : NatTree :=
   (.node (.node (.node (.node .leaf 3361 .leaf) 12601 .leaf) 20521 (.node .leaf 30241 .leaf)) 57961 (.node (.node (.node .leaf 85201 .leaf) 88321 .leaf) 112561 (.node .leaf 113401 .leaf)))
 
-theorem salez4ListedT_toList : salez4ListedT.toList = salez4Listed := by
-  decide +kernel
+/-- The hypothesis of the final theorem, with the listed classes as a tree. -/
+abbrev salez4Side (n : Nat) : Prop :=
+  n % 120120 ∉ salez4ListedT.toList ∧ ∀ a, Nat.gcd a 120120 = 1 → a * a % 120120 ≠ n % 120120
 

@@ -70,13 +70,18 @@ s + k·t, where s is a root of the parent class mod k (given once per parent); 0
 listed class. In a Type II witness (2, a, b, t) the last field is t ≥ 0 standing for
 e = 4ab − (c mod 4ab) + 4ab·t, the values of e with c + e ≡ 0 (mod 4ab); in practice t = 0. -/
 def unpack (Q : Nat × Nat) (s k c e : Nat) : Wit :=
-  if e % 16 = 0 then (0, if e / 16 = 0 then 0 else s + k * (e / 16 - 1), 0, 0)
+  let t := Nat.mod e 16
+  let f := Nat.div e 16
+  bif Nat.beq t 0 then (0, bif Nat.beq f 0 then 0 else Nat.add s (Nat.mul k (Nat.sub f 1)), 0, 0)
   else
-    let a := e / 16 % Q.1
-    let b := e / 16 / Q.1 % Q.2
-    let t := e / 16 / Q.1 / Q.2
-    if e % 16 = 2 then (2, a, b, 4 * a * b - c % (4 * a * b) + 4 * a * b * t)
-    else (e % 16, a, b, t)
+    let a := Nat.mod f Q.1
+    let g := Nat.div f Q.1
+    let b := Nat.mod g Q.2
+    let x := Nat.div g Q.2
+    bif Nat.beq t 2 then
+      let m4 := Nat.mul (Nat.mul 4 a) b
+      (2, a, b, Nat.add (Nat.sub m4 (Nat.mod c m4)) (Nat.mul m4 x))
+    else (t, a, b, x)
 
 /-- Is `w` a valid reason for the class c mod M? (`exc`: the listed exclusions.) -/
 def entryOK (M : Nat) (exc : NatTree) (c : Nat) (w : Wit) : Bool :=
@@ -119,10 +124,36 @@ theorem entryOK_sound {M n : Nat} {exc : NatTree} {w : Wit} (hn : 0 < n)
     · exact absurd (NatTree.mem_sound h) hexc
   · exact entryOK_sound_nz hn hk h
 
+/-- `entryOK` with the kernel's primitive operations (`cond`, `Nat.beq`, `Nat.mod`, …) in place
+of `if`, `==` and `%`: the same function (`entryF_eq`), but faster for `decide +kernel`. -/
+def entryF (M : Nat) (exc : NatTree) (c : Nat) (w : Wit) : Bool :=
+  bif Nat.beq w.1 0 then
+    (Nat.beq (Nat.mod (Nat.mul w.2.1 w.2.1) M) c && Nat.beq (Nat.gcd w.2.1 M) 1) || exc.mem c
+  else bif Nat.beq w.1 3 then
+    Nat.ble 2 w.2.1 && !EXC.contains (Nat.mod w.2.1 840) && Nat.beq (Nat.mod M w.2.1) 0 &&
+      Nat.beq (Nat.mod c w.2.1) 0
+  else bif Nat.ble 5 w.1 then famLinOK M c w
+  else witF c M w
+
+theorem entryF_eq (M : Nat) (exc : NatTree) (c : Nat) (w : Wit) :
+    entryF M exc c w = entryOK M exc c w := by
+  obtain ⟨k, a, b, x⟩ := w
+  simp only [entryF, entryOK]
+  by_cases h0 : k = 0
+  · subst h0; rfl
+  simp only [Nat.beq_false_of_ne' h0, h0, ↓reduceIte, Bool.cond_false]
+  by_cases h3 : k = 3
+  · subst h3; rfl
+  simp only [Nat.beq_false_of_ne' h3, h3, ↓reduceIte, Bool.cond_false]
+  by_cases h5 : 5 ≤ k
+  · simp only [show Nat.ble 5 k = true from Nat.ble_eq.mpr h5, h5, ↓reduceIte, Bool.cond_true]
+  · simp only [show Nat.ble 5 k = false from Bool.eq_false_iff.mpr (fun h => h5 (Nat.ble_eq.mp h)),
+      h5, ↓reduceIte, Bool.cond_false, witF_eq]
+
 /-- The packed entry e as a reason for the class c mod m; exclusions only at the last level. -/
 def reasonOK (m : Nat) (exc : NatTree) (Q : Nat × Nat) (fin : Bool) (s k c e : Nat) : Bool :=
   let w := unpack Q s k c e
-  (fin || w.1 != 0) && entryOK m exc c w
+  (fin || !Nat.beq w.1 0) && entryF m exc c w
 
 /-- A child with a reason, at the final level possibly an exclusion, gives a solution for every n in
 it that the final theorem does not exclude. -/
@@ -130,23 +161,24 @@ theorem reasonOK_sound {m n : Nat} {exc : NatTree} {Q : Nat × Nat} {fin : Bool}
     (hfin : fin = true → n % m ∉ exc.toList ∧ ∀ a, Nat.gcd a m = 1 → a * a % m ≠ n % m)
     (h : reasonOK m exc Q fin s k (n % m) e = true) : ES n := by
   unfold reasonOK at h
-  simp only [Bool.and_eq_true, Bool.or_eq_true, bne_iff_ne, ne_eq] at h
+  simp only [entryF_eq, Bool.and_eq_true, Bool.or_eq_true, Bool.not_eq_true'] at h
   obtain ⟨hk, h⟩ := h
   cases fin with
   | true => exact entryOK_sound hn (hfin rfl).1 (hfin rfl).2 h
-  | false => exact entryOK_sound_nz hn (by simpa using hk) h
+  | false => exact entryOK_sound_nz hn (Nat.ne_of_beq_eq_false (by simpa using hk)) h
 
 /-- The children r + m·j (j ≥ j₀) of the class r mod m, at modulus m·p, against the entries g:
 each is open (kind 15) or has a reason. s is a square root of r mod m (or anything). -/
 def kidsOK (m p : Nat) (exc : NatTree) (Q : Nat × Nat) (fin : Bool) (r s : Nat) : List Nat → Nat → Bool
-  | [], j => j == p
-  | e :: g, j => (e % 16 == 15 || reasonOK (m * p) exc Q fin s m (r + m * j) e) &&
-      kidsOK m p exc Q fin r s g (j + 1)
+  | [], j => Nat.beq j p
+  | e :: g, j => (Nat.beq (Nat.mod e 16) 15 || reasonOK (Nat.mul m p) exc Q fin s m (Nat.add r (Nat.mul m j)) e) &&
+      kidsOK m p exc Q fin r s g (Nat.succ j)
 
 /-- The children left open. -/
 def kidsOpen (m : Nat) (r : Nat) : List Nat → Nat → List Nat
   | [], _ => []
-  | e :: g, j => (if e % 16 == 15 then [r + m * j] else []) ++ kidsOpen m r g (j + 1)
+  | e :: g, j => (bif Nat.beq (Nat.mod e 16) 15 then [Nat.add r (Nat.mul m j)] else []) ++
+      kidsOpen m r g (Nat.succ j)
 
 /-- A level: parents P (classes mod m) with square roots S (missing ones count as 0), each with
 its group of p children in G. -/
@@ -186,7 +218,7 @@ theorem kidsOK_sound {m p : Nat} {exc : NatTree} {Q : Nat × Nat} {fin : Bool} {
       ∀ a, Nat.gcd a (m * p) = 1 → a * a % (m * p) ≠ n % (m * p)) :
     ∀ (g : List Nat) (j₀ : Nat), kidsOK m p exc Q fin r s g j₀ = true →
       ∀ j, j₀ ≤ j → j < p → n % (m * p) = r + m * j → ES n ∨ n % (m * p) ∈ kidsOpen m r g j₀
-  | [], j₀, h, j, hj0, hjp, _ => by simp [kidsOK] at h; omega
+  | [], j₀, h, j, hj0, hjp, _ => by simp [kidsOK, Nat.beq_eq] at h; omega
   | e :: g, j₀, h, j, hj0, hjp, hc => by
     simp only [kidsOK, Bool.and_eq_true, Bool.or_eq_true] at h
     obtain ⟨he, hg⟩ := h
@@ -194,11 +226,13 @@ theorem kidsOK_sound {m p : Nat} {exc : NatTree} {Q : Nat × Nat} {fin : Bool} {
     · subst hjj
       rcases he with he | he
       · right
-        simp only [beq_iff_eq] at he
-        simp [kidsOpen, he, hc]
+        have he' : Nat.beq (Nat.mod e 16) 15 = true := he
+        simp only [kidsOpen, he', Bool.cond_true, List.mem_append, List.mem_singleton]
+        exact Or.inl hc
       · left
-        rw [← hc] at he
-        exact reasonOK_sound hn hfin he
+        have he' : reasonOK (m * p) exc Q fin s m (r + m * j) e = true := he
+        rw [← hc] at he'
+        exact reasonOK_sound hn hfin he'
     · rcases kidsOK_sound hn hfin g (j₀ + 1) hg j (by omega) hjp hc with h | h
       · exact Or.inl h
       · right; simp only [kidsOpen, List.mem_append]; exact Or.inr h
@@ -254,6 +288,10 @@ are combined as a balanced binary tree of `Covers.append`. -/
 is in O. (`side` is the hypothesis of the final theorem at the last level, and `True` before.) -/
 def Covers (m M : Nat) (side : Nat → Prop) (P O : List Nat) : Prop :=
   ∀ n, 0 < n → side n → n % m ∈ P → ES n ∨ n % M ∈ O
+
+/-- No parents: nothing to cover. -/
+theorem Covers.nil {m M : Nat} {side : Nat → Prop} : Covers m M side [] [] :=
+  fun _ _ _ h => absurd h (List.not_mem_nil)
 
 /-- Two chunks together cover the union of their parents. -/
 theorem Covers.append {m M : Nat} {side : Nat → Prop} {P₁ O₁ P₂ O₂ : List Nat}
