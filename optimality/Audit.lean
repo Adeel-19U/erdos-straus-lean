@@ -74,3 +74,17 @@ target. -/
 #print axioms Xi5.two_inv_not_in_abL
 #print axioms Xi5.two_not_in_witness
 #print axioms Xi5.two_inv_not_in_witness
+#print axioms Xi5.three_not_in_abL
+#print axioms Xi5.three_inv_not_in_abL
+#print axioms Xi5.three_not_in_witness
+#print axioms Xi5.three_inv_not_in_witness
+#print axioms Xi5.five_not_in_abL
+#print axioms Xi5.five_inv_not_in_abL
+#print axioms Xi5.five_not_in_witness
+#print axioms Xi5.five_inv_not_in_witness
+#print axioms Xi5.thirteen_not_in_abL
+#print axioms Xi5.thirteen_inv_not_in_abL
+#print axioms Xi5.thirteen_not_in_witness
+#print axioms Xi5.thirteen_inv_not_in_witness
+#print axioms Xi5.tau_not_in_witness
+#print axioms Xi5.tau_inv_not_in_witness

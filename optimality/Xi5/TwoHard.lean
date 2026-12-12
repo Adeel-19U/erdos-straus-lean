@@ -17,7 +17,8 @@ covers every ℓ ≥ 7 at once.
    ℓ^j ∣ τe + 1. (`abL_mem_false`)
 2. Lemma 2.1: write a = ℓ^α a₁, b = ℓ^β b₁. α = β is impossible; otherwise, with Z = ℓ^|β−α|,
    e ∣ a₁ + Z b₁, ℓ ∣ Z.
-3. Elimination of Z: a solution of (★) 4μk·abc = μa + μc + ab + τbc with a + τc = μZ, ℓ ∣ Z.
+3. Elimination of Z: a solution of (★) 4μk·abc = μa + μc + ab + τbc with a + τc = μZ, where Z
+   is a power ℓ^t, t ≥ 1.
    (`abL_shape`, for any τ with ℓ ∤ τ and any ℓ ∤ 4, given that (★) has no such solution.)
 4. For τ = 2 the bounds of §3.3 (`star_bounds`, `b_bound` of `ABAll.lean`, valid for τ ≤ 7)
    leave a finite set; `star2Check`, evaluated by `decide +kernel`, shows that every solution of
@@ -80,13 +81,13 @@ theorem coprime_powL {ℓ j Q : ℕ} (hℓ : ℓ.Prime) (h : ¬ ℓ ∣ Q) : Nat
 /-! ## Steps 2 and 3 at a general prime -/
 
 /-- The ab shape at ℓ, for the targets τ (`ℓ^j ∣ e + τ`) and τ⁻¹ (`ℓ^j ∣ τe + 1`), given that (★)
-has no solution with a + τc = μZ, ℓ ∣ Z: no a, b, e ≥ 1 with 4ab = ℓ^j·Q, ℓ ∤ Q, Q ∣ e + 1 and
+has no solution with a + τc = μZ, Z a power of ℓ divisible by ℓ: no a, b, e ≥ 1 with 4ab = ℓ^j·Q, ℓ ∤ Q, Q ∣ e + 1 and
 e ∣ a + b. -/
 theorem abL_shape {ℓ τ j Q a b e : ℕ} (hℓ : ℓ.Prime) (hℓ4 : ¬ ℓ ∣ 4)
     (hℓτ : ¬ ℓ ∣ τ)
     (hstar : ∀ a b c k μ Z : ℕ, 1 ≤ a → 1 ≤ b → 1 ≤ c → 1 ≤ k → 1 ≤ μ →
       4 * μ * k * a * b * c = μ * a + μ * c + a * b + τ * b * c → a + τ * c = Z * μ →
-      ℓ ∣ Z → False)
+      ℓ ∣ Z → (∃ t, Z = ℓ ^ t) → False)
     (ha : 0 < a) (hb : 0 < b)
     (he : 0 < e) (h1 : 4 * a * b = ℓ ^ j * Q) (hQ : ¬ ℓ ∣ Q) (h2 : Q ∣ e + 1)
     (hT : ℓ ^ j ∣ e + τ ∨ ℓ ^ j ∣ τ * e + 1) (h4 : e ∣ a + b) : False := by
@@ -161,7 +162,7 @@ theorem abL_shape {ℓ τ j Q a b e : ℕ} (hℓ : ℓ.Prime) (hℓ4 : ¬ ℓ �
         rcases Nat.eq_zero_or_pos μ with h | h
         · rw [h] at hμ; omega
         · exact h
-      refine hstar a₁ b₁ c₁ k μ Z (by omega) (by omega) hc1 hk1 hμ1 ?_ hμ hℓZ
+      refine hstar a₁ b₁ c₁ k μ Z (by omega) (by omega) hc1 hk1 hμ1 ?_ hμ hℓZ ⟨_, rfl⟩
       have : μ * (4 * a₁ * b₁ * k * c₁) = μ * (c₁ + a₁ + Z * b₁) := by rw [hE1]
       calc 4 * μ * k * a₁ * b₁ * c₁ = μ * (4 * a₁ * b₁ * k * c₁) := by ring
         _ = μ * c₁ + μ * a₁ + b₁ * (Z * μ) := by rw [this]; ring
@@ -178,7 +179,7 @@ theorem abL_shape {ℓ τ j Q a b e : ℕ} (hℓ : ℓ.Prime) (hℓ4 : ¬ ℓ �
         rcases Nat.eq_zero_or_pos μ with h | h
         · rw [h] at hμ; omega
         · exact h
-      refine hstar c₁ b₁ a₁ k μ Z hc1 (by omega) (by omega) hk1 hμ1 ?_ hμ hℓZ
+      refine hstar c₁ b₁ a₁ k μ Z hc1 (by omega) (by omega) hk1 hμ1 ?_ hμ hℓZ ⟨_, rfl⟩
       have : μ * (4 * a₁ * b₁ * k * c₁) = μ * (c₁ + a₁ + Z * b₁) := by rw [hE1]
       calc 4 * μ * k * c₁ * b₁ * a₁ = μ * (4 * a₁ * b₁ * k * c₁) := by ring
         _ = μ * c₁ + μ * a₁ + b₁ * (Z * μ) := by rw [this]; ring
@@ -276,7 +277,7 @@ theorem abL_shape_two {ℓ j Q a b e : ℕ} (hℓ : ℓ.Prime) (h7 : 7 ≤ ℓ) 
     (hT : ℓ ^ j ∣ e + 2 ∨ ℓ ^ j ∣ 2 * e + 1) (h4 : e ∣ a + b) : False := by
   refine abL_shape hℓ (fun h => by have := Nat.le_of_dvd (by norm_num) h; omega)
     (fun h => by have := Nat.le_of_dvd (by norm_num) h; omega) ?_ ha hb he h1 hQ h2 hT h4
-  intro a b c k μ Z ha hb hc hk hμ hE hZ hℓZ
+  intro a b c k μ Z ha hb hc hk hμ hE hZ hℓZ _
   have hZ0 : 0 < Z := Nat.pos_of_ne_zero (by rintro rfl; omega)
   exact star2_false ha hb hc hk hμ hE hZ (le_trans h7 (Nat.le_of_dvd hZ0 hℓZ))
 
