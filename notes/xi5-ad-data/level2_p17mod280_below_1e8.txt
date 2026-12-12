@@ -1,0 +1,1 @@
+done primes=60167 k-pairs=6438059 candidates=27 hits=0

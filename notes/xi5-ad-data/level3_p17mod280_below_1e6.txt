@@ -1,0 +1,2 @@
+fastad 3 17 1000000 280 17 5 7:
+done primes=805 k-pairs=47610802001 candidates=297488 hits=0
