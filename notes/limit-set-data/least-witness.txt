@@ -1,0 +1,38 @@
+1587581 primes; max W = 14628; W = 0 (no witness found): 0
+
+1. least quadratic non-residue l(n) vs W: l, count, median, mean, max
+11 794792 68 110.5 9620
+13 396771 116 157.4 7224
+17 198747 136 185.9 7140
+19 99633 152 252.1 8964
+23 49664 188 284.6 14628
+29 24740 236 340.8 10528
+31 12215 284 416.3 6896
+37 5899 332 467.8 9552
+41 2820 344 484.3 8628
+43 1318 376 535.7 4496
+47 602 428 560.6 5316
+53 234 472 608.7 3512
+59 95 472 631.7 2264
+61 28 556 697.0 1616
+67 16 572 724.5 1516
+71 5 824 1380.0 3636
+79 1 428 428.0 428
+83 1 356 356.0 356
+
+2. l(n) = p: n mod p in U_1(p) vs covered at level 1 (and n mod p^2 in U_2(p))
+p=17: U1 49759, median 184, mean 298 | U2 38110, median 184, mean 297 | covered 148988, median 136, mean 149
+p=19: U1 44242, median 236, mean 341 | U2 30375, median 236, mean 339 | covered 55391, median 152, mean 181
+p=23: U1 9036, median 248, mean 410 | U2 5908, median 248, mean 407 | covered 40628, median 184, mean 257
+p=29: U1 10671, median 332, mean 471 | U2 9301, median 332, mean 470 | covered 14069, median 116, mean 242
+p=31: U1 3228, median 356, mean 532 | U2 2252, median 376, mean 540 | covered 8987, median 248, mean 375
+p=37: U1 1958, median 376, mean 548 | U2 1747, median 376, mean 548 | covered 3941, median 296, mean 428
+
+3. l(n) = 17: does n = 1 mod 11 or 13 matter?
+n mod 17 in {5,7}: n = 1 mod 11: 9897, median 188, mean 301; else 39862, median 184, mean 297
+n mod 17 in {5,7}: n = 1 mod 13: 8290, median 184, mean 299; else 41469, median 184, mean 297
+control, n mod 17 covered: n = 1 mod 11: 29559, median 136, mean 149; else 119429, median 136, mean 149
+control, n mod 17 covered: n = 1 mod 13: 24972, median 136, mean 149; else 124016, median 136, mean 149
+
+4. the bound W(n) >= delta(n) of Proposition 6.1
+violations: 0 ; delta distribution: {5: 793663, 7: 529148, 9: 176555, 11: 79324, 13: 8144, 16: 370, 17: 308, 19: 59, 23: 10}

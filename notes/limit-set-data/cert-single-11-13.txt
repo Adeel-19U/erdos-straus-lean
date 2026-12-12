@@ -1,0 +1,11 @@
+p=11 u=2: II2 (4, 1, 143) class 79 mod 143
+p=11 u=6: II2 (9, 1, 143) class 105 mod 143
+p=11 u=7: II2 (1, 1, 11) class 7 mod 11
+p=11 u=8: II2 (3, 1, 11) class 8 mod 11
+p=11 u=10: II2 (1, 3, 11) class 10 mod 11
+p=13 u=2: II2 (9, 2, 143) class 67 mod 143
+p=13 u=5: II2 (1, 2, 39) class 31 mod 39
+p=13 u=6: II2 (1, 5, 39) class 19 mod 39
+p=13 u=7: II2 (2, 2, 143) class 111 mod 143
+p=13 u=8: II2 (5, 2, 39) class 34 mod 39
+p=13 u=11: II2 (2, 5, 39) class 37 mod 39

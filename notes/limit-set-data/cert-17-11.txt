@@ -1,0 +1,80 @@
+u= 3 v= 1  II2 (2, 3, 119)        class 71 mod 119
+u= 3 v= 2  II2 (2, 3, 119)        class 71 mod 119
+u= 3 v= 3  II2 (2, 3, 119)        class 71 mod 119
+u= 3 v= 4  II2 (2, 3, 119)        class 71 mod 119
+u= 3 v= 5  II2 (2, 3, 119)        class 71 mod 119
+u= 3 v= 6  II2 (2, 3, 119)        class 71 mod 119
+u= 3 v= 7  II2 (1, 1, 11)         class 7 mod 11
+u= 3 v= 8  II2 (3, 1, 11)         class 8 mod 11
+u= 3 v= 9  II2 (2, 3, 119)        class 71 mod 119
+u= 3 v=10  II2 (1, 3, 11)         class 10 mod 11
+u= 5 v= 2  II2 (4, 1, 143)        class 79 mod 143
+u= 5 v= 3  II2 (2, 39, 935)       class 311 mod 935
+u= 5 v= 4  I2  (11, 13, 51)       class 1093 mod 29172
+u= 5 v= 5  II3 (60, 17, 11759)    class 47720161 mod 47976720
+u= 5 v= 6  II2 (9, 1, 143)        class 105 mod 143
+u= 5 v= 7  II2 (1, 1, 11)         class 7 mod 11
+u= 5 v= 8  II2 (3, 1, 11)         class 8 mod 11
+u= 5 v= 9  I2  (44, 1, 255)       class 41281 mod 44880
+u= 5 v=10  II2 (1, 3, 11)         class 10 mod 11
+u= 6 v= 1  II2 (5, 3, 119)        class 57 mod 119
+u= 6 v= 2  II2 (5, 3, 119)        class 57 mod 119
+u= 6 v= 3  II2 (5, 3, 119)        class 57 mod 119
+u= 6 v= 4  II2 (5, 3, 119)        class 57 mod 119
+u= 6 v= 5  II2 (5, 3, 119)        class 57 mod 119
+u= 6 v= 6  II2 (5, 3, 119)        class 57 mod 119
+u= 6 v= 7  II2 (1, 1, 11)         class 7 mod 11
+u= 6 v= 8  II2 (3, 1, 11)         class 8 mod 11
+u= 6 v= 9  II2 (5, 3, 119)        class 57 mod 119
+u= 6 v=10  II2 (1, 3, 11)         class 10 mod 11
+u= 7 v= 2  II2 (4, 1, 143)        class 79 mod 143
+u= 7 v= 3  II3 (2, 17, 231)       class 30913 mod 31416
+u= 7 v= 4  II2 (3, 39, 935)       class 466 mod 935
+u= 7 v= 5  I3  (2, 17, 231)       class 13777 mod 31416
+u= 7 v= 6  II2 (9, 1, 143)        class 105 mod 143
+u= 7 v= 7  II2 (1, 1, 11)         class 7 mod 11
+u= 7 v= 8  II2 (3, 1, 11)         class 8 mod 11
+u= 7 v= 9  II3 (1, 11, 255)       class 10921 mod 11220
+u= 7 v=10  II2 (1, 3, 11)         class 10 mod 11
+u=10 v= 1  II1 (1, 34, 7)         class 129 mod 136
+u=10 v= 2  II1 (1, 34, 7)         class 129 mod 136
+u=10 v= 3  II1 (1, 34, 7)         class 129 mod 136
+u=10 v= 4  II1 (1, 34, 7)         class 129 mod 136
+u=10 v= 5  II1 (1, 34, 7)         class 129 mod 136
+u=10 v= 6  II1 (1, 34, 7)         class 129 mod 136
+u=10 v= 7  II2 (1, 1, 11)         class 7 mod 11
+u=10 v= 8  II2 (3, 1, 11)         class 8 mod 11
+u=10 v= 9  II1 (1, 34, 7)         class 129 mod 136
+u=10 v=10  II2 (1, 3, 11)         class 10 mod 11
+u=11 v= 1  I4  (1, 17, 3)         class 45 mod 68
+u=11 v= 2  I4  (1, 17, 3)         class 45 mod 68
+u=11 v= 3  I4  (1, 17, 3)         class 45 mod 68
+u=11 v= 4  I4  (1, 17, 3)         class 45 mod 68
+u=11 v= 5  I4  (1, 17, 3)         class 45 mod 68
+u=11 v= 6  I4  (1, 17, 3)         class 45 mod 68
+u=11 v= 7  II2 (1, 1, 11)         class 7 mod 11
+u=11 v= 8  II2 (3, 1, 11)         class 8 mod 11
+u=11 v= 9  I4  (1, 17, 3)         class 45 mod 68
+u=11 v=10  II2 (1, 3, 11)         class 10 mod 11
+u=12 v= 1  I4  (1, 34, 7)         class 97 mod 136
+u=12 v= 2  I4  (1, 34, 7)         class 97 mod 136
+u=12 v= 3  I4  (1, 34, 7)         class 97 mod 136
+u=12 v= 4  I4  (1, 34, 7)         class 97 mod 136
+u=12 v= 5  I4  (1, 34, 7)         class 97 mod 136
+u=12 v= 6  I4  (1, 34, 7)         class 97 mod 136
+u=12 v= 7  II2 (1, 1, 11)         class 7 mod 11
+u=12 v= 8  II2 (3, 1, 11)         class 8 mod 11
+u=12 v= 9  I4  (1, 34, 7)         class 97 mod 136
+u=12 v=10  II2 (1, 3, 11)         class 10 mod 11
+u=14 v= 1  II1 (1, 17, 3)         class 65 mod 68
+u=14 v= 2  II1 (1, 17, 3)         class 65 mod 68
+u=14 v= 3  II1 (1, 17, 3)         class 65 mod 68
+u=14 v= 4  II1 (1, 17, 3)         class 65 mod 68
+u=14 v= 5  II1 (1, 17, 3)         class 65 mod 68
+u=14 v= 6  II1 (1, 17, 3)         class 65 mod 68
+u=14 v= 7  II2 (1, 1, 11)         class 7 mod 11
+u=14 v= 8  II2 (3, 1, 11)         class 8 mod 11
+u=14 v= 9  II1 (1, 17, 3)         class 65 mod 68
+u=14 v=10  II2 (1, 3, 11)         class 10 mod 11
+pairs certified: 78  missing: []
+N'' = 23346960 = 2^4 * 3 * 5 * 7 * 13 * 1069
