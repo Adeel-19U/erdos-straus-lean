@@ -70,9 +70,10 @@ In brief:
 * **Salez's sieve** (arXiv:1406.6307): he reports 192 classes mod 120,120, 1,507 mod 2,042,040,
   13,380 mod 38,798,760 and 147,348 mod 892,371,480. The certificates here leave open exactly
   those counts before the last split, and the theorems exclude 189, 1,489, 13,278 and 145,283.
-* **Squares**: no polynomial identity covers the square classes. This is proved in Lean on the
-  [`optimality` branch](https://github.com/Adeel-19U/erdos-straus-lean/tree/optimality), using
-  the obstruction formalized in [xapqrt/erdos-tracka](https://github.com/xapqrt/erdos-tracka).
+* **Squares**: no polynomial identity covers the square classes. This is proved in Lean in
+  [`optimality/`](optimality/), a separate Mathlib project in this repository, for every class
+  that the square hypothesis excludes at each modulus. It uses the obstruction formalized in
+  [xapqrt/erdos-tracka](https://github.com/xapqrt/erdos-tracka).
 
 `Rat` is Lean core's rationals (Mathlib's `ℚ`). The form is exactly that of `Erdos242.erdos_242`
 in [Google DeepMind's formal-conjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/242.lean),

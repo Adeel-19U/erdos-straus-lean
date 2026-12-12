@@ -4,7 +4,7 @@ import ErdosTrackA
 # The square classes in our exception lists cannot be covered by polynomial identities
 
 The main project proves Erdős–Straus for every n outside certain residue classes modulo
-M = 840, 1320, 9240, 120,120, 2,042,040 and 2,762,760. Most excluded classes are squares modulo M. This file shows,
+M = 840, 1320, 9240, 2,762,760 and Salez's moduli 120,120 to 892,371,480. Most excluded classes are squares modulo M. This file shows,
 using the obstruction formalized in `ErdosTrackA` (xapqrt/erdos-tracka, following
 Elsholtz–Tao), that no polynomial identity covers any such class: for r prime to M and a square
 mod M, `r mod M` is not solvable by polynomials. So the square part of each exception list is
@@ -31,6 +31,43 @@ is prime to the modulus) has no polynomial identity. -/
 theorem no_poly_mod2762760 (r a : ℕ) (hcop : Nat.Coprime r 2762760)
     (ha : a * a % 2762760 = r % 2762760) : ¬ SolvableByPolynomials 2762760 (r : ℤ) :=
   no_poly_of_square (by norm_num) hcop a ha
+
+/-- The form of the square hypothesis `hsq` in the main theorems: if n ≡ a² (mod M) for a unit a,
+then the class of n mod M is not solvable by polynomials. So every class that `hsq` excludes is
+out of reach of this method, at every modulus. -/
+theorem no_poly_of_unit_square {M n : ℕ} (hM : 0 < M) (a : ℕ) (hu : Nat.gcd a M = 1)
+    (ha : a * a % M = n % M) : ¬ SolvableByPolynomials M ((n % M : ℕ) : ℤ) := by
+  have hc : Nat.Coprime (a * a) M := Nat.coprime_mul_iff_left.mpr ⟨hu, hu⟩
+  have hr : Nat.Coprime (n % M) M := by
+    rw [← ha]; unfold Nat.Coprime; rw [← Nat.gcd_rec, Nat.gcd_comm]; exact hc
+  exact no_poly_of_square hM hr a (by rw [Nat.mod_mod]; exact ha)
+
+/-- The squares excluded by `ErdosStraus.mod_2762760` are out of reach of polynomial identities. -/
+theorem no_poly_hsq_2762760 {n : ℕ} (a : ℕ) (hu : Nat.gcd a 2762760 = 1)
+    (ha : a * a % 2762760 = n % 2762760) : ¬ SolvableByPolynomials 2762760 ((n % 2762760 : ℕ) : ℤ) :=
+  no_poly_of_unit_square (by norm_num) a hu ha
+
+/-- The squares excluded by `ErdosStraus.salez_120120` are out of reach of polynomial identities. -/
+theorem no_poly_hsq_120120 {n : ℕ} (a : ℕ) (hu : Nat.gcd a 120120 = 1)
+    (ha : a * a % 120120 = n % 120120) : ¬ SolvableByPolynomials 120120 ((n % 120120 : ℕ) : ℤ) :=
+  no_poly_of_unit_square (by norm_num) a hu ha
+
+/-- The squares excluded by `ErdosStraus.salez_2042040` are out of reach of polynomial identities. -/
+theorem no_poly_hsq_2042040 {n : ℕ} (a : ℕ) (hu : Nat.gcd a 2042040 = 1)
+    (ha : a * a % 2042040 = n % 2042040) : ¬ SolvableByPolynomials 2042040 ((n % 2042040 : ℕ) : ℤ) :=
+  no_poly_of_unit_square (by norm_num) a hu ha
+
+/-- The squares excluded by `ErdosStraus.salez_38798760` are out of reach of polynomial identities. -/
+theorem no_poly_hsq_38798760 {n : ℕ} (a : ℕ) (hu : Nat.gcd a 38798760 = 1)
+    (ha : a * a % 38798760 = n % 38798760) :
+    ¬ SolvableByPolynomials 38798760 ((n % 38798760 : ℕ) : ℤ) :=
+  no_poly_of_unit_square (by norm_num) a hu ha
+
+/-- The squares excluded by `ErdosStraus.salez_892371480` are out of reach of polynomial identities. -/
+theorem no_poly_hsq_892371480 {n : ℕ} (a : ℕ) (hu : Nat.gcd a 892371480 = 1)
+    (ha : a * a % 892371480 = n % 892371480) :
+    ¬ SolvableByPolynomials 892371480 ((n % 892371480 : ℕ) : ℤ) :=
+  no_poly_of_unit_square (by norm_num) a hu ha
 
 /-- A list of classes r mod M, each with a square root a, all prime to M: none is solvable by
 polynomials. The hypothesis is checked by `decide`. -/

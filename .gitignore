@@ -4,3 +4,4 @@ scripts/*.json
 *.zip
 .audit/
 scripts/data/
+optimality/.lake

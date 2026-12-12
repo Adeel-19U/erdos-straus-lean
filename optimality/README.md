@@ -1,7 +1,7 @@
 # Optimality of the square exceptions
 
 A separate Lean project (Mathlib, and [xapqrt/erdos-tracka](https://github.com/xapqrt/erdos-tracka)
-for the polynomial obstruction). It lives on this branch because the main branch keeps to Lean
+for the polynomial obstruction). It is a separate project because the main one keeps to Lean
 core and to the module format that the Palomar registry requires; erdos-tracka is not a module.
 
 `Optimality/Squares.lean` proves that none of these classes is solvable by polynomials (in
@@ -12,7 +12,11 @@ erdos-tracka's sense, following Elsholtz–Tao):
 * the 30 square classes among their 34 exceptions mod 9240 (not 2041, 2521, 3361, 5161);
 * the 1,980 square classes, prime to the modulus, excluded by the main theorem modulo 2,762,760.
 * the 180 and 1,440 square classes, prime to the modulus, excluded by the main theorems modulo
-  120,120 and 2,042,040 (Salez's moduli).
+  120,120 and 2,042,040 (Salez's moduli);
+* in general, every class that the square hypothesis `hsq` of a main theorem excludes
+  (`no_poly_of_unit_square`, stated in the form of `hsq`), with corollaries
+  `no_poly_hsq_2762760`, `no_poly_hsq_120120`, `no_poly_hsq_2042040`, `no_poly_hsq_38798760` and
+  `no_poly_hsq_892371480`. The explicit lists above are instances checked class by class.
 
 So the square part of each exception list cannot be improved by identities of this kind. The
 non-square exceptions are not covered by this obstruction.

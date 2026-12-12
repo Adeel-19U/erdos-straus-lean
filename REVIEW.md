@@ -40,8 +40,10 @@ with M is not. Counting inside Mordell's six classes, the last five theorems exc
 
 Why squares are excluded: no polynomial identity of the kind used here can cover a class that
 is a square mod its modulus (Mordell; see Elsholtz–Tao 2013). So these theorems cannot do
-better on squares by this method. That obstruction is proved in Lean on the `optimality`
-branch, which also proves Bright and Loughran's local constraint for prime n.
+better on squares by this method. That obstruction is proved in Lean in `optimality/`, a
+separate Mathlib project in this repository (main stays Lean core only). There,
+`no_poly_of_unit_square` states it in exactly the form of `hsq`, with one corollary per
+modulus. The same project proves Bright and Loughran's local constraint for prime n.
 
 What to read first: `Challenge.lean` (the statements); then `ErdosStraus/Basic.lean` and
 `ErdosStraus/Distinct.lean`, which connect the internal definition used in the proofs to these
