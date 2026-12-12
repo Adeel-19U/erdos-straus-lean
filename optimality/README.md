@@ -8,7 +8,8 @@ building it builds only the root files that `ErdosStraus.Tree` imports (the chec
 `Mordell.lean`), not the large certificates.
 
 `Optimality/Squares.lean` proves that none of these classes is solvable by polynomials (in
-erdos-tracka's sense, following Elsholtz–Tao):
+erdos-tracka's sense, following Elsholtz–Tao, Section 1 before Prop. 1.9; erdos-tracka defines
+it for every class, the paper only for primitive ones):
 
 * Mordell's six classes mod 840;
 * the 10 squares of units among Ionascu–Wilson's 12 exceptions mod 1320 (not 721, 1201);
@@ -54,7 +55,7 @@ the conjecture for all primes has to produce such a pair. The parameter lemmas a
 from erdos-tracka (MIT License), and the sign computation is `Optimality/Reciprocity.lean`.
 
 `Optimality/Parity.lean` and `Optimality/NearSquare.lean` prove the parity rules of
-`notes/frontier-theory.md` §3 (branch `delegate/frontier-theory`) for all seven Elsholtz–Tao
+`notes/frontier-theory.md` §3 (branch `research-notes`) for all seven Elsholtz–Tao
 families, using Mathlib's Jacobi symbol and quadratic reciprocity. Let p ≠ 2 and let n be a
 *near-square at p*: J(n | p) = −1, J(n | q) = 1 at the other odd primes q of the family's
 modulus, and n ≡ 1 (mod 8) (not needed for II2). If n lies in a family class, then:
@@ -76,7 +77,10 @@ whose modulus divides M. `witII_parity` is the rule for the tree's own Type II w
 (`dvd_of_solvable`): a class solvable by polynomials that contains a near-square class at p has
 p in its modulus; `dvd_witness_modulus` is the case of a `witOK` witness. Since each parity
 conclusion forces p into the modulus, the seven rules also give Lemma A for the seven families
-without the polynomial obstruction. An `example` checks that the hypotheses are satisfiable:
+without the polynomial obstruction, for near-squares n ≡ 1 (mod 8) (II2: any n). The rules fix
+the parity of v_p of the product in the table, not of the modulus: for II1, I4, II2 and I2 that
+is v_p of the modulus, but for I1 (modulus 4ad), II3 (4ade) and I3 (4cdf) the power of p in a
+or c is not constrained. An `example` checks that the hypotheses are satisfiable:
 the I2 class (154, 1, 2015), residue 833281 mod 1,241,240, is a near-square class at 13.
 All these theorems use only the standard axioms (`#print axioms` at the end of
 `NearSquare.lean`).
