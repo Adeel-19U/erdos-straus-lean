@@ -69,8 +69,11 @@ theorem es_gcd_split_triple {x' y' z' : ℕ}
   have hbcdvd : b * c ∣ z' := hcop_bc.mul_dvd_of_dvd_of_dvd hbdvd hcdvd
   exact ⟨a, b, c, ha, hb, hc, hb_eq, hc_eq, Nat.dvd_antisymm hzdvd hbcdvd⟩
 
-/-- Elsholtz–Tao Proposition 2.1 (`\Sigma^I_n`): every Type I solution for `n > 0`
-yields positive `(a, b, c, d, e)` with `4*a*b*d = n*e + 1`, `c*e = a + b`, and `gcd(n, a*b*d) = 1`. -/
+/-- Elsholtz–Tao Proposition 2.2 (`\Sigma^I_n`; numbering of arXiv:1107.1010 v4–v6, it is
+Proposition 2.1 in v3): every Type I solution for `n > 0` yields positive `(a, b, c, d, e)` with
+`4*a*b*d = n*e + 1` (their (2.1)), `c*e = a + b` (2.2), `gcd(n, a*b*d) = 1` and `gcd(n, c) = 1`,
+and `(y, z) = (acd, bcd)`. Their extra normalisation (a, b, c without common factor) is not
+recorded. -/
 theorem typeI_params {n x y z : ℕ} (hn : 0 < n) (h : IsTypeISolution n x y z) :
     ∃ a b c d e : ℕ, 0 < a ∧ 0 < b ∧ 0 < c ∧ 0 < d ∧ 0 < e ∧
       4 * a * b * d = n * e + 1 ∧ c * e = a + b ∧ Nat.Coprime n (a * b * d) ∧
@@ -145,8 +148,11 @@ theorem typeI_params {n x y z : ℕ} (hn : 0 < n) (h : IsTypeISolution n x y z) 
   exact ⟨a, b, c, d, e, ha, hb, hc, hd, he, h4abd, he_eq.symm,
     (hna.mul_right hnb).mul_right hnd, hnc, hy'_eq, hz'_eq⟩
 
-/-- Elsholtz–Tao Proposition 2.3 (`\Sigma^{II}_n`): every Type II solution for `n > 0`
-yields positive `(a, b, c, d, e)` with `4*a*b*d = n + e`, `c*e = a + b`, and `gcd(n, a*b*d) = 1`. -/
+/-- Elsholtz–Tao Proposition 2.6 (`\Sigma^{II}_n`; numbering of arXiv:1107.1010 v4–v6, it is
+Proposition 2.5 in v3): every Type II solution for `n > 0` yields positive `(a, b, c, d, e)` with
+`4*a*b*d = n + e` (their (2.13)), `c*e = a + b` (2.14) and `gcd(n, a*b*d) = 1`, and
+`(y, z) = (acdn, bcdn)`. Their extra normalisation (a, b, c without common factor) is not
+recorded. -/
 theorem typeII_params {n x y z : ℕ} (hn : 0 < n) (h : IsTypeIISolution n x y z) :
     ∃ a b c d e : ℕ, 0 < a ∧ 0 < b ∧ 0 < c ∧ 0 < d ∧ 0 < e ∧
       4 * a * b * d = n + e ∧ c * e = a + b ∧ Nat.Coprime n (a * b * d) ∧

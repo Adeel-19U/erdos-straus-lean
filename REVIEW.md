@@ -57,7 +57,11 @@ the form of `hsq`, with one corollary per modulus. `not_covered_of_unit_square`
 (`Optimality/Limit.lean`) proves the splitting statement: no finite list of classes solvable by
 polynomials, with any moduli, covers a class that is the square of a unit. (Its proof takes the
 unit lift from Dirichlet's theorem in Mathlib: a prime p ≡ a (mod M) larger than M·Q.) "Solvable by polynomials" is erdos-tracka's definition, following Elsholtz–Tao, so
-that project's definition is part of what a reader has to accept for this remark. The same
+that project's definition is part of what a reader has to accept for this remark. It matches the
+paper's (Section 1, before Prop. 1.9): rational polynomials with positive integer values at every
+large enough n in the class and 4/n = 1/P₁(n) + 1/P₂(n) + 1/P₃(n) there (an identity of rational
+functions, since the class is infinite). The paper defines it for primitive classes only;
+erdos-tracka's version applies to every class, which only strengthens results that assume it. The same
 project proves Bright and Loughran's local constraint for prime n.
 
 What to read first: `Challenge.lean` (the statements); then `ErdosStraus/Basic.lean` and
