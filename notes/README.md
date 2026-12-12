@@ -9,6 +9,7 @@ the compared theorems. Labels in each note: Lean, paper, computed, heuristic.
 | `frontier-theory.md` | 3 | near-squares; the points ξ(u); ξ₅ at 17 in no family class with v₁₇(m) ≤ 5 (computed; now proved in Lean on `delegate/xi5-lean`) |
 | `xi5-all-levels.md` | 9 | type ab excluded at every level (paper + computed); B and ad excluded to v₁₇ ≤ 13 and v₁₇(4a²d) ≤ 18 (computed) |
 | `xi5-pell.md` | 11 | types B and ad for ξ₅: Pell orbits; B excluded for drs ≤ 10⁸ to level 22, small orbits to 2·10⁴⁷; ad box d₁ ≤ 200, s ≤ 100 to level 40 (computed); route-1 congruence obstructions fail for B |
+| `per-prime.md`, `per-prime-data/` | 15 | least witnesses of all hard-class primes below 10¹¹ (computed); witness ab ≥ least non-residue (paper); literature on per-prime attacks |
 | `prime-powers.md`, `prime-powers-data/` | 2 | refining the p = 13 survivors by prime powers (computed, bounded) |
 
 The scripts are in `scripts/analysis/`. The parity rules of `frontier-theory.md` §3 are proved
