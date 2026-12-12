@@ -1,6 +1,6 @@
 name = "optimality"
 version = "0.1.0"
-defaultTargets = ["Optimality"]
+defaultTargets = ["Optimality", "Density"]
 
 [[require]]
 name = "mathlib"
@@ -14,3 +14,11 @@ rev = "f1e74703e6d62a70378a46736c211b29e0c8fce0"
 
 [[lean_lib]]
 name = "Optimality"
+
+# The main project, for `ES_salez7` (used only by the `Density` library).
+[[require]]
+name = "erdos-straus-lean"
+path = ".."
+
+[[lean_lib]]
+name = "Density"

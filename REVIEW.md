@@ -221,6 +221,12 @@ polynomial identity, so no refinement of this method proves the conjecture. The 
 classical (primes p ≡ 1 modulo the product of the moduli, and the square obstruction); to our
 knowledge this is its first formal statement.
 
+**An explicit density bound, proved.** `optimality/Density.lean` derives from `ES_salez7`
+that for every X at most 145,283 · (⌊X / 892,371,480⌋ + 1) integers 1 ≤ n ≤ X have no solution
+(`card_not_ES_le`; 145,283 = 142,560 squares of units + 2,723 listed classes). Density zero is
+classical (Vaughan 1970) with much stronger bounds; this is only the explicit bound that the
+certificate gives, now formally checked.
+
 ## 6. Map of the files
 
 **Hand-written: these are the files to read.** The nine files in `ErdosStraus/` are under 1,000
