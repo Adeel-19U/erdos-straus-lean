@@ -81,6 +81,23 @@ the I2 class (154, 1, 2015), residue 833281 mod 1,241,240, is a near-square clas
 All these theorems use only the standard axioms (`#print axioms` at the end of
 `NearSquare.lean`).
 
+`Optimality/Witness.lean` states the conjecture for primes as a statement about witnesses, with
+the main package's own `ES` and `witOK`:
+
+* `ES_prime_iff_witness`: for every prime p, `ES p ↔ ∃ M w, 0 < M ∧ witOK (p % M) M w = true`.
+  (←) is `witOK_sound`; (→) sorts a solution into Type I or Type II and turns the
+  Elsholtz–Tao parameters (`typeI_params`, `typeII_params`) into a kind-1 witness `(1, a, b, c)`
+  mod 4abc or a kind-2 witness `(2, a, b, e)` mod 4ab.
+* `ES_prime_iff_witness_le`: the modulus can be taken with `M ≤ 2p³` (Type II: `4ab ≤ 4(p+1)/3`;
+  Type I: `e ∣ 4a²d + 1` gives `min(a, b) ≤ p/2`, `max(a, b) ≤ p(min(a, b) + 1)`).
+  `ES_prime_iff_witSearch` makes this a finite Boolean check per prime (`witSearch`; a proof of
+  decidability, not a practical search).
+* `conjecture_iff_witnesses`, `conjecture_iff_witSearch`: the conjecture for all n ≥ 2 holds iff
+  every prime in Mordell's six classes mod 840 (all ≡ 1 mod 24, `EXC_mod24`) has a witness
+  (via `reduction_to_primes`).
+
+These are reformulations: they prove nothing about any prime that is not already known.
+
 `Density.lean` (a separate library, `Density`, which imports the main project) proves an
 explicit density bound from `ES_salez7` (`card_not_ES_le`): for every X, at most
 145,280 · (⌊X / 892,371,480⌋ + 1) integers 1 ≤ n ≤ X have no solution, where 145,280 = 142,560
