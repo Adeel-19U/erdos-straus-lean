@@ -34,10 +34,12 @@ a class that is the square of a unit (the unit lift comes from Dirichlet's theor
 
 `Optimality/Bridge.lean` proves that every reason the main project uses is such a class, for
 the main project's own checkers (this project requires the root package by path, so `witOK`,
-`famOK`, `entryOK`, `EXC` and `mordell` are imported, not restated):
+`famOK`, `famLinOK`, `entryOK`, `EXC` and `mordell` are imported, not restated):
 
 * `solvable_of_witOK`: a Type I/II witness passing `witOK r M w`;
 * `solvable_of_famOK`: an Elsholtz–Tao family passing `famOK M r x y z` (M > 0);
+* `solvable_of_famLinOK`: an Elsholtz–Tao family passing the tree checker's `famLinOK M r w`
+  (its defining congruences);
 * `solvable_of_divisor`: a divisor q ≥ 2 of M and of r with q mod 840 outside `EXC`;
 * `solvable_of_entryOK`: any entry the tree checker accepts, other than an exclusion.
 
