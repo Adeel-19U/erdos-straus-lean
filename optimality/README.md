@@ -21,6 +21,14 @@ erdos-tracka's sense, following Elsholtz–Tao):
 So the squares of units in each exception list cannot be removed by identities of this kind. The
 non-square exceptions are not covered by this obstruction.
 
+`Optimality/Limit.lean` proves the limit of the covering method
+(`exists_prime_not_covered`, `infinite_primes_not_covered`): for any finite list of residue
+classes, each solvable by polynomials (with any moduli), infinitely many primes lie in none of
+them. Every reason the main project uses (a Type I/II witness, an Elsholtz–Tao family, or
+scaling a solution for a divisor) is such a polynomial identity, so no refinement of this
+method, at any modulus, proves the conjecture. The primes p ≡ 1 modulo the product of the
+moduli are the ones left over (Mathlib's `Nat.exists_prime_gt_modEq_one`).
+
 `Optimality/PrimeConstraint.lean` proves a quadratic constraint that every solution for a prime
 must satisfy (`prime_solution_constraint`): for an odd prime p and 4/p = 1/x + 1/y + 1/z, take
 the two of x, y, z that p does not divide (Type I), or the two that it does, divided by p

@@ -213,6 +213,14 @@ against; domainus/math proves the prime form of Mordell's reduction.
 identities above, or say anything about the excluded squares of units other than that this
 method cannot reach them.
 
+**The limit of the method, proved.** `optimality/Optimality/Limit.lean` proves that for any
+finite list of residue classes, each solvable by polynomials in Elsholtz and Tao's sense, with
+any moduli, infinitely many primes lie in none of them (`infinite_primes_not_covered`). Every
+reason used here (a congruence witness, a family, or scaling a divisor's solution) is such a
+polynomial identity, so no refinement of this method proves the conjecture. The argument is
+classical (primes p ≡ 1 modulo the product of the moduli, and the square obstruction); to our
+knowledge this is its first formal statement.
+
 ## 6. Map of the files
 
 **Hand-written: these are the files to read.** The nine files in `ErdosStraus/` are under 1,000
