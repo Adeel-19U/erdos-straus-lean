@@ -18,6 +18,16 @@ Review so far (Brief 30, `notes/preprints.md` on research-notes): the source sca
 axiom, native_decide, unsafe, extern, elaborator tricks), and `ImprovedStatementAudit.lean` states
 Theorem 1.1(a), (b) and the barrier from Mathlib definitions. The build had not been reproduced by us.
 
-Next step once the build is confirmed: a small bridge inside their toolchain that restates our `ES`
-(`ErdosStraus/Basic.lean`) and proves `MyEK 4 N = #{2 ≤ n ≤ N : ¬ES n}`, then the corollary that the
-exceptional primes have relative density 0 among primes.
+Bridge files here (Brief 35; compiled inside their package by the workflow, standard axioms):
+
+- `Bridge.lean`: our `ES` (copied verbatim from `ErdosStraus/Basic.lean`) is their `MyRep 4`
+  (`ES_iff_MyRep`, every n); `MyEK 4 N = #{2 ≤ n ≤ N : ¬ES n}` (`EK4_eq`); Theorem A at K = 4 with our
+  `ES` (`main_bound_full_ES'`, `main_bound_ES'`), and `main_bound_8689`:
+  #{2 ≤ n ≤ N : ¬ES n} ≤ N·exp(−(log N)^{3/4}/8689) once ⌊log₂ N⌋ ≥ 2⁶⁴.
+- `PrimesDensity.lean`: Chebyshev's lower bound N ≤ (⌊log₂ N⌋+1)(π(N)+1)+1 (`chebyshev_lower`; not in
+  Mathlib v4.22), and `primes_not_ES_density_zero`: #{p ≤ N prime : ¬ES p}/π(N) → 0
+  (`primes_not_ES_isLittleO`: the same as o(π(N))). It repeats Bridge.lean's first part, because the
+  workflow compiles each file with `lake env lean` (no .olean), so one cannot import the other.
+
+These rest on Trybushnyi's theorem as formalised in his package (third-party, unrefereed paper; the
+Lean proof is kernel-checked in our CI), not on anything proved in this repository.
