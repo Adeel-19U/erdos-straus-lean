@@ -36,6 +36,12 @@ mod m is one of the parents either has a solution or lies in a child left open. 
 does the same for a last refinement with no open children, where each parent may be split by
 its own factor (the length of its group). These two lemmas are the whole argument; the
 generated files only supply data that `decide` checks against them.
+
+**Speed.** `decide +kernel` makes the kernel evaluate the checker, entry by entry. So the checker
+is written for the kernel: the hot functions use `cond`, `Nat.beq`, `Nat.mod` and friends rather
+than `if`, `==` and `%` (which first unfold through type classes and `Decidable` instances), and
+`entryF`, `witF` are proved equal to the readable `entryOK`, `witOK`; `levelO` checks a chunk and
+its open children in one pass (`levelO_spec`); the listed classes are a search tree.
 -/
 
 /-- A binary tree of naturals, used as a search tree for the listed classes. -/
@@ -355,7 +361,12 @@ theorem splitOK_sound {m n : Nat} {Q : Nat × Nat} (hm : 0 < m) (hn : 0 < n) :
 
 A certificate is cut into many small chunks so that each kernel check stays small. `Covers`
 states what a chunk proves, and `Covers.append` combines two chunks, so the chunks of a level
-are combined as a balanced binary tree of `Covers.append`. -/
+are combined as a balanced binary tree of `Covers.append`.
+
+The chunks themselves form a tree (scripts/gen_tree.py): the children a chunk leaves open are
+cut into the chunks of the next level, and the chunk's list of open children is *defined* as the
+concatenation of their parent lists. So the open classes of one level and the parents of the
+next agree by definition, and nothing is compared element by element. -/
 
 /-- Every n > 0 satisfying `side` whose class mod m is in P has a solution, or its class mod M
 is in O. (`side` is the hypothesis of the final theorem at the last level, and `True` before.) -/
@@ -399,11 +410,3 @@ theorem levelO_covers {m p : Nat} {exc : NatTree} {Q : Nat × Nat} {fin : Bool} 
       ∀ a, Nat.gcd a (m * p) = 1 → a * a % (m * p) ≠ n % (m * p))
     (h : levelO m p exc Q fin P S G O = true) : Covers m (m * p) side P O :=
   (levelO_spec P S G O h).2 ▸ levelOK_covers hm hp hfin (levelO_spec P S G O h).1
-
-/-- `levelOK_covers`, with the open children given as a list checked separately. -/
-theorem levelOK_covers_of {m p : Nat} {exc : NatTree} {Q : Nat × Nat} {fin : Bool} {side : Nat → Prop}
-    {P S O : List Nat} {G : List (List Nat)} (hm : 0 < m) (hp : 0 < p)
-    (hfin : ∀ n, side n → fin = true → n % (m * p) ∉ exc.toList ∧
-      ∀ a, Nat.gcd a (m * p) = 1 → a * a % (m * p) ≠ n % (m * p))
-    (h : levelOK m p exc Q fin P S G = true) (ho : opens m P G = O) : Covers m (m * p) side P O :=
-  ho ▸ levelOK_covers hm hp hfin h

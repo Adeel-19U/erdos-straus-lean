@@ -189,7 +189,7 @@ lake build
 ```
 
 `ErdosStraus.lean` prints the axioms of the main theorems. A clean build takes about
-10 minutes on two cores (7 of them for the certificate mod 892,371,480), almost all of it the kernel checks of the generated certificates. The repository follows the
+80 seconds on two cores (about a minute of it for the certificate mod 892,371,480), almost all of it the kernel checks of the generated certificates. The repository follows the
 [Palomar](https://reservoir.lean-lang.org/@PalomarRegistry/PalomarTemplate) registry's layout:
 `Challenge.lean` (statement), `Solution.lean` (proof), `comparator.json` and
 `formalization.yaml`. `Challenge.lean` is the statement-only surface that Palomar compares
