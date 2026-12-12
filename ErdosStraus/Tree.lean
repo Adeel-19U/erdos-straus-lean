@@ -201,6 +201,79 @@ def splitOK (m : Nat) (Q : Nat × Nat) : List Nat → List (List Nat) → Bool
       kidsOpen m r g 0 == [] && splitOK m Q P G
   | _, _ => false
 
+/-! ### One pass
+
+`levelOK` and `opens` walk the same entries; `levelO` does both at once, matching the children
+left open, in order, against a given list O (`levelO_spec`). -/
+
+/-- The children of r against g as in `kidsOK`, with the open ones matched in order against the
+front of O; the rest of O, or `none`. -/
+def kidsO (m p : Nat) (exc : NatTree) (Q : Nat × Nat) (fin : Bool) (r s : Nat) :
+    List Nat → Nat → List Nat → Option (List Nat)
+  | [], j, O => bif Nat.beq j p then some O else none
+  | e :: g, j, O =>
+    bif Nat.beq (Nat.mod e 16) 15 then
+      (match O with
+       | c :: O' => bif Nat.beq c (Nat.add r (Nat.mul m j)) then kidsO m p exc Q fin r s g (Nat.succ j) O'
+         else none
+       | [] => none)
+    else bif reasonOK (Nat.mul m p) exc Q fin s m (Nat.add r (Nat.mul m j)) e then
+      kidsO m p exc Q fin r s g (Nat.succ j) O
+    else none
+
+theorem kidsO_spec {m p : Nat} {exc : NatTree} {Q : Nat × Nat} {fin : Bool} {r s : Nat} :
+    ∀ (g : List Nat) (j : Nat) (O O' : List Nat), kidsO m p exc Q fin r s g j O = some O' →
+      kidsOK m p exc Q fin r s g j = true ∧ O = kidsOpen m r g j ++ O'
+  | [], j, O, O', h => by
+    simp only [kidsO] at h
+    cases hj : Nat.beq j p <;> simp only [hj, Bool.cond_true, Bool.cond_false, reduceCtorEq,
+      Option.some.injEq] at h
+    exact ⟨by simpa [kidsOK] using hj, by simp [kidsOpen, h]⟩
+  | e :: g, j, O, O', h => by
+    simp only [kidsO] at h
+    cases he : Nat.beq (Nat.mod e 16) 15 <;> simp only [he, Bool.cond_true, Bool.cond_false] at h
+    · cases hr : reasonOK (Nat.mul m p) exc Q fin s m (Nat.add r (Nat.mul m j)) e <;>
+        simp only [hr, Bool.cond_true, Bool.cond_false, reduceCtorEq] at h
+      obtain ⟨h1, h2⟩ := kidsO_spec g _ O O' h
+      refine ⟨?_, ?_⟩
+      · simp only [kidsOK, he, hr, h1, Bool.false_or, Bool.and_self]
+      · simp only [kidsOpen, he, Bool.cond_false, List.nil_append]; exact h2
+    · match O, h with
+      | c :: O₁, h =>
+        cases hc : Nat.beq c (Nat.add r (Nat.mul m j)) <;>
+          simp only [hc, Bool.cond_true, Bool.cond_false, reduceCtorEq] at h
+        obtain ⟨h1, h2⟩ := kidsO_spec g _ O₁ O' h
+        refine ⟨?_, ?_⟩
+        · simp only [kidsOK, he, h1, Bool.true_or, Bool.and_self]
+        · simp only [kidsOpen, he, Bool.cond_true, List.cons_append, List.nil_append, h2,
+            Nat.eq_of_beq_eq_true hc]
+
+/-- A level as in `levelOK`, whose children left open are exactly O (`levelO_spec`). -/
+def levelO (m p : Nat) (exc : NatTree) (Q : Nat × Nat) (fin : Bool) :
+    List Nat → List Nat → List (List Nat) → List Nat → Bool
+  | [], _, [], O => O.isEmpty
+  | r :: P, S, g :: G, O =>
+    match kidsO m p exc Q fin r (S.headD 0) g 0 O with
+    | some O' => levelO m p exc Q fin P S.tail G O'
+    | none => false
+  | _, _, _, _ => false
+
+theorem levelO_spec {m p : Nat} {exc : NatTree} {Q : Nat × Nat} {fin : Bool} :
+    ∀ (P S : List Nat) (G : List (List Nat)) (O : List Nat), levelO m p exc Q fin P S G O = true →
+      levelOK m p exc Q fin P S G = true ∧ opens m P G = O
+  | [], _, [], O, h => by
+    simp only [levelO, List.isEmpty_iff] at h; subst h; exact ⟨rfl, rfl⟩
+  | [], _, _ :: _, _, h => by simp [levelO] at h
+  | _ :: _, _, [], _, h => by simp [levelO] at h
+  | r :: P, S, g :: G, O, h => by
+    simp only [levelO] at h
+    split at h
+    · rename_i O' hk
+      obtain ⟨h1, h2⟩ := kidsO_spec g 0 O O' hk
+      obtain ⟨h3, h4⟩ := levelO_spec P S.tail G O' h
+      exact ⟨by simp only [levelOK, h1, h3, Bool.and_self], by simp only [opens, h4, h2]⟩
+    · contradiction
+
 /-- The class of n modulo m·p is a child r + m·j, j < p, of its class r modulo m. -/
 theorem child_of {m p n : Nat} (hm : 0 < m) (hp : 0 < p) :
     n % (m * p) = n % m + m * (n % (m * p) / m) ∧ n % (m * p) / m < p := by
@@ -318,6 +391,14 @@ theorem levelOK_covers {m p : Nat} {exc : NatTree} {Q : Nat × Nat} {fin : Bool}
 theorem splitOK_covers {m : Nat} {Q : Nat × Nat} {side : Nat → Prop} {P : List Nat} {G : List (List Nat)}
     (hm : 0 < m) (h : splitOK m Q P G = true) : Covers m m side P [] :=
   fun _n hn _ hP => Or.inl (splitOK_sound hm hn P G h hP)
+
+/-- A chunk checked in one pass (`levelO`) covers its parents, leaving the children in O. -/
+theorem levelO_covers {m p : Nat} {exc : NatTree} {Q : Nat × Nat} {fin : Bool} {side : Nat → Prop}
+    {P S O : List Nat} {G : List (List Nat)} (hm : 0 < m) (hp : 0 < p)
+    (hfin : ∀ n, side n → fin = true → n % (m * p) ∉ exc.toList ∧
+      ∀ a, Nat.gcd a (m * p) = 1 → a * a % (m * p) ≠ n % (m * p))
+    (h : levelO m p exc Q fin P S G O = true) : Covers m (m * p) side P O :=
+  (levelO_spec P S G O h).2 ▸ levelOK_covers hm hp hfin (levelO_spec P S G O h).1
 
 /-- `levelOK_covers`, with the open children given as a list checked separately. -/
 theorem levelOK_covers_of {m p : Nat} {exc : NatTree} {Q : Nat × Nat} {fin : Bool} {side : Nat → Prop}

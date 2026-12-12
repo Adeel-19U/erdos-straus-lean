@@ -53,10 +53,8 @@ noncomputable def bigL2C0G : List (List Nat) := [
   [nat_lit 376850, nat_lit 1130514, nat_lit 7717699610, nat_lit 0, nat_lit 1884194, nat_lit 135348241, nat_lit 0, nat_lit 0, nat_lit 405291025, nat_lit 50935710313, nat_lit 753682, nat_lit 0, nat_lit 0, nat_lit 50936250457, nat_lit 0, nat_lit 371, nat_lit 3691004650, nat_lit 747995249, nat_lit 2637842, nat_lit 1884210, nat_lit 382722041189, nat_lit 1543536665, nat_lit 0],
   [nat_lit 15, nat_lit 1543536665, nat_lit 15, nat_lit 376850, nat_lit 1130514, nat_lit 7717699610, nat_lit 15, nat_lit 1884194, nat_lit 135348241, nat_lit 15, nat_lit 15, nat_lit 405291025, nat_lit 50935710313, nat_lit 753682, nat_lit 15, nat_lit 15, nat_lit 50936250457, nat_lit 15, nat_lit 371, nat_lit 139870417, nat_lit 7717699607, nat_lit 2637842, nat_lit 1884210],
   [nat_lit 32, nat_lit 96, nat_lit 64, nat_lit 371, nat_lit 9797746, nat_lit 15, nat_lit 2637842, nat_lit 1884210, nat_lit 112, nat_lit 1543536665, nat_lit 48, nat_lit 376850, nat_lit 1130514, nat_lit 160, nat_lit 144, nat_lit 1884194, nat_lit 135348241, nat_lit 176, nat_lit 16, nat_lit 405291025, nat_lit 128, nat_lit 753682, nat_lit 80]]
-theorem bigL2C0_ok : levelOK 120120 23 bigListedT bigQ true bigL2C0P bigL2C0S bigL2C0G = true := by
-  decide +kernel
 noncomputable def bigL2C0O : List Nat := bigSC0P
-theorem bigL2C0_open : opens 120120 bigL2C0P bigL2C0G = bigL2C0O := by
+theorem bigL2C0_ok : levelO 120120 23 bigListedT bigQ true bigL2C0P bigL2C0S bigL2C0G bigL2C0O = true := by
   decide +kernel
 
 noncomputable def bigL2C1S : List Nat := [
@@ -94,10 +92,8 @@ noncomputable def bigL2C1G : List (List Nat) := [
   [nat_lit 1130514, nat_lit 160, nat_lit 144, nat_lit 1884194, nat_lit 135348241, nat_lit 176, nat_lit 16, nat_lit 1543520361, nat_lit 128, nat_lit 753682, nat_lit 80, nat_lit 32, nat_lit 96, nat_lit 64, nat_lit 371, nat_lit 1683023579557, nat_lit 20066123834, nat_lit 1543520281, nat_lit 1884210, nat_lit 112, nat_lit 671465585, nat_lit 48, nat_lit 376850],
   [nat_lit 144, nat_lit 753682, nat_lit 96, nat_lit 48, nat_lit 112, nat_lit 80, nat_lit 371, nat_lit 136855761, nat_lit 15, nat_lit 1543520281, nat_lit 1884210, nat_lit 128, nat_lit 671465585, nat_lit 64, nat_lit 376850, nat_lit 1130514, nat_lit 176, nat_lit 160, nat_lit 1884194, nat_lit 135348241, nat_lit 192, nat_lit 16, nat_lit 1543520361],
   [nat_lit 1543520281, nat_lit 1884210, nat_lit 160, nat_lit 671465585, nat_lit 16, nat_lit 376850, nat_lit 1130514, nat_lit 208, nat_lit 192, nat_lit 1884194, nat_lit 135348241, nat_lit 224, nat_lit 48, nat_lit 1543520361, nat_lit 176, nat_lit 753682, nat_lit 128, nat_lit 32, nat_lit 144, nat_lit 112, nat_lit 371, nat_lit 3691741207, nat_lit 5843370021]]
-theorem bigL2C1_ok : levelOK 120120 23 bigListedT bigQ true bigL2C1P bigL2C1S bigL2C1G = true := by
-  decide +kernel
 noncomputable def bigL2C1O : List Nat := bigSC1P
-theorem bigL2C1_open : opens 120120 bigL2C1P bigL2C1G = bigL2C1O := by
+theorem bigL2C1_ok : levelO 120120 23 bigListedT bigQ true bigL2C1P bigL2C1S bigL2C1G bigL2C1O = true := by
   decide +kernel
 
 noncomputable def bigL2C2S : List Nat := [
@@ -135,10 +131,8 @@ noncomputable def bigL2C2G : List (List Nat) := [
   [nat_lit 1543536858, nat_lit 2637842, nat_lit 5275858, nat_lit 192, nat_lit 68239777, nat_lit 48, nat_lit 376850, nat_lit 1130514, nat_lit 240, nat_lit 224, nat_lit 1543520297, nat_lit 135348241, nat_lit 256, nat_lit 80, nat_lit 4898834, nat_lit 208, nat_lit 753682, nat_lit 16, nat_lit 64, nat_lit 176, nat_lit 32, nat_lit 371, nat_lit 1543520474],
   [nat_lit 160, nat_lit 371, nat_lit 1543520474, nat_lit 1543536858, nat_lit 2637842, nat_lit 5275858, nat_lit 112, nat_lit 68239777, nat_lit 176, nat_lit 376850, nat_lit 1130514, nat_lit 64, nat_lit 80, nat_lit 1543520297, nat_lit 135348241, nat_lit 16, nat_lit 208, nat_lit 4898834, nat_lit 96, nat_lit 753682, nat_lit 144, nat_lit 192, nat_lit 128],
   [nat_lit 376850, nat_lit 1130514, nat_lit 176, nat_lit 160, nat_lit 1543520297, nat_lit 135348241, nat_lit 192, nat_lit 16, nat_lit 405291025, nat_lit 144, nat_lit 753682, nat_lit 96, nat_lit 48, nat_lit 112, nat_lit 80, nat_lit 371, nat_lit 9797746, nat_lit 141669073781, nat_lit 2637842, nat_lit 1543520313, nat_lit 128, nat_lit 1543536665, nat_lit 64]]
-theorem bigL2C2_ok : levelOK 120120 23 bigListedT bigQ true bigL2C2P bigL2C2S bigL2C2G = true := by
-  decide +kernel
 noncomputable def bigL2C2O : List Nat := bigSC2P
-theorem bigL2C2_open : opens 120120 bigL2C2P bigL2C2G = bigL2C2O := by
+theorem bigL2C2_ok : levelO 120120 23 bigListedT bigQ true bigL2C2P bigL2C2S bigL2C2G bigL2C2O = true := by
   decide +kernel
 
 noncomputable def bigL2C3S : List Nat := [
@@ -176,10 +170,8 @@ noncomputable def bigL2C3G : List (List Nat) := [
   [nat_lit 16, nat_lit 671465585, nat_lit 80, nat_lit 376850, nat_lit 1130514, nat_lit 272, nat_lit 256, nat_lit 1543520297, nat_lit 135348241, nat_lit 288, nat_lit 112, nat_lit 1543520361, nat_lit 240, nat_lit 753682, nat_lit 48, nat_lit 96, nat_lit 32, nat_lit 64, nat_lit 371, nat_lit 136855761, nat_lit 0, nat_lit 1543520281, nat_lit 1543520313],
   [nat_lit 320, nat_lit 144, nat_lit 1543520361, nat_lit 32, nat_lit 753682, nat_lit 80, nat_lit 128, nat_lit 64, nat_lit 96, nat_lit 371, nat_lit 15, nat_lit 5843370021, nat_lit 1543520281, nat_lit 1543520313, nat_lit 48, nat_lit 671465585, nat_lit 112, nat_lit 376850, nat_lit 1130514, nat_lit 304, nat_lit 16, nat_lit 1543520297, nat_lit 135348241],
   [nat_lit 16, nat_lit 376850, nat_lit 1130514, nat_lit 208, nat_lit 192, nat_lit 1543520297, nat_lit 135348241, nat_lit 224, nat_lit 48, nat_lit 1543520361, nat_lit 176, nat_lit 753682, nat_lit 128, nat_lit 32, nat_lit 144, nat_lit 112, nat_lit 371, nat_lit 15, nat_lit 30534582646, nat_lit 1543520281, nat_lit 1543520313, nat_lit 160, nat_lit 671465585]]
-theorem bigL2C3_ok : levelOK 120120 23 bigListedT bigQ true bigL2C3P bigL2C3S bigL2C3G = true := by
-  decide +kernel
 noncomputable def bigL2C3O : List Nat := bigSC3P
-theorem bigL2C3_open : opens 120120 bigL2C3P bigL2C3G = bigL2C3O := by
+theorem bigL2C3_ok : levelO 120120 23 bigListedT bigQ true bigL2C3P bigL2C3S bigL2C3G bigL2C3O = true := by
   decide +kernel
 
 noncomputable def bigL2C4S : List Nat := [
@@ -217,10 +209,8 @@ noncomputable def bigL2C4G : List (List Nat) := [
   [nat_lit 128, nat_lit 1543520361, nat_lit 16, nat_lit 753682, nat_lit 64, nat_lit 112, nat_lit 48, nat_lit 80, nat_lit 371, nat_lit 3691741206, nat_lit 20066811958, nat_lit 20725778, nat_lit 880705553, nat_lit 32, nat_lit 671465585, nat_lit 96, nat_lit 376850, nat_lit 1130514, nat_lit 288, nat_lit 272, nat_lit 1543520297, nat_lit 135348241, nat_lit 304],
   [nat_lit 1543520474, nat_lit 1543536858, nat_lit 20725778, nat_lit 880705553, nat_lit 112, nat_lit 671465585, nat_lit 176, nat_lit 376850, nat_lit 1130514, nat_lit 64, nat_lit 80, nat_lit 1543520297, nat_lit 135348241, nat_lit 16, nat_lit 208, nat_lit 4898834, nat_lit 96, nat_lit 753682, nat_lit 144, nat_lit 192, nat_lit 128, nat_lit 160, nat_lit 371],
   [nat_lit 176, nat_lit 160, nat_lit 1543520297, nat_lit 135348241, nat_lit 192, nat_lit 16, nat_lit 1543520361, nat_lit 144, nat_lit 753682, nat_lit 96, nat_lit 48, nat_lit 112, nat_lit 80, nat_lit 371, nat_lit 136855761, nat_lit 0, nat_lit 20725778, nat_lit 880705553, nat_lit 128, nat_lit 671465585, nat_lit 64, nat_lit 376850, nat_lit 1130514]]
-theorem bigL2C4_ok : levelOK 120120 23 bigListedT bigQ true bigL2C4P bigL2C4S bigL2C4G = true := by
-  decide +kernel
 noncomputable def bigL2C4O : List Nat := bigSC4P
-theorem bigL2C4_open : opens 120120 bigL2C4P bigL2C4G = bigL2C4O := by
+theorem bigL2C4_ok : levelO 120120 23 bigListedT bigQ true bigL2C4P bigL2C4S bigL2C4G bigL2C4O = true := by
   decide +kernel
 
 noncomputable def bigL2C5S : List Nat := [
@@ -258,10 +248,8 @@ noncomputable def bigL2C5G : List (List Nat) := [
   [nat_lit 160, nat_lit 208, nat_lit 144, nat_lit 176, nat_lit 371, nat_lit 139870417, nat_lit 5838850469, nat_lit 1543520281, nat_lit 1884210, nat_lit 128, nat_lit 1543536665, nat_lit 192, nat_lit 376850, nat_lit 1130514, nat_lit 16, nat_lit 96, nat_lit 1884194, nat_lit 135348241, nat_lit 32, nat_lit 224, nat_lit 1543520361, nat_lit 112, nat_lit 753682],
   [nat_lit 48, nat_lit 68239777, nat_lit 272, nat_lit 376850, nat_lit 1130514, nat_lit 96, nat_lit 80, nat_lit 1884194, nat_lit 135348241, nat_lit 112, nat_lit 304, nat_lit 4898834, nat_lit 64, nat_lit 753682, nat_lit 16, nat_lit 288, nat_lit 32, nat_lit 256, nat_lit 371, nat_lit 1543520474, nat_lit 5652690, nat_lit 1543520281, nat_lit 1884210],
   [nat_lit 288, nat_lit 112, nat_lit 1543520361, nat_lit 240, nat_lit 753682, nat_lit 48, nat_lit 96, nat_lit 32, nat_lit 64, nat_lit 371, nat_lit 479559857, nat_lit 5838850469, nat_lit 1543520281, nat_lit 1884210, nat_lit 16, nat_lit 1543536665, nat_lit 80, nat_lit 376850, nat_lit 1130514, nat_lit 272, nat_lit 256, nat_lit 1884194, nat_lit 135348241]]
-theorem bigL2C5_ok : levelOK 120120 23 bigListedT bigQ true bigL2C5P bigL2C5S bigL2C5G = true := by
-  decide +kernel
 noncomputable def bigL2C5O : List Nat := bigSC5P
-theorem bigL2C5_open : opens 120120 bigL2C5P bigL2C5G = bigL2C5O := by
+theorem bigL2C5_ok : levelO 120120 23 bigListedT bigQ true bigL2C5P bigL2C5S bigL2C5G bigL2C5O = true := by
   decide +kernel
 
 noncomputable def bigL2C6S : List Nat := [
@@ -299,10 +287,8 @@ noncomputable def bigL2C6G : List (List Nat) := [
   [nat_lit 753682, nat_lit 80, nat_lit 32, nat_lit 96, nat_lit 64, nat_lit 371, nat_lit 3691741206, nat_lit 30534910006, nat_lit 20725778, nat_lit 880705553, nat_lit 112, nat_lit 13189138, nat_lit 48, nat_lit 376850, nat_lit 1130514, nat_lit 160, nat_lit 144, nat_lit 1543520297, nat_lit 135348241, nat_lit 176, nat_lit 16, nat_lit 1543520361, nat_lit 128],
   [nat_lit 69748449, nat_lit 30535663655, nat_lit 1543520281, nat_lit 1543520313, nat_lit 192, nat_lit 13189138, nat_lit 48, nat_lit 376850, nat_lit 1130514, nat_lit 240, nat_lit 224, nat_lit 29016098, nat_lit 135348241, nat_lit 256, nat_lit 80, nat_lit 1543520361, nat_lit 208, nat_lit 753682, nat_lit 16, nat_lit 64, nat_lit 176, nat_lit 32, nat_lit 371],
   [nat_lit 32, nat_lit 753682, nat_lit 208, nat_lit 256, nat_lit 192, nat_lit 224, nat_lit 371, nat_lit 69748449, nat_lit 0, nat_lit 1543520281, nat_lit 1543520313, nat_lit 16, nat_lit 13189138, nat_lit 240, nat_lit 376850, nat_lit 1130514, nat_lit 64, nat_lit 48, nat_lit 29016098, nat_lit 135348241, nat_lit 80, nat_lit 272, nat_lit 1543520361]]
-theorem bigL2C6_ok : levelOK 120120 23 bigListedT bigQ true bigL2C6P bigL2C6S bigL2C6G = true := by
-  decide +kernel
 noncomputable def bigL2C6O : List Nat := bigSC6P
-theorem bigL2C6_open : opens 120120 bigL2C6P bigL2C6G = bigL2C6O := by
+theorem bigL2C6_ok : levelO 120120 23 bigListedT bigQ true bigL2C6P bigL2C6S bigL2C6G bigL2C6O = true := by
   decide +kernel
 
 noncomputable def bigL2C7S : List Nat := [
@@ -320,10 +306,8 @@ noncomputable def bigL2C7G : List (List Nat) := [
   [nat_lit 96, nat_lit 371, nat_lit 0, nat_lit 30534910006, nat_lit 1543520281, nat_lit 1543520313, nat_lit 48, nat_lit 13189138, nat_lit 112, nat_lit 376850, nat_lit 1130514, nat_lit 304, nat_lit 16, nat_lit 1543520297, nat_lit 135348241, nat_lit 320, nat_lit 144, nat_lit 1543520361, nat_lit 32, nat_lit 753682, nat_lit 80, nat_lit 128, nat_lit 64],
   [nat_lit 272, nat_lit 256, nat_lit 1543520297, nat_lit 135348241, nat_lit 288, nat_lit 112, nat_lit 1543520361, nat_lit 240, nat_lit 753682, nat_lit 48, nat_lit 96, nat_lit 32, nat_lit 64, nat_lit 371, nat_lit 0, nat_lit 30535663655, nat_lit 1543520281, nat_lit 1543520313, nat_lit 16, nat_lit 13189138, nat_lit 80, nat_lit 376850, nat_lit 1130514],
   [nat_lit 1543520281, nat_lit 1543520313, nat_lit 48, nat_lit 13189138, nat_lit 272, nat_lit 376850, nat_lit 1130514, nat_lit 96, nat_lit 80, nat_lit 1543520297, nat_lit 135348241, nat_lit 112, nat_lit 304, nat_lit 1543520361, nat_lit 64, nat_lit 753682, nat_lit 16, nat_lit 288, nat_lit 32, nat_lit 256, nat_lit 371, nat_lit 0, nat_lit 15]]
-theorem bigL2C7_ok : levelOK 120120 23 bigListedT bigQ true bigL2C7P bigL2C7S bigL2C7G = true := by
-  decide +kernel
 noncomputable def bigL2C7O : List Nat := bigSC7P
-theorem bigL2C7_open : opens 120120 bigL2C7P bigL2C7G = bigL2C7O := by
+theorem bigL2C7_ok : levelO 120120 23 bigListedT bigQ true bigL2C7P bigL2C7S bigL2C7G bigL2C7O = true := by
   decide +kernel
 
 noncomputable def bigL1C0P : List Nat := [
@@ -365,10 +349,8 @@ noncomputable def bigL1C0G : List (List Nat) := [
   [nat_lit 15, nat_lit 15, nat_lit 213010, nat_lit 15, nat_lit 211, nat_lit 15, nat_lit 403718161, nat_lit 15, nat_lit 15, nat_lit 134430737, nat_lit 426066, nat_lit 67534929, nat_lit 1064978],
   [nat_lit 67534929, nat_lit 1064978, nat_lit 15, nat_lit 15, nat_lit 213010, nat_lit 15, nat_lit 211, nat_lit 15, nat_lit 403718161, nat_lit 15, nat_lit 15, nat_lit 134430737, nat_lit 426066],
   [nat_lit 15, nat_lit 211, nat_lit 15, nat_lit 403718161, nat_lit 15, nat_lit 15, nat_lit 134430737, nat_lit 426066, nat_lit 67534929, nat_lit 1064978, nat_lit 15, nat_lit 15, nat_lit 213010]]
-theorem bigL1C0_ok : levelOK 9240 13 bigListedT bigQ false bigL1C0P [] bigL1C0G = true := by
-  decide +kernel
 noncomputable def bigL1C0O : List Nat := (((bigL2C0P ++ bigL2C1P) ++ (bigL2C2P ++ bigL2C3P)) ++ ((bigL2C4P ++ bigL2C5P) ++ (bigL2C6P ++ bigL2C7P)))
-theorem bigL1C0_open : opens 9240 bigL1C0P bigL1C0G = bigL1C0O := by
+theorem bigL1C0_ok : levelO 9240 13 bigListedT bigQ false bigL1C0P [] bigL1C0G bigL1C0O = true := by
   decide +kernel
 
 noncomputable def bigL0C0P : List Nat := [
@@ -380,10 +362,8 @@ noncomputable def bigL0C0G : List (List Nat) := [
   [nat_lit 15, nat_lit 402833521, nat_lit 179, nat_lit 15, nat_lit 180242, nat_lit 15, nat_lit 15, nat_lit 15, nat_lit 68190289, nat_lit 1081426, nat_lit 360466],
   [nat_lit 15, nat_lit 2523154, nat_lit 15, nat_lit 360466, nat_lit 15, nat_lit 67649761, nat_lit 179, nat_lit 15, nat_lit 180242, nat_lit 15, nat_lit 15],
   [nat_lit 15, nat_lit 15, nat_lit 15, nat_lit 2523154, nat_lit 1081426, nat_lit 360466, nat_lit 15, nat_lit 67649761, nat_lit 179, nat_lit 15, nat_lit 180242]]
-theorem bigL0C0_ok : levelOK 840 11 bigListedT bigQ false bigL0C0P [] bigL0C0G = true := by
-  decide +kernel
 noncomputable def bigL0C0O : List Nat := bigL1C0P
-theorem bigL0C0_open : opens 840 bigL0C0P bigL0C0G = bigL0C0O := by
+theorem bigL0C0_ok : levelO 840 11 bigListedT bigQ false bigL0C0P [] bigL0C0G bigL0C0O = true := by
   decide +kernel
 
 noncomputable def bigOpen0 : List Nat :=
@@ -399,15 +379,15 @@ noncomputable def bigOpen4 : List Nat :=
 
 /-- Level 1: from classes mod 840 to classes mod 9,240. -/
 theorem bigCov0 : Covers 840 9240 (fun _ => True) bigOpen0 bigOpen1 :=
-  (levelOK_covers_of (by decide) (by decide) (fun _ _ h => absurd h (by decide)) bigL0C0_ok bigL0C0_open)
+  (levelO_covers (by decide) (by decide) (fun _ _ h => absurd h (by decide)) bigL0C0_ok)
 
 /-- Level 2: from classes mod 9,240 to classes mod 120,120. -/
 theorem bigCov1 : Covers 9240 120120 (fun _ => True) bigOpen1 bigOpen2 :=
-  (levelOK_covers_of (by decide) (by decide) (fun _ _ h => absurd h (by decide)) bigL1C0_ok bigL1C0_open)
+  (levelO_covers (by decide) (by decide) (fun _ _ h => absurd h (by decide)) bigL1C0_ok)
 
 /-- Level 3: from classes mod 120,120 to classes mod 2,762,760. -/
 theorem bigCov2 : Covers 120120 2762760 bigSide bigOpen2 bigOpen3 :=
-  (Covers.append (Covers.append (Covers.append (levelOK_covers_of (by decide) (by decide) (fun _ hs _ => hs) bigL2C0_ok bigL2C0_open) (levelOK_covers_of (by decide) (by decide) (fun _ hs _ => hs) bigL2C1_ok bigL2C1_open)) (Covers.append (levelOK_covers_of (by decide) (by decide) (fun _ hs _ => hs) bigL2C2_ok bigL2C2_open) (levelOK_covers_of (by decide) (by decide) (fun _ hs _ => hs) bigL2C3_ok bigL2C3_open))) (Covers.append (Covers.append (levelOK_covers_of (by decide) (by decide) (fun _ hs _ => hs) bigL2C4_ok bigL2C4_open) (levelOK_covers_of (by decide) (by decide) (fun _ hs _ => hs) bigL2C5_ok bigL2C5_open)) (Covers.append (levelOK_covers_of (by decide) (by decide) (fun _ hs _ => hs) bigL2C6_ok bigL2C6_open) (levelOK_covers_of (by decide) (by decide) (fun _ hs _ => hs) bigL2C7_ok bigL2C7_open))))
+  (Covers.append (Covers.append (Covers.append (levelO_covers (by decide) (by decide) (fun _ hs _ => hs) bigL2C0_ok) (levelO_covers (by decide) (by decide) (fun _ hs _ => hs) bigL2C1_ok)) (Covers.append (levelO_covers (by decide) (by decide) (fun _ hs _ => hs) bigL2C2_ok) (levelO_covers (by decide) (by decide) (fun _ hs _ => hs) bigL2C3_ok))) (Covers.append (Covers.append (levelO_covers (by decide) (by decide) (fun _ hs _ => hs) bigL2C4_ok) (levelO_covers (by decide) (by decide) (fun _ hs _ => hs) bigL2C5_ok)) (Covers.append (levelO_covers (by decide) (by decide) (fun _ hs _ => hs) bigL2C6_ok) (levelO_covers (by decide) (by decide) (fun _ hs _ => hs) bigL2C7_ok))))
 
 /-- The final split: every class left open at the last level has a solution. -/
 theorem bigCov3 : Covers 2762760 2762760 (fun _ => True) bigOpen3 bigOpen4 :=

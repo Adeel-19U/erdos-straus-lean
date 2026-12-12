@@ -158,7 +158,7 @@ open(os.path.join(OUT, DIR, "Listed.lean"), "w").write("\n".join(listed) + "\n")
 # children (the parents of level li + 1 that it leaves open) are cut into the chunks of level
 # li + 1 below it; after the last level they are the split chunks. A chunk's list of open
 # children, xO, is defined as the concatenation of its children's parent lists, so the levels
-# fit together by definition, and `x_open` checks that the children left open are exactly those.
+# fit together by definition, and `x_ok` (`levelO`) checks that the children left open are exactly those.
 L = len(levels)
 lvP = [lv[2] for lv in levels] + [[c for c, _ in splits]]        # parents of each level
 pre = []                                                          # open children before parent i
@@ -217,7 +217,7 @@ def sideOf(li): return side if li == L - 1 else "(fun _ => True)"
 def leafCov(y):
     if y.li == L: return f"(splitOK_covers (by decide) {y.name}_ok)"
     hf = "(fun _ hs _ => hs)" if y.li == L - 1 else "(fun _ _ h => absurd h (by decide))"
-    return f"(levelOK_covers_of (by decide) (by decide) {hf} {y.name}_ok {y.name}_open)"
+    return f"(levelO_covers (by decide) (by decide) {hf} {y.name}_ok)"
 def shapeCov(x, li): return shape(x, li, leafCov, "Covers.nil")
 def mods(li): return (levels[li][0], levels[li][0] * levels[li][1]) if li < L else (M, M)
 
@@ -231,10 +231,9 @@ def chunkData(x):               # the definitions and checks of one chunk
         out.append(f"noncomputable def {x.name}G : List (List Nat) := [\n  " +
                    ",\n  ".join("[" + ", ".join(raw(pack(e, r + m * j)) for j, e in enumerate(g)) + "]"
                                  for r, g in zip(P[x.a:x.b], G[x.a:x.b])) + "]")
-        out.append(f"theorem {x.name}_ok : levelOK {m} {p} {PFX}ListedT {PFX}Q {'true' if fin else 'false'} "
-                   f"{x.name}P {x.name + 'S' if fin else '[]'} {x.name}G = true := by\n  decide +kernel")
         out.append(f"noncomputable def {x.name}O : List Nat := {cat([f'{c.name}P' for c in x.kids])}")
-        out.append(f"theorem {x.name}_open : opens {m} {x.name}P {x.name}G = {x.name}O := by\n  decide +kernel")
+        out.append(f"theorem {x.name}_ok : levelO {m} {p} {PFX}ListedT {PFX}Q {'true' if fin else 'false'} "
+                   f"{x.name}P {x.name + 'S' if fin else '[]'} {x.name}G {x.name}O = true := by\n  decide +kernel")
     else:
         g = splits[x.a:x.b]
         out.append(f"noncomputable def {x.name}P : List Nat := [\n  {wrap([str(c) for c, _ in g])}]")

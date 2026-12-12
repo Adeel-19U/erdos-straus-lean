@@ -58,10 +58,8 @@ noncomputable def salez7L4C45G : List (List Nat) := [
   [nat_lit 112, nat_lit 371, nat_lit 1099602067665, nat_lit 1649298637537, nat_lit 42205202, nat_lit 30146610, nat_lit 64, nat_lit 6048115851425, nat_lit 128, nat_lit 6029330, nat_lit 18087954, nat_lit 16, nat_lit 32, nat_lit 30146594, nat_lit 1099529715729, nat_lit 336, nat_lit 160, nat_lit 3298577088529, nat_lit 48, nat_lit 12058642, nat_lit 96, nat_lit 144, nat_lit 80],
   [nat_lit 30146610, nat_lit 144, nat_lit 12644384243737, nat_lit 80, nat_lit 6029330, nat_lit 18087954, nat_lit 192, nat_lit 176, nat_lit 30146594, nat_lit 1099529715729, nat_lit 208, nat_lit 32, nat_lit 3298577088529, nat_lit 160, nat_lit 12058642, nat_lit 112, nat_lit 16, nat_lit 128, nat_lit 96, nat_lit 371, nat_lit 1099602067665, nat_lit 1649298637537, nat_lit 42205202],
   [nat_lit 18087954, nat_lit 32, nat_lit 48, nat_lit 30146594, nat_lit 1099529715729, nat_lit 16, nat_lit 176, nat_lit 3298577088529, nat_lit 64, nat_lit 12058642, nat_lit 112, nat_lit 160, nat_lit 96, nat_lit 128, nat_lit 371, nat_lit 1099602067665, nat_lit 1649298637537, nat_lit 42205202, nat_lit 30146610, nat_lit 80, nat_lit 12644384243737, nat_lit 144, nat_lit 6029330]]
-theorem salez7L4C45_ok : levelOK 38798760 23 salez7ListedT salez7Q true salez7L4C45P salez7L4C45S salez7L4C45G = true := by
-  decide +kernel
 noncomputable def salez7L4C45O : List Nat := ([] : List Nat)
-theorem salez7L4C45_open : opens 38798760 salez7L4C45P salez7L4C45G = salez7L4C45O := by
+theorem salez7L4C45_ok : levelO 38798760 23 salez7ListedT salez7Q true salez7L4C45P salez7L4C45S salez7L4C45G salez7L4C45O = true := by
   decide +kernel
 
 noncomputable def salez7L4C46S : List Nat := [
@@ -118,10 +116,8 @@ noncomputable def salez7L4C46G : List (List Nat) := [
   [nat_lit 12058642, nat_lit 32, nat_lit 80, nat_lit 16, nat_lit 48, nat_lit 371, nat_lit 12644383981786, nat_lit 90439890, nat_lit 42205202, nat_lit 30146610, nat_lit 208, nat_lit 549773902241, nat_lit 64, nat_lit 6029330, nat_lit 18087954, nat_lit 256, nat_lit 240, nat_lit 30146594, nat_lit 1099529715729, nat_lit 272, nat_lit 96, nat_lit 78381074, nat_lit 224],
   [nat_lit 30146594, nat_lit 1099529715729, nat_lit 96, nat_lit 288, nat_lit 78381074, nat_lit 48, nat_lit 12058642, nat_lit 224, nat_lit 272, nat_lit 16, nat_lit 240, nat_lit 371, nat_lit 12644383981786, nat_lit 90439890, nat_lit 42205202, nat_lit 30146610, nat_lit 32, nat_lit 549773902241, nat_lit 256, nat_lit 6029330, nat_lit 18087954, nat_lit 80, nat_lit 64],
   [nat_lit 549773902241, nat_lit 272, nat_lit 6029330, nat_lit 18087954, nat_lit 96, nat_lit 80, nat_lit 30146594, nat_lit 1099529715729, nat_lit 112, nat_lit 304, nat_lit 78381074, nat_lit 64, nat_lit 12058642, nat_lit 16, nat_lit 288, nat_lit 32, nat_lit 256, nat_lit 371, nat_lit 12644383981786, nat_lit 90439890, nat_lit 42205202, nat_lit 30146610, nat_lit 48]]
-theorem salez7L4C46_ok : levelOK 38798760 23 salez7ListedT salez7Q true salez7L4C46P salez7L4C46S salez7L4C46G = true := by
-  decide +kernel
 noncomputable def salez7L4C46O : List Nat := ([] : List Nat)
-theorem salez7L4C46_open : opens 38798760 salez7L4C46P salez7L4C46G = salez7L4C46O := by
+theorem salez7L4C46_ok : levelO 38798760 23 salez7ListedT salez7Q true salez7L4C46P salez7L4C46S salez7L4C46G salez7L4C46O = true := by
   decide +kernel
 
 noncomputable def salez7L4C47S : List Nat := [
@@ -178,10 +174,8 @@ noncomputable def salez7L4C47G : List (List Nat) := [
   [nat_lit 48, nat_lit 549773902241, nat_lit 272, nat_lit 6029330, nat_lit 18087954, nat_lit 96, nat_lit 80, nat_lit 30146594, nat_lit 1099529715729, nat_lit 112, nat_lit 304, nat_lit 78381074, nat_lit 64, nat_lit 12058642, nat_lit 16, nat_lit 288, nat_lit 32, nat_lit 256, nat_lit 371, nat_lit 12644383981786, nat_lit 90439890, nat_lit 42205202, nat_lit 30146610],
   [nat_lit 78381074, nat_lit 64, nat_lit 12058642, nat_lit 112, nat_lit 160, nat_lit 96, nat_lit 128, nat_lit 371, nat_lit 12644383981786, nat_lit 90439890, nat_lit 42205202, nat_lit 30146610, nat_lit 80, nat_lit 549773902241, nat_lit 144, nat_lit 6029330, nat_lit 18087954, nat_lit 32, nat_lit 48, nat_lit 30146594, nat_lit 1099529715729, nat_lit 16, nat_lit 176],
   [nat_lit 30146610, nat_lit 64, nat_lit 549773902241, nat_lit 128, nat_lit 6029330, nat_lit 18087954, nat_lit 16, nat_lit 32, nat_lit 30146594, nat_lit 1099529715729, nat_lit 336, nat_lit 160, nat_lit 78381074, nat_lit 48, nat_lit 12058642, nat_lit 96, nat_lit 144, nat_lit 80, nat_lit 112, nat_lit 371, nat_lit 12644383981786, nat_lit 90439890, nat_lit 42205202]]
-theorem salez7L4C47_ok : levelOK 38798760 23 salez7ListedT salez7Q true salez7L4C47P salez7L4C47S salez7L4C47G = true := by
-  decide +kernel
 noncomputable def salez7L4C47O : List Nat := ([] : List Nat)
-theorem salez7L4C47_open : opens 38798760 salez7L4C47P salez7L4C47G = salez7L4C47O := by
+theorem salez7L4C47_ok : levelO 38798760 23 salez7ListedT salez7Q true salez7L4C47P salez7L4C47S salez7L4C47G salez7L4C47O = true := by
   decide +kernel
 
 noncomputable def salez7L4C48S : List Nat := [
@@ -238,10 +232,8 @@ noncomputable def salez7L4C48G : List (List Nat) := [
   [nat_lit 160, nat_lit 30146594, nat_lit 1099529715729, nat_lit 192, nat_lit 16, nat_lit 3298577088529, nat_lit 144, nat_lit 12058642, nat_lit 96, nat_lit 48, nat_lit 112, nat_lit 80, nat_lit 371, nat_lit 30236611969047, nat_lit 1537474770, nat_lit 42205202, nat_lit 30146610, nat_lit 128, nat_lit 12644384243737, nat_lit 64, nat_lit 6029330, nat_lit 18087954, nat_lit 176],
   [nat_lit 30146610, nat_lit 112, nat_lit 7696587424049, nat_lit 48, nat_lit 6029330, nat_lit 18087954, nat_lit 160, nat_lit 144, nat_lit 30146594, nat_lit 1099529715729, nat_lit 176, nat_lit 16, nat_lit 3298577088529, nat_lit 128, nat_lit 12058642, nat_lit 80, nat_lit 32, nat_lit 96, nat_lit 64, nat_lit 371, nat_lit 720729872531497, nat_lit 1537474770, nat_lit 42205202],
   [nat_lit 208, nat_lit 371, nat_lit 720729872531497, nat_lit 204996626, nat_lit 42205202, nat_lit 30146610, nat_lit 160, nat_lit 7696587424049, nat_lit 224, nat_lit 6029330, nat_lit 18087954, nat_lit 48, nat_lit 32, nat_lit 30146594, nat_lit 1099529715729, nat_lit 64, nat_lit 256, nat_lit 3298577088529, nat_lit 16, nat_lit 12058642, nat_lit 192, nat_lit 240, nat_lit 176]]
-theorem salez7L4C48_ok : levelOK 38798760 23 salez7ListedT salez7Q true salez7L4C48P salez7L4C48S salez7L4C48G = true := by
-  decide +kernel
 noncomputable def salez7L4C48O : List Nat := ([] : List Nat)
-theorem salez7L4C48_open : opens 38798760 salez7L4C48P salez7L4C48G = salez7L4C48O := by
+theorem salez7L4C48_ok : levelO 38798760 23 salez7ListedT salez7Q true salez7L4C48P salez7L4C48S salez7L4C48G salez7L4C48O = true := by
   decide +kernel
 
 noncomputable def salez7SC35P : List Nat := [
@@ -309,10 +301,8 @@ noncomputable def salez7L4C49G : List (List Nat) := [
   [nat_lit 128, nat_lit 112, nat_lit 30146594, nat_lit 1099529715729, nat_lit 144, nat_lit 336, nat_lit 3298577088529, nat_lit 96, nat_lit 12058642, nat_lit 48, nat_lit 320, nat_lit 64, nat_lit 32, nat_lit 371, nat_lit 44565586, nat_lit 549800379473, nat_lit 42205202, nat_lit 30146610, nat_lit 80, nat_lit 6048115851425, nat_lit 16, nat_lit 6029330, nat_lit 18087954],
   [nat_lit 192, nat_lit 3298577088529, nat_lit 80, nat_lit 12058642, nat_lit 128, nat_lit 176, nat_lit 112, nat_lit 144, nat_lit 371, nat_lit 44565586, nat_lit 549800379473, nat_lit 42205202, nat_lit 30146610, nat_lit 96, nat_lit 12644384243737, nat_lit 160, nat_lit 6029330, nat_lit 18087954, nat_lit 48, nat_lit 64, nat_lit 30146594, nat_lit 1099529715729, nat_lit 32],
   [nat_lit 16, nat_lit 80, nat_lit 48, nat_lit 371, nat_lit 44565586, nat_lit 549800379473, nat_lit 42205202, nat_lit 30146610, nat_lit 96, nat_lit 12644384243737, nat_lit 32, nat_lit 6029330, nat_lit 18087954, nat_lit 144, nat_lit 128, nat_lit 30146594, nat_lit 1099529715729, nat_lit 160, nat_lit 352, nat_lit 3298577088529, nat_lit 112, nat_lit 12058642, nat_lit 64]]
-theorem salez7L4C49_ok : levelOK 38798760 23 salez7ListedT salez7Q true salez7L4C49P salez7L4C49S salez7L4C49G = true := by
-  decide +kernel
 noncomputable def salez7L4C49O : List Nat := salez7SC35P
-theorem salez7L4C49_open : opens 38798760 salez7L4C49P salez7L4C49G = salez7L4C49O := by
+theorem salez7L4C49_ok : levelO 38798760 23 salez7ListedT salez7Q true salez7L4C49P salez7L4C49S salez7L4C49G salez7L4C49O = true := by
   decide +kernel
 
 noncomputable def salez7L4C50S : List Nat := [
@@ -369,10 +359,8 @@ noncomputable def salez7L4C50G : List (List Nat) := [
   [nat_lit 3298577088529, nat_lit 48, nat_lit 12058642, nat_lit 96, nat_lit 144, nat_lit 80, nat_lit 112, nat_lit 371, nat_lit 1099602067665, nat_lit 250138913406998, nat_lit 42205202, nat_lit 30146610, nat_lit 64, nat_lit 12644384243737, nat_lit 128, nat_lit 6029330, nat_lit 18087954, nat_lit 16, nat_lit 32, nat_lit 30146594, nat_lit 1099529715729, nat_lit 336, nat_lit 160],
   [nat_lit 144, nat_lit 128, nat_lit 30146594, nat_lit 1099529715729, nat_lit 160, nat_lit 352, nat_lit 3298577088529, nat_lit 112, nat_lit 12058642, nat_lit 64, nat_lit 16, nat_lit 80, nat_lit 48, nat_lit 371, nat_lit 1099602067665, nat_lit 250138913406998, nat_lit 42205202, nat_lit 30146610, nat_lit 96, nat_lit 12644384243737, nat_lit 32, nat_lit 6029330, nat_lit 18087954],
   [nat_lit 30146610, nat_lit 112, nat_lit 6048115851425, nat_lit 48, nat_lit 6029330, nat_lit 18087954, nat_lit 160, nat_lit 144, nat_lit 30146594, nat_lit 1099529715729, nat_lit 176, nat_lit 16, nat_lit 3298577088529, nat_lit 128, nat_lit 12058642, nat_lit 80, nat_lit 32, nat_lit 96, nat_lit 64, nat_lit 371, nat_lit 1099602067665, nat_lit 720729872532777, nat_lit 42205202]]
-theorem salez7L4C50_ok : levelOK 38798760 23 salez7ListedT salez7Q true salez7L4C50P salez7L4C50S salez7L4C50G = true := by
-  decide +kernel
 noncomputable def salez7L4C50O : List Nat := ([] : List Nat)
-theorem salez7L4C50_open : opens 38798760 salez7L4C50P salez7L4C50G = salez7L4C50O := by
+theorem salez7L4C50_ok : levelO 38798760 23 salez7ListedT salez7Q true salez7L4C50P salez7L4C50S salez7L4C50G salez7L4C50O = true := by
   decide +kernel
 
 noncomputable def salez7L4C51S : List Nat := [
@@ -429,10 +417,8 @@ noncomputable def salez7L4C51G : List (List Nat) := [
   [nat_lit 90439890, nat_lit 42205202, nat_lit 30146610, nat_lit 160, nat_lit 549773902241, nat_lit 16, nat_lit 6029330, nat_lit 18087954, nat_lit 208, nat_lit 192, nat_lit 30146594, nat_lit 1099529715729, nat_lit 224, nat_lit 48, nat_lit 78381074, nat_lit 176, nat_lit 12058642, nat_lit 128, nat_lit 32, nat_lit 144, nat_lit 112, nat_lit 371, nat_lit 44565586],
   [nat_lit 176, nat_lit 6029330, nat_lit 18087954, nat_lit 64, nat_lit 80, nat_lit 30146594, nat_lit 1099529715729, nat_lit 16, nat_lit 208, nat_lit 78381074, nat_lit 96, nat_lit 12058642, nat_lit 144, nat_lit 192, nat_lit 128, nat_lit 160, nat_lit 371, nat_lit 44565586, nat_lit 90439890, nat_lit 42205202, nat_lit 30146610, nat_lit 112, nat_lit 549773902241],
   [nat_lit 44565586, nat_lit 90439890, nat_lit 42205202, nat_lit 30146610, nat_lit 208, nat_lit 549773902241, nat_lit 64, nat_lit 6029330, nat_lit 18087954, nat_lit 256, nat_lit 240, nat_lit 30146594, nat_lit 1099529715729, nat_lit 272, nat_lit 96, nat_lit 78381074, nat_lit 224, nat_lit 12058642, nat_lit 32, nat_lit 80, nat_lit 16, nat_lit 48, nat_lit 371]]
-theorem salez7L4C51_ok : levelOK 38798760 23 salez7ListedT salez7Q true salez7L4C51P salez7L4C51S salez7L4C51G = true := by
-  decide +kernel
 noncomputable def salez7L4C51O : List Nat := ([] : List Nat)
-theorem salez7L4C51_open : opens 38798760 salez7L4C51P salez7L4C51G = salez7L4C51O := by
+theorem salez7L4C51_ok : levelO 38798760 23 salez7ListedT salez7Q true salez7L4C51P salez7L4C51S salez7L4C51G salez7L4C51O = true := by
   decide +kernel
 
 noncomputable def salez7L4C52S : List Nat := [
@@ -489,10 +475,8 @@ noncomputable def salez7L4C52G : List (List Nat) := [
   [nat_lit 32, nat_lit 80, nat_lit 16, nat_lit 48, nat_lit 371, nat_lit 68161372370, nat_lit 204996626, nat_lit 42205202, nat_lit 30146610, nat_lit 208, nat_lit 549773902241, nat_lit 64, nat_lit 6029330, nat_lit 18087954, nat_lit 256, nat_lit 240, nat_lit 30146594, nat_lit 1099529715729, nat_lit 272, nat_lit 96, nat_lit 78381074, nat_lit 224, nat_lit 12058642],
   [nat_lit 224, nat_lit 6029330, nat_lit 18087954, nat_lit 48, nat_lit 32, nat_lit 30146594, nat_lit 1099529715729, nat_lit 64, nat_lit 256, nat_lit 78381074, nat_lit 16, nat_lit 12058642, nat_lit 192, nat_lit 240, nat_lit 176, nat_lit 208, nat_lit 371, nat_lit 31195874, nat_lit 90439890, nat_lit 42205202, nat_lit 30146610, nat_lit 160, nat_lit 549773902241],
   [nat_lit 12058642, nat_lit 176, nat_lit 224, nat_lit 160, nat_lit 192, nat_lit 371, nat_lit 31195874, nat_lit 90439890, nat_lit 42205202, nat_lit 30146610, nat_lit 144, nat_lit 549773902241, nat_lit 208, nat_lit 6029330, nat_lit 18087954, nat_lit 32, nat_lit 16, nat_lit 30146594, nat_lit 1099529715729, nat_lit 48, nat_lit 240, nat_lit 78381074, nat_lit 128]]
-theorem salez7L4C52_ok : levelOK 38798760 23 salez7ListedT salez7Q true salez7L4C52P salez7L4C52S salez7L4C52G = true := by
-  decide +kernel
 noncomputable def salez7L4C52O : List Nat := ([] : List Nat)
-theorem salez7L4C52_open : opens 38798760 salez7L4C52P salez7L4C52G = salez7L4C52O := by
+theorem salez7L4C52_ok : levelO 38798760 23 salez7ListedT salez7Q true salez7L4C52P salez7L4C52S salez7L4C52G salez7L4C52O = true := by
   decide +kernel
 
 noncomputable def salez7SC36P : List Nat := [
@@ -562,10 +546,8 @@ noncomputable def salez7L4C53G : List (List Nat) := [
   [nat_lit 80, nat_lit 30146594, nat_lit 1099529715729, nat_lit 112, nat_lit 304, nat_lit 3298577088529, nat_lit 64, nat_lit 12058642, nat_lit 16, nat_lit 288, nat_lit 32, nat_lit 256, nat_lit 371, nat_lit 156762226, nat_lit 15, nat_lit 42205202, nat_lit 30146610, nat_lit 48, nat_lit 12644384243737, nat_lit 272, nat_lit 6029330, nat_lit 18087954, nat_lit 96],
   [nat_lit 30146610, nat_lit 32, nat_lit 7696587424049, nat_lit 256, nat_lit 6029330, nat_lit 18087954, nat_lit 80, nat_lit 64, nat_lit 30146594, nat_lit 1099529715729, nat_lit 96, nat_lit 288, nat_lit 3298577088529, nat_lit 48, nat_lit 12058642, nat_lit 224, nat_lit 272, nat_lit 16, nat_lit 240, nat_lit 371, nat_lit 156762226, nat_lit 15, nat_lit 42205202],
   [nat_lit 176, nat_lit 3298577088529, nat_lit 64, nat_lit 12058642, nat_lit 112, nat_lit 160, nat_lit 96, nat_lit 128, nat_lit 371, nat_lit 156762226, nat_lit 15, nat_lit 42205202, nat_lit 30146610, nat_lit 80, nat_lit 12644384243737, nat_lit 144, nat_lit 6029330, nat_lit 18087954, nat_lit 32, nat_lit 48, nat_lit 30146594, nat_lit 1099529715729, nat_lit 16]]
-theorem salez7L4C53_ok : levelOK 38798760 23 salez7ListedT salez7Q true salez7L4C53P salez7L4C53S salez7L4C53G = true := by
-  decide +kernel
 noncomputable def salez7L4C53O : List Nat := salez7SC36P
-theorem salez7L4C53_open : opens 38798760 salez7L4C53P salez7L4C53G = salez7L4C53O := by
+theorem salez7L4C53_ok : levelO 38798760 23 salez7ListedT salez7Q true salez7L4C53P salez7L4C53S salez7L4C53G salez7L4C53O = true := by
   decide +kernel
 
 noncomputable def salez7SC37P : List Nat := [
@@ -649,10 +631,8 @@ noncomputable def salez7L4C54G : List (List Nat) := [
   [nat_lit 160, nat_lit 208, nat_lit 144, nat_lit 176, nat_lit 371, nat_lit 156762226, nat_lit 1649298637537, nat_lit 42205202, nat_lit 30146610, nat_lit 128, nat_lit 12644384243737, nat_lit 192, nat_lit 6029330, nat_lit 18087954, nat_lit 16, nat_lit 96, nat_lit 30146594, nat_lit 1099529715729, nat_lit 32, nat_lit 224, nat_lit 3298577088529, nat_lit 112, nat_lit 12058642],
   [nat_lit 30146594, nat_lit 1099529715729, nat_lit 16, nat_lit 208, nat_lit 3298577088529, nat_lit 96, nat_lit 12058642, nat_lit 144, nat_lit 192, nat_lit 128, nat_lit 160, nat_lit 371, nat_lit 156762226, nat_lit 1649298637537, nat_lit 42205202, nat_lit 30146610, nat_lit 112, nat_lit 7696587424049, nat_lit 176, nat_lit 6029330, nat_lit 18087954, nat_lit 64, nat_lit 80],
   [nat_lit 371, nat_lit 156762226, nat_lit 1649298637537, nat_lit 42205202, nat_lit 30146610, nat_lit 208, nat_lit 12644384243737, nat_lit 64, nat_lit 6029330, nat_lit 18087954, nat_lit 256, nat_lit 240, nat_lit 30146594, nat_lit 1099529715729, nat_lit 272, nat_lit 96, nat_lit 3298577088529, nat_lit 224, nat_lit 12058642, nat_lit 32, nat_lit 80, nat_lit 16, nat_lit 48]]
-theorem salez7L4C54_ok : levelOK 38798760 23 salez7ListedT salez7Q true salez7L4C54P salez7L4C54S salez7L4C54G = true := by
-  decide +kernel
 noncomputable def salez7L4C54O : List Nat := salez7SC37P
-theorem salez7L4C54_open : opens 38798760 salez7L4C54P salez7L4C54G = salez7L4C54O := by
+theorem salez7L4C54_ok : levelO 38798760 23 salez7ListedT salez7Q true salez7L4C54P salez7L4C54S salez7L4C54G salez7L4C54O = true := by
   decide +kernel
 
 noncomputable def salez7SC38P : List Nat := [
@@ -725,10 +705,8 @@ noncomputable def salez7L4C55G : List (List Nat) := [
   [nat_lit 18087954, nat_lit 15, nat_lit 15, nat_lit 30146594, nat_lit 1099529715729, nat_lit 15, nat_lit 235143346, nat_lit 3298577088529, nat_lit 214954525065337, nat_lit 12058642, nat_lit 15, nat_lit 78381138, nat_lit 78615082173158, nat_lit 15, nat_lit 371, nat_lit 30236611969047, nat_lit 250138913407591, nat_lit 42205202, nat_lit 30146610, nat_lit 15, nat_lit 12644384243737, nat_lit 12058898, nat_lit 6029330],
   [nat_lit 12644384243737, nat_lit 164376989663321, nat_lit 6029330, nat_lit 18087954, nat_lit 547285761019686005, nat_lit 15, nat_lit 30146594, nat_lit 1099529715729, nat_lit 15, nat_lit 235143346, nat_lit 3298577088529, nat_lit 15, nat_lit 12058642, nat_lit 15, nat_lit 78381138, nat_lit 78615082173158, nat_lit 15, nat_lit 371, nat_lit 30236611969047, nat_lit 15, nat_lit 42205202, nat_lit 30146610, nat_lit 15],
   [nat_lit 15, nat_lit 12644384243737, nat_lit 164376989663321, nat_lit 6029330, nat_lit 18087954, nat_lit 15, nat_lit 15, nat_lit 30146594, nat_lit 1099529715729, nat_lit 15, nat_lit 235143346, nat_lit 3298577088529, nat_lit 15, nat_lit 12058642, nat_lit 15, nat_lit 78381138, nat_lit 78615082173158, nat_lit 15, nat_lit 371, nat_lit 30236611969047, nat_lit 250138913407591, nat_lit 42205202, nat_lit 30146610]]
-theorem salez7L4C55_ok : levelOK 38798760 23 salez7ListedT salez7Q true salez7L4C55P salez7L4C55S salez7L4C55G = true := by
-  decide +kernel
 noncomputable def salez7L4C55O : List Nat := salez7SC38P
-theorem salez7L4C55_open : opens 38798760 salez7L4C55P salez7L4C55G = salez7L4C55O := by
+theorem salez7L4C55_ok : levelO 38798760 23 salez7ListedT salez7Q true salez7L4C55P salez7L4C55S salez7L4C55G salez7L4C55O = true := by
   decide +kernel
 
 noncomputable def salez7L3C4P : List Nat := [
@@ -790,20 +768,18 @@ noncomputable def salez7L3C4G : List (List Nat) := [
   [nat_lit 29884434, nat_lit 10445363871834, nat_lit 10445363871831, nat_lit 52226803892410, nat_lit 9961490, nat_lit 2748808953873, nat_lit 10445363871767, nat_lit 69730514, nat_lit 30236570026294, nat_lit 3583858474483989, nat_lit 52226805202970, nat_lit 10445363871767, nat_lit 129499186, nat_lit 15, nat_lit 10445360726230, nat_lit 4980770, nat_lit 4980786, nat_lit 10445361774806, nat_lit 307],
   [nat_lit 307, nat_lit 29884434, nat_lit 10445363871834, nat_lit 177571128672281, nat_lit 52226803892410, nat_lit 9961490, nat_lit 2748808953873, nat_lit 10445363871767, nat_lit 69730514, nat_lit 72018026561813, nat_lit 15, nat_lit 52226805202970, nat_lit 10445363871767, nat_lit 129499186, nat_lit 15, nat_lit 10445360726230, nat_lit 4980770, nat_lit 4980786, nat_lit 10445361774806],
   [nat_lit 10445361774806, nat_lit 307, nat_lit 29884434, nat_lit 2308424668020761, nat_lit 10445363871831, nat_lit 52226803892410, nat_lit 9961490, nat_lit 2748808953873, nat_lit 10445363871767, nat_lit 69730514, nat_lit 30236570026294, nat_lit 15, nat_lit 52226805202970, nat_lit 10445363871767, nat_lit 129499186, nat_lit 15, nat_lit 10445360726230, nat_lit 4980770, nat_lit 4980786]]
-theorem salez7L3C4_ok : levelOK 2042040 19 salez7ListedT salez7Q false salez7L3C4P [] salez7L3C4G = true := by
-  decide +kernel
 noncomputable def salez7L3C4O : List Nat := (((salez7L4C45P ++ salez7L4C46P) ++ (salez7L4C47P ++ (salez7L4C48P ++ salez7L4C49P))) ++ ((salez7L4C50P ++ (salez7L4C51P ++ salez7L4C52P)) ++ (salez7L4C53P ++ (salez7L4C54P ++ salez7L4C55P))))
-theorem salez7L3C4_open : opens 2042040 salez7L3C4P salez7L3C4G = salez7L3C4O := by
+theorem salez7L3C4_ok : levelO 2042040 19 salez7ListedT salez7Q false salez7L3C4P [] salez7L3C4G salez7L3C4O = true := by
   decide +kernel
 
 theorem salez7L3C4_cov3 : Covers 2042040 38798760 (fun _ => True)
     salez7L3C4P
     salez7L3C4O :=
-  (levelOK_covers_of (by decide) (by decide) (fun _ _ h => absurd h (by decide)) salez7L3C4_ok salez7L3C4_open)
+  (levelO_covers (by decide) (by decide) (fun _ _ h => absurd h (by decide)) salez7L3C4_ok)
 theorem salez7L3C4_cov4 : Covers 38798760 892371480 salez7Side
     (((salez7L4C45P ++ salez7L4C46P) ++ (salez7L4C47P ++ (salez7L4C48P ++ salez7L4C49P))) ++ ((salez7L4C50P ++ (salez7L4C51P ++ salez7L4C52P)) ++ (salez7L4C53P ++ (salez7L4C54P ++ salez7L4C55P))))
     (((salez7L4C45O ++ salez7L4C46O) ++ (salez7L4C47O ++ (salez7L4C48O ++ salez7L4C49O))) ++ ((salez7L4C50O ++ (salez7L4C51O ++ salez7L4C52O)) ++ (salez7L4C53O ++ (salez7L4C54O ++ salez7L4C55O)))) :=
-  (Covers.append (Covers.append (Covers.append (levelOK_covers_of (by decide) (by decide) (fun _ hs _ => hs) salez7L4C45_ok salez7L4C45_open) (levelOK_covers_of (by decide) (by decide) (fun _ hs _ => hs) salez7L4C46_ok salez7L4C46_open)) (Covers.append (levelOK_covers_of (by decide) (by decide) (fun _ hs _ => hs) salez7L4C47_ok salez7L4C47_open) (Covers.append (levelOK_covers_of (by decide) (by decide) (fun _ hs _ => hs) salez7L4C48_ok salez7L4C48_open) (levelOK_covers_of (by decide) (by decide) (fun _ hs _ => hs) salez7L4C49_ok salez7L4C49_open)))) (Covers.append (Covers.append (levelOK_covers_of (by decide) (by decide) (fun _ hs _ => hs) salez7L4C50_ok salez7L4C50_open) (Covers.append (levelOK_covers_of (by decide) (by decide) (fun _ hs _ => hs) salez7L4C51_ok salez7L4C51_open) (levelOK_covers_of (by decide) (by decide) (fun _ hs _ => hs) salez7L4C52_ok salez7L4C52_open))) (Covers.append (levelOK_covers_of (by decide) (by decide) (fun _ hs _ => hs) salez7L4C53_ok salez7L4C53_open) (Covers.append (levelOK_covers_of (by decide) (by decide) (fun _ hs _ => hs) salez7L4C54_ok salez7L4C54_open) (levelOK_covers_of (by decide) (by decide) (fun _ hs _ => hs) salez7L4C55_ok salez7L4C55_open)))))
+  (Covers.append (Covers.append (Covers.append (levelO_covers (by decide) (by decide) (fun _ hs _ => hs) salez7L4C45_ok) (levelO_covers (by decide) (by decide) (fun _ hs _ => hs) salez7L4C46_ok)) (Covers.append (levelO_covers (by decide) (by decide) (fun _ hs _ => hs) salez7L4C47_ok) (Covers.append (levelO_covers (by decide) (by decide) (fun _ hs _ => hs) salez7L4C48_ok) (levelO_covers (by decide) (by decide) (fun _ hs _ => hs) salez7L4C49_ok)))) (Covers.append (Covers.append (levelO_covers (by decide) (by decide) (fun _ hs _ => hs) salez7L4C50_ok) (Covers.append (levelO_covers (by decide) (by decide) (fun _ hs _ => hs) salez7L4C51_ok) (levelO_covers (by decide) (by decide) (fun _ hs _ => hs) salez7L4C52_ok))) (Covers.append (levelO_covers (by decide) (by decide) (fun _ hs _ => hs) salez7L4C53_ok) (Covers.append (levelO_covers (by decide) (by decide) (fun _ hs _ => hs) salez7L4C54_ok) (levelO_covers (by decide) (by decide) (fun _ hs _ => hs) salez7L4C55_ok)))))
 theorem salez7L3C4_cov5 : Covers 892371480 892371480 (fun _ => True)
     (((([] : List Nat) ++ ([] : List Nat)) ++ (([] : List Nat) ++ (([] : List Nat) ++ salez7SC35P))) ++ ((([] : List Nat) ++ (([] : List Nat) ++ ([] : List Nat))) ++ (salez7SC36P ++ (salez7SC37P ++ salez7SC38P))))
     (((([] : List Nat) ++ ([] : List Nat)) ++ (([] : List Nat) ++ (([] : List Nat) ++ ([] : List Nat)))) ++ ((([] : List Nat) ++ (([] : List Nat) ++ ([] : List Nat))) ++ (([] : List Nat) ++ (([] : List Nat) ++ ([] : List Nat))))) :=

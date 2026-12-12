@@ -60,10 +60,8 @@ noncomputable def salez4L1C0G : List (List Nat) := [
   [nat_lit 16, nat_lit 96, nat_lit 26642, nat_lit 64, nat_lit 211, nat_lit 80, nat_lit 25298961, nat_lit 32, nat_lit 48, nat_lit 8415249, nat_lit 53330, nat_lit 4247633, nat_lit 133138],
   [nat_lit 4247633, nat_lit 133138, nat_lit 48, nat_lit 144, nat_lit 26642, nat_lit 112, nat_lit 211, nat_lit 128, nat_lit 25298961, nat_lit 32, nat_lit 16, nat_lit 8415249, nat_lit 53330],
   [nat_lit 16, nat_lit 211, nat_lit 144, nat_lit 25298961, nat_lit 48, nat_lit 32, nat_lit 8415249, nat_lit 53330, nat_lit 4247633, nat_lit 133138, nat_lit 64, nat_lit 160, nat_lit 26642]]
-theorem salez4L1C0_ok : levelOK 9240 13 salez4ListedT salez4Q true salez4L1C0P salez4L1C0S salez4L1C0G = true := by
-  decide +kernel
 noncomputable def salez4L1C0O : List Nat := salez4SC0P
-theorem salez4L1C0_open : opens 9240 salez4L1C0P salez4L1C0G = salez4L1C0O := by
+theorem salez4L1C0_ok : levelO 9240 13 salez4ListedT salez4Q true salez4L1C0P salez4L1C0S salez4L1C0G salez4L1C0O = true := by
   decide +kernel
 
 noncomputable def salez4L0C0P : List Nat := [
@@ -75,10 +73,8 @@ noncomputable def salez4L0C0G : List (List Nat) := [
   [nat_lit 15, nat_lit 25188465, nat_lit 179, nat_lit 15, nat_lit 22546, nat_lit 15, nat_lit 15, nat_lit 15, nat_lit 4329553, nat_lit 135250, nat_lit 45074],
   [nat_lit 15, nat_lit 315410, nat_lit 15, nat_lit 45074, nat_lit 15, nat_lit 4262113, nat_lit 179, nat_lit 15, nat_lit 22546, nat_lit 15, nat_lit 15],
   [nat_lit 15, nat_lit 15, nat_lit 15, nat_lit 315410, nat_lit 135250, nat_lit 45074, nat_lit 15, nat_lit 4262113, nat_lit 179, nat_lit 15, nat_lit 22546]]
-theorem salez4L0C0_ok : levelOK 840 11 salez4ListedT salez4Q false salez4L0C0P [] salez4L0C0G = true := by
-  decide +kernel
 noncomputable def salez4L0C0O : List Nat := salez4L1C0P
-theorem salez4L0C0_open : opens 840 salez4L0C0P salez4L0C0G = salez4L0C0O := by
+theorem salez4L0C0_ok : levelO 840 11 salez4ListedT salez4Q false salez4L0C0P [] salez4L0C0G salez4L0C0O = true := by
   decide +kernel
 
 noncomputable def salez4Open0 : List Nat :=
@@ -92,11 +88,11 @@ noncomputable def salez4Open3 : List Nat :=
 
 /-- Level 1: from classes mod 840 to classes mod 9,240. -/
 theorem salez4Cov0 : Covers 840 9240 (fun _ => True) salez4Open0 salez4Open1 :=
-  (levelOK_covers_of (by decide) (by decide) (fun _ _ h => absurd h (by decide)) salez4L0C0_ok salez4L0C0_open)
+  (levelO_covers (by decide) (by decide) (fun _ _ h => absurd h (by decide)) salez4L0C0_ok)
 
 /-- Level 2: from classes mod 9,240 to classes mod 120,120. -/
 theorem salez4Cov1 : Covers 9240 120120 salez4Side salez4Open1 salez4Open2 :=
-  (levelOK_covers_of (by decide) (by decide) (fun _ hs _ => hs) salez4L1C0_ok salez4L1C0_open)
+  (levelO_covers (by decide) (by decide) (fun _ hs _ => hs) salez4L1C0_ok)
 
 /-- The final split: every class left open at the last level has a solution. -/
 theorem salez4Cov2 : Covers 120120 120120 (fun _ => True) salez4Open2 salez4Open3 :=
