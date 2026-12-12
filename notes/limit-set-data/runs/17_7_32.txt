@@ -1,0 +1,13 @@
+level (0,0): 1 targets, 1 survive (1.0000); new centres ab 0 ad 0 B 0 I3B 0 mx3 0 mx2 0
+level (0,1): 6 targets, 3 survive (0.5000); new centres ab 3 ad 0 B 0 I3B 0 mx3 0 mx2 0
+level (0,2): 42 targets, 21 survive (0.5000); new centres ab 0 ad 17 B 0 I3B 0 mx3 0 mx2 0
+level (1,0): 8 targets, 4 survive (0.5000); new centres ab 4 ad 0 B 0 I3B 0 mx3 0 mx2 0
+level (1,1): 48 targets, 2 survive (0.0417); new centres ab 25 ad 16 B 8 I3B 0 mx3 17 mx2 1
+level (1,2): 336 targets, 6 survive (0.0179); new centres ab 32 ad 99 B 16 I3B 0 mx3 123 mx2 16
+level (2,0): 136 targets, 52 survive (0.3824); new centres ab 0 ad 40 B 0 I3B 0 mx3 0 mx2 0
+level (2,1): 816 targets, 26 survive (0.0319); new centres ab 53 ad 156 B 32 I3B 0 mx3 233 mx2 56
+level (2,2): 5712 targets, 75 survive (0.0131); new centres ab 0 ad 589 B 0 I3B 0 mx3 307 mx2 0
+level (3,0): 2312 targets, 792 survive (0.3426); new centres ab 48 ad 148 B 74 I3B 0 mx3 0 mx2 0
+level (3,1): 13872 targets, 396 survive (0.0285); new centres ab 127 ad 478 B 108 I3B 0 mx3 1002 mx2 180
+level (3,2): 97104 targets, 1136 survive (0.0117); new centres ab 220 ad 913 B 104 I3B 0 mx3 1528 mx2 440
+413 s

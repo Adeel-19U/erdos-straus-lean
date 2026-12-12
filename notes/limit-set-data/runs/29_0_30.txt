@@ -1,0 +1,5 @@
+level (0,0): 1 targets, 1 survive (1.0000); new centres ab 0 ad 0 B 0 I3B 0 mx3 0 mx2 0
+level (1,0): 14 targets, 6 survive (0.4286); new centres ab 6 ad 0 B 2 I3B 0 mx3 0 mx2 0
+level (2,0): 406 targets, 152 survive (0.3744); new centres ab 0 ad 54 B 0 I3B 0 mx3 0 mx2 0
+level (3,0): 11774 targets, 4282 survive (0.3637); new centres ab 60 ad 206 B 122 I3B 0 mx3 0 mx2 0
+1 s

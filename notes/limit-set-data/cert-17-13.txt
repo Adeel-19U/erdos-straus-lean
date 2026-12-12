@@ -1,0 +1,96 @@
+u= 3 v= 1  II2 (2, 3, 119)        class 71 mod 119
+u= 3 v= 2  II2 (2, 3, 119)        class 71 mod 119
+u= 3 v= 3  II2 (2, 3, 119)        class 71 mod 119
+u= 3 v= 4  II2 (2, 3, 119)        class 71 mod 119
+u= 3 v= 5  II2 (1, 2, 39)         class 31 mod 39
+u= 3 v= 6  II2 (1, 5, 39)         class 19 mod 39
+u= 3 v= 7  II2 (2, 3, 119)        class 71 mod 119
+u= 3 v= 8  II2 (5, 2, 39)         class 34 mod 39
+u= 3 v= 9  II2 (2, 3, 119)        class 71 mod 119
+u= 3 v=10  II2 (2, 3, 119)        class 71 mod 119
+u= 3 v=11  II2 (2, 5, 39)         class 37 mod 39
+u= 3 v=12  II2 (2, 3, 119)        class 71 mod 119
+u= 5 v= 2  II2 (9, 2, 143)        class 67 mod 143
+u= 5 v= 3  I4  (2, 663, 95)       class 4969 mod 5304
+u= 5 v= 4  II2 (50, 3, 4199)      class 3592 mod 4199
+u= 5 v= 5  II2 (1, 2, 39)         class 31 mod 39
+u= 5 v= 6  II2 (1, 5, 39)         class 19 mod 39
+u= 5 v= 7  II2 (2, 2, 143)        class 111 mod 143
+u= 5 v= 8  II2 (5, 2, 39)         class 34 mod 39
+u= 5 v= 9  I1  (26, 17, 199)      class 1569 mod 1768
+u= 5 v=10  II3 (39, 181, 8687)    class 244176241 mod 245286132
+u= 5 v=11  II2 (2, 5, 39)         class 37 mod 39
+u= 5 v=12  I4  (17, 91, 27)       class 2521 mod 6188
+u= 6 v= 1  II2 (5, 3, 119)        class 57 mod 119
+u= 6 v= 2  II2 (5, 3, 119)        class 57 mod 119
+u= 6 v= 3  II2 (5, 3, 119)        class 57 mod 119
+u= 6 v= 4  II2 (5, 3, 119)        class 57 mod 119
+u= 6 v= 5  II2 (1, 2, 39)         class 31 mod 39
+u= 6 v= 6  II2 (1, 5, 39)         class 19 mod 39
+u= 6 v= 7  II2 (5, 3, 119)        class 57 mod 119
+u= 6 v= 8  II2 (5, 2, 39)         class 34 mod 39
+u= 6 v= 9  II2 (5, 3, 119)        class 57 mod 119
+u= 6 v=10  II2 (5, 3, 119)        class 57 mod 119
+u= 6 v=11  II2 (2, 5, 39)         class 37 mod 39
+u= 6 v=12  II2 (5, 3, 119)        class 57 mod 119
+u= 7 v= 2  II2 (9, 2, 143)        class 67 mod 143
+u= 7 v= 3  I1  (26, 17, 231)      class 1537 mod 1768
+u= 7 v= 4  II3 (4, 17, 4719)      class 1277761 mod 1283568
+u= 7 v= 5  II2 (1, 2, 39)         class 31 mod 39
+u= 7 v= 6  II2 (1, 5, 39)         class 19 mod 39
+u= 7 v= 7  II2 (2, 2, 143)        class 111 mod 143
+u= 7 v= 8  II2 (5, 2, 39)         class 34 mod 39
+u= 7 v= 9  II1 (2, 663, 95)       class 5209 mod 5304
+u= 7 v=10  II2 (7, 3, 4199)       class 3611 mod 4199
+u= 7 v=11  II2 (2, 5, 39)         class 37 mod 39
+u= 7 v=12  II1 (17, 91, 27)       class 6161 mod 6188
+u=10 v= 1  II1 (1, 34, 7)         class 129 mod 136
+u=10 v= 2  II1 (1, 34, 7)         class 129 mod 136
+u=10 v= 3  II1 (1, 34, 7)         class 129 mod 136
+u=10 v= 4  II1 (1, 34, 7)         class 129 mod 136
+u=10 v= 5  II2 (1, 2, 39)         class 31 mod 39
+u=10 v= 6  II2 (1, 5, 39)         class 19 mod 39
+u=10 v= 7  II1 (1, 34, 7)         class 129 mod 136
+u=10 v= 8  II2 (5, 2, 39)         class 34 mod 39
+u=10 v= 9  II1 (1, 34, 7)         class 129 mod 136
+u=10 v=10  II1 (1, 34, 7)         class 129 mod 136
+u=10 v=11  II2 (2, 5, 39)         class 37 mod 39
+u=10 v=12  II1 (1, 34, 7)         class 129 mod 136
+u=11 v= 1  I4  (1, 17, 3)         class 45 mod 68
+u=11 v= 2  I4  (1, 17, 3)         class 45 mod 68
+u=11 v= 3  I4  (1, 17, 3)         class 45 mod 68
+u=11 v= 4  I4  (1, 17, 3)         class 45 mod 68
+u=11 v= 5  II2 (1, 2, 39)         class 31 mod 39
+u=11 v= 6  II2 (1, 5, 39)         class 19 mod 39
+u=11 v= 7  I4  (1, 17, 3)         class 45 mod 68
+u=11 v= 8  II2 (5, 2, 39)         class 34 mod 39
+u=11 v= 9  I4  (1, 17, 3)         class 45 mod 68
+u=11 v=10  I4  (1, 17, 3)         class 45 mod 68
+u=11 v=11  II2 (2, 5, 39)         class 37 mod 39
+u=11 v=12  I4  (1, 17, 3)         class 45 mod 68
+u=12 v= 1  I4  (1, 34, 7)         class 97 mod 136
+u=12 v= 2  I4  (1, 34, 7)         class 97 mod 136
+u=12 v= 3  I4  (1, 34, 7)         class 97 mod 136
+u=12 v= 4  I4  (1, 34, 7)         class 97 mod 136
+u=12 v= 5  II2 (1, 2, 39)         class 31 mod 39
+u=12 v= 6  II2 (1, 5, 39)         class 19 mod 39
+u=12 v= 7  I4  (1, 34, 7)         class 97 mod 136
+u=12 v= 8  II2 (5, 2, 39)         class 34 mod 39
+u=12 v= 9  I4  (1, 34, 7)         class 97 mod 136
+u=12 v=10  I4  (1, 34, 7)         class 97 mod 136
+u=12 v=11  II2 (2, 5, 39)         class 37 mod 39
+u=12 v=12  I4  (1, 34, 7)         class 97 mod 136
+u=14 v= 1  II1 (1, 17, 3)         class 65 mod 68
+u=14 v= 2  II1 (1, 17, 3)         class 65 mod 68
+u=14 v= 3  II1 (1, 17, 3)         class 65 mod 68
+u=14 v= 4  II1 (1, 17, 3)         class 65 mod 68
+u=14 v= 5  II2 (1, 2, 39)         class 31 mod 39
+u=14 v= 6  II2 (1, 5, 39)         class 19 mod 39
+u=14 v= 7  II1 (1, 17, 3)         class 65 mod 68
+u=14 v= 8  II2 (5, 2, 39)         class 34 mod 39
+u=14 v= 9  II1 (1, 17, 3)         class 65 mod 68
+u=14 v=10  II1 (1, 17, 3)         class 65 mod 68
+u=14 v=11  II2 (2, 5, 39)         class 37 mod 39
+u=14 v=12  II1 (1, 17, 3)         class 65 mod 68
+pairs certified: 94  missing: []
+N'' = 10206566832 = 2^4 * 3 * 7 * 11^2 * 19 * 73 * 181
