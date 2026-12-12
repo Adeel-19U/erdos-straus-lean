@@ -6,6 +6,7 @@ public import ErdosStraus.Congruence
 public import ErdosStraus.Poly
 public import ErdosStraus.Check
 public import ErdosStraus.Mordell
+public import ErdosStraus.Covering
 public import ErdosStraus.Subclasses
 public import ErdosStraus.Certificates
 public import ErdosStraus.Reduction

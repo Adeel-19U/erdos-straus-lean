@@ -197,17 +197,21 @@ See section 6 of [REVIEW.md](REVIEW.md) for a map of the Lean files.
 ## Regenerating
 
 `scripts/regenerate.sh` rebuilds the generated files from scratch, puts them in Lean's module
-format, prints the coverage figures above and runs `lake build`. It needs Python 3.13 with
-the versions in `scripts/requirements.txt`; it takes about 20 minutes, most of it the search mod 892,371,480. The searches are
-heuristic: `big_pipeline.py` keeps at most `FAMCAP` (default 64) candidate families per class
-and reports any class whose candidates all fail. A cap can leave a class unproved; it cannot make
-a proof wrong, because Lean checks every family it is given. `scripts/check_reproducible.sh`
-regenerates everything in a clean checkout and fails unless the result is identical to the
-committed files.
+format, prints the coverage figures above and runs `lake build`. It needs Python 3.13 with the
+versions in `scripts/requirements.txt`. All stages take about 20 minutes, most of it the
+search mod 892,371,480. A single stage can be rerun by name, for example
+`NOBUILD=1 scripts/regenerate.sh tree`; the header of the script lists each stage with its
+inputs and outputs.
+
+The searches are heuristic: `big_pipeline.py` keeps at most `FAMCAP` (default 64) candidate
+families per class and reports any class whose candidates all fail. A cap can leave a class
+unproved; it cannot make a proof wrong, because Lean checks every family it is given.
+`scripts/check_reproducible.sh` regenerates everything in a clean checkout and fails unless the
+result is identical to the committed files.
 
 | Script | Purpose |
 |---|---|
-| `regenerate.sh` | The single regeneration path: runs everything below, then `lake build`. |
+| `regenerate.sh` | The single regeneration path: runs the scripts below in named stages, then `lake build`. |
 | `congruence.py`, `families.py`, `certs.py` | Congruence witnesses, polynomial families, certificates for single n. |
 | `big_pipeline.py` | Witnesses, Elsholtz–Tao families and square roots for large moduli (numpy). |
 | `gen_tree.py`, `sync_statement.py` | Write the tree certificates, and copy each list of listed classes into the statements. |

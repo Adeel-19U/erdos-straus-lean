@@ -11,6 +11,7 @@ written without division: 4·x·y·z = n·(y·z + x·z + x·y).
 and `conjecture_iff_rat` does the same for the whole conjecture.
 -/
 
+/-- 4/n = 1/x + 1/y + 1/z has a solution in positive integers, without division. -/
 def ES (n : Nat) : Prop :=
   ∃ x y z : Nat, 0 < x ∧ 0 < y ∧ 0 < z ∧ 4 * x * y * z = n * (y * z + x * z + x * y)
 
@@ -45,11 +46,16 @@ theorem ES_iff_rat {n : Nat} (hn : 0 < n) :
   · rintro ⟨x, y, z, hx, hy, hz, h⟩
     exact ⟨x, y, z, hx, hy, hz, (eq_iff_rat hn hx hy hz).mpr h⟩
 
+/-- Mordell's six classes mod 840: every n ≥ 2 outside them has a solution (`mordell`). They are
+the squares 1, 11², 13², 17², 19², 23², and no identity of the kinds used here covers them. -/
+def EXC : List Nat := [1, 121, 169, 289, 361, 529]
+
 /-- The conjecture as usually written, with fractions. -/
 def ErdosStrausConjectureRat : Prop :=
   ∀ n : Nat, 2 ≤ n → ∃ x y z : Nat, 0 < x ∧ 0 < y ∧ 0 < z ∧
     (4 : Rat) / n = 1 / x + 1 / y + 1 / z
 
+/-- The two forms of the conjecture are equivalent. -/
 theorem conjecture_iff_rat : ErdosStrausConjecture ↔ ErdosStrausConjectureRat :=
   ⟨fun h n hn => (ES_iff_rat (by omega)).mp (h n hn),
    fun h n hn => (ES_iff_rat (by omega)).mpr (h n hn)⟩

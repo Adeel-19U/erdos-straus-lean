@@ -1,6 +1,5 @@
 module
 
-public import ErdosStraus.Check
 public import ErdosStraus.Congruence
 
 @[expose] public section
@@ -51,10 +50,12 @@ def mordellTable : List (Nat × Wit) := [
   (793, (1, 1, 5, 2)), (797, (2, 1, 2, 3)), (801, (1, 1, 1, 6)), (805, (1, 1, 1, 14)), (809, (2, 1, 6, 7)), (813, (1, 1, 1, 6)),
   (817, (2, 1, 5, 3)), (821, (2, 1, 2, 3)), (825, (1, 1, 1, 6)), (829, (2, 1, 2, 3)), (833, (1, 1, 1, 14)), (837, (1, 1, 1, 6))]
 
+/-- The witness for r, or a dummy that fails the check. -/
 def mordellWit (r : Nat) : Wit := (mordellTable.lookup r).getD (0, 0, 0, 0)
 
+/-- Every class r ≡ 1 (mod 4) outside `EXC` has a valid witness. -/
 theorem mordellTable_ok :
-    ∀ r, r < 840 → r % 4 = 1 → r ∉ EXC → okW r 840 (mordellWit r) = true := by
+    ∀ r, r < 840 → r % 4 = 1 → r ∉ EXC → witOK r 840 (mordellWit r) = true := by
   decide +kernel
 
 /-- **Mordell.** Every n ≥ 2 with n mod 840 outside the six hard classes satisfies `ES n`. -/
@@ -66,5 +67,5 @@ theorem mordell (n : Nat) (h : 2 ≤ n) (hn : n % 840 ∉ EXC) : ES n := by
     have := ES_mod4_3 (n / 4)
     rwa [show 4 * (n / 4) + 3 = n by omega] at this
   else
-    exact okW_sound (by omega)
+    exact witOK_sound (by omega)
       (mordellTable_ok (n % 840) (Nat.mod_lt _ (by decide)) (by omega) hn)

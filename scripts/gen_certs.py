@@ -30,7 +30,7 @@ for i in range(NCH):
     if i % 20 == 0: print("chunk", i, "certs so far", sum(map(len, chunks)), flush=True)
 total = sum(map(len, chunks))
 
-out = ["import ErdosStraus.Subclasses", "",
+out = ["import ErdosStraus.Check", "import ErdosStraus.Subclasses", "",
        "/-!",
        "# Verified range",
        "",

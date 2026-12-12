@@ -1,6 +1,6 @@
 module
 
-public import ErdosStraus.Subclasses
+public import ErdosStraus.Covering
 
 @[expose] public section
 
@@ -14,6 +14,7 @@ lying in the six hard residue classes mod 840.
 /-- Primality, stated directly so this file needs only Lean core. -/
 def IsPrime (p : Nat) : Prop := 2 ≤ p ∧ ∀ m, m ∣ p → m = 1 ∨ m = p
 
+/-- Every n ≥ 2 has a prime divisor. -/
 theorem exists_prime_dvd : ∀ n, 2 ≤ n → ∃ p, IsPrime p ∧ p ∣ n := by
   intro n
   induction n using Nat.strongRecOn with

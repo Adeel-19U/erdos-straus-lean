@@ -1,6 +1,6 @@
 module
 
-public import ErdosStraus.Subclasses
+public import ErdosStraus.Covering
 
 @[expose] public section
 
@@ -10,7 +10,7 @@ public import ErdosStraus.Subclasses
 Elsholtz and Tao (J. Aust. Math. Soc. 94 (2013), Prop. 1.9) list seven families of residue
 classes that are solvable by polynomials. Each is given by three parameters and a congruence for
 n; on such a class one obtains x, y, z as polynomials in k, where n = M·k + r. One family
-(II1: e ∣ a + b, n ≡ −e mod 4ab) is a Type II congruence test (`okW`); the other six are built
+(II1: e ∣ a + b, n ≡ −e mod 4ab) is a Type II congruence test (`witOK`); the other six are built
 here by `famOfTag`:
 
 | kind | family | parameters | construction (n = M·k + r) | type |

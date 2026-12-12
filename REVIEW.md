@@ -81,8 +81,8 @@ As congruences these become two tests, each covering a whole residue class:
 * (1, a, b, c): n(a + b) ≡ −c (mod 4abc);
 * (2, a, b, e): e | a + b and n ≡ −e (mod 4ab).
 
-`okW r M w` checks a test w against the class r mod M. It requires the test's modulus to divide
-M. `okW_sound` turns a passing check into ES(n) for every n ≡ r (mod M).
+`witOK r M w` checks a test w against the class r mod M. It requires the test's modulus to divide
+M. `witOK_sound` turns a passing check into ES(n) for every n ≡ r (mod M).
 
 **Mordell's theorem** (`Mordell.lean`). Each of the 204 classes n ≡ 1 (mod 4) mod 840 outside
 the six gets one witness for a Type I/II test. All 204 are checked in one kernel computation.
@@ -192,22 +192,41 @@ cannot reach them.
 
 ## 6. Map of the files
 
+**Hand-written: these are the files to read.** The nine files in `ErdosStraus/` are under 1,000
+lines together, and every definition and theorem in them has a docstring. The three statement
+files are longer only because they spell out the lists of listed classes.
+
 | File | Contents |
 |---|---|
 | `Challenge.lean`, `Solution.lean` | The eight statements, and their one-line proofs. |
 | `ErdosStraus.lean` | The same theorems inside the library, with `#print axioms`. |
-| `Basic.lean`, `Distinct.lean` | `ES`, the fraction form, distinct denominators. |
-| `Congruence.lean` | Type I/II identities and tests, `okW_sound`. |
-| `Poly.lean`, `Families.lean` | Polynomials in k, `famOK_sound`, the Elsholtz–Tao families. |
-| `Mordell.lean`, `IonascuWilson.lean` | The classical theorems. |
-| `Subclasses.lean` | Subclasses mod 840·q (q prime ≤ 43), `ES_of_easy_divisor`. |
-| `Tree.lean` | The tree checker and `levelOK_sound`, `splitOK_sound`. |
-| `Big/`, `Salez4/` to `Salez7/` and their top files | Generated tree data and the final theorems `ES_big`, `ES_salez4` to `ES_salez7`. |
-| `Check.lean`, `Range/`, `Certificates.lean` | Every 2 < n < 100,380,000 (not one of the eight statements). |
-| `Reduction.lean` | The conjecture follows from its case for primes. |
+| `ErdosStraus/Basic.lean` | `ES`, the fraction form, `EXC`, scaling, even n and n ≡ 3 (mod 4). |
+| `ErdosStraus/Distinct.lean` | Any solution gives one with x < y < z. |
+| `ErdosStraus/Congruence.lean` | Type I/II identities, their congruence tests, `witOK_sound`. |
+| `ErdosStraus/Poly.lean` | Polynomials in k, `famOK_sound`. |
+| `ErdosStraus/Covering.lean` | Divisors, tables of witnesses and of families: `ES_of_easy_divisor` and others. |
+| `ErdosStraus/Families.lean` | The Elsholtz–Tao families as constructions from three parameters. |
+| `ErdosStraus/Tree.lean` | The tree checker: `levelOK_sound`, `splitOK_sound`, `Covers.append`. |
+| `ErdosStraus/Check.lean` | The checker for single solutions, used for the verified range. |
+| `ErdosStraus/Reduction.lean` | The conjecture follows from its case for primes. |
 
-The generated files are written by `scripts/regenerate.sh`; `scripts/analysis/` holds the
-searches behind the statistics in the README. Neither has to be read to check the proofs.
+**Generated: data plus `decide`.** Each file states what it proves in a docstring at its top.
+Its theorems are kernel checks of data by the checkers above, combined by short proofs that
+the generator writes from a fixed template.
+
+| File | Contents |
+|---|---|
+| `Mordell.lean` | A witness for each of the 204 classes; `mordell`. |
+| `Subclasses.lean` | Subclasses mod 840·q for primes 11 ≤ q ≤ 43. |
+| `IonascuWilson.lean` | `ES_iw1320`, `ES_iw9240`. |
+| `Big/`, `Salez4/` to `Salez7/` and their top files | Tree data and the final theorems `ES_big`, `ES_salez4` to `ES_salez7`. |
+| `Range/`, `Certificates.lean` | Every 2 < n < 100,380,000 (not one of the eight statements). |
+
+`scripts/regenerate.sh` writes every generated file, in named stages: `mordell`, `families`,
+`sub`, `iw`, `tree`, `certs`, `modules` and `coverage`. `scripts/check_reproducible.sh` runs it
+in a clean checkout and fails unless the result is identical to the committed files.
+`scripts/analysis/` holds the searches behind statistics quoted in the README. None of the
+scripts has to be read to check the proofs.
 
 ## 7. References
 

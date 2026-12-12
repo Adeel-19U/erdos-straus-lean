@@ -23,7 +23,7 @@ judges whatever tuple it unpacks. For a class c mod m:
 * kind 0 (last level only): c is excluded by the final theorem: it is the square of the unit
   a mod m, or (a = 0) it is in the list `exc`. The square test comes first, so the list is only
   searched for listed classes;
-* kind 1, 2: a Type I / Type II congruence witness, checked by `okW` (`Congruence.lean`);
+* kind 1, 2: a Type I / Type II congruence witness, checked by `witOK` (`Congruence.lean`);
 * kind 3: c is divisible by the prime a (a ∣ m, a ≥ 2, a outside Mordell's classes), so every
   n ≡ c has a divisor with a solution;
 * kinds 5–10: an Elsholtz–Tao family with parameters a, b, x (`Families.lean`);
@@ -52,7 +52,7 @@ def entryOK (M : Nat) (exc : List Nat) (c : Nat) (w : Wit) : Bool :=
     match famOfTag M c w with
     | some (x, y, z) => famOK M c x y z
     | none => false
-  else okW c M w
+  else witOK c M w
 
 /-- A reason of nonzero kind gives a solution for every n in the class. -/
 theorem entryOK_sound_nz {M n : Nat} {exc : List Nat} {w : Wit} (hn : 0 < n) (hk : w.1 ≠ 0)
@@ -73,7 +73,7 @@ theorem entryOK_sound_nz {M n : Nat} {exc : List Nat} {w : Wit} (hn : 0 < n) (hk
     · rename_i x y z hxyz
       exact famOfTag_sound hxyz h rfl
     · contradiction
-  · exact okW_sound hn h
+  · exact witOK_sound hn h
 
 /-- A reason, possibly an exclusion, gives a solution for every n in the class that the final
 theorem does not exclude. -/
@@ -95,6 +95,8 @@ def reasonOK (m : Nat) (exc : List Nat) (Q : Nat × Nat) (fin : Bool) (s k c e :
   let w := unpack Q s k e
   (fin || w.1 != 0) && entryOK m exc c w
 
+/-- A child with a reason, at the final level possibly an exclusion, gives a solution for every n in
+it that the final theorem does not exclude. -/
 theorem reasonOK_sound {m n : Nat} {exc : List Nat} {Q : Nat × Nat} {fin : Bool} {s k e : Nat} (hn : 0 < n)
     (hfin : fin = true → n % m ∉ exc ∧ ∀ a, Nat.gcd a m = 1 → a * a % m ≠ n % m)
     (h : reasonOK m exc Q fin s k (n % m) e = true) : ES n := by
@@ -148,6 +150,8 @@ theorem child_of {m p n : Nat} (hm : 0 < m) (hp : 0 < p) :
     omega
   · exact (Nat.div_lt_iff_lt_mul hm).mpr (by rw [Nat.mul_comm p m]; exact h2)
 
+/-- If `kidsOK` passes for the parent r, every n in a child of r has a solution, is excluded,
+or lies in an open child. -/
 theorem kidsOK_sound {m p : Nat} {exc : List Nat} {Q : Nat × Nat} {fin : Bool} {r s n : Nat} (hn : 0 < n)
     (hfin : fin = true → n % (m * p) ∉ exc ∧
       ∀ a, Nat.gcd a (m * p) = 1 → a * a % (m * p) ≠ n % (m * p)) :
@@ -222,6 +226,7 @@ is in O. (`side` is the hypothesis of the final theorem at the last level, and `
 def Covers (m M : Nat) (side : Nat → Prop) (P O : List Nat) : Prop :=
   ∀ n, 0 < n → side n → n % m ∈ P → ES n ∨ n % M ∈ O
 
+/-- Two chunks together cover the union of their parents. -/
 theorem Covers.append {m M : Nat} {side : Nat → Prop} {P₁ O₁ P₂ O₂ : List Nat}
     (h₁ : Covers m M side P₁ O₁) (h₂ : Covers m M side P₂ O₂) :
     Covers m M side (P₁ ++ P₂) (O₁ ++ O₂) := by
