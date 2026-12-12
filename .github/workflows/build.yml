@@ -2,6 +2,11 @@ name: build
 
 on:
   push:
+    # Research notes and search scripts are not built; everything else is.
+    paths-ignore:
+      - "notes/**"
+      - "scripts/analysis/**"
+      - "**.md"
   pull_request:
   workflow_dispatch:
 
@@ -46,3 +51,5 @@ jobs:
         run: |
           lake exe cache get
           lake build
+      - name: Axiom audit of the optimality theorems (standard axioms only, no sorryAx)
+        run: bash scripts/audit_optimality.sh

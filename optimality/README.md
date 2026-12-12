@@ -8,7 +8,8 @@ building it builds only the root files that `ErdosStraus.Tree` imports (the chec
 `Mordell.lean`), not the large certificates.
 
 `Optimality/Squares.lean` proves that none of these classes is solvable by polynomials (in
-erdos-tracka's sense, following Elsholtz–Tao):
+erdos-tracka's sense, following Elsholtz–Tao, Section 1 before Prop. 1.9; erdos-tracka defines
+it for every class, the paper only for primitive ones):
 
 * Mordell's six classes mod 840;
 * the 10 squares of units among Ionascu–Wilson's 12 exceptions mod 1320 (not 721, 1201);
@@ -54,7 +55,7 @@ the conjecture for all primes has to produce such a pair. The parameter lemmas a
 from erdos-tracka (MIT License), and the sign computation is `Optimality/Reciprocity.lean`.
 
 `Optimality/Parity.lean` and `Optimality/NearSquare.lean` prove the parity rules of
-`notes/frontier-theory.md` §3 (branch `delegate/frontier-theory`) for all seven Elsholtz–Tao
+`notes/frontier-theory.md` §3 (branch `research-notes`) for all seven Elsholtz–Tao
 families, using Mathlib's Jacobi symbol and quadratic reciprocity. Let p ≠ 2 and let n be a
 *near-square at p*: J(n | p) = −1, J(n | q) = 1 at the other odd primes q of the family's
 modulus, and n ≡ 1 (mod 8) (not needed for II2). If n lies in a family class, then:
@@ -76,10 +77,50 @@ whose modulus divides M. `witII_parity` is the rule for the tree's own Type II w
 (`dvd_of_solvable`): a class solvable by polynomials that contains a near-square class at p has
 p in its modulus; `dvd_witness_modulus` is the case of a `witOK` witness. Since each parity
 conclusion forces p into the modulus, the seven rules also give Lemma A for the seven families
-without the polynomial obstruction. An `example` checks that the hypotheses are satisfiable:
+without the polynomial obstruction, for near-squares n ≡ 1 (mod 8) (II2: any n). The rules fix
+the parity of v_p of the product in the table, not of the modulus: for II1, I4, II2 and I2 that
+is v_p of the modulus, but for I1 (modulus 4ad), II3 (4ade) and I3 (4cdf) the power of p in a
+or c is not constrained. An `example` checks that the hypotheses are satisfiable:
 the I2 class (154, 1, 2015), residue 833281 mod 1,241,240, is a near-square class at 13.
 All these theorems use only the standard axioms (`#print axioms` at the end of
 `NearSquare.lean`).
+
+`Optimality/ParityTree.lean` connects the rules to every reason the tree checker accepts. For a
+near-square class R mod M at an odd prime p with 8 | M (so R ≡ 1 mod 8 and gcd(R, M) = 1,
+`NearSquareClass.mod_eight`, `NearSquareClass.coprime`):
+
+* `witI_I4`, `witI_parity`: a Type I witness `(1, a, b, c)` passing `witOK R M` has c | a + b and
+  is the I4 class (a, b, (a + b)/c); so v_p(ab) is odd.
+* `famOfTag_I1` … `famOfTag_II3`: a successful `famOfTag` of kind 5–10 gives the family's
+  hypotheses (`FamConds`: kind 5 = I1, 6 = I2, 7 = I3, 8 = I4, 9 = II2, 10 = II3), the
+  coprimality conditions being derived from gcd(R, M) = 1. Kind 3 (a divisor) never applies.
+* `entryOK_parity`: every reason w of nonzero kind accepted by `entryOK M exc R w` has
+  v_p(`w.parityPart`) odd, with `w.parityPart` | `w.ownModulus` | M; `entryOK_dvd_ownModulus`
+  (p divides the reason's own modulus) is Lemma A for the tree. The parts are ab (Type I, II, I4),
+  d (I1, I3), acf (I2), f (II2), de (II3).
+
+`Optimality/Lineage.lean` uses this to explain a listed class: `not_covered_1801801` says that at
+every modulus m | 2,042,040 no reason of nonzero kind accepted by `entryOK` covers 1801801 mod m
+(the ξ₅ lineage of `notes/frontier-theory.md`), and `not_covered_2521` the same for 2521 mod m,
+m | 14,280. The proof moves the reason's hypotheses to 1801801, applies the parity rule at 17
+(1801801 ≡ 5 mod 17 is a non-residue, 1801801 ≡ 1 mod 120,120), so 17 divides the parity part,
+and then checks the remaining finitely many parameters by `decide` (about one minute, 4.7 GB).
+`Optimality/Witness.lean` states the conjecture for primes as a statement about witnesses, with
+the main package's own `ES` and `witOK`:
+
+* `ES_prime_iff_witness`: for every prime p, `ES p ↔ ∃ M w, 0 < M ∧ witOK (p % M) M w = true`.
+  (←) is `witOK_sound`; (→) sorts a solution into Type I or Type II and turns the
+  Elsholtz–Tao parameters (`typeI_params`, `typeII_params`) into a kind-1 witness `(1, a, b, c)`
+  mod 4abc or a kind-2 witness `(2, a, b, e)` mod 4ab.
+* `ES_prime_iff_witness_le`: the modulus can be taken with `M ≤ 2p³` (Type II: `4ab ≤ 4(p+1)/3`;
+  Type I: `e ∣ 4a²d + 1` gives `min(a, b) ≤ p/2`, `max(a, b) ≤ p(min(a, b) + 1)`).
+  `ES_prime_iff_witSearch` makes this a finite Boolean check per prime (`witSearch`; a proof of
+  decidability, not a practical search).
+* `conjecture_iff_witnesses`, `conjecture_iff_witSearch`: the conjecture for all n ≥ 2 holds iff
+  every prime in Mordell's six classes mod 840 (all ≡ 1 mod 24, `EXC_mod24`) has a witness
+  (via `reduction_to_primes`).
+
+These are reformulations: they prove nothing about any prime that is not already known.
 
 `Density.lean` (a separate library, `Density`, which imports the main project) proves an
 explicit density bound from `ES_salez7` (`card_not_ES_le`): for every X, at most
@@ -96,3 +137,20 @@ cd optimality
 lake exe cache get
 lake build
 ```
+
+## ξ₅ and ξ₇ at 17 (`Xi5/`, brief 8)
+
+A separate library, not a default target: `lake build Xi5` (about an hour on two cores at
+level 5; see `notes/xi5-lean.md`). ξ(u) is the profinite point that is u at 17 and 1 at every
+other prime.
+
+* `Xi5.xi5_not_in_family`, `Xi5.xi7_not_in_family`: no family class of Elsholtz–Tao
+  Prop. 1.9 (all seven families, `Xi5.Fam`) whose modulus m has v₁₇(m) ≤ 5 contains ξ₅ (or ξ₇).
+* `Xi5.not_union_2521`, `Xi5.not_union_10921`: 2521 mod 14280 (n ≡ 5 mod 17) and
+  10921 mod 14280 (n ≡ 7 mod 17) are not finite unions of family classes with v₁₇ ≤ 5.
+* `Xi5.no_witness`: the main project's Type I/II witnesses (`witOK`) never pass on such a
+  class at a modulus with v₁₇ ≤ 5.
+
+The families are reduced to three cores (`Xi5/Reduce.lean`), each ruled out by a checker with a
+soundness lemma (`Xi5/Cores.lean`), run by `decide +kernel` on generated chunks
+(`scripts/xi5/gen.py`).

@@ -155,7 +155,9 @@ status:
     no finite list of classes solvable by polynomials covers all primes
     (infinite_primes_not_covered); that every reason the certificates use is such a class
     (Bridge.lean, Reason.not_covers_all_primes); and an explicit density bound from the theorem
-    mod 892,371,480 (card_not_ES_le). "Solvable by polynomials" is erdos-tracka's definition,
+    mod 892,371,480 (card_not_ES_le); that a class solvable by polynomials containing a class
+    that is a non-residue at one prime p and a unit square elsewhere has p in its modulus
+    (dvd_of_solvable), with parity rules for the seven Elsholtz-Tao families (Parity.lean). "Solvable by polynomials" is erdos-tracka's definition,
     following Elsholtz–Tao, and has to be accepted for these remarks. A search of public
     Lean projects found no complete formal proof of Mordell's or Ionascu and Wilson's theorems;
     novelty beyond that search is not established.

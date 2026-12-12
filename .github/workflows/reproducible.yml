@@ -1,0 +1,24 @@
+name: reproducible
+
+# Regenerates every generated file from the committed scripts, from an empty data directory, and
+# fails if anything differs from the committed files (scripts/check_reproducible.sh). This guards
+# the search scripts against silent changes such as the int64 overflow fixed in f04a93e, which
+# lost three classes without affecting soundness. Weekly, and by hand from the Actions tab.
+on:
+  schedule:
+    - cron: "17 21 * * 6"
+  workflow_dispatch:
+
+jobs:
+  reproducible:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install the search scripts' requirements
+        run: pip install -r scripts/requirements.txt
+      - name: Regenerate and compare
+        run: bash scripts/check_reproducible.sh "$RUNNER_TEMP/repro"

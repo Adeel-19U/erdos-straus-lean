@@ -17,7 +17,10 @@ The main package (repository root) proves residue classes by *reasons*, all chec
 This file proves that each of them makes its class *solvable by polynomials* in erdos-tracka's
 sense (`ErdosTrackA.SolvableByPolynomials`, following Elsholtz and Tao): there are three
 polynomials in ℚ[n] whose values at every large enough n in the class are positive integers
-x, y, z with 4/n = 1/x + 1/y + 1/z. The definitions `witOK`, `famOK`, `entryOK`, `EXC` and `ES`
+x, y, z with 4/n = 1/x + 1/y + 1/z. (Elsholtz and Tao define this only for primitive classes;
+erdos-tracka's definition applies to every class, which is what lets the divisor reasons below,
+whose classes are not primitive, count as well. Every result here that assumes solvability is
+only stronger for it.) The definitions `witOK`, `famOK`, `entryOK`, `EXC` and `ES`
 are the main package's own, imported from it (this project requires the root package by path),
 not restatements.
 
