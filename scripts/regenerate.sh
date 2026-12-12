@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Regenerate every generated Lean file in ErdosStraus/ from scratch, then rebuild.
 # Needs Python 3.13 with the pinned versions in requirements.txt (pip install -r requirements.txt).
-# From an empty data directory it takes about five minutes (measured on 2 cores, December 2026);
+# From an empty data directory it takes about 20 minutes (measured on 2 cores, December 2026);
 # NOBUILD=1 skips the final `lake build`.
 # scripts/check_reproducible.sh runs this in a clean checkout and compares the result.
 # Nothing here is trusted: Lean re-checks every witness, family and certificate.

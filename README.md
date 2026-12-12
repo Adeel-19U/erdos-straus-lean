@@ -175,7 +175,7 @@ lake build
 ```
 
 `ErdosStraus.lean` prints the axioms of the main theorems. A clean build takes about
-5 minutes on two cores, almost all of it the kernel checks of the generated certificates. The repository follows the
+10 minutes on two cores (7 of them for the certificate mod 892,371,480), almost all of it the kernel checks of the generated certificates. The repository follows the
 [Palomar](https://reservoir.lean-lang.org/@PalomarRegistry/PalomarTemplate) registry's layout:
 `Challenge.lean` (statement), `Solution.lean` (proof), `comparator.json` and
 `formalization.yaml`. `Challenge.lean` is the statement-only surface that Palomar compares
@@ -198,7 +198,7 @@ See section 6 of [REVIEW.md](REVIEW.md) for a map of the Lean files.
 
 `scripts/regenerate.sh` rebuilds the generated files from scratch, puts them in Lean's module
 format, prints the coverage figures above and runs `lake build`. It needs Python 3.13 with
-the versions in `scripts/requirements.txt`; it takes about five minutes. The searches are
+the versions in `scripts/requirements.txt`; it takes about 20 minutes, most of it the search mod 892,371,480. The searches are
 heuristic: `big_pipeline.py` keeps at most `FAMCAP` (default 64) candidate families per class
 and reports any class whose candidates all fail. A cap can leave a class unproved; it cannot make
 a proof wrong, because Lean checks every family it is given. `scripts/check_reproducible.sh`

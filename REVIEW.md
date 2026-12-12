@@ -155,11 +155,11 @@ each level: 34 classes mod 9,240, 192 mod 120,120, 1,507 mod 2,042,040, 13,380 m
   * `lake comparator` checks that `Solution.lean` proves exactly the statements of
     `Challenge.lean`, and runs a second kernel (nanoda) on the proofs.
   * The proofs have also been replayed by con-ron, the independent kernel the Palomar registry
-    requires: all seven theorems were accepted in about 5 minutes on two cores.
+    requires: all eight theorems were accepted in about 13 minutes on two cores (peak memory 3.3 GB).
   * The `independent-kernels` GitHub workflow repeats both checks on demand.
 
 To check it yourself: install Lean 4.36.0 (elan reads `lean-toolchain`), then run `lake build`.
-That takes about 5 minutes on two cores. `scripts/check_reproducible.sh` regenerates every
+That takes about 10 minutes on two cores. `scripts/check_reproducible.sh` regenerates every
 generated file from the scripts in a clean checkout and fails unless the result is identical.
 
 ## 5. What is new, and what is not
