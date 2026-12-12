@@ -20,17 +20,18 @@ def prime_factors(n):
     if n > 1 and n not in out: out.append(n)
     return out
 
-def has_reason(mod, vals):
-    """For each class in vals (mod `mod`): True if gen_tree.py would find a reason."""
+def has_reason(mod, vals, need=1):
+    """For each class in vals (mod `mod`): True if gen_tree.py would find a reason. With `need`,
+    only moduli divisible by it are searched (the others are known to fail for these classes)."""
     kind = np.full(len(vals), -1, dtype=np.int64)
     wa = np.zeros_like(kind); wb = np.zeros_like(kind); wx = np.zeros_like(kind)
     for q in [q for q in prime_factors(mod) if q > 7]:
         kind[(kind < 0) & (vals % q == 0)] = 3
-    witnesses(mod, vals, kind, wa, wb, wx)
+    witnesses(mod, vals, kind, wa, wb, wx, need)
     ok = kind >= 0
     op = [i for i in range(len(vals)) if not ok[i]]
     if op:
-        for j, tl in family_tags(mod, vals[op]).items():
+        for j, tl in family_tags(mod, vals[op], need=need).items():
             if first_family(int(vals[op[j]]), tl, mod): ok[op[j]] = True
     return ok
 

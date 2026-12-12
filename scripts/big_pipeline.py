@@ -42,10 +42,11 @@ def unit_sqrt(r, M):
     assert a * a % M == r % M and gcd(a, M) == 1
     return a
 
-def witnesses(M, vals, kind, wa, wb, wx):
-    """Type I/II congruence witnesses with modulus dividing M, smallest moduli first."""
+def witnesses(M, vals, kind, wa, wb, wx, need=1):
+    """Type I/II congruence witnesses with modulus dividing M, smallest moduli first
+    (only moduli divisible by `need`, when the rest are known to fail)."""
     for m in sdiv(M):
-        if m % 4: continue
+        if m % 4 or m % need: continue
         idx = np.nonzero(kind < 0)[0]
         if len(idx) == 0: break
         R = vals[idx] % m
@@ -65,7 +66,7 @@ def witnesses(M, vals, kind, wa, wb, wx):
 CAP = int(os.environ.get("FAMCAP", "64"))   # candidate families kept per class (search cap)
 BIG = 2 * 10**9   # moduli above this use Python integers: products of residues could exceed 2^63
 
-def family_tags(M, L, cap=None):
+def family_tags(M, L, cap=None, need=1):
     """Elsholtz–Tao family classes (modulus dividing M) containing each value of L. At most
     `cap` candidates are kept per value; classes whose candidates all fail to build are reported."""
     cap = cap or CAP
@@ -76,6 +77,7 @@ def family_tags(M, L, cap=None):
             if len(lst) < cap: lst.append(tag)
     L0 = L
     for m in sdiv(M):
+        if m % need: continue
         # Every test below is modulo a divisor of m, so reduce first; exact integers are needed
         # only when products of two residues mod m can exceed 2^63.
         L = L0 % m

@@ -23,7 +23,7 @@ log = {"M": M, "P": P, "start": S, "steps": []}
 mod = M
 for q in QS:
     vals = np.array([c + mod * j for c in S for j in range(q)], dtype=object if mod * q > 2**62 else np.int64)
-    ok = has_reason(mod * q, vals)
+    ok = has_reason(mod * q, vals, need=q)   # earlier moduli already failed for every survivor
     S = [int(vals[i]) for i in range(len(vals)) if not ok[i]]
     mod *= q
     sq = sum(1 for c in S if qr(c, q))
