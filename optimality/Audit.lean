@@ -49,3 +49,7 @@ target. -/
 #print axioms ErdosStrausOptimality.ES_prime_iff_witSearch
 #print axioms ErdosStrausOptimality.conjecture_iff_witnesses
 #print axioms ErdosStrausOptimality.conjecture_iff_witSearch
+#print axioms Xi5.Fam.mem_iff_of_modEq
+#print axioms Xi5.LimitCert.mem_of_cert
+#print axioms Xi5.LimitCert.easy_direction_17_11
+#print axioms Xi5.LimitCert.easy_direction_17_13
