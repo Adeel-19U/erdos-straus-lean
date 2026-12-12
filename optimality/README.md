@@ -93,7 +93,8 @@ near-square class R mod M at an odd prime p with 8 | M (so R ≡ 1 mod 8 and gcd
 
 * `witI_I4`, `witI_parity`: a Type I witness `(1, a, b, c)` passing `witOK R M` has c | a + b and
   is the I4 class (a, b, (a + b)/c); so v_p(ab) is odd.
-* `famOfTag_I1` … `famOfTag_II3`: a successful `famOfTag` of kind 5–10 gives the family's
+* `famLinOK_I1` … `famLinOK_II3` (collected in `famLinOK_famConds`): a family of kind 5–10
+  passing `famLinOK` (the main package's congruence check) gives the family's
   hypotheses (`FamConds`: kind 5 = I1, 6 = I2, 7 = I3, 8 = I4, 9 = II2, 10 = II3), the
   coprimality conditions being derived from gcd(R, M) = 1. Kind 3 (a divisor) never applies.
 * `entryOK_parity`: every reason w of nonzero kind accepted by `entryOK M exc R w` has
@@ -103,7 +104,7 @@ near-square class R mod M at an odd prime p with 8 | M (so R ≡ 1 mod 8 and gcd
 
 `Optimality/FamLink.lean` (Brief 29) links the tree's encoding to `Xi5.Fam`: `Wit.toFam` is the
 family class of a reason (kind 1 ↦ I4 (a, b, (a + b)/c), 2 ↦ II1, 5–10 ↦ I1, I2, I3, I4, II2, II3),
-and `famOfTag_fam` (kinds 5–10), `witOK_fam` (kinds 1, 2), `entryOK_toFam` (every nonzero kind)
+and `famLinOK_fam` (kinds 5–10), `witOK_fam` (kinds 1, 2), `entryOK_toFam` (every nonzero kind)
 say that a reason accepted on a residue r prime to M puts r in a `Fam` class with positive
 parameters and modulus dividing M. Corollaries: `entryOK_not_of_family` (a point ξ(u) in no family
 class is covered by no reason), and `entryOK_not_xi_ab` / `entryOK_not_xi_inv_ab`: for
