@@ -1,0 +1,37 @@
+name: frontier-research
+
+# Search experiments for the frontier of the covering method (scripts/analysis/survivors.py),
+# divided into 80 independent shards over 20 runners. Nothing here is part of any proof: the
+# results are search data, uploaded as artifacts. Runs on pushes to the research branch.
+on:
+  push:
+    branches: [research]
+  workflow_dispatch:
+
+jobs:
+  shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        job: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r scripts/requirements.txt
+      - name: Four shards in parallel on this runner
+        run: |
+          mkdir -p out
+          for t in 0 1 2 3; do
+            g=$(( ${{ matrix.job }} * 4 + t ))
+            timeout 19800 python3 scripts/analysis/survivors.py $(python3 scripts/analysis/tasks.py $g) > out/log_$g.txt 2>&1 &
+          done
+          wait
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: frontier-${{ matrix.job }}
+          path: out/
