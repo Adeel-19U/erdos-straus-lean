@@ -8,17 +8,17 @@ core and to the module format that the Palomar registry requires; erdos-tracka i
 erdos-tracka's sense, following Elsholtz–Tao):
 
 * Mordell's six classes mod 840;
-* the 10 square classes among Ionascu–Wilson's 12 exceptions mod 1320 (not 721, 1201);
-* the 30 square classes among their 34 exceptions mod 9240 (not 2041, 2521, 3361, 5161);
-* the 1,980 square classes, prime to the modulus, excluded by the main theorem modulo 2,762,760.
-* the 180 and 1,440 square classes, prime to the modulus, excluded by the main theorems modulo
+* the 10 squares of units among Ionascu–Wilson's 12 exceptions mod 1320 (not 721, 1201);
+* the 30 squares of units among their 34 exceptions mod 9240 (not 2041, 2521, 3361, 5161);
+* the 1,980 squares of units excluded by the main theorem modulo 2,762,760.
+* the 180 and 1,440 squares of units excluded by the main theorems modulo
   120,120 and 2,042,040 (Salez's moduli);
 * in general, every class that the square hypothesis `hsq` of a main theorem excludes
   (`no_poly_of_unit_square`, stated in the form of `hsq`), with corollaries
   `no_poly_hsq_2762760`, `no_poly_hsq_120120`, `no_poly_hsq_2042040`, `no_poly_hsq_38798760` and
   `no_poly_hsq_892371480`. The explicit lists above are instances checked class by class.
 
-So the square part of each exception list cannot be improved by identities of this kind. The
+So the squares of units in each exception list cannot be removed by identities of this kind. The
 non-square exceptions are not covered by this obstruction.
 
 `Optimality/PrimeConstraint.lean` proves a quadratic constraint that every solution for a prime

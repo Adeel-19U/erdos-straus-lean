@@ -57,7 +57,7 @@ theorem erdos_242_iw9240 (n : Nat) (hn : 2 < n)
 /-- **Modulo 2,762,760 = 840·11·13·23** (Ionascu and Wilson's search modulus): the conjecture
 holds for every n > 2 that is not the square of a unit mod 2,762,760 and is not in 94 listed classes.
 Inside Mordell's six classes mod 840 this excludes 2,074 classes mod 2,762,760 (1,980 squares
-prime to 11·13·23, plus the listed ones), against the 2,299 reported by Ionascu and Wilson. -/
+prime to 11·13·23, plus the listed ones); Ionascu and Wilson's non-optimal search left 2,299. -/
 theorem erdos_242_mod2762760 (n : Nat) (hn : 2 < n) (hsq : ∀ a : Nat, Nat.gcd a 2762760 = 1 → a * a % 2762760 ≠ n % 2762760)
     (h : n % 2762760 ∉
       [3361, 57961, 85201, 88321, 232681, 233809, 270481, 294529, 326881, 328561,
@@ -76,7 +76,7 @@ theorem erdos_242_mod2762760 (n : Nat) (hn : 2 < n) (hsq : ∀ a : Nat, Nat.gcd 
 /-- **Salez's sieve modulo 120,120**: Salez (arXiv:1406.6307) reports 192 residue classes
 mod G₄ = 120,120 = 840·11·13 left by his modular equations. Here: the conjecture holds for every n > 2 that is
 not the square of a unit mod 120,120 and is not in the listed classes. Inside Mordell's six
-classes that excludes 189 classes (180 squares and 9 listed), against Salez's 192. -/
+classes that excludes 189 classes (180 squares and 9 listed); Salez's sieve leaves 192. -/
 theorem erdos_242_salez120120 (n : Nat) (hn : 2 < n) (hsq : ∀ a : Nat, Nat.gcd a 120120 = 1 → a * a % 120120 ≠ n % 120120)
     (h : n % 120120 ∉
       [3361, 12601, 20521, 30241, 57961, 85201, 88321, 112561, 113401]) :
@@ -86,7 +86,7 @@ theorem erdos_242_salez120120 (n : Nat) (hn : 2 < n) (hsq : ∀ a : Nat, Nat.gcd
 /-- **Salez's sieve modulo 2,042,040**: Salez (arXiv:1406.6307) reports 1,507 residue classes
 mod G₅ = 2,042,040 = 840·11·13·17 left by his modular equations. Here: the conjecture holds for every n > 2 that is
 not the square of a unit mod 2,042,040 and is not in the listed classes. Inside Mordell's six
-classes that excludes 1,489 classes (1,440 squares and 49 listed), against Salez's 1,507. -/
+classes that excludes 1,489 classes (1,440 squares and 49 listed); Salez's sieve leaves 1,507. -/
 theorem erdos_242_salez2042040 (n : Nat) (hn : 2 < n) (hsq : ∀ a : Nat, Nat.gcd a 2042040 = 1 → a * a % 2042040 ≠ n % 2042040)
     (h : n % 2042040 ∉
       [12601, 20521, 48049, 112561, 131041, 132721, 168169, 231001, 243601, 328561,
@@ -100,8 +100,8 @@ theorem erdos_242_salez2042040 (n : Nat) (hn : 2 < n) (hsq : ∀ a : Nat, Nat.gc
 /-- **Salez's sieve modulo 38,798,760**: Salez (arXiv:1406.6307) reports 13,380 residue classes
 mod G₆ = 38,798,760 = 840·11·13·17·19 left by his modular equations. Here: the conjecture holds
 for every n > 2 that is not the square of a unit mod 38,798,760 and is not in the listed classes.
-Inside Mordell's six classes that excludes 13,278 classes (12,960 squares and 318 listed), against
-Salez's 13,380. -/
+Inside Mordell's six classes that excludes 13,278 classes (12,960 squares and 318 listed); Salez's
+sieve leaves 13,380. -/
 theorem erdos_242_salez38798760 (n : Nat) (hn : 2 < n) (hsq : ∀ a : Nat, Nat.gcd a 38798760 = 1 → a * a % 38798760 ≠ n % 38798760)
     (h : n % 38798760 ∉
       [12601, 48049, 131041, 132721, 377521, 416641, 539449, 593041, 646801, 805921,
@@ -144,7 +144,7 @@ set_option maxRecDepth 10000 in
 mod G₇ = 892,371,480 = 840·11·13·17·19·23 left by his modular equations. Here: the conjecture
 holds for every n > 2 that is not the square of a unit mod 892,371,480 and is not in the listed
 classes. Inside Mordell's six classes that excludes 145,283 classes (142,560 squares and 2,723
-listed), against Salez's 147,348. -/
+listed); Salez's sieve leaves 147,348. -/
 theorem erdos_242_salez892371480 (n : Nat) (hn : 2 < n) (hsq : ∀ a : Nat, Nat.gcd a 892371480 = 1 → a * a % 892371480 ≠ n % 892371480)
     (h : n % 892371480 ∉
       [48049, 593041, 646801, 805921, 1331521, 1829881, 1918849, 2458681, 2956801, 3549001,

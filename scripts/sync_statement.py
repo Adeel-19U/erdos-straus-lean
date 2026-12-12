@@ -1,4 +1,4 @@
-# Copy the list <PFX>Extra of excluded non-square classes mod M (written by gen_tree.py into
+# Copy the list <PFX>Listed of excluded non-square classes mod M (written by gen_tree.py into
 # ErdosStraus/<DIR>/Base.lean) into the statements of ErdosStraus.lean, Challenge.lean and
 # Solution.lean. The statements must name exactly the list the proof uses; Lean checks that.
 #   usage: M=2762760 PFX=big DIR=Big SQ=1980 sync_statement.py
@@ -8,7 +8,7 @@ M = int(os.environ["M"]); PFX = os.environ["PFX"]; DIR = os.environ["DIR"]
 SQ = int(os.environ["SQ"])            # number of square-of-unit classes, for the text
 src = open(os.path.join(ROOT, f"ErdosStraus/{DIR}/Base.lean")).read()
 extra = []
-for m in re.finditer(rf"def {PFX}Extra\d* : List Nat := \[(.*?)\]", src, re.S):
+for m in re.finditer(rf"def {PFX}Listed\d* : List Nat := \[(.*?)\]", src, re.S):
     extra += [int(x) for x in m.group(1).replace("\n", " ").split(",") if x.strip()]
 def wrap(xs, per=10, ind="      "):
     return (",\n" + ind).join(", ".join(map(str, xs[i:i + per])) for i in range(0, len(xs), per))

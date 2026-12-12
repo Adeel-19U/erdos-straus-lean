@@ -13,20 +13,20 @@ is split into its p lifts r + m·j mod m·p (j < p). Each lift either has a *rea
 stays *open* and is refined at the next level. A class settled at a coarse modulus is checked
 once, for all of its lifts.
 
-**Entries.** A reason is a 4-tuple `(kind, a, b, x)` (`Wit`), stored packed as the number
-kind + 16·(a + A·(b + B·x)), with Q = (A, B), except square roots: each parent class r mod m
+**Entries.** A reason is a 4-tuple `(kind, a, b, c)` (`Wit`), stored packed as the number
+kind + 16·(a + A·(b + B·c)), with Q = (A, B), except square roots: each parent class r mod m
 carries one square root s (list S), and a square child stores only t + 1, standing for the root
 s + m·t (by the Chinese remainder theorem a root of this form exists when s is a root of r).
 `unpack` reverses this. Nothing about the packing needs to be trusted: the checker
-judges whatever tuple it unpacks. For a class c mod m:
+judges whatever tuple it unpacks. For a class r mod m:
 
-* kind 0 (last level only): c is excluded by the final theorem: it is the square of the unit
+* kind 0 (last level only): r is excluded by the final theorem: it is the square of the unit
   a mod m, or (a = 0) it is in the list `exc`. The square test comes first, so the list is only
   searched for listed classes;
 * kind 1, 2: a Type I / Type II congruence witness, checked by `witOK` (`Congruence.lean`);
-* kind 3: c is divisible by the prime a (a ∣ m, a ≥ 2, a outside Mordell's classes), so every
-  n ≡ c has a divisor with a solution;
-* kinds 5–10: an Elsholtz–Tao family with parameters a, b, x (`Families.lean`);
+* kind 3: r is divisible by a (a ∣ m, a ≥ 2, a mod 840 outside Mordell's classes; a need not be
+  prime), so every n ≡ r has a divisor with a solution;
+* kinds 5–10: an Elsholtz–Tao family with parameters a, b, c (`Families.lean`);
 * kind 15: open.
 
 **Soundness.** `levelOK_sound` says: if a level's data passes `levelOK`, then every n whose class

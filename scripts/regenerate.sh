@@ -4,6 +4,7 @@
 #   scripts/regenerate.sh              all stages, then `lake build`
 #   scripts/regenerate.sh tree certs   only the named stages (in the order below)
 #   NOBUILD=1 scripts/regenerate.sh    skip the final `lake build`
+#   CACHE7=file scripts/regenerate.sh  reuse (or save) the search results mod 892,371,480
 #
 # Needs Python 3.13 with the pinned versions in requirements.txt (pip install -r requirements.txt).
 # All stages from an empty data directory take about 20 minutes on 2 cores (December 2026), most
@@ -60,7 +61,7 @@ stage_tree() {
   PRIMES=11,13 SPLITS=2,3 PFX=salez4 DIR=Salez4 DOC="$(cat doc_salez4.txt)" python3 gen_tree.py
   PRIMES=11,13,17 SPLITS=2,3,19 PFX=salez5 DIR=Salez5 DOC="$(cat doc_salez5.txt)" python3 gen_tree.py
   PRIMES=11,13,17,19 SPLITS=2,3,6 PFX=salez6 DIR=Salez6 DOC="$(cat doc_salez6.txt)" python3 gen_tree.py
-  PRIMES=11,13,17,19,23 SPLITS=2,3,6 ECH=400 PER=4 PFX=salez7 DIR=Salez7 DOC="$(cat doc_salez7.txt)" python3 gen_tree.py
+  CACHE=${CACHE7:-} PRIMES=11,13,17,19,23 SPLITS=2,3,6 ECH=400 PER=4 PFX=salez7 DIR=Salez7 DOC="$(cat doc_salez7.txt)" python3 gen_tree.py
   M=2762760 PFX=big DIR=Big SQ=1980 python3 sync_statement.py
   M=120120 PFX=salez4 DIR=Salez4 SQ=180 python3 sync_statement.py
   M=2042040 PFX=salez5 DIR=Salez5 SQ=1440 python3 sync_statement.py

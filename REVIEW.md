@@ -15,16 +15,16 @@ classes, there are natural numbers 1 ≤ x < y < z with `(4 / n : Rat) = 1 / x +
 That is exactly the form of `Erdos242.erdos_242` in Google DeepMind's formal-conjectures, with a
 residue condition added.
 
-| Lean name | Modulus | Excluded classes | Source of the classical result |
+| Lean name | Modulus | Excluded classes | Source, and what it reports |
 |---|---|---|---|
 | `mordell` | 840 | 1, 121, 169, 289, 361, 529 | Mordell (1969) |
 | `ionascu_wilson_1320` | 1,320 | 12 listed | Ionascu–Wilson (2010), Thm 2.1 |
 | `ionascu_wilson_9240` | 9,240 | 34 listed | Ionascu–Wilson (2010), Thm 2.2 |
-| `mod_2762760` | 2,762,760 = 840·11·13·23 | squares of units, and 94 listed | Ionascu–Wilson report 2,299 classes left by a computer search |
-| `salez_120120` | 120,120 = 840·11·13 | squares of units, and 9 listed | Salez (2014) reports 192 |
-| `salez_2042040` | 2,042,040 = 840·11·13·17 | squares of units, and 49 listed | Salez reports 1,507 |
-| `salez_38798760` | 38,798,760 = 840·11·13·17·19 | squares of units, and 318 listed | Salez reports 13,380 |
-| `salez_892371480` | 892,371,480 = 840·11·13·17·19·23 | squares of units, and 2,723 listed | Salez reports 147,348 |
+| `mod_2762760` | 2,762,760 = 840·11·13·23 | squares of units, and 94 listed | Ionascu–Wilson: 2,299 classes left by their (non-optimal) computer search |
+| `salez_120120` | 120,120 = 840·11·13 | squares of units, and 9 listed | Salez (2014): his sieve leaves 192 |
+| `salez_2042040` | 2,042,040 = 840·11·13·17 | squares of units, and 49 listed | Salez's sieve leaves 1,507 |
+| `salez_38798760` | 38,798,760 = 840·11·13·17·19 | squares of units, and 318 listed | Salez's sieve leaves 13,380 |
+| `salez_892371480` | 892,371,480 = 840·11·13·17·19·23 | squares of units, and 2,723 listed | Salez's sieve leaves 147,348 |
 
 The statement mod 892,371,480 lists 2,723 classes, so it is preceded by
 `set_option maxRecDepth 10000 in`: Lean's default recursion limit is too small to parse a list
@@ -36,14 +36,26 @@ literal that long. The option only affects parsing and elaboration, not what is 
 
 So a class that is a square of a unit mod M is excluded, while a square class sharing a factor
 with M is not. Counting inside Mordell's six classes, the last five theorems exclude 2,074, 189,
-1,489, 13,278 and 145,283 classes, against the 2,299, 192, 1,507, 13,380 and 147,348 reported.
+1,489, 13,278 and 145,283 classes. The sources' counts (2,299, 192, 1,507, 13,380 and 147,348)
+are what their sieves leave at the same moduli. They are not claimed to be minimal there, and
+the theorems here use one further refinement (section 3), so the comparison shows how much that
+refinement adds, not an improvement on a theorem.
 
-Why squares are excluded: no polynomial identity of the kind used here can cover a class that
-is a square mod its modulus (Mordell; see Elsholtz–Tao 2013). So these theorems cannot do
-better on squares by this method. That obstruction is proved in Lean in `optimality/`, a
+The names `salez_*` refer to Salez's moduli; the theorems themselves are not statements that
+Salez makes.
+
+Why squares of units are excluded: no polynomial identity of the kind used here covers a class
+that is the square of a unit mod its modulus (Mordell; see Elsholtz–Tao 2013). Squares that share
+a factor with the modulus can be covered, for example 0 mod 121 by scaling from 11. Refining does
+not help either. If r is the square of a unit a mod M, then for any multiple M·Q of M some lift
+a + M·t is a unit mod M·Q (choose t by the Chinese remainder theorem), and its square is a lift
+of r that is again the square of a unit. So every finite splitting of r keeps a piece that no
+identity covers, and these theorems cannot do better on squares of units by this method. That obstruction is proved in Lean in `optimality/`, a
 separate Mathlib project in this repository (main stays Lean core only). There,
 `no_poly_of_unit_square` states it in exactly the form of `hsq`, with one corollary per
-modulus. The same project proves Bright and Loughran's local constraint for prime n.
+modulus. "Solvable by polynomials" is erdos-tracka's definition, following Elsholtz–Tao, so
+that project's definition is part of what a reader has to accept for this remark. The same
+project proves Bright and Loughran's local constraint for prime n.
 
 What to read first: `Challenge.lean` (the statements); then `ErdosStraus/Basic.lean` and
 `ErdosStraus/Distinct.lean`, which connect the internal definition used in the proofs to these
@@ -59,7 +71,8 @@ The proofs use the division-free form
 * `ES_iff_distinct_rat` (`Distinct.lean`) proves that for n ≥ 3, any solution gives one with
   x < y < z. A repeated term 2/y is rewritten as 1/(y/2), or as 1/p + 1/(yp) with
   p = (y + 1)/2. The cases where this would create a new repeat are shown to be impossible.
-  The result is known (Graham 2013; Eppstein 1995). The proof here is self-contained.
+  The result is known (Graham 2013; Eppstein 1995; see section 7). The proof here is
+  self-contained.
 
 Each public theorem is a single line: apply `ES_iff_distinct_rat` to an `ES` result.
 
@@ -91,8 +104,9 @@ the six gets one witness for a Type I/II test. All 204 are checked in one kernel
 The witnesses come from a computer search and need not be Mordell's own identities.
 
 **Elsholtz–Tao families** (`Families.lean`). Some classes need a witness that depends on n.
-Elsholtz and Tao (Prop. 1.9) list seven families, each with three parameters. For one of them
-(kinds 5 to 10; II1 is the Type II test), write n = Mk + r. The family's a, b, c, d are then
+Elsholtz and Tao (Prop. 1.9) list seven families, each with three parameters. Six of them are
+kinds 5 to 10 here; the seventh, II1, is the Type II congruence test. For one of the six, write
+n = Mk + r. The family's a, b, c, d are then
 polynomials in k, obtained by exact divisions, and x, y, z follow. `famOK` checks
 4xyz = n(yz + xz + xy) as an identity of polynomials in k, coefficient by coefficient. So a
 wrong parameter can only make the check fail, never prove something false.
@@ -107,13 +121,15 @@ one of three ways:
 Mod 9240, the classes outside Mordell's six follow from Mordell. Inside them, each class
 outside the 34 is divisible by 11 or is a proved subclass.
 
-**The tree certificates** (`Tree.lean`) are the core of the five large results. They formalize
-the sieve that Salez describes.
+**The tree certificates** (`Tree.lean`) are the core of the five large results. They follow the
+shape of the sieve that Salez describes (one prime at a time), with witnesses and families from
+this repository's own search, not his equations.
 
 1. Start from Mordell's six classes mod 840. Refine one prime at a time: a class r mod m splits
    into its p lifts r + mj mod mp, for 0 ≤ j < p.
 2. Each lift either gets a *reason* or stays *open*. A reason is one of:
-   * a prime q | mp dividing the class, with q mod 840 outside Mordell's six (scaling plus Mordell);
+   * a divisor q ≥ 2 of mp dividing the class, with q mod 840 outside Mordell's six (scaling plus
+     Mordell; q need not be prime, and the generator only uses primes);
    * a Type I/II witness;
    * an Elsholtz–Tao family;
    * at the last level only, an exclusion: the class is listed, or it is a² for a unit a, with
@@ -158,7 +174,8 @@ each level: 34 classes mod 9,240, 192 mod 120,120, 1,507 mod 2,042,040, 13,380 m
     `Challenge.lean`, and runs a second kernel (nanoda) on the proofs.
   * The proofs have also been replayed by con-ron, the independent kernel the Palomar registry
     requires: all eight theorems were accepted in about 13 minutes on two cores (peak memory 3.3 GB).
-  * The `independent-kernels` GitHub workflow repeats both checks on demand.
+  * The `independent-kernels` GitHub workflow repeats both checks on every push to main and
+    keeps their logs as artifacts, so the claims above can be checked from the Actions tab.
 
 To check it yourself: install Lean 4.36.0 (elan reads `lean-toolchain`), then run `lake build`.
 That takes about 10 minutes on two cores. `scripts/check_reproducible.sh` regenerates every
@@ -169,7 +186,7 @@ generated file from the scripts in a clean checkout and fails unless the result 
 **Classical, now formalized:**
 
 * Mordell's theorem;
-* Ionascu and Wilson's Theorems 2.1 and 2.2, proved here for all n > 2, not only primes;
+* Ionascu and Wilson's Theorems 2.1 and 2.2, including the parts they state for all n;
 * the reduction to primes, and to x < y < z.
 
 To our knowledge, no earlier public formalization proves Mordell's theorem for all n, Ionascu
@@ -178,19 +195,21 @@ against; domainus/math proves the prime form of Mordell's reduction.
 
 **Computational results stated as theorems:**
 
-* Salez's counts at 120,120, 2,042,040, 38,798,760 and 892,371,480 were reported from a computer search. Here
-  they become theorems, and slightly sharper ones.
-* At Ionascu and Wilson's modulus 2,762,760, the 2,299 classes they reported come down to 2,074.
-  Most of that gain (2,299 to 2,137) comes simply from applying Salez's published equations at
-  their modulus. The rest (2,137 to 2,074) comes from splitting 63 classes by one more factor.
-  The same splitting gives 3, 18, 102 and 2,065 more classes at Salez's four moduli.
-* None of this is new mathematics about Erdős–Straus. Splitting a class is the same as working at
-  a larger modulus, where Salez's own counts already fall. What is new is that these counts are
+* Salez's sieve counts at 120,120, 2,042,040, 38,798,760 and 892,371,480 were reported from a
+  computer search. Here the corresponding statements become theorems: the tree leaves open
+  exactly his counts, and refining once more settles 3, 18, 102 and 2,065 further classes.
+* At Ionascu and Wilson's modulus 2,762,760, where their own search was not optimal, the same
+  sieve that reproduces Salez's counts leaves 2,137 classes (2,299 in their report). Splitting
+  63 of them by one more factor (2, 3, 6 or 17) leaves 2,074.
+* None of this is new mathematics about Erdős–Straus. Splitting a class by a factor Q is the same
+  as working at modulus Q·M; Refining by 17 or 19 is the next step of Salez's own sieve, applied
+  early to a few classes; refining by 2, 3 or 6 he never does, so those refinements are outside
+  his table rather than below it. What is new is that the counts are
   proved, and the certificate format that makes such proofs small enough to check.
 
 **What it does not do:** prove the conjecture for any new infinite family of primes beyond the
-identities above, or say anything about the excluded square classes other than that this method
-cannot reach them.
+identities above, or say anything about the excluded squares of units other than that this
+method cannot reach them.
 
 ## 6. Map of the files
 
@@ -240,3 +259,10 @@ scripts has to be read to check the proofs.
   arXiv:1406.6307 (2014).
 * M. Bright and D. Loughran, Brauer–Manin obstruction for Erdős–Straus surfaces,
   *Bull. LMS* 52 (2020).
+* D. Eppstein, Ten algorithms for Egyptian fractions, *Mathematica in Education and Research* 4
+  (1995), 5–15.
+* R. L. Graham, Paul Erdős and Egyptian fractions, in *Erdős Centennial*, Bolyai Soc. Math. Stud.
+  25 (2013), 289–309.
+* R. C. Vaughan, On a problem of Erdős, Straus and Schinzel, *Mathematika* 17 (1970), 193–198.
+* K. Yamamoto, On the Diophantine equation 4/n = 1/x + 1/y + 1/z, *Mem. Fac. Sci. Kyushu Univ.
+  Ser. A* 19 (1965), 37–47.

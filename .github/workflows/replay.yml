@@ -2,8 +2,10 @@ name: independent-kernels
 
 # Replays the eight compared theorems in the independent kernels: `lake comparator` (Lean's kernel
 # and nanoda, with the statement-matching check) and con-ron, the second kernel Palomar requires.
-# Logs are kept as artifacts. Run by hand from the Actions tab.
+# Logs are kept as artifacts. Runs on every push to main, and by hand from the Actions tab.
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 jobs:

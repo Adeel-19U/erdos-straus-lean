@@ -3,13 +3,13 @@ module
 public section
 
 /-!
-# Mordell's and Ionascu–Wilson's theorems on the Erdős–Straus equation (Palomar Challenge)
+# Mordell's, Ionascu–Wilson's and Salez's residue-class results on the Erdős–Straus equation (Palomar Challenge)
 
 The Erdős–Straus conjecture (Erdős problem 242) says that for every integer n > 2 there are
 natural numbers 1 ≤ x < y < z with 4/n = 1/x + 1/y + 1/z. It is open. Combining classical
 polynomial identities, Mordell (*Diophantine Equations*, Academic Press, 1969, pp. 287–290)
 showed that it holds for every n outside six residue classes mod 840, namely
-1, 121, 169, 289, 361 and 529, all of which are squares mod 840.
+1, 121, 169, 289, 361 and 529, all of which are squares of units mod 840.
 
 Ionascu and Wilson (*On the Erdős–Straus conjecture*, arXiv:1001.1100, 2010, Theorems 2.1 and
 2.2) sharpened it: outside 12 classes mod 1320, and outside 34 classes mod 9240, every n has a
@@ -18,15 +18,15 @@ here for all n > 2, with their exceptional classes written out.
 
 Ionascu and Wilson (Section 3) also report a computer search modulo 2,762,760 = 840·11·13·23
 that leaves 2,299 exceptional classes, noting their program may not be optimal. The fourth
-theorem proves a sharper version: every n > 2 that is not the square of a unit mod 2,762,760 and not in
-94 listed classes has a solution. Inside Mordell's six classes this excludes 2,074 classes
-mod 2,762,760: 1,980 squares prime to 11·13·23, which no identity of the kinds used can
-cover, and the 94 listed ones.
+theorem: every n > 2 that is not the square of a unit mod 2,762,760 and not in 94 listed
+classes has a solution. Inside Mordell's six classes this excludes 2,074 classes mod 2,762,760:
+1,980 squares of units, which no identity of the kinds used can cover, and the 94 listed ones.
 
 Salez (*The Erdős–Straus conjecture: new modular equations and checking up to N = 10^17*,
-arXiv:1406.6307, 2014) tabulates the classes his modular equations leave: 192 mod 120,120 and
+arXiv:1406.6307, 2014, Section 4.1) tabulates the classes his sieve leaves: 192 mod 120,120,
 1,507 mod 2,042,040, 13,380 mod 38,798,760 and 147,348 mod 892,371,480, among others. The last
-four theorems prove sharper versions: outside the squares of units (180, 1,440, 12,960 and
+four theorems make these counts into theorems, with one further refinement of some classes:
+every n > 2 has a solution outside the squares of units (180, 1,440, 12,960 and
 142,560 classes) and 9, 49, 318 and 2,723 listed classes respectively, so 189, 1,489, 13,278 and
 145,283 classes are excluded inside Mordell's six.
 

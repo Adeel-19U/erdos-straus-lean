@@ -57,20 +57,24 @@ mathematics behind each step, what has to be trusted and what is new.
 
 In brief:
 
-* **Mordell's theorem** (1969): six exceptional classes mod 840, all squares. No polynomial
-  identity of the kinds used here covers a square class, so the method stops there at 840.
+* **Mordell's theorem** (1969): six exceptional classes mod 840, all squares of units. No
+  polynomial identity of the kinds used here covers a square of a unit, so at modulus 840 these
+  six cannot be removed; finer moduli only split them further.
 * **Ionascu and Wilson** (arXiv:1001.1100): 12 classes mod 1320 and 34 mod 9240, proved here for
   all n > 2. The search found exactly their 34 classes independently.
 * **Modulo 2,762,760 = 840·11·13·23**: Ionascu and Wilson report 2,299 classes left by a
-  computer search. Here 2,074 are excluded inside Mordell's six classes: 1,980 squares of units
-  and 94 listed classes. Most of the gain (to 2,137) comes from applying Salez's published
-  equations at this modulus; 63 more classes are proved by splitting them by a factor 2, 3, 6 or
-  17. Further splits (Q = 4, 5, 9, 10, 12, 15, 18, 34 on the 94; the primes 7, 11, 13, 19 and 29 to 47 on the original 157)
+  computer search, which they note was not optimal. Here 2,074 are excluded inside Mordell's
+  six classes: 1,980 squares of units and 94 listed classes. The same sieve that reproduces
+  Salez's counts (below) leaves 2,137 classes here; 63 of them are proved by splitting them by a
+  factor 2, 3, 6 or 17. Further splits (Q = 4, 5, 9, 10, 12, 15, 18, 34 on the 94; the primes 7, 11, 13, 19 and 29 to 47 on the original 157)
   proved nothing more (`scripts/analysis/split_search.py`). No optimality is claimed for the 94.
-* **Salez's sieve** (arXiv:1406.6307): he reports 192 classes mod 120,120, 1,507 mod 2,042,040,
-  13,380 mod 38,798,760 and 147,348 mod 892,371,480. The certificates here leave open exactly
-  those counts before the last split, and the theorems exclude 189, 1,489, 13,278 and 145,283.
-* **Squares**: no polynomial identity covers the square classes. This is proved in Lean in
+* **Salez's sieve** (arXiv:1406.6307): his sieve leaves 192 classes mod 120,120, 1,507 mod
+  2,042,040, 13,380 mod 38,798,760 and 147,348 mod 892,371,480 (his Section 4.1). The
+  certificates here leave open exactly those counts; refining some classes once more (by 2, 3 or 6,
+  which his sieve never does, or by 19, his next prime, ahead of time) proves a few more, so the theorems exclude 189, 1,489, 13,278 and
+  145,283. These are his counts made into theorems, plus that one refinement.
+* **Squares of units**: no polynomial identity covers a class that is the square of a unit,
+  however finely it is split (REVIEW.md, section 1). This is proved in Lean in
   [`optimality/`](optimality/), a separate Mathlib project in this repository, for every class
   that the square hypothesis excludes at each modulus. It uses the obstruction formalized in
   [xapqrt/erdos-tracka](https://github.com/xapqrt/erdos-tracka).
@@ -96,8 +100,9 @@ Notes on these, so none is read as more than it is:
 
 * **`ES_covered`** splits each exceptional class mod 840·q and proves a subclass whenever a
   Type I/II witness or a polynomial family is found (`Subclasses.lean`). Together these cover
-  about 99.24% of the integers in the six classes, leaving about 5.4 integers in every 100,000
-  unproved for infinitely many n (`scripts/coverage.py`). For q = 11 this gives Ionascu and
+  about 99.24% of the integers in the six classes. Since the six classes are 6/840 of all
+  integers, the integers not covered have density about 5.4·10⁻⁵, and there are infinitely many
+  of them (`scripts/coverage.py`). For q = 11 this gives Ionascu and
   Wilson's theorem mod 9240; they also searched much larger moduli by computer, so the other
   primes are a formal check of results of that kind rather than new mathematics. Of the 39,391 primes below 20 million in the six classes, 334 are not covered;
   the smallest is 21,841.
@@ -119,7 +124,7 @@ Notes on these, so none is read as more than it is:
   193–198. Possible counterexamples have density zero.
 * C. Elsholtz and T. Tao, Counting the number of solutions to the Erdős–Straus equation on
   unit fractions, *J. Aust. Math. Soc.* 94 (2013), 50–105. The Type I/II classification and
-  the obstruction for square classes.
+  the obstruction for squares of units.
 * E. J. Ionascu and A. Wilson, On the Erdős–Straus conjecture, arXiv:1001.1100 (2010).
 * S. E. Salez, The Erdős–Straus conjecture: new modular equations and checking up to
   N = 10^17, arXiv:1406.6307 (2014); S. Mihnea and B. C. Dumitru, Further verification and
@@ -138,22 +143,23 @@ result modulo 2,762,760.
 * [formal-conjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/242.lean)
   states the conjecture; our main result uses its exact form.
 * [xapqrt/erdos-tracka](https://github.com/xapqrt/erdos-tracka) proves the obstruction (no
-  polynomial identities for square classes, following Elsholtz–Tao) and states that the
-  constructive direction is not formalized there. This repository supplies that direction
-  for the classes mod 840, so the two are complementary.
+  polynomial identities for squares of units, following Elsholtz–Tao) and states that the
+  constructive direction is not formalized there. This repository supplies that direction,
+  and its `optimality/` project uses erdos-tracka for the squares of units excluded here.
 * [pottertech/erdos-straus-conjecture](https://github.com/pottertech/erdos-straus-conjecture)
   formalizes a reduction to primes ≡ 1 (mod 24) and some classical identities.
 * [derekblair/math-proofs](https://github.com/derekblair/math-proofs) proves that infinitely
   many primes in the six classes escape given finite families of progressions.
-* [sushaan-k/erdos-straus-lean](https://github.com/sushaan-k/erdos-straus-lean) formalizes an
-  exceptional-set bound that depends on cited results stated as hypotheses.
+* [sushaan-k/erdos-straus-lean](https://github.com/sushaan-k/erdos-straus-lean) (S. Kandukoori,
+  S. Ramesh and P. Kumar, [An improved bound for the exceptional set of the Erdős–Straus
+  equation](https://sushaan-k.github.io/erdos-straus/)) formalizes an exceptional-set bound that
+  depends on cited results stated as hypotheses.
 * [domainus/math](https://github.com/domainus/math) (Lean 4.19 with Mathlib, December 2026)
   proves that the conjecture is equivalent to its case for primes in Mordell's six classes mod
   840, with further classical congruence families for those primes; it notes that it does not
   supersede the literature.
-* Analytic bounds on the exceptional set have been formalized by Kandukoori, Ramesh and Kumar
-  and by Trybushnyi (arXiv:2611.14167, Lean with Mathlib); they do not overlap with the
-  residue-class results here.
+* Trybushnyi (arXiv:2611.14167, Lean with Mathlib) formalizes analytic bounds on the exceptional
+  set; like the previous entry, it does not overlap with the residue-class results here.
 * [planicrand/erdos-straus-depth-lean](https://github.com/planicrand/erdos-straus-depth-lean)
   proves conditional bounds on Type II search depth.
 

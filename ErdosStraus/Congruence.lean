@@ -11,7 +11,7 @@ public import ErdosStraus.Basic
   or nc + a + b = 4abcd, satisfies `ES n`. For a prime n every solution has one of these
   two shapes (n divides one or two of the denominators).
 * `ES_typeI_cong`, `ES_typeII_cong`: the same families as congruence conditions on n.
-* `witOK_sound`: a witness (kind, a, b, x) checked against n mod M, for any modulus M
+* `witOK_sound`: a witness (kind, a, b, c) checked against n mod M, for any modulus M
   that the test's modulus divides, gives `ES n`. This is how whole residue classes are proved.
 -/
 
@@ -74,25 +74,25 @@ def Wit.modulus (w : Wit) : Nat :=
 
 /-- Check witness w against a residue r mod M; the test's modulus must divide M. -/
 def witOK (r M : Nat) (w : Wit) : Bool :=
-  let (k, a, b, x) := w
-  0 < a && 0 < b && 0 < x && M % w.modulus == 0 &&
-    (if k = 2 then (a + b) % x == 0 && (r + x) % (4 * a * b) == 0
-     else k == 1 && (r * (a + b) + x) % (4 * a * b * x) == 0)
+  let (k, a, b, c) := w
+  0 < a && 0 < b && 0 < c && M % w.modulus == 0 &&
+    (if k = 2 then (a + b) % c == 0 && (r + c) % (4 * a * b) == 0
+     else k == 1 && (r * (a + b) + c) % (4 * a * b * c) == 0)
 
 /-- A witness that passes `witOK` for the class of n mod M gives a solution for n. -/
 theorem witOK_sound {n M : Nat} {w : Wit} (hn : 0 < n) (h : witOK (n % M) M w = true) : ES n := by
-  obtain ⟨k, a, b, x⟩ := w
+  obtain ⟨k, a, b, c⟩ := w
   simp only [witOK, Wit.modulus, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at h
-  obtain ⟨⟨⟨⟨ha, hb⟩, hx⟩, hM⟩, h⟩ := h
+  obtain ⟨⟨⟨⟨ha, hb⟩, hc⟩, hM⟩, h⟩ := h
   split at h <;> split at hM
   · obtain ⟨hdiv, hm⟩ := by simpa using h
     have hdvd : 4 * a * b ∣ M := Nat.dvd_of_mod_eq_zero hM
-    refine ES_typeII_cong hn ha hb hx (Nat.dvd_of_mod_eq_zero hdiv) ?_
+    refine ES_typeII_cong hn ha hb hc (Nat.dvd_of_mod_eq_zero hdiv) ?_
     rw [Nat.add_mod, ← Nat.mod_mod_of_dvd n hdvd, ← Nat.add_mod]; exact hm
   · contradiction
   · contradiction
   · obtain ⟨-, hm⟩ := by simpa using h
-    have hdvd : 4 * a * b * x ∣ M := Nat.dvd_of_mod_eq_zero hM
-    refine ES_typeI_cong hn ha hb hx ?_
+    have hdvd : 4 * a * b * c ∣ M := Nat.dvd_of_mod_eq_zero hM
+    refine ES_typeI_cong hn ha hb hc ?_
     rw [Nat.add_mod, Nat.mul_mod, ← Nat.mod_mod_of_dvd n hdvd, ← Nat.mul_mod, ← Nat.add_mod]
     exact hm

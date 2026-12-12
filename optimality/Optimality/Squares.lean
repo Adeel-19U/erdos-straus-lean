@@ -1,7 +1,7 @@
 import ErdosTrackA
 
 /-!
-# The square classes in our exception lists cannot be covered by polynomial identities
+# The squares of units in our exception lists cannot be covered by polynomial identities
 
 The main project proves Erdős–Straus for every n outside certain residue classes modulo
 M = 840, 1320, 9240, 2,762,760 and Salez's moduli 120,120 to 892,371,480. Most excluded classes are squares modulo M. This file shows,
@@ -89,7 +89,7 @@ theorem squares_mordell840_length : squares_mordell840.length = 6 := by decide +
 theorem no_poly_mordell840 : ∀ p ∈ squares_mordell840, ¬ SolvableByPolynomials 840 (p.1 : ℤ) :=
   no_poly_of_list (by norm_num) _ squares_mordell840_ok
 
-/-- 10 classes: the square classes among Ionascu–Wilson's 12 exceptions mod 1320 (all but 721 and 1201), with square roots. -/
+/-- 10 classes: the squares of units among Ionascu–Wilson's 12 exceptions mod 1320 (all but 721 and 1201), with square roots. -/
 def squares_iw1320 : List (ℕ × ℕ) := [
     (1, 1), (49, 7), (169, 13), (289, 17), (361, 19), (529, 23), (841, 29), (889, 47),
     (961, 31), (1081, 49)]
@@ -99,11 +99,11 @@ theorem squares_iw1320_ok :
 
 theorem squares_iw1320_length : squares_iw1320.length = 10 := by decide +kernel
 
-/-- None of the square classes among Ionascu–Wilson's 12 exceptions mod 1320 (all but 721 and 1201) is solvable by polynomials. -/
+/-- None of the squares of units among Ionascu–Wilson's 12 exceptions mod 1320 (all but 721 and 1201) is solvable by polynomials. -/
 theorem no_poly_iw1320 : ∀ p ∈ squares_iw1320, ¬ SolvableByPolynomials 1320 (p.1 : ℤ) :=
   no_poly_of_list (by norm_num) _ squares_iw1320_ok
 
-/-- 30 classes: the square classes among Ionascu–Wilson's 34 exceptions mod 9240 (all but 2041, 2521, 3361, 5161), with square roots. -/
+/-- 30 classes: the squares of units among Ionascu–Wilson's 34 exceptions mod 9240 (all but 2041, 2521, 3361, 5161), with square roots. -/
 def squares_iw9240 : List (ℕ × ℕ) := [
     (1, 1), (169, 13), (289, 17), (361, 19), (529, 23), (841, 29), (961, 31), (1369, 37),
     (1681, 41), (1849, 43), (2209, 47), (2641, 109), (2689, 293), (2809, 53), (3481, 59), (3529, 113),
@@ -115,11 +115,11 @@ theorem squares_iw9240_ok :
 
 theorem squares_iw9240_length : squares_iw9240.length = 30 := by decide +kernel
 
-/-- None of the square classes among Ionascu–Wilson's 34 exceptions mod 9240 (all but 2041, 2521, 3361, 5161) is solvable by polynomials. -/
+/-- None of the squares of units among Ionascu–Wilson's 34 exceptions mod 9240 (all but 2041, 2521, 3361, 5161) is solvable by polynomials. -/
 theorem no_poly_iw9240 : ∀ p ∈ squares_iw9240, ¬ SolvableByPolynomials 9240 (p.1 : ℤ) :=
   no_poly_of_list (by norm_num) _ squares_iw9240_ok
 
-/-- 1980 classes: the hard classes mod 2,762,760 (inside Mordell's six) that are squares prime to the modulus, which `mod_2762760` excludes, with square roots. -/
+/-- 1980 classes: the hard classes mod 2,762,760 (inside Mordell's six) that are squares of units, which `mod_2762760` excludes, with square roots. -/
 def squares_big2762760 : List (ℕ × ℕ) := [
     (1, 1), (289, 17), (361, 19), (841, 29), (961, 31), (1369, 37), (1681, 41), (1849, 43),
     (2209, 47), (2809, 53), (3481, 59), (3721, 61), (4489, 67), (5041, 71), (5329, 73), (6241, 79),
@@ -375,12 +375,12 @@ theorem squares_big2762760_ok :
 
 theorem squares_big2762760_length : squares_big2762760.length = 1980 := by decide +kernel
 
-/-- None of the hard classes mod 2,762,760 (inside Mordell's six) that are squares prime to the modulus, which `mod_2762760` excludes is solvable by polynomials. -/
+/-- None of the hard classes mod 2,762,760 (inside Mordell's six) that are squares of units, which `mod_2762760` excludes is solvable by polynomials. -/
 theorem no_poly_big2762760 : ∀ p ∈ squares_big2762760, ¬ SolvableByPolynomials 2762760 (p.1 : ℤ) :=
   no_poly_of_list (by norm_num) _ squares_big2762760_ok
 
 
-/-- 180 classes: the hard classes mod 120,120 (inside Mordell's six) that are squares prime to the modulus, which `salez_120120` excludes. -/
+/-- 180 classes: the hard classes mod 120,120 (inside Mordell's six) that are squares of units, which `salez_120120` excludes. -/
 def squares_salez120120 : List (ℕ × ℕ) := [
     (1, 1), (289, 17), (361, 19), (529, 23), (841, 29), (961, 31), (1369, 37), (1681, 41),
     (1849, 43), (2209, 47), (2809, 53), (3481, 59), (3721, 61), (4489, 67), (5041, 71), (5329, 73),
@@ -414,7 +414,7 @@ theorem squares_salez120120_length : squares_salez120120.length = 180 := by deci
 theorem no_poly_salez120120 : ∀ p ∈ squares_salez120120, ¬ SolvableByPolynomials 120120 (p.1 : ℤ) :=
   no_poly_of_list (by norm_num) _ squares_salez120120_ok
 
-/-- 1440 classes: the hard classes mod 2,042,040 (inside Mordell's six) that are squares prime to the modulus, which `salez_2042040` excludes. -/
+/-- 1440 classes: the hard classes mod 2,042,040 (inside Mordell's six) that are squares of units, which `salez_2042040` excludes. -/
 def squares_salez2042040 : List (ℕ × ℕ) := [
     (1, 1), (361, 19), (529, 23), (841, 29), (961, 31), (1369, 37), (1681, 41), (1849, 43),
     (2209, 47), (2809, 53), (3481, 59), (3721, 61), (4489, 67), (5041, 71), (5329, 73), (6241, 79),

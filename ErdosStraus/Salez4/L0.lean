@@ -13,7 +13,7 @@ def salez4L0C0G : List (List Nat) := [
   [15, 25188465, 179, 15, 12605458, 15, 15, 15, 4329553, 297930834, 96514066],
   [15, 130338834, 15, 96514066, 15, 4262113, 179, 15, 12605458, 15, 15],
   [15, 15, 15, 130338834, 297930834, 96514066, 15, 4262113, 179, 15, 12605458]]
-theorem salez4L0C0_ok : levelOK 840 11 salez4Extra salez4Q false salez4L0C0P [] salez4L0C0G = true := by
+theorem salez4L0C0_ok : levelOK 840 11 salez4Listed salez4Q false salez4L0C0P [] salez4L0C0G = true := by
   decide +kernel
 def salez4L0C0O : List Nat := [
   1, 841, 1681, 2521, 3361, 5041, 7561, 961, 2641, 3481, 4321, 5161,
@@ -65,7 +65,7 @@ def salez4L1C0G : List (List Nat) := [
   [16, 96, 29386770, 64, 211, 80, 25298961, 32, 48, 8415249, 130076754, 4247633, 46270482],
   [4247633, 46270482, 48, 144, 29386770, 112, 211, 128, 25298961, 32, 16, 8415249, 130076754],
   [16, 211, 144, 25298961, 48, 32, 8415249, 130076754, 4247633, 46270482, 64, 160, 29386770]]
-theorem salez4L1C0_ok : levelOK 9240 13 salez4Extra salez4Q true salez4L1C0P salez4L1C0S salez4L1C0G = true := by
+theorem salez4L1C0_ok : levelOK 9240 13 salez4Listed salez4Q true salez4L1C0P salez4L1C0S salez4L1C0G = true := by
   decide +kernel
 def salez4L1C0O : List Nat := [
   77281, 90721, 79081]
