@@ -2,6 +2,11 @@ name: build
 
 on:
   push:
+    # Research notes and search scripts are not built; everything else is.
+    paths-ignore:
+      - "notes/**"
+      - "scripts/analysis/**"
+      - "**.md"
   pull_request:
   workflow_dispatch:
 
