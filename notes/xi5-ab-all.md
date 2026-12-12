@@ -81,3 +81,8 @@ git fetch origin delegate/xi5-ab-all && git checkout delegate/xi5-ab-all
 cd optimality && lake exe cache get && lake build Xi5.WitnessAll   # prints the axioms
 lake build Xi5                                                     # whole library
 ```
+
+Measured here (2 cores, 8 GB): `lake build Xi5.WitnessAll` from a clean `ABAll`/`WitnessAll`
+11.4 s wall, peak RSS 2.0 GB (the new files themselves: about 8 s and 1 s). Whole `Xi5` library
+from scratch (with the Mathlib cache): 4,088 s (68 min) wall, peak RSS 3.0 GB, all 13
+`#print axioms` lines standard.
