@@ -10,14 +10,15 @@ The main package (repository root) proves residue classes by *reasons*, all chec
 `IonascuWilson.lean` and `Subclasses.lean`:
 
 * a Type I / Type II congruence witness, checked by `witOK` (`ErdosStraus/Congruence.lean`);
-* an Elsholtz–Tao family, checked by `famOK` (`ErdosStraus/Poly.lean`);
+* an Elsholtz–Tao family, checked by `famOK` (`ErdosStraus/Poly.lean`) in the tables, or by
+  its defining congruences, `famLinOK` (`ErdosStraus/Families.lean`), in the tree;
 * a divisor q ≥ 2 of the modulus and of the class, with q mod 840 outside Mordell's six classes
   `EXC` (scaling a solution for q, which exists by `mordell`).
 
 This file proves that each of them makes its class *solvable by polynomials* in erdos-tracka's
 sense (`ErdosTrackA.SolvableByPolynomials`, following Elsholtz and Tao): there are three
 polynomials in ℚ[n] whose values at every large enough n in the class are positive integers
-x, y, z with 4/n = 1/x + 1/y + 1/z. The definitions `witOK`, `famOK`, `entryOK`, `EXC` and `ES`
+x, y, z with 4/n = 1/x + 1/y + 1/z. The definitions `witOK`, `famOK`, `famLinOK`, `entryOK`, `EXC` and `ES`
 are the main package's own, imported from it (this project requires the root package by path),
 not restatements.
 
@@ -194,6 +195,151 @@ theorem solvable_of_famOK {M r : ℕ} {x y z : Poly} (hM : 0 < M) (h : famOK M r
   rw [show M * k + r = r + k * (M + k * 0) by ring]
   linarith
 
+/-! ### 2b. Elsholtz–Tao families, as checked by the tree (`famLinOK`) -/
+
+/-- A Type I solution whose four parameters are values of rational polynomials on the class
+r mod M (at n = M·k + r) makes the class solvable by polynomials. -/
+theorem solvable_typeI_of {M r : ℕ} (PA PB PC PD : ℚ[X])
+    (h : ∀ k : ℕ, 0 < M * k + r → ∃ a b c d : ℕ, 0 < a ∧ 0 < b ∧ 0 < c ∧ 0 < d ∧
+      PA.eval ((M * k + r : ℕ) : ℚ) = a ∧ PB.eval ((M * k + r : ℕ) : ℚ) = b ∧
+      PC.eval ((M * k + r : ℕ) : ℚ) = c ∧ PD.eval ((M * k + r : ℕ) : ℚ) = d ∧
+      (M * k + r) * (a + b) + c = 4 * a * b * c * d) :
+    SolvableByPolynomials M r := by
+  refine solvable_of_values (PA * PB * PD * X) (PA * PC * PD) (PB * PC * PD) (r + 1)
+    (by omega) (fun n hn hnr => ?_)
+  obtain ⟨k, hk⟩ := (Nat.modEq_iff_dvd' (by omega : r ≤ n)).mp (natModEq_of_zmod hnr).symm
+  have hn' : n = M * k + r := by omega
+  subst hn'
+  obtain ⟨a, b, c, d, ha, hb, hc, hd, ea, eb, ec, ed, e⟩ := h k (by omega)
+  refine ⟨a * b * d * (M * k + r), a * c * d, b * c * d, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · exact Nat.mul_pos (Nat.mul_pos (Nat.mul_pos ha hb) hd) (by omega)
+  · exact Nat.mul_pos (Nat.mul_pos ha hc) hd
+  · exact Nat.mul_pos (Nat.mul_pos hb hc) hd
+  · simp only [Polynomial.eval_mul, Polynomial.eval_X, ea, eb, ed]; push_cast; ring
+  · simp only [Polynomial.eval_mul, ea, ec, ed]; push_cast; ring
+  · simp only [Polynomial.eval_mul, eb, ec, ed]; push_cast; ring
+  · set n := M * k + r
+    have : n * ((a * c * d) * (b * c * d) + (a * b * d * n) * (b * c * d) +
+        (a * b * d * n) * (a * c * d)) = (a * b * c * d * d * n) * (n * (a + b) + c) := by ring
+    rw [this, e]; ring
+
+/-- A Type II solution whose four parameters are values of rational polynomials on the class
+r mod M (at n = M·k + r) makes the class solvable by polynomials. -/
+theorem solvable_typeII_of {M r : ℕ} (PA PB PC PD : ℚ[X])
+    (h : ∀ k : ℕ, 0 < M * k + r → ∃ a b c d : ℕ, 0 < a ∧ 0 < b ∧ 0 < c ∧ 0 < d ∧
+      PA.eval ((M * k + r : ℕ) : ℚ) = a ∧ PB.eval ((M * k + r : ℕ) : ℚ) = b ∧
+      PC.eval ((M * k + r : ℕ) : ℚ) = c ∧ PD.eval ((M * k + r : ℕ) : ℚ) = d ∧
+      (M * k + r) * c + a + b = 4 * a * b * c * d) :
+    SolvableByPolynomials M r := by
+  refine solvable_of_values (PA * PB * PD) (PA * PC * PD * X) (PB * PC * PD * X) (r + 1)
+    (by omega) (fun n hn hnr => ?_)
+  obtain ⟨k, hk⟩ := (Nat.modEq_iff_dvd' (by omega : r ≤ n)).mp (natModEq_of_zmod hnr).symm
+  have hn' : n = M * k + r := by omega
+  subst hn'
+  obtain ⟨a, b, c, d, ha, hb, hc, hd, ea, eb, ec, ed, e⟩ := h k (by omega)
+  refine ⟨a * b * d, a * c * d * (M * k + r), b * c * d * (M * k + r), ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · exact Nat.mul_pos (Nat.mul_pos ha hb) hd
+  · exact Nat.mul_pos (Nat.mul_pos (Nat.mul_pos ha hc) hd) (by omega)
+  · exact Nat.mul_pos (Nat.mul_pos (Nat.mul_pos hb hc) hd) (by omega)
+  · simp only [Polynomial.eval_mul, ea, eb, ed]; push_cast; ring
+  · simp only [Polynomial.eval_mul, Polynomial.eval_X, ea, ec, ed]; push_cast; ring
+  · simp only [Polynomial.eval_mul, Polynomial.eval_X, eb, ec, ed]; push_cast; ring
+  · set n := M * k + r
+    have : n * ((a * c * d * n) * (b * c * d * n) + (a * b * d) * (b * c * d * n) +
+        (a * b * d) * (a * c * d * n)) = (a * b * c * d * d * n * n) * (n * c + a + b) := by ring
+    rw [this, e]; ring
+
+/-- The linear polynomial (A·n + B)/q, from a natural equation A·n + B = q·d. -/
+theorem eval_lin' {A B q n d : ℕ} (hq : q ≠ 0) (h : A * n + B = q * d) :
+    (C (1 / (q : ℚ)) * (C (A : ℚ) * X + C (B : ℚ))).eval (n : ℚ) = (d : ℚ) :=
+  eval_lin (by exact_mod_cast hq) (by exact_mod_cast h)
+
+/-- **Item 2b.** A family that passes the tree checker's `famLinOK M r w` (kinds 5–10: I1, I2,
+I3, I4, II2, II3) makes the class r mod M solvable by polynomials: each Type I / Type II
+parameter of the family is a polynomial in n (`ErdosStraus/Families.lean`). -/
+theorem solvable_of_famLinOK {M r : ℕ} {w : Wit} (h : famLinOK M r w = true) :
+    SolvableByPolynomials M r := by
+  obtain ⟨kd, p, q, s⟩ := w
+  simp only [famLinOK, Bool.and_eq_true, decide_eq_true_eq] at h
+  obtain ⟨⟨⟨hp, hq⟩, hs⟩, h⟩ := h
+  have h4 : 4 * p * q ≠ 0 := by positivity
+  have h4s : 4 * p * q * s ≠ 0 := by positivity
+  split at h
+  · -- I1 (a, d, f) = (p, q, s)
+    refine solvable_typeI_of (C (p : ℚ))
+      (C (1 / ((4 * p * q * s : ℕ) : ℚ)) * (C ((4 * p * p * q + 1 : ℕ) : ℚ) * X + C (s : ℚ)))
+      (C (1 / ((4 * p * q : ℕ) : ℚ)) * (C ((1 : ℕ) : ℚ) * X + C (s : ℚ))) (C (q : ℚ))
+      (fun k h0 => ?_)
+    obtain ⟨t, ht⟩ := linOK_dvd' h k
+    obtain ⟨c, ht0, hc, hc4, he⟩ := I1_eq h0 ht
+    exact ⟨p, t, c, q, hp, ht0, hc, hq, by simp, eval_lin' h4s ht,
+      eval_lin' h4 (by rw [hc4]; ring), by simp, he⟩
+  split at h
+  · -- I2 (a, c, f) = (p, q, s)
+    simp only [Bool.and_eq_true] at h
+    refine solvable_typeI_of (C (p : ℚ))
+      (C (1 / ((s : ℕ) : ℚ)) * (C ((p : ℕ) : ℚ) * X + C (q : ℚ))) (C (q : ℚ))
+      (C (1 / ((4 * p * q : ℕ) : ℚ)) * (C ((1 : ℕ) : ℚ) * X + C (s : ℚ))) (fun k h0 => ?_)
+    obtain ⟨D, hD⟩ := linOK_dvd' h.1 k
+    obtain ⟨B, hB⟩ := linOK_dvd' h.2 k
+    obtain ⟨hB0, hD0, he⟩ := I2_eq h0 hq (by simpa using hD) hB
+    exact ⟨p, B, q, D, hp, hB0, hq, hD0, by simp, eval_lin' (by omega) hB, by simp,
+      eval_lin' h4 hD, he⟩
+  split at h
+  · -- I3 (c, d, f) = (p, q, s)
+    simp only [Bool.and_eq_true] at h
+    refine solvable_typeI_of (C (1 / ((4 * p * q : ℕ) : ℚ)) * (C ((1 : ℕ) : ℚ) * X + C (s : ℚ)))
+      (C (1 / ((4 * p * q * s : ℕ) : ℚ)) * (X * X + C (s : ℚ) * X + C ((4 * p * p * q : ℕ) : ℚ)))
+      (C (p : ℚ)) (C (q : ℚ)) (fun k h0 => ?_)
+    obtain ⟨A, hA⟩ := linOK_dvd' h.1 k
+    obtain ⟨B, hB⟩ := quadOK_dvd' h.2 k
+    obtain ⟨hA0, hB0, he⟩ := I3_eq h0 hp hq (by simpa using hA) hB
+    refine ⟨A, B, p, q, hA0, hB0, hp, hq, eval_lin' h4 hA, ?_, by simp, by simp, he⟩
+    have hBq : ((M * k + r : ℕ) : ℚ) * (M * k + r : ℕ) + s * (M * k + r : ℕ) + (4 * p * p * q : ℕ)
+        = ((4 * p * q * s : ℕ) : ℚ) * B := by exact_mod_cast hB
+    simp only [Polynomial.eval_mul, Polynomial.eval_add, Polynomial.eval_C, Polynomial.eval_X]
+    rw [hBq]; field_simp
+  split at h
+  · -- I4 (a, b, e) = (p, q, s)
+    simp only [Bool.and_eq_true, beq_iff_eq] at h
+    obtain ⟨Cv, hC⟩ := Nat.dvd_of_mod_eq_zero h.1
+    refine solvable_typeI_of (C (p : ℚ)) (C (q : ℚ)) (C (Cv : ℚ))
+      (C (1 / ((4 * p * q : ℕ) : ℚ)) * (C ((s : ℕ) : ℚ) * X + C ((1 : ℕ) : ℚ))) (fun k h0 => ?_)
+    obtain ⟨D, hD⟩ := linOK_dvd' h.2 k
+    obtain ⟨hC0, hD0, he⟩ := I4_eq hp hC hD
+    exact ⟨p, q, Cv, D, hp, hq, hC0, hD0, by simp, by simp, by simp, eval_lin' h4 hD, he⟩
+  split at h
+  · -- II2 (a, d, f) = (p, q, s)
+    simp only [Bool.and_eq_true, beq_iff_eq] at h
+    set Cv := (s + 1) / (4 * p * q)
+    refine solvable_typeII_of (C (p : ℚ))
+      (C (1 / ((s : ℕ) : ℚ)) * (C ((Cv : ℕ) : ℚ) * X + C ((p : ℕ) : ℚ))) (C (Cv : ℚ)) (C (q : ℚ))
+      (fun k h0 => ?_)
+    obtain ⟨B, hB⟩ := linOK_dvd' h.2 k
+    obtain ⟨hB0, hC0, he⟩ := II2_eq hp (Nat.mul_div_cancel' (Nat.dvd_of_mod_eq_zero h.1)).symm hB
+    exact ⟨p, B, Cv, q, hp, hB0, hC0, hq, by simp, eval_lin' (by omega) hB, by simp, by simp, he⟩
+  split at h
+  · -- II3 (a, d, e) = (p, q, s)
+    simp only [Bool.and_eq_true, decide_eq_true_eq] at h
+    obtain ⟨hd, hlt⟩ := h
+    let Pm : ℚ[X] := C (1 / ((4 * p * q * s : ℕ) : ℚ)) *
+      (C ((1 : ℕ) : ℚ) * X + C ((4 * p * p * q + s : ℕ) : ℚ))
+    refine solvable_typeII_of (C (p : ℚ)) (C (s : ℚ) * Pm - C (p : ℚ)) Pm (C (q : ℚ))
+      (fun k h0 => ?_)
+    have hdvd := linOK_dvd' hd k
+    obtain ⟨m, hm⟩ := hdvd
+    have hmq : (M * k + r) + (4 * p * p * q + s) = 4 * p * q * s * m := by simpa using hm
+    have hm' : m = (M * k + r + (4 * p * p * q + s)) / (4 * p * q * s) := by
+      rw [hmq, Nat.mul_div_cancel_left _ (by positivity)]
+    obtain ⟨B, hB0, hm0, hBm, he⟩ := II3_eq h0 hmq (Nat.lt_of_lt_of_le hlt (by
+      rw [hm']; exact Nat.mul_le_mul_left _ (Nat.div_le_div_right (by omega))))
+    have hPm : Pm.eval ((M * k + r : ℕ) : ℚ) = m := eval_lin' h4s hm
+    refine ⟨p, B, m, q, hp, hB0, hm0, hq, by simp, ?_, hPm, by simp, he⟩
+    simp only [Polynomial.eval_sub, Polynomial.eval_mul, Polynomial.eval_C, hPm]
+    have : ((B + p : ℕ) : ℚ) = ((s * m : ℕ) : ℚ) := by rw [hBm]
+    push_cast at this; linarith
+  · contradiction
+
 /-! ### 3. Divisor scaling -/
 
 /-- **Item 3.** If q ≥ 2, q mod 840 is outside Mordell's six classes `EXC`, q | M and q | r,
@@ -226,8 +372,8 @@ theorem solvable_of_divisor {M r q : ℕ} (h2 : 2 ≤ q) (hq : q % 840 ∉ EXC) 
 
 /-- Every reason accepted by the tree checker's `entryOK` (any kind other than 0, the
 exclusions) makes its class solvable by polynomials (M > 0). This covers kinds 1–2
-(`witOK`), 3 (a divisor) and 5–10 (an Elsholtz–Tao family checked by `famOK`). -/
-theorem solvable_of_entryOK {M c : ℕ} {exc : List ℕ} {w : Wit} (hM : 0 < M) (hk : w.1 ≠ 0)
+(`witOK`), 3 (a divisor) and 5–10 (an Elsholtz–Tao family checked by `famLinOK`). -/
+theorem solvable_of_entryOK {M c : ℕ} {exc : NatTree} {w : Wit} (_hM : 0 < M) (hk : w.1 ≠ 0)
     (h : entryOK M exc c w = true) : SolvableByPolynomials M c := by
   obtain ⟨k, a, b, x⟩ := w
   unfold entryOK at h
@@ -239,9 +385,7 @@ theorem solvable_of_entryOK {M c : ℕ} {exc : List ℕ} {w : Wit} (hM : 0 < M) 
     exact solvable_of_divisor h2 (by simpa using hq) (Nat.dvd_of_mod_eq_zero hqM)
       (Nat.dvd_of_mod_eq_zero hqc)
   split at h
-  · split at h
-    · exact solvable_of_famOK hM h
-    · contradiction
+  · exact solvable_of_famLinOK h
   · exact solvable_of_witOK h
 
 /-- The easy classes are reasons of the same kind: n even is the divisor q = 2, and
