@@ -20,10 +20,10 @@ namespace Xi5
 candidates A = 4atc − P are the A ≡ −4a²tτ' (mod P) with A ≤ (4a²t + P)/(P − τ). -/
 def abOne (P a t τ τ' : ℕ) : Bool :=
   allBelow ((4 * a * a * t + P) / (P - τ) / P + 1) fun i =>
-    !((4 * a * a * t + P) % ((P - τ' * (4 * a * a * t) % P) % P + i * P) == 0 &&
-      (P - τ' * (4 * a * a * t) % P) % P + i * P != 0 &&
-      ((P - τ' * (4 * a * a * t) % P) % P + i * P + P) % (4 * a * t) == 0 &&
-      ((4 * a * a * t + P) / ((P - τ' * (4 * a * a * t) % P) % P + i * P) + τ) % P == 0)
+    !(Nat.beq ((4 * a * a * t + P) % ((P - τ' * (4 * a * a * t) % P) % P + i * P)) 0 &&
+      !Nat.beq ((P - τ' * (4 * a * a * t) % P) % P + i * P) 0 &&
+      Nat.beq (((P - τ' * (4 * a * a * t) % P) % P + i * P + P) % (4 * a * t)) 0 &&
+      Nat.beq (((4 * a * a * t + P) / ((P - τ' * (4 * a * a * t) % P) % P + i * P) + τ) % P) 0)
 
 theorem abOne_sound {P a t τ τ' c e : ℕ} (hP : 0 < P) (hτ : τ < P) (hinv : τ * τ' % P = 1 % P)
     (hchk : abOne P a t τ τ' = true) (he : 0 < e)
@@ -55,12 +55,16 @@ theorem abOne_sound {P a t τ τ' c e : ℕ} (hP : 0 < P) (hτ : τ < P) (hinv :
   have hAeq : (P - τ' * (4 * a * a * t) % P) % P + A / P * P = A := by
     rw [← hmod]; exact Nat.mod_add_div' A P
   simp only [hAeq] at hspec
-  have hc1 : N % A = 0 := by rw [← hAe]; simp
-  have hc2 : (A + P) % (4 * a * t) = 0 := by
-    rw [show A + P = 4 * a * t * c by omega]; simp
   have hc3 : N / A = e := by rw [← hAe]; exact Nat.mul_div_cancel_left e hA0
-  have hc4 : (e + τ) % P = 0 := Nat.mod_eq_zero_of_dvd hd
-  simp [hc1, hc2, hc3, hc4, hA0.ne'] at hspec
+  have k1 : Nat.beq (N % A) 0 = true := by rw [Nat.beq_eq, ← hAe]; simp
+  have k2 : (!Nat.beq A 0) = true := by
+    rw [Bool.not_eq_true', ← Bool.not_eq_true, Nat.beq_eq]; omega
+  have k3 : Nat.beq ((A + P) % (4 * a * t)) 0 = true := by
+    rw [Nat.beq_eq, show A + P = 4 * a * t * c by omega]; simp
+  have k4 : Nat.beq ((N / A + τ) % P) 0 = true := by
+    rw [Nat.beq_eq, hc3]; exact Nat.mod_eq_zero_of_dvd hd
+  rw [k1, k2, k3, k4] at hspec
+  exact absurd hspec (by decide)
 
 /-- The range of t searched at a: t ≤ 3P/(4a), and 4at(P − τ − a) ≤ P(P − τ + 1) when a < P − τ
 (from c ≥ 1 and e ≥ P − τ; see `ab_tight`). -/
@@ -136,14 +140,15 @@ theorem ab_core {P τ τ' : ℕ} (hP : 0 < P) (hok : ABOK P τ τ') (hτ : τ < 
 
 /-! ## Type B -/
 
-/-- No k with (4mdk − P) ∣ 4m²d + 1 (and 4mdk > P). -/
+/-- No k with (4mdk − P) ∣ 4m²d + 1 (and 4mdk > P), among k ≤ 2P/(4md − 1). The bound comes
+from m = min(a, w) (`deepB_sound`). -/
 def deepB (P m d : ℕ) : Bool :=
-  let N := 4 * m * m * d + 1
-  allBelow ((N + P) / (4 * m * d) + 1) fun k =>
-    !(decide (P < 4 * m * d * k) && N % (4 * m * d * k - P) == 0)
+  allBelow (2 * P / (4 * m * d - 1) + 1) fun k =>
+    !(Nat.blt P (4 * m * d * k) && Nat.beq ((4 * m * m * d + 1) % (4 * m * d * k - P)) 0)
 
-theorem deepB_sound {P m d g k : ℕ} (hchk : deepB P m d = true) (hg : 0 < g)
-    (hk : g * (4 * m * d * k) = P * g + 4 * m * m * d + 1) : False := by
+theorem deepB_sound {P m d g k : ℕ} (hchk : deepB P m d = true) (_hg : 0 < g)
+    (hk : g * (4 * m * d * k) = P * g + 4 * m * m * d + 1)
+    (hk2 : k * (4 * m * d - 1) ≤ 2 * P) : False := by
   dsimp only [deepB] at hchk
   have hlt : P < 4 * m * d * k := by
     have : g * P < g * (4 * m * d * k) := by rw [hk, Nat.mul_comm g P]; omega
@@ -151,17 +156,42 @@ theorem deepB_sound {P m d g k : ℕ} (hchk : deepB P m d = true) (hg : 0 < g)
   set D := 4 * m * d * k - P
   have hgD : g * D = 4 * m * m * d + 1 := by
     simp only [D]; rw [Nat.mul_sub, hk, Nat.mul_comm g P]; omega
-  have hD : 0 < D := by omega
-  have hDN : D ≤ 4 * m * m * d + 1 := by rw [← hgD]; exact Nat.le_mul_of_pos_left _ hg
   have hmd : 0 < 4 * m * d := by
     rcases Nat.eq_zero_or_pos (4 * m * d) with h | h
     · rw [h] at hlt; omega
     · exact h
-  have hkb : k ≤ (4 * m * m * d + 1 + P) / (4 * m * d) :=
-    (Nat.le_div_iff_mul_le hmd).mpr (by rw [Nat.mul_comm]; omega)
+  have hmd1 : 0 < 4 * m * d - 1 := by
+    rcases Nat.eq_zero_or_pos m with h | h
+    · subst h; simp at hmd
+    rcases Nat.eq_zero_or_pos d with h' | h'
+    · subst h'; simp at hmd
+    have : 4 ≤ 4 * m * d := by nlinarith
+    omega
+  have hkb : k ≤ 2 * P / (4 * m * d - 1) := (Nat.le_div_iff_mul_le hmd1).mpr hk2
   have hspec := allBelow_spec hchk k (by omega)
-  have : (4 * m * m * d + 1) % D = 0 := by rw [← hgD]; simp
-  simp [hlt, this, D] at hspec
+  have k1 : Nat.blt P (4 * m * d * k) = true := by rw [Nat.blt_eq]; exact hlt
+  have k2 : Nat.beq ((4 * m * m * d + 1) % (4 * m * d * k - P)) 0 = true := by
+    rw [Nat.beq_eq]; show (4 * m * m * d + 1) % D = 0; rw [← hgD]; simp
+  rw [k1, k2] at hspec
+  exact absurd hspec (by decide)
+
+/-- From g·k = m + w, 4mdw = Pg + 1 and m ≤ w: k(4md − 1) ≤ 2P. -/
+theorem k_bound {P m d w g k : ℕ} (hw : 1 ≤ w) (hmw : m ≤ w) (hk : m + w = g * k)
+    (heq : 4 * m * d * w = P * g + 1) : k * (4 * m * d - 1) ≤ 2 * P := by
+  -- (4mdw − 1)k = Pgk = P(m + w) ≤ 2Pw, and k(4md − 1)w ≤ (4mdw − 1)k
+  have h1 : (4 * m * d * w - 1) * k = P * (m + w) := by
+    rw [heq, Nat.add_sub_cancel, hk]; ring
+  have h2 : k * (4 * m * d - 1) * w ≤ (4 * m * d * w - 1) * k := by
+    rcases Nat.eq_zero_or_pos (4 * m * d) with h0 | h0
+    · rw [h0]; simp
+    · zify [show 1 ≤ 4 * m * d by omega, show 1 ≤ 4 * m * d * w by nlinarith]
+      have : (0 : ℤ) ≤ k := by positivity
+      nlinarith
+  have h3 : k * (4 * m * d - 1) * w ≤ 2 * P * w := by
+    calc k * (4 * m * d - 1) * w ≤ (4 * m * d * w - 1) * k := h2
+      _ = P * (m + w) := h1
+      _ ≤ 2 * P * w := by nlinarith
+  exact Nat.le_of_mul_le_mul_right h3 hw
 
 /-- The B check at the pair (m, d), m = min(a, w): the residue v = 4m²d mod P passes `ok`
 (the generated `ok` rejects the residues −τ and −τ⁻¹ of the targets), or no k exists. -/
@@ -203,7 +233,7 @@ theorem b_core {P : ℕ} {ok : ℕ → Bool} (hP : 0 < P) (hok : BOK P ok) {τ �
     simp only [bOne, Bool.or_eq_true] at hchk
     rcases hchk with h | h
     · rw [mod_of_dvd_add hP (by rwa [Nat.add_comm] at hτ), h1] at h; exact absurd h (by simp)
-    · refine deepB_sound h (g := g) (k := k) (by omega) ?_
+    · refine deepB_sound h (g := g) (k := k) (by omega) ?_ (k_bound hw haw hk heq)
       have : g * (4 * a * d * k) = 4 * a * d * (a + w) := by rw [hk]; ring
       rw [this, Nat.mul_add, heq]; ring
   · -- m = w
@@ -227,6 +257,7 @@ theorem b_core {P : ℕ} {ok : ℕ → Bool} (hP : 0 < P) (hok : BOK P ok) {τ �
     · rw [Nat.mul_one] at hw'
       rw [mod_of_dvd_add hP hw', h2] at h; exact absurd h (by simp)
     · refine deepB_sound h (g := g) (k := k) (by omega) ?_
+        (k_bound ha hwa (by rw [Nat.add_comm]; exact hk) (by rw [← heq]; ring))
       have : g * (4 * w * d * k) = 4 * a * d * w + 4 * w * w * d := by
         rw [show g * (4 * w * d * k) = 4 * w * d * (g * k) by ring, ← hk]; ring
       rw [this, heq]; ring
@@ -236,7 +267,8 @@ theorem b_core {P : ℕ} {ok : ℕ → Bool} (hP : 0 < P) (hok : BOK P ok) {τ �
 /-- The ad check at (x, y) for K = 17^k: with M = 4xy, the least positive δ ≡ −K (mod M) does
 not divide x + y. Pairs with y < x pass trivially. -/
 def adOne (K x y : ℕ) : Bool :=
-  decide (y < x) || (let M := 4 * x * y; let r := (M - K % M) % M; r == 0 || (x + y) % r != 0)
+  Nat.blt y x || (Nat.beq ((4 * x * y - K % (4 * x * y)) % (4 * x * y)) 0 ||
+    !Nat.beq ((x + y) % ((4 * x * y - K % (4 * x * y)) % (4 * x * y))) 0)
 
 theorem adOne_sound {K x y a₁ d₁ : ℕ} (hx : 1 ≤ x) (hxy : x ≤ y) (ha : 1 ≤ a₁)
     (heq : a₁ * (4 * d₁ * x * y) = x + y + a₁ * K) (hchk : adOne K x y = true) : False := by
@@ -256,12 +288,13 @@ theorem adOne_sound {K x y a₁ d₁ : ℕ} (hx : 1 ≤ x) (hxy : x ≤ y) (ha :
     mod_of_dvd_add (by omega) ⟨d₁, by rw [hδ]; rw [Nat.sub_add_cancel hK]; ring⟩
   rw [Nat.mod_eq_of_lt (by omega)] at hmod
   have hdiv : (x + y) % δ = 0 := by rw [← hδe]; simp
-  simp only [adOne, Bool.or_eq_true, decide_eq_true_eq, beq_iff_eq, bne_iff_ne, ne_eq] at hchk
+  unfold adOne at hchk
   rw [← hmod] at hchk
-  rcases hchk with h | h | h
-  · omega
-  · omega
-  · exact h hdiv
+  have k1 : Nat.blt y x = false := by rw [← Bool.not_eq_true, Nat.blt_eq]; omega
+  have k2 : Nat.beq δ 0 = false := by rw [← Bool.not_eq_true, Nat.beq_eq]; omega
+  have k3 : Nat.beq ((x + y) % δ) 0 = true := by rw [Nat.beq_eq]; exact hdiv
+  rw [k1, k2, k3] at hchk
+  exact absurd hchk (by decide)
 
 /-- The ad check passes at every (x, y) with 1 ≤ x ≤ y, P ∣ y + μx and 4xy ≤ x + y + K. -/
 def ADOK (P K μ : ℕ) : Prop :=
