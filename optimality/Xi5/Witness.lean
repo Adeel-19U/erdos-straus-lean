@@ -1,5 +1,5 @@
 import Xi5.Main
-import ErdosStraus.Congruence
+import Xi5.WitnessAll
 
 /-!
 # The main project's congruence witnesses never reach ξ₅ or ξ₇ (v₁₇(M) ≤ `maxLevel`)
@@ -15,25 +15,10 @@ modulo M is prime to M, and then:
 So `no_witness`: no witness passes `witOK` on the class of such an n, whenever
 v₁₇(M) ≤ `maxLevel`. (The Elsholtz–Tao families of `famOK`, kinds 5–10, are covered by
 `xi5_not_in_family` as families; the link from their polynomial encoding `famOfTag` to `Fam` is
-not formalized here.)
+not formalized here.) `Xi5/WitnessAll.lean` removes the level bound, for Type I and II.
 -/
 
 namespace Xi5
-
-theorem Agrees.of_dvd {u D M n : ℕ} (hM : M ≠ 0) (h : Agrees u M n) (hD : D ∣ M) :
-    Agrees u D n :=
-  ⟨h.1.of_dvd (Nat.ordProj_dvd_ordProj_of_dvd hM hD 17),
-    h.2.of_dvd (Nat.ordCompl_dvd_ordCompl_of_dvd hD 17)⟩
-
-/-- A number that agrees with ξ(u) modulo M, 17 ∤ u, is prime to M. -/
-theorem Agrees.coprime {u M n : ℕ} (hu : ¬ 17 ∣ u) (h : Agrees u M n) : Nat.Coprime n M := by
-  have h1 : Nat.Coprime n (17 ^ M.factorization 17) := by
-    unfold Nat.Coprime; rw [h.1.gcd_eq]
-    exact Nat.Coprime.pow_right _ ((Nat.Prime.coprime_iff_not_dvd prime17).mpr hu).symm
-  have h2 : Nat.Coprime n (M / 17 ^ M.factorization 17) := by
-    unfold Nat.Coprime; rw [h.2.gcd_eq]; simp
-  have := Nat.Coprime.mul_right h1 h2
-  rwa [Nat.ordProj_mul_ordCompl_eq_self] at this
 
 /-- No Type I or Type II witness of the main project passes `witOK` on the class of a number
 that agrees with ξ(u) modulo M, when the checks pass up to `maxLevel` ≥ v₁₇(M). -/

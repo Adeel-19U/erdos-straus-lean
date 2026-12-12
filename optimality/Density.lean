@@ -1,4 +1,5 @@
 import Density.Count
+import Density.Zero
 import ErdosStraus.Salez7
 
 /-!
@@ -59,3 +60,4 @@ end ErdosStrausDensity
 
 #print axioms ErdosStrausDensity.card_not_ES_le
 #print axioms ErdosStrausDensity.card_not_ES_le'
+#print axioms ErdosStrausDensity.density_not_ES_zero
