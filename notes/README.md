@@ -16,6 +16,7 @@ the compared theorems. Labels in each note: Lean, paper, computed, heuristic.
 | `x-1113.md`, `x-1113-data/` | 24 | η = (2 at 11, 2 at 13, 1 elsewhere) is covered (II3 class mod 12,670,944); 11 other {11,13} survivors to level (3,3), incomplete; x1113.c with per-type deficits |
 | `preprints.md` | 30 | the two Nov 2026 density preprints: Dahan (5/7) has a gap in Prop. 7.7; Trybushnyi (3/4) holds up on the parts read, Lean package on Zenodo not built here |
 | `p-residues.md`, `p-residues-data/` | 27 | the undecided P residues: real hard points need a second special prime; 16 of 18 have explicit candidate points excluded at all levels for one-sided classes (paper + computed), split classes only to 10⁷; none settled |
+| `cond-families.md`, `cond-families-data/` | 31 | divisor-conditional witness families C(T,e,a); greedy cover of all hard primes < 10⁹ by 33 conditions; under Schinzel's H no finite list suffices (least e unbounded) |
 | `prime-powers.md`, `prime-powers-data/` | 2 | refining the p = 13 survivors by prime powers (computed, bounded) |
 
 The scripts are in `scripts/analysis/`. The parity rules of `frontier-theory.md` §3 are proved
