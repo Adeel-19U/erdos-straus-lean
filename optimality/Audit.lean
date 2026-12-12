@@ -70,3 +70,6 @@ target. -/
 #print axioms Xi5.LimitCert.mem_of_cert
 #print axioms Xi5.LimitCert.easy_direction_17_11
 #print axioms Xi5.LimitCert.easy_direction_17_13
+#print axioms Xi5.LimitCert.mem_of_cert1
+#print axioms Xi5.LimitCert.single_prime_11
+#print axioms Xi5.LimitCert.single_prime_13
