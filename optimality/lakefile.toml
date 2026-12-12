@@ -24,3 +24,8 @@ name = "Optimality"
 
 [[lean_lib]]
 name = "Density"
+
+# ξ₅ at 17 (brief 8): not a default target, because the kernel certificates take a while.
+# Build with `lake build Xi5`.
+[[lean_lib]]
+name = "Xi5"
