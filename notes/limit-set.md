@@ -112,8 +112,8 @@ one prime. The derivations are those of frontier-theory §5.1 line by line. I2 w
 through (a, d, w) = (c, (gR + 1)/(4ac), a), as there. In II2 the small pair is not in the modulus, so
 a and d may contain S-primes that are not in R.
 
-**Lemma 2.1 (only a²d matters in ad, mx3).** Moving 17-squares from d to a keeps a²d and the S-free
-parts. It replaces L by a divisor, so the new class contains the old. So D may be taken squarefree:
+**Lemma 2.1 (only a²d matters in ad, mx3).** Moving squares of S-primes from d to a keeps a²d and the
+S-free parts. It replaces L by a divisor, so the new class contains the old. So D may be taken squarefree:
 D | pq. [paper; as Lemma 2.2 of `xi5-all-levels.md`.]
 
 **Lemma 2.2 (parity in type ad).** If a type-ad class contains (u, v), then
@@ -136,9 +136,10 @@ of f, so the Jacobi symbol (−d/f) is 1. Also f ≡ 3 (mod 4), (−1/f) = −1,
   * If Aa' ≤ Cc', then 4a'w ≤ 2CR + 1 and g | 4Aa'²w + C, with g ≡ −1/R (mod 4a'w).
   * Symmetrically, if Aa' > Cc', with (A, a') and (C, c') exchanged.
 
-In each divisor search, g or its cofactor is ≤ the square root, in a known residue class. All
-three facts (g | Ka' + w, and the two divisor reformulations) are re-derived both ways in the code
-comments. Every parameter set found is re-checked against the original conditions. ∎
+In each divisor search, g or its cofactor is ≤ the square root, in a known residue class. The
+converse of each reformulation is the same computation read backwards: a divisor g of the right class
+gives an integer a' (or c') that satisfies the original conditions. The program does not rely on
+it: every parameter set found is re-checked against the original conditions. ∎
 
 **Program.** `scripts/analysis/limit_set.c p q J K` marks, for every level (j, k) ≤ (J, K), every centre
 of every type, and counts the survivors. q = 0 gives the single-prime sets.
@@ -171,7 +172,7 @@ Targets at level (j, k): 8·17^{j−1} non-residues u times φ(q^k) values v.
 | 5 | 3 | 37 | 560 | 6 | 70 | 1037 | | |
 | 7 | 2 | 26 | 396 | 6 | 75 | 1136 | | |
 | 11 | 2 | 26 | 396 | 17 | 217 | | 183 | 2326 |
-| 13 | 2 | 26 | 396 | 18 | 233 | | | Q13 |
+| 13 | 2 | 26 | 396 | 18 | 233 | | 221 | 2848 |
 | 19 | 9 | 89 | 1350 | | | | | |
 | 23 | 6 | 72 | 1070 | | | | | |
 | 29 | 11 | 112 | 1671 | | | | | |
@@ -217,8 +218,8 @@ The surviving v include squares ≠ 1 and non-residues at q (for q = 19, 13 ∈ 
   |---|---|---|
   | (17, 11), j = 1 | 17/22 = 0.773 | 183/187 = 0.979 |
   | (17, 11), j = 2 | 217/286 = 0.759 | 2326/2387 = 0.974 |
-  | (17, 13), j = 1 | 18/26 = 0.692 | |
-  | (17, 13), j = 2 | 233/338 = 0.689 | R13 |
+  | (17, 13), j = 1 | 18/26 = 0.692 | 221/234 = 0.944 |
+  | (17, 13), j = 2 | 233/338 = 0.689 | 2848/3029 = 0.940 |
   | (17, 7), j = 1, 2, 3 | 0.43, 0.41, 0.41 | |
   | (17, 5), j = 1, 2, 3 | 0.40, 0.38, 0.37 | |
 
@@ -287,7 +288,7 @@ prime but p, u ∈ U_p", is item 1 only.
 * Item 2 predicts that, in each slice, the share of surviving lifts in each coordinate direction tends
   to 1. Observed:
   * p-direction: 0.77 → 0.90 → 0.99 (p = 17); 0.27 → 0.61 for the {11, 13} slice.
-  * q-direction: 0.77 → 0.98 (q = 11); 0.38 → 0.74 for {11, 13}.
+  * q-direction: 0.77 → 0.98 (q = 11); 0.69 → 0.94 (q = 13); 0.38 → 0.74 for {11, 13}.
   * For q = 5 and 7, the q-direction share at k = 2 is about 0.4 at every u level. Level k = 3 was
     not computed for q = 5 and 7 (cost).
 * Item 3 rests on item 2 plus the observed survivors with v ≢ 1. Those survivors are certain only at
@@ -326,9 +327,9 @@ set. The other half, that some point of that set really lies in X, is the hard d
 open: ξ₅ is the candidate, excluded to v₁₇ ≤ 9 only.
 
 A few certificate classes:
-* For u = 5: v = 4 needs I2 (11, 13, 51), the class 1093 mod 29172; v = 5 needs II3 (60, 17, 11759).
+* For u = 5: v = 4 uses I2 (11, 13, 51), the class 1093 mod 29172; v = 5 uses II3 (60, 17, 11759).
   Non-residues v at 11 are covered by classes using 11 alone.
-* For 13: the pair (5, 10) needs II3 (39, 181, 8687), the class 244176241 mod 245286132. That is a
+* For 13: the pair (5, 10) uses II3 (39, 181, 8687), the class 244176241 mod 245286132. That is a
   mixed class (13 in a, 17 in e) with small pair 39·181 = 7059.
 
 **Theorem 5.3 (U₁₁ = U₁₃ = ∅)** [computed, certificate]. Every ξ(u), u a non-residue mod 11 or 13,
@@ -402,7 +403,7 @@ and II witnesses, for all 1,587,581 primes n ≤ 10⁹ in Mordell's six classes:
   Conjecture 5.1 (positive measure, hence X_{17,q} ≠ X_{17}) is heuristic.
 * **Bounds.** The mixed-type bounds (Lemma 2.3) and the parity lemma are [paper], not Lean. The
   cross-checks of §2 are the evidence that the enumeration is complete.
-* **Levels not reached.** q-level 3 for q = 5 and 7, and for q = 13 at u level 3. Single-prime
+* **Levels not reached.** q-level 3 for q = 5 and 7, and q-level 3 at u level 3 for every q. Single-prime
   level 4 for p = 37, 41 and 43, where type ad costs about p⁷ steps. Levels (3,3) and beyond for
   any pair: type ad there costs about L²/p steps.
 * **No Lean.** Theorems 5.2 and 5.3 are finite lists of polynomial identities, a natural first
