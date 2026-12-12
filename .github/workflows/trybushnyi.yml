@@ -1,0 +1,47 @@
+name: trybushnyi
+
+# Builds the third-party Lean supplement of Trybushnyi, arXiv:2611.14167 (see
+# external/trybushnyi/README.md). Manual trigger only. The archive is pinned by SHA-256; nothing is
+# copied into the repository. Read-only token, no secrets.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Download and verify the pinned archive
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -sSfL -o t.zip \
+            "https://zenodo.org/api/records/24017156/files/erdos-straus-34-supplement-lean-v2.zip/content"
+          echo "5c49ec66c021f0923c4a20611405b2d5ef6e9e6e6f2d1ecf018abcf603f1b7bf  t.zip" | sha256sum -c -
+          unzip -q t.zip
+          ls
+      - name: Install elan (toolchain from the package's lean-toolchain)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build with the package's own script (lean4checker replay)
+        run: |
+          cd "$RUNNER_TEMP/erdos-straus-34-supplement-lean-v2"
+          cat lean-toolchain
+          mkdir -p "$RUNNER_TEMP/logs"
+          ./compile.sh --lean4checker 2>&1 | tee "$RUNNER_TEMP/logs/compile.txt"
+      - name: Axiom summary
+        if: always()
+        run: |
+          L="$RUNNER_TEMP/logs/compile.txt"
+          echo "standard: $(grep -c 'depends on axioms: \[propext, Classical.choice, Quot.sound\]' "$L")"
+          echo "sorryAx:  $(grep -c sorryAx "$L")"
+          grep -E "depends on axioms" "$L" | grep -v "\[propext, Classical.choice, Quot.sound\]" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: trybushnyi-build-log
+          path: ${{ runner.temp }}/logs/
