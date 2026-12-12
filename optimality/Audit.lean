@@ -85,3 +85,6 @@ target. -/
 #print axioms ErdosStrausOptimality.FamLink.entryOK_not_of_family
 #print axioms ErdosStrausOptimality.FamLink.entryOK_not_xi_ab
 #print axioms ErdosStrausOptimality.FamLink.entryOK_not_xi_inv_ab
+#print axioms Xi5.LimitCert.mem_of_cert1
+#print axioms Xi5.LimitCert.single_prime_11
+#print axioms Xi5.LimitCert.single_prime_13
