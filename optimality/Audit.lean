@@ -70,3 +70,7 @@ target. -/
 #print axioms Xi5.LimitCert.mem_of_cert
 #print axioms Xi5.LimitCert.easy_direction_17_11
 #print axioms Xi5.LimitCert.easy_direction_17_13
+#print axioms Xi5.two_not_in_abL
+#print axioms Xi5.two_inv_not_in_abL
+#print axioms Xi5.two_not_in_witness
+#print axioms Xi5.two_inv_not_in_witness
