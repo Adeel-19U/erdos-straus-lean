@@ -95,6 +95,7 @@ These are proved in the same library but are not among the eight statements in `
 | `conjecture_iff_erdos_242` | The conjecture as defined here is exactly formal-conjectures' `erdos_242`. |
 | `ES_iff_distinct` | For n ≥ 3, repeated denominators make no difference. |
 | `ES_typeI_cong`, `ES_typeII_cong` | The two congruence tests, for all parameters. |
+| `card_not_ES_le` (in `optimality/`) | For every X, at most 145,283 · (⌊X / 892,371,480⌋ + 1) integers 1 ≤ n ≤ X have no solution. |
 
 Notes on these, so none is read as more than it is:
 
@@ -110,6 +111,12 @@ Notes on these, so none is read as more than it is:
   2014, to 10^17; Mihnea and Dumitru, 2025, primes to 10^18). Its point is that it is checked
   by the Lean kernel, not that it is large.
 * **The reduction to primes** is standard: a solution for m scales to every multiple of m.
+* **The density bound** (`optimality/Density.lean`, Mathlib) is counting on top of the theorem
+  mod 892,371,480: a possible counterexample lies in one of its 142,560 classes of squares of units
+  or 2,723 listed classes, and each class has at most ⌊X / 892,371,480⌋ + 1 members up to X. That
+  possible counterexamples have density zero is classical (Vaughan 1970), with far stronger
+  bounds since; the fraction here, about 1.63·10⁻⁴, does not even tend to zero. What is new is
+  only that this explicit bound is checked by the Lean kernel from the certificate.
 
 ## Literature and previous formalizations
 

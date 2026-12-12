@@ -52,6 +52,16 @@ surfaces*, Bull. LMS 52 (2020)), going back to quadratic conditions of Yamamoto.
 the conjecture for all primes has to produce such a pair. The parameter lemmas are adapted
 from erdos-tracka (MIT License), and the sign computation is `Optimality/Reciprocity.lean`.
 
+`Density.lean` (a separate library, `Density`, which imports the main project) proves an
+explicit density bound from `ES_salez7` (`card_not_ES_le`): for every X, at most
+145,283 · (⌊X / 892,371,480⌋ + 1) integers 1 ≤ n ≤ X have no solution, where 145,283 = 142,560
+squares of units mod 892,371,480 (bounded via the Chinese remainder theorem in
+`Density/Count.lean`) plus 2,723 listed classes. Density zero is classical (Vaughan 1970); what
+is new is only that this explicit bound is formally checked. Building it builds the main
+project's certificate mod 892,371,480 too (about 25 minutes on two cores). It is not imported by
+`Optimality` because the main project's `Poly` would clash with Mathlib's `Poly`
+(`Mathlib.NumberTheory.Dioph`); `Density` imports only the small part of Mathlib it needs.
+
 ```
 cd optimality
 lake exe cache get
