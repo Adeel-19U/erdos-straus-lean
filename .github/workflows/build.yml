@@ -46,3 +46,5 @@ jobs:
         run: |
           lake exe cache get
           lake build
+      - name: Axiom audit of the optimality theorems (standard axioms only, no sorryAx)
+        run: bash scripts/audit_optimality.sh

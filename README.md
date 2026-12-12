@@ -10,9 +10,13 @@ are positive integers x < y < z with
 It is open. This repository does **not** prove it. It contains complete, machine-checked Lean 4
 proofs of Mordell's classical partial result, of Ionascu and Wilson's sharpenings of it, and of
 versions of Ionascu and Wilson's and Salez's computer sieves with fewer exceptional classes than
-those searches reported, together with further formal results described below. Everything builds on Lean core alone (no Mathlib), with no `sorry` in any proof (the statement
+those searches reported, together with further formal results described below. The main package (the repository root, with the eight
+statements) builds on Lean core alone (no Mathlib), with no `sorry` in any proof (the statement
 file `Challenge.lean` has them by design; see below), and depends only
-on Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`).
+on Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`). The separate
+[`optimality/`](optimality/) project, about the limits of the method, uses Mathlib and
+erdos-tracka; its theorems are not among the eight statements and also use only the standard
+axioms (checked by `optimality/Audit.lean` in CI).
 
 ## The main results
 

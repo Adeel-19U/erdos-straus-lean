@@ -242,6 +242,19 @@ method, not about the conjecture: it says nothing about whether the escaping pri
 solutions, and "solvable by polynomials" is erdos-tracka's definition, which a reader has to
 accept for this remark.
 
+**Near-squares and parity, proved.** A near-square class at a prime p is a quadratic
+non-residue at p and the square of a unit modulo the rest of the modulus.
+`optimality/Optimality/NearSquare.lean` proves that a class solvable by polynomials that
+contains a near-square class at p has p in its modulus (`dvd_of_solvable`, from
+`no_poly_of_square`). `optimality/Optimality/Parity.lean` proves, by quadratic reciprocity, a
+parity rule for each of the seven families of Elsholtz–Tao, Prop. 1.9, as tabled in the
+optimality README: p divides the family's parameters to an odd power (II1, I4: v_p(ab); II2:
+v_p(f); I1: v_p(d); I2: v_p(acf); II3: v_p(de); I3: v_p(d), with p ∤ f). They are stated for
+integers and for classes (`II1_class` … `I3_class`), and for the Type II witnesses the
+certificates use (`witII_parity`). These are necessary conditions on any family class that
+covers a near-square; they settle no new class of the eight statements. The families are taken
+as tabled; their match with Elsholtz–Tao's paper and with `famOK` kinds 5–10 is not formalized.
+
 **An explicit density bound, proved.** `optimality/Density.lean` derives from `ES_salez7`
 that for every X at most 145,280 · (⌊X / 892,371,480⌋ + 1) integers 1 ≤ n ≤ X have no solution
 (`card_not_ES_le`; 145,280 = 142,560 squares of units + 2,720 listed classes). Density zero is
