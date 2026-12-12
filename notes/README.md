@@ -14,6 +14,7 @@ the compared theorems. Labels in each note: Lean, paper, computed, heuristic.
 | `xi5-ab-all.md` | 17 | type ab at every level for ξ(τ), 1 ≤ τ ≤ 7: now Lean on main (`Xi5/ABAll.lean`) |
 | `hard-primes.md`, `hard-primes-data/` | 22 | explicit witness family G_ℓ (ab ≤ 6ℓ, paper); exact obstruction W_ℓ via (★) (paper + computed); ℓ ≤ 61 split G ⊔ W ⊔ P; check on all primes < 10¹¹ |
 | `x-1113.md`, `x-1113-data/` | 24 | η = (2 at 11, 2 at 13, 1 elsewhere) is covered (II3 class mod 12,670,944); 11 other {11,13} survivors to level (3,3), incomplete; x1113.c with per-type deficits |
+| `preprints.md` | 30 | the two Nov 2026 density preprints: Dahan (5/7) has a gap in Prop. 7.7; Trybushnyi (3/4) holds up on the parts read, Lean package on Zenodo not built here |
 | `prime-powers.md`, `prime-powers-data/` | 2 | refining the p = 13 survivors by prime powers (computed, bounded) |
 
 The scripts are in `scripts/analysis/`. The parity rules of `frontier-theory.md` §3 are proved
