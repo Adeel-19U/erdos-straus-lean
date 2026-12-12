@@ -1,0 +1,1 @@
+mx3b at level (3,3) (13 in the small pair, 11 in the large parameter) did not finish within the 1260 s cap (lower levels of that run lost; recomputed in targets_32/23_mx3b.txt).

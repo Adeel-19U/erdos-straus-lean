@@ -1,0 +1,41 @@
+eta = (2 at 11, 2 at 13); TYPES=ab,ad,adT,B,mx3a,mx3b,mx2a,mx2b TOL=2
+level (0,1): min deficit 1
+  ab   centres 2, deficit hist [0:0 1:2 2:0 3+:0], min 1 (x2) e.g. ab a,b,e (13, 1, 7), centre (0 mod 1, 6 mod 13), agreement (0,0)
+  ad   centres 2, deficit hist [0:0 1:2 2:0 3+:0], min 1 (x2) e.g. ad a,d,f,h (1, 26, 7, 15), centre (0 mod 1, 6 mod 13), agreement (0,0)
+  B    centres 4, deficit hist [0:0 1:4 2:0 3+:0], min 1 (x4) e.g. B a,d,g,R (1, 2, 3, 13), centre (0 mod 1, 5 mod 13), agreement (0,0)
+level (0,2): min deficit 1
+  ad   centres 24, deficit hist [0:0 1:3 2:21 3+:0], min 1 (x3) e.g. ad a,d,f,h (234, 13, 71, 40103), centre (0 mod 1, 119 mod 169), agreement (0,1)
+  adT  centres 6, deficit hist [0:0 1:3 2:3 3+:0], min 1 (x3) e.g. ad a,d,f,h (481, 65, 739, 81399), centre (0 mod 1, 106 mod 169), agreement (0,1)
+level (1,0): min deficit 1
+  ab   centres 3, deficit hist [0:0 1:3 2:0 3+:0], min 1 (x3) e.g. ab a,b,e (44, 1, 15), centre (7 mod 11, 0 mod 1), agreement (0,0)
+  ad   centres 3, deficit hist [0:0 1:3 2:0 3+:0], min 1 (x3) e.g. ad a,d,f,h (4, 11, 15, 47), centre (7 mod 11, 0 mod 1), agreement (0,0)
+  B    centres 3, deficit hist [0:0 1:3 2:0 3+:0], min 1 (x3) e.g. B a,d,g,R (1, 1, 1, 11), centre (7 mod 11, 0 mod 1), agreement (0,0)
+level (1,1): min deficit 1
+  ab   centres 27, deficit hist [0:0 1:6 2:21 3+:0], min 1 (x6) e.g. ab a,b,e (65, 11, 19), centre (4 mod 11, 2 mod 13), agreement (0,1)
+  ad   centres 55, deficit hist [0:0 1:14 2:41 3+:0], min 1 (x14) e.g. ad a,d,f,h (55, 13, 19, 8279), centre (4 mod 11, 2 mod 13), agreement (0,1)
+  B    centres 30, deficit hist [0:0 1:7 2:23 3+:0], min 1 (x7) e.g. B a,d,g,R (18, 1, 1, 143), centre (2 mod 11, 4 mod 13), agreement (1,0)
+  mx3  centres 71, deficit hist [0:0 1:17 2:54 3+:0], min 1 (x17) e.g. mx3 A,a',D,d',gR (11, 2, 1, 2, 16783), centre (3 mod 11, 2 mod 13), agreement (0,1)
+  mx2  centres 45, deficit hist [0:0 1:8 2:37 3+:0], min 1 (x8) e.g. mx2 A,a',C,c',gR (1, 1, 11, 1, 39), centre (5 mod 11, 2 mod 13), agreement (0,1)
+  adT  centres 26, deficit hist [0:0 1:14 2:12 3+:0], min 1 (x14) e.g. ad a,d,f,h (55, 13, 19, 8279), centre (4 mod 11, 2 mod 13), agreement (0,1)
+level (1,2): min deficit 0  ETA COVERED
+  ab   centres 59, deficit hist [0:0 1:1 2:16 3+:42], min 1 (x1) e.g. ab a,b,e (3042, 11, 71), centre (2 mod 11, 119 mod 169), agreement (1,1)
+  ad   centres 217, deficit hist [0:0 1:3 2:48 3+:166], min 1 (x3) e.g. ad a,d,f,h (3042, 11, 71, 5734727), centre (2 mod 11, 119 mod 169), agreement (1,1)
+  B    centres 61, deficit hist [0:0 1:0 2:15 3+:46], min 2 (x15) e.g. B a,d,g,R (4, 1, 5, 1859), centre (2 mod 11, 105 mod 169), agreement (1,0)
+  mx3  centres 332, deficit hist [0:1 1:8 2:84 3+:239], min 0 (x1) e.g. mx3 A,a',D,d',gR (1, 8, 11, 3, 11999), centre (2 mod 11, 2 mod 169), agreement (1,2)
+  mx2  centres 148, deficit hist [0:1 1:2 2:38 3+:107], min 0 (x1) e.g. mx2 A,a',C,c',gR (1, 125, 11, 8, 11999), centre (2 mod 11, 2 mod 169), agreement (1,2)
+  adT  centres 100, deficit hist [0:0 1:3 2:48 3+:49], min 1 (x3) e.g. ad a,d,f,h (3042, 11, 71, 5734727), centre (2 mod 11, 119 mod 169), agreement (1,1)
+level (2,0): min deficit 1
+  ad   centres 29, deficit hist [0:0 1:5 2:24 3+:0], min 1 (x5) e.g. ad a,d,f,h (110, 407, 1479, 13319), centre (112 mod 121, 0 mod 1), agreement (1,0)
+  adT  centres 10, deficit hist [0:0 1:5 2:5 3+:0], min 1 (x5) e.g. ad a,d,f,h (110, 407, 1479, 13319), centre (112 mod 121, 0 mod 1), agreement (1,0)
+level (2,1): min deficit 1
+  ab   centres 44, deficit hist [0:0 1:2 2:6 3+:36], min 1 (x2) e.g. ab a,b,e (234, 121, 71), centre (46 mod 121, 2 mod 13), agreement (1,1)
+  ad   centres 239, deficit hist [0:0 1:6 2:52 3+:181], min 1 (x6) e.g. ad a,d,f,h (242, 13, 119, 25591), centre (2 mod 121, 11 mod 13), agreement (2,0)
+  B    centres 50, deficit hist [0:0 1:0 2:11 3+:39], min 2 (x11) e.g. B a,d,g,R (295, 2, 3, 1573), centre (34 mod 121, 2 mod 13), agreement (0,1)
+  mx3  centres 262, deficit hist [0:0 1:4 2:57 3+:201], min 1 (x4) e.g. mx3 A,a',D,d',gR (121, 139, 1, 1487, 26456703), centre (68 mod 121, 2 mod 13), agreement (1,1)
+  mx2  centres 98, deficit hist [0:0 1:1 2:22 3+:75], min 1 (x1) e.g. mx2 A,a',C,c',gR (1, 2, 13, 9, 14399), centre (2 mod 121, 5 mod 13), agreement (2,0)
+  adT  centres 110, deficit hist [0:0 1:6 2:52 3+:52], min 1 (x6) e.g. ad a,d,f,h (121, 13, 71, 10723), centre (46 mod 121, 2 mod 13), agreement (1,1)
+level (2,2): min deficit 1
+  ad   centres 607, deficit hist [0:0 1:1 2:21 3+:585], min 1 (x1) e.g. ad a,d,f,h (176605, 11, 33819, 40578679), centre (2 mod 121, 80 mod 169), agreement (2,1)
+  mx3  centres 596, deficit hist [0:0 1:0 2:22 3+:574], min 2 (x22) e.g. mx3 A,a',D,d',gR (11, 1, 11, 83, 458159), centre (68 mod 121, 54 mod 169), agreement (1,1)
+  adT  centres 44, deficit hist [0:0 1:1 2:21 3+:22], min 1 (x1) e.g. ad a,d,f,h (176605, 11, 33819, 40578679), centre (2 mod 121, 80 mod 169), agreement (2,1)
+adT y-steps 6628669
