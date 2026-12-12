@@ -81,6 +81,27 @@ the I2 class (154, 1, 2015), residue 833281 mod 1,241,240, is a near-square clas
 All these theorems use only the standard axioms (`#print axioms` at the end of
 `NearSquare.lean`).
 
+`Optimality/ParityTree.lean` connects the rules to every reason the tree checker accepts. For a
+near-square class R mod M at an odd prime p with 8 | M (so R ≡ 1 mod 8 and gcd(R, M) = 1,
+`NearSquareClass.mod_eight`, `NearSquareClass.coprime`):
+
+* `witI_I4`, `witI_parity`: a Type I witness `(1, a, b, c)` passing `witOK R M` has c | a + b and
+  is the I4 class (a, b, (a + b)/c); so v_p(ab) is odd.
+* `famOfTag_I1` … `famOfTag_II3`: a successful `famOfTag` of kind 5–10 gives the family's
+  hypotheses (`FamConds`: kind 5 = I1, 6 = I2, 7 = I3, 8 = I4, 9 = II2, 10 = II3), the
+  coprimality conditions being derived from gcd(R, M) = 1. Kind 3 (a divisor) never applies.
+* `entryOK_parity`: every reason w of nonzero kind accepted by `entryOK M exc R w` has
+  v_p(`w.parityPart`) odd, with `w.parityPart` | `w.ownModulus` | M; `entryOK_dvd_ownModulus`
+  (p divides the reason's own modulus) is Lemma A for the tree. The parts are ab (Type I, II, I4),
+  d (I1, I3), acf (I2), f (II2), de (II3).
+
+`Optimality/Lineage.lean` uses this to explain a listed class: `not_covered_1801801` says that at
+every modulus m | 2,042,040 no reason of nonzero kind accepted by `entryOK` covers 1801801 mod m
+(the ξ₅ lineage of `notes/frontier-theory.md`), and `not_covered_2521` the same for 2521 mod m,
+m | 14,280. The proof moves the reason's hypotheses to 1801801, applies the parity rule at 17
+(1801801 ≡ 5 mod 17 is a non-residue, 1801801 ≡ 1 mod 120,120), so 17 divides the parity part,
+and then checks the remaining finitely many parameters by `decide` (about one minute, 4.7 GB).
+
 `Density.lean` (a separate library, `Density`, which imports the main project) proves an
 explicit density bound from `ES_salez7` (`card_not_ES_le`): for every X, at most
 145,280 · (⌊X / 892,371,480⌋ + 1) integers 1 ≤ n ≤ X have no solution, where 145,280 = 142,560
