@@ -1,0 +1,2 @@
+DONE tau=65 A=16807 type=II hits=0
+DONE tau=65 A=16807 type=I hits=0

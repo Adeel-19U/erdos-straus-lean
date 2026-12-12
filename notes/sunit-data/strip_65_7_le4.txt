@@ -1,0 +1,10 @@
+DONE tau=65 A=1 type=II hits=0
+DONE tau=65 A=1 type=I hits=0
+DONE tau=65 A=7 type=II hits=0
+DONE tau=65 A=7 type=I hits=0
+DONE tau=65 A=49 type=II hits=0
+DONE tau=65 A=49 type=I hits=0
+DONE tau=65 A=343 type=II hits=0
+DONE tau=65 A=343 type=I hits=0
+DONE tau=65 A=2401 type=II hits=0
+DONE tau=65 A=2401 type=I hits=0
