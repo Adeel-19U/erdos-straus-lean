@@ -18,7 +18,7 @@ from sympy import factorint as _factorint
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 from big_pipeline import first_family, CAP   # noqa: E402  (the same exact identity builder)
 
-@lru_cache(maxsize=None)
+@lru_cache(maxsize=1 << 18)   # bounded: long runs otherwise fill 8 GB
 def factorint(n): return tuple(sorted(_factorint(n).items()))
 
 def divs_f(fac):
@@ -27,7 +27,7 @@ def divs_f(fac):
         ds = [d * p ** i for d in ds for i in range(k + 1)]
     return sorted(ds)
 
-@lru_cache(maxsize=1 << 20)
+@lru_cache(maxsize=1 << 18)
 def sdiv(n): return tuple(divs_f(factorint(n)))
 
 def lin(u, v, n):

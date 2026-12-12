@@ -1,7 +1,0 @@
-start: 55 listed classes mod 892371480 whose only non-square prime is 13; steps [2, 3, 5, 7, 29, 31, 29, 31]
-after 2 (q-part 16): 55 of 110 lifts survive mod 1784742960 (rate 0.5000); squares at 2: 55 of 110, others: 0 of 0; 4.3s
-after 3 (q-part 9): 82 of 165 lifts survive mod 5354228880 (rate 0.4970); squares at 3: 82 of 165, others: 0 of 0; 7.9s
-after 5 (q-part 25): 127 of 410 lifts survive mod 26771144400 (rate 0.3098); squares at 5: 127 of 410, others: 0 of 0; 17.2s
-after 7 (q-part 49): 444 of 889 lifts survive mod 187398010800 (rate 0.4994); squares at 7: 444 of 889, others: 0 of 0; 43.0s
-after 29 (q-part 29): 4047 of 12876 lifts survive mod 5434542313200 (rate 0.3143); squares at 29: 3858 of 6216, others: 189 of 6660; 379.4s
-  continuing from a random sample of 3000
