@@ -53,6 +53,34 @@ surfaces*, Bull. LMS 52 (2020)), going back to quadratic conditions of Yamamoto.
 the conjecture for all primes has to produce such a pair. The parameter lemmas are adapted
 from erdos-tracka (MIT License), and the sign computation is `Optimality/Reciprocity.lean`.
 
+`Optimality/Parity.lean` and `Optimality/NearSquare.lean` prove the parity rules of
+`notes/frontier-theory.md` §3 (branch `delegate/frontier-theory`) for all seven Elsholtz–Tao
+families, using Mathlib's Jacobi symbol and quadratic reciprocity. Let p ≠ 2 and let n be a
+*near-square at p*: J(n | p) = −1, J(n | q) = 1 at the other odd primes q of the family's
+modulus, and n ≡ 1 (mod 8) (not needed for II2). If n lies in a family class, then:
+
+| family | conclusion | theorem (integer n) | theorem (class) |
+|---|---|---|---|
+| II1 | v_p(ab) odd | `II1_parity` | `II1_class`, `witII_parity` |
+| I4 | v_p(ab) odd | `I4_parity` | `I4_class` |
+| II2 | v_p(f) odd | `II2_parity` | `II2_class` |
+| I1 | v_p(d) odd | `I1_parity` | `I1_class` |
+| I2 | v_p(a) + v_p(c) + v_p(f) odd | `I2_parity` | `I2_class` |
+| II3 | v_p(d) + v_p(e) odd | `II3_parity` | `II3_class` |
+| I3 | v_p(d) odd and p ∤ f | `I3_parity` | `I3_class` |
+
+The class versions take a *near-square class* R mod M (`NearSquareClass`: a non-residue at p and
+the square of a unit modulo the prime-to-p part of M, the form of `hsq`) lying in a family class
+whose modulus divides M. `witII_parity` is the rule for the tree's own Type II witnesses
+(`witOK R M (2, a, b, e)`); there (e, 4ab) = 1 is derived, not assumed. Lemma A
+(`dvd_of_solvable`): a class solvable by polynomials that contains a near-square class at p has
+p in its modulus; `dvd_witness_modulus` is the case of a `witOK` witness. Since each parity
+conclusion forces p into the modulus, the seven rules also give Lemma A for the seven families
+without the polynomial obstruction. An `example` checks that the hypotheses are satisfiable:
+the I2 class (154, 1, 2015), residue 833281 mod 1,241,240, is a near-square class at 13.
+All these theorems use only the standard axioms (`#print axioms` at the end of
+`NearSquare.lean`).
+
 `Density.lean` (a separate library, `Density`, which imports the main project) proves an
 explicit density bound from `ES_salez7` (`card_not_ES_le`): for every X, at most
 145,280 · (⌊X / 892,371,480⌋ + 1) integers 1 ≤ n ≤ X have no solution, where 145,280 = 142,560

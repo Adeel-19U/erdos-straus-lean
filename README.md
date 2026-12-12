@@ -91,7 +91,6 @@ These are proved in the same library but are not among the eight statements in `
 | Theorem | Statement |
 |---|---|
 | `ES_covered` | Extends Mordell: every n ≥ 2 in one of 522 proved subclasses of the six classes modulo 840·q (q prime, 11 ≤ q ≤ 43), or divisible by one of those primes, has a solution. |
-| `erdos_242_upto` | Every 2 < n < 100,380,000 has a solution with x < y < z, checked by the Lean kernel. |
 | `erdos_242_of_primes` | The conjecture follows from its case for primes in the six classes. |
 | `conjecture_iff_erdos_242` | The conjecture as defined here is exactly formal-conjectures' `erdos_242`. |
 | `ES_iff_distinct` | For n ≥ 3, repeated denominators make no difference. |
@@ -108,9 +107,6 @@ Notes on these, so none is read as more than it is:
   Wilson's theorem mod 9240; they also searched much larger moduli by computer, so the other
   primes are a formal check of results of that kind rather than new mathematics. Of the 39,391 primes below 20 million in the six classes, 334 are not covered;
   the smallest is 21,841.
-* **The verified range** is far below the computer verifications in the literature (Salez,
-  2014, to 10^17; Mihnea and Dumitru, 2025, primes to 10^18). Its point is that it is checked
-  by the Lean kernel, not that it is large.
 * **The reduction to primes** is standard: a solution for m scales to every multiple of m.
 * **The density bound** (`optimality/Density.lean`, Mathlib) is counting on top of the theorem
   mod 892,371,480: a possible counterexample lies in one of its 142,560 classes of squares of units
@@ -230,10 +226,10 @@ result is identical to the committed files.
 | Script | Purpose |
 |---|---|
 | `regenerate.sh` | The single regeneration path: runs the scripts below in named stages, then `lake build`. |
-| `congruence.py`, `families.py`, `certs.py` | Congruence witnesses, polynomial families, certificates for single n. |
+| `congruence.py`, `families.py` | Congruence witnesses and polynomial families. |
 | `big_pipeline.py` | Witnesses, Elsholtz–Tao families and square roots for large moduli (numpy). |
 | `gen_tree.py`, `sync_statement.py` | Write the tree certificates, and copy each list of listed classes into the statements. |
-| `gen_mordell.py`, `gen_sub.py`, `gen_iw.py`, `gen_certs.py` | Write the other generated Lean files. |
+| `gen_mordell.py`, `gen_sub.py`, `gen_iw.py` | Write the other generated Lean files. |
 | `modulize.py`, `coverage.py` | Lean module headers (Palomar); the coverage figures quoted above. |
 | `check_reproducible.sh` | Regenerate in a clean checkout and compare. |
 | `analysis/` | Searches behind statistics quoted in the text (Elsholtz–Tao reach, split searches, Type II coverage). |

@@ -1,6 +1,6 @@
 # Copy the list <PFX>Listed of excluded non-square classes mod M (written by gen_tree.py into
-# ErdosStraus/<DIR>/Base.lean) into the statements of ErdosStraus.lean, Challenge.lean and
-# Solution.lean. The statements must name exactly the list the proof uses; Lean checks that.
+# ErdosStraus/<DIR>/Base.lean) into the statements of Challenge.lean and Solution.lean
+# (ErdosStraus.lean refers to it by name). The statements must name exactly the list the proof uses; Lean checks that.
 #   usage: M=2762760 PFX=big DIR=Big SQ=1980 sync_statement.py
 import re, os
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
@@ -13,7 +13,7 @@ for m in re.finditer(rf"def {PFX}Listed\d* : List Nat := \[(.*?)\]", src, re.S):
 def wrap(xs, per=10, ind="      "):
     return (",\n" + ind).join(", ".join(map(str, xs[i:i + per])) for i in range(0, len(xs), per))
 new_list = "[" + wrap(extra) + "]"
-for name in ["ErdosStraus.lean", "Challenge.lean", "Solution.lean"]:
+for name in ["Challenge.lean", "Solution.lean"]:   # ErdosStraus.lean refers to the list by name
     p = os.path.join(ROOT, name); s = open(p).read()
     s, k = re.subn(rf"(\(h : n % {M} ∉\n      )\[.*?\]\)", lambda m: m.group(1) + new_list + ")", s, flags=re.S)
     assert k == 1, (name, k)
