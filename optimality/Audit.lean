@@ -88,3 +88,7 @@ target. -/
 #print axioms Xi5.LimitCert.mem_of_cert1
 #print axioms Xi5.LimitCert.single_prime_11
 #print axioms Xi5.LimitCert.single_prime_13
+#print axioms Xi5.two_not_in_abL
+#print axioms Xi5.two_inv_not_in_abL
+#print axioms Xi5.two_not_in_witness
+#print axioms Xi5.two_inv_not_in_witness
