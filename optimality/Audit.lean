@@ -58,3 +58,11 @@ target. -/
 #print axioms ErdosStrausDensity.exists_primes_prod_lt
 #print axioms ErdosStrausDensity.card_not_ES_eventually_le
 #print axioms ErdosStrausDensity.density_not_ES_zero
+#print axioms ErdosStrausOptimality.witness_neg_ab_nonres
+#print axioms ErdosStrausOptimality.witness_ab_nonres
+#print axioms ErdosStrausOptimality.witness_prime_nonres
+#print axioms ErdosStrausOptimality.leastNonRes_spec
+#print axioms ErdosStrausOptimality.leastNonRes_prime
+#print axioms ErdosStrausOptimality.leastNonRes_le_witness
+#print axioms ErdosStrausOptimality.infinite_primes_witness_factor_ge
+#print axioms ErdosStrausOptimality.no_uniform_witness_bound
