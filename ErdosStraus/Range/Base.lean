@@ -1,5 +1,6 @@
 module
 
+public import ErdosStraus.Check
 public import ErdosStraus.Subclasses
 
 @[expose] public section

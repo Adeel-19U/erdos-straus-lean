@@ -52,7 +52,7 @@ def IW1320 : List Nat := {lst(IW1320)}
 def IW9240 : List Nat := {lst(IW9240)}
 
 def wit_1320 : List (Nat × Wit) := [{wit}]
-theorem wit_1320_ok : ∀ p ∈ wit_1320, okW p.1 1320 p.2 = true := by decide +kernel
+theorem wit_1320_ok : ∀ p ∈ wit_1320, witOK p.1 1320 p.2 = true := by decide +kernel
 
 def fam_1320 : List Fam := [
   {fam}]

@@ -1,0 +1,240 @@
+# A guide for reviewers
+
+This note is for a mathematician checking this repository. It covers what is claimed, the
+mathematics behind each step, what has to be trusted, and what is new compared with the
+literature. The Lean code is meant to be checkable without reading most of it: almost
+everything large is generated data that a short, general checker verifies.
+
+## 1. What is claimed
+
+Write ES(n) for "4/n = 1/x + 1/y + 1/z has a solution in positive integers". The Erdős–Straus
+conjecture says ES(n) for all n ≥ 2. It is **open, and not proved here**.
+
+`Challenge.lean` states eight theorems. Each one says: for every n > 2 outside some residue
+classes, there are natural numbers 1 ≤ x < y < z with `(4 / n : Rat) = 1 / x + 1 / y + 1 / z`.
+That is exactly the form of `Erdos242.erdos_242` in Google DeepMind's formal-conjectures, with a
+residue condition added.
+
+| Lean name | Modulus | Excluded classes | Source of the classical result |
+|---|---|---|---|
+| `mordell` | 840 | 1, 121, 169, 289, 361, 529 | Mordell (1969) |
+| `ionascu_wilson_1320` | 1,320 | 12 listed | Ionascu–Wilson (2010), Thm 2.1 |
+| `ionascu_wilson_9240` | 9,240 | 34 listed | Ionascu–Wilson (2010), Thm 2.2 |
+| `mod_2762760` | 2,762,760 = 840·11·13·23 | squares of units, and 94 listed | Ionascu–Wilson report 2,299 classes left by a computer search |
+| `salez_120120` | 120,120 = 840·11·13 | squares of units, and 9 listed | Salez (2014) reports 192 |
+| `salez_2042040` | 2,042,040 = 840·11·13·17 | squares of units, and 49 listed | Salez reports 1,507 |
+| `salez_38798760` | 38,798,760 = 840·11·13·17·19 | squares of units, and 318 listed | Salez reports 13,380 |
+| `salez_892371480` | 892,371,480 = 840·11·13·17·19·23 | squares of units, and 2,723 listed | Salez reports 147,348 |
+
+The statement mod 892,371,480 lists 2,723 classes, so it is preceded by
+`set_option maxRecDepth 10000 in`: Lean's default recursion limit is too small to parse a list
+literal that long. The option only affects parsing and elaboration, not what is stated.
+
+"Squares of units" is the hypothesis
+
+    hsq : ∀ a, gcd(a, M) = 1 → a² mod M ≠ n mod M.
+
+So a class that is a square of a unit mod M is excluded, while a square class sharing a factor
+with M is not. Counting inside Mordell's six classes, the last five theorems exclude 2,074, 189,
+1,489, 13,278 and 145,283 classes, against the 2,299, 192, 1,507, 13,380 and 147,348 reported.
+
+Why squares are excluded: no polynomial identity of the kind used here can cover a class that
+is a square mod its modulus (Mordell; see Elsholtz–Tao 2013). So these theorems cannot do
+better on squares by this method. That obstruction is proved in Lean on the `optimality`
+branch, which also proves Bright and Loughran's local constraint for prime n.
+
+What to read first: `Challenge.lean` (the statements); then `ErdosStraus/Basic.lean` and
+`ErdosStraus/Distinct.lean`, which connect the internal definition used in the proofs to these
+statements.
+
+## 2. The internal statement
+
+The proofs use the division-free form
+
+    ES n  :=  ∃ x y z > 0,  4xyz = n(yz + xz + xy)          (Basic.lean)
+
+* `eq_iff_rat` and `ES_iff_rat` prove that this is the fraction statement, for n > 0.
+* `ES_iff_distinct_rat` (`Distinct.lean`) proves that for n ≥ 3, any solution gives one with
+  x < y < z. A repeated term 2/y is rewritten as 1/(y/2), or as 1/p + 1/(yp) with
+  p = (y + 1)/2. The cases where this would create a new repeat are shown to be impossible.
+  The result is known (Graham 2013; Eppstein 1995). The proof here is self-contained.
+
+Each public theorem is a single line: apply `ES_iff_distinct_rat` to an `ES` result.
+
+## 3. The mathematics, step by step
+
+Every step below is a lemma proved for all values of its parameters. The generated files only
+supply parameters, and the Lean kernel checks them with `decide`.
+
+**Scaling.** ES(m) and m | n imply ES(n): multiply x, y, z by n/m (`ES.mul`, `ES_of_dvd`).
+
+**Easy classes.** For even n, 4/(2m) = 1/m + 1/(2m) + 1/(2m). For n = 4k + 3,
+4/n = 1/(k+1) + 1/(a+1) + 1/(a(a+1)) with a = n(k+1).
+
+**Type I and Type II identities** (`Congruence.lean`). For positive a, b, c, d:
+
+* Type I: if n(a + b) + c = 4abcd, then 4/n = 1/(abdn) + 1/(acd) + 1/(bcd).
+* Type II: if nc + a + b = 4abcd, then 4/n = 1/(abd) + 1/(acdn) + 1/(bcdn).
+
+As congruences these become two tests, each covering a whole residue class:
+
+* (1, a, b, c): n(a + b) ≡ −c (mod 4abc);
+* (2, a, b, e): e | a + b and n ≡ −e (mod 4ab).
+
+`witOK r M w` checks a test w against the class r mod M. It requires the test's modulus to divide
+M. `witOK_sound` turns a passing check into ES(n) for every n ≡ r (mod M).
+
+**Mordell's theorem** (`Mordell.lean`). Each of the 204 classes n ≡ 1 (mod 4) mod 840 outside
+the six gets one witness for a Type I/II test. All 204 are checked in one kernel computation.
+The witnesses come from a computer search and need not be Mordell's own identities.
+
+**Elsholtz–Tao families** (`Families.lean`). Some classes need a witness that depends on n.
+Elsholtz and Tao (Prop. 1.9) list seven families, each with three parameters. For one of them
+(kinds 5 to 10; II1 is the Type II test), write n = Mk + r. The family's a, b, c, d are then
+polynomials in k, obtained by exact divisions, and x, y, z follow. `famOK` checks
+4xyz = n(yz + xz + xy) as an identity of polynomials in k, coefficient by coefficient. So a
+wrong parameter can only make the check fail, never prove something false.
+
+**Ionascu–Wilson** (`IonascuWilson.lean`). Mod 1320, each class outside the 12 is handled in
+one of three ways:
+
+* it is divisible by 3, 5 or 11 (then use scaling plus Mordell);
+* it has a congruence witness;
+* for 601 and 1129, it is covered by a polynomial family.
+
+Mod 9240, the classes outside Mordell's six follow from Mordell. Inside them, each class
+outside the 34 is divisible by 11 or is a proved subclass.
+
+**The tree certificates** (`Tree.lean`) are the core of the five large results. They formalize
+the sieve that Salez describes.
+
+1. Start from Mordell's six classes mod 840. Refine one prime at a time: a class r mod m splits
+   into its p lifts r + mj mod mp, for 0 ≤ j < p.
+2. Each lift either gets a *reason* or stays *open*. A reason is one of:
+   * a prime q | mp dividing the class, with q mod 840 outside Mordell's six (scaling plus Mordell);
+   * a Type I/II witness;
+   * an Elsholtz–Tao family;
+   * at the last level only, an exclusion: the class is listed, or it is a² for a unit a, with
+     a given explicitly. To keep the data small, each parent r carries one root s, and a
+     square child stores only t, standing for a = s + m·t. A root of that form exists by the
+     Chinese remainder theorem, and Lean checks a² ≡ c and gcd(a, mp) = 1 directly, so the
+     encoding needs no trust.
+3. Open lifts are the parents at the next level. A class settled at a coarse modulus is checked
+   once for all its lifts.
+4. Last, each class still open is split once more, by its own factor (2, 3, 6, 17 or 19). This
+   is accepted only if every piece has a reason (`splitOK`).
+
+Two lemmas carry the whole argument, and both hold for arbitrary data:
+
+* `levelOK_sound`: if a level passes `levelOK`, every n whose class mod m is a parent satisfies
+  ES(n), or is excluded, or lies in an open lift.
+* `splitOK_sound`: if the split passes, every n in a split class satisfies ES(n).
+
+The data is cut into chunks of a few hundred entries, so that each kernel check stays small.
+`Covers m M side P O` states what a chunk proves: every n > 0 with `side n` and n mod m in P has
+a solution, or n mod M is in O. `Covers.append` combines two chunks, and the chunks of a level
+are combined as a balanced binary tree. The final theorem `ES_<name>` chains the levels from 840
+up to M. The open lists of consecutive
+levels are linked by kernel-checked equalities (`<name>Link<i>`). Entries are stored as single
+numbers, kind + 16·(a + A·(b + B·x)), with A and B sized to the data. Lean unpacks them with /
+and %, so the packing needs no trust either.
+
+**A check that the sieve is the published one.** The tree leaves open exactly Salez's counts at
+each level: 34 classes mod 9,240, 192 mod 120,120, 1,507 mod 2,042,040, 13,380 mod
+38,798,760 and 147,348 mod 892,371,480. That is a consistency check of the generator, not part of the proof.
+
+## 4. What has to be trusted
+
+* **The Lean kernel**, and the statement of each theorem in `Challenge.lean`.
+* **Standard axioms only.** The audit in CI prints `propext`, `Classical.choice` and
+  `Quot.sound` for all eight theorems, and fails on `sorryAx` or anything else.
+* **Not trusted:**
+  * the Python scripts that found the witnesses, families and trees;
+  * `decide +kernel`. It makes the kernel evaluate the checker; it is not an oracle.
+* **Independent checks.**
+  * `lake comparator` checks that `Solution.lean` proves exactly the statements of
+    `Challenge.lean`, and runs a second kernel (nanoda) on the proofs.
+  * The proofs have also been replayed by con-ron, the independent kernel the Palomar registry
+    requires: all eight theorems were accepted in about 13 minutes on two cores (peak memory 3.3 GB).
+  * The `independent-kernels` GitHub workflow repeats both checks on demand.
+
+To check it yourself: install Lean 4.36.0 (elan reads `lean-toolchain`), then run `lake build`.
+That takes about 10 minutes on two cores. `scripts/check_reproducible.sh` regenerates every
+generated file from the scripts in a clean checkout and fails unless the result is identical.
+
+## 5. What is new, and what is not
+
+**Classical, now formalized:**
+
+* Mordell's theorem;
+* Ionascu and Wilson's Theorems 2.1 and 2.2, proved here for all n > 2, not only primes;
+* the reduction to primes, and to x < y < z.
+
+To our knowledge, no earlier public formalization proves Mordell's theorem for all n, Ionascu
+and Wilson's theorems, or any of the sieve results. The README lists the projects we compared
+against; domainus/math proves the prime form of Mordell's reduction.
+
+**Computational results stated as theorems:**
+
+* Salez's counts at 120,120, 2,042,040, 38,798,760 and 892,371,480 were reported from a computer search. Here
+  they become theorems, and slightly sharper ones.
+* At Ionascu and Wilson's modulus 2,762,760, the 2,299 classes they reported come down to 2,074.
+  Most of that gain (2,299 to 2,137) comes simply from applying Salez's published equations at
+  their modulus. The rest (2,137 to 2,074) comes from splitting 63 classes by one more factor.
+  The same splitting gives 3, 18, 102 and 2,065 more classes at Salez's four moduli.
+* None of this is new mathematics about Erdős–Straus. Splitting a class is the same as working at
+  a larger modulus, where Salez's own counts already fall. What is new is that these counts are
+  proved, and the certificate format that makes such proofs small enough to check.
+
+**What it does not do:** prove the conjecture for any new infinite family of primes beyond the
+identities above, or say anything about the excluded square classes other than that this method
+cannot reach them.
+
+## 6. Map of the files
+
+**Hand-written: these are the files to read.** The nine files in `ErdosStraus/` are under 1,000
+lines together, and every definition and theorem in them has a docstring. The three statement
+files are longer only because they spell out the lists of listed classes.
+
+| File | Contents |
+|---|---|
+| `Challenge.lean`, `Solution.lean` | The eight statements, and their one-line proofs. |
+| `ErdosStraus.lean` | The same theorems inside the library, with `#print axioms`. |
+| `ErdosStraus/Basic.lean` | `ES`, the fraction form, `EXC`, scaling, even n and n ≡ 3 (mod 4). |
+| `ErdosStraus/Distinct.lean` | Any solution gives one with x < y < z. |
+| `ErdosStraus/Congruence.lean` | Type I/II identities, their congruence tests, `witOK_sound`. |
+| `ErdosStraus/Poly.lean` | Polynomials in k, `famOK_sound`. |
+| `ErdosStraus/Covering.lean` | Divisors, tables of witnesses and of families: `ES_of_easy_divisor` and others. |
+| `ErdosStraus/Families.lean` | The Elsholtz–Tao families as constructions from three parameters. |
+| `ErdosStraus/Tree.lean` | The tree checker: `levelOK_sound`, `splitOK_sound`, `Covers.append`. |
+| `ErdosStraus/Check.lean` | The checker for single solutions, used for the verified range. |
+| `ErdosStraus/Reduction.lean` | The conjecture follows from its case for primes. |
+
+**Generated: data plus `decide`.** Each file states what it proves in a docstring at its top.
+Its theorems are kernel checks of data by the checkers above, combined by short proofs that
+the generator writes from a fixed template.
+
+| File | Contents |
+|---|---|
+| `Mordell.lean` | A witness for each of the 204 classes; `mordell`. |
+| `Subclasses.lean` | Subclasses mod 840·q for primes 11 ≤ q ≤ 43. |
+| `IonascuWilson.lean` | `ES_iw1320`, `ES_iw9240`. |
+| `Big/`, `Salez4/` to `Salez7/` and their top files | Tree data and the final theorems `ES_big`, `ES_salez4` to `ES_salez7`. |
+| `Range/`, `Certificates.lean` | Every 2 < n < 100,380,000 (not one of the eight statements). |
+
+`scripts/regenerate.sh` writes every generated file, in named stages: `mordell`, `families`,
+`sub`, `iw`, `tree`, `certs`, `modules` and `coverage`. `scripts/check_reproducible.sh` runs it
+in a clean checkout and fails unless the result is identical to the committed files.
+`scripts/analysis/` holds the searches behind statistics quoted in the README. None of the
+scripts has to be read to check the proofs.
+
+## 7. References
+
+* L. J. Mordell, *Diophantine Equations*, Academic Press, 1969, pp. 287–290.
+* C. Elsholtz and T. Tao, Counting the number of solutions to the Erdős–Straus equation on unit
+  fractions, *J. Aust. Math. Soc.* 94 (2013), 50–105.
+* E. J. Ionascu and A. Wilson, On the Erdős–Straus conjecture, arXiv:1001.1100 (2010).
+* S. E. Salez, The Erdős–Straus conjecture: new modular equations and checking up to N = 10^17,
+  arXiv:1406.6307 (2014).
+* M. Bright and D. Loughran, Brauer–Manin obstruction for Erdős–Straus surfaces,
+  *Bull. LMS* 52 (2020).

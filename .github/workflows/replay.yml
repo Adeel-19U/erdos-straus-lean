@@ -1,16 +1,15 @@
-name: full-replay
+name: independent-kernels
 
-# Replays the largest theorem (modulo 38,798,760) in the independent con-ron kernel, which needs
-# more memory than the development machine has. Run by hand, or on pushes to salez6-wip.
+# Replays the eight compared theorems in the independent kernels: `lake comparator` (Lean's kernel
+# and nanoda, with the statement-matching check) and con-ron, the second kernel Palomar requires.
+# Logs are kept as artifacts. Run by hand from the Actions tab.
 on:
   workflow_dispatch:
-  push:
-    branches: [salez6-wip]
 
 jobs:
   replay:
     runs-on: ubuntu-latest
-    timeout-minutes: 350
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
       - name: Install Lean (version from lean-toolchain)
@@ -18,20 +17,30 @@ jobs:
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
             | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Machine
-        run: nproc; free -g; df -h .
       - name: Build
         run: lake build
-      - name: Find the checkers shipped with the toolchain
+      - name: Checkers shipped with the toolchain
         run: |
           BIN="$(dirname "$(lake env which lean)")"
           ls "$BIN"
+          test -x "$BIN/con-ron" && test -x "$BIN/nanoda_bin"
           echo "BIN=$BIN" >> "$GITHUB_ENV"
-      - name: Export the theorem and its dependencies
+          echo "$BIN" >> "$GITHUB_PATH"   # comparator looks up nanoda_bin on PATH
+          mkdir -p logs
+      - name: lake comparator (statement match, Lean kernel and nanoda)
         run: |
-          lake env "$BIN/leanexport" ErdosStraus -- erdos_242_salez38798760 > s6.export
-          ls -la s6.export
-      - name: Replay in con-ron
+          lake comparator --inadvisably-no-sandbox 2>&1 | tee logs/comparator.txt
+          grep -q "Your solution is okay" logs/comparator.txt
+      - name: con-ron on the eight compared theorems
         run: |
-          ( while sleep 60; do free -m | awk 'NR==2{print "mem used MB:", $3}'; done ) &
-          time "$BIN/con-ron" --jobs=2 s6.export
+          lake env "$BIN/leanexport" Solution -- ErdosStraus.mordell ErdosStraus.ionascu_wilson_1320 \
+            ErdosStraus.ionascu_wilson_9240 ErdosStraus.mod_2762760 ErdosStraus.salez_120120 \
+            ErdosStraus.salez_2042040 ErdosStraus.salez_38798760 \
+            ErdosStraus.salez_892371480 > all.export
+          ( time "$BIN/con-ron" --jobs=2 all.export ) 2>&1 | tee logs/con-ron.txt
+          grep -q "con-ron: accepted" logs/con-ron.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: independent-kernel-logs
+          path: logs/

@@ -23,6 +23,7 @@ This file proves the two agree for n ≥ 3: `ES_iff_distinct`.
 def ESd (n : Nat) : Prop :=
   ∃ x y z : Nat, 0 < x ∧ x < y ∧ y < z ∧ 4 * x * y * z = n * (y * z + x * z + x * y)
 
+/-- A solution with distinct denominators is a solution. -/
 theorem ESd.toES {n : Nat} (h : ESd n) : ES n := by
   obtain ⟨x, y, z, hx, hxy, hyz, e⟩ := h
   exact ⟨x, y, z, hx, by omega, by omega, e⟩
@@ -42,9 +43,11 @@ theorem ESd_of_ne {n x y z : Nat} (hx : 0 < x) (hy : 0 < y) (hz : 0 < z)
     | exact ⟨z, x, y, hz, c, a, by grind⟩
     | exact ⟨z, y, x, hz, b, a, by grind⟩
 
+/-- n = 4k: 4/(4k) = 1/(2k) + 1/(3k) + 1/(6k). -/
 theorem ESd_four_mul (k : Nat) (hk : 0 < k) : ESd (4 * k) :=
   ⟨2 * k, 3 * k, 6 * k, by omega, by omega, by omega, by grind⟩
 
+/-- n = 4k + 2: 4/n = 1/(k+1) + 1/(a+1) + 1/(a(a+1)) with a = (2k+1)(k+1). -/
 theorem ESd_four_mul_add_two (k : Nat) (hk : 0 < k) : ESd (4 * k + 2) := by
   have ht : k + 1 < (2 * k + 1) * (k + 1) + 1 := by
     have : k + 1 ≤ (2 * k + 1) * (k + 1) := Nat.le_mul_of_pos_left _ (by omega)
@@ -58,6 +61,7 @@ theorem ESd_four_mul_add_two (k : Nat) (hk : 0 < k) : ESd (4 * k + 2) := by
   exact ⟨k + 1, (2 * k + 1) * (k + 1) + 1, ((2 * k + 1) * (k + 1)) * ((2 * k + 1) * (k + 1) + 1),
     by omega, ht, ht2, by grind⟩
 
+/-- n = 4k + 3: 4/n = 1/(k+1) + 1/(a+1) + 1/(a(a+1)) with a = n(k+1). -/
 theorem ESd_four_mul_add_three (k : Nat) : ESd (4 * k + 3) := by
   have ha : (4 * k + 3) * 1 ≤ (4 * k + 3) * (k + 1) := Nat.mul_le_mul_left _ (by omega)
   have hk1 : k + 1 ≤ (4 * k + 3) * (k + 1) := Nat.le_mul_of_pos_left _ (by omega)

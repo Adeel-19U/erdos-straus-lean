@@ -9,10 +9,14 @@ WORK="${1:-$(mktemp -d)}"
 git -C "$ROOT" worktree add --detach "$WORK/tree" HEAD >/dev/null
 trap 'git -C "$ROOT" worktree remove --force "$WORK/tree"' EXIT
 cd "$WORK/tree"
-DATA="$WORK/data" NOBUILD=1 bash scripts/regenerate.sh 2>&1 | tee "$WORK/regenerate.log" | grep -E "exceptions|listed|classes|wrote|built" || true
-if git diff --quiet -- ErdosStraus Challenge.lean Solution.lean ErdosStraus.lean; then
-  echo "REPRODUCIBLE: regenerated files are identical to the committed ones"
+if ! DATA="$WORK/data" NOBUILD=1 bash scripts/regenerate.sh > "$WORK/regenerate.log" 2>&1; then
+  cat "$WORK/regenerate.log"; echo "FAILED: regeneration did not complete"; exit 1
+fi
+grep -E "exceptions|listed|classes|wrote|built|candidates" "$WORK/regenerate.log" || true
+changes=$(git status --porcelain --untracked-files=all)
+if [ -z "$changes" ]; then
+  echo "REPRODUCIBLE: regenerated files are identical to the committed ones, and nothing new appeared"
 else
-  git diff --stat -- ErdosStraus Challenge.lean Solution.lean ErdosStraus.lean
-  echo "DIFFERENT: see the diff above"; exit 1
+  echo "$changes"; git diff --stat
+  echo "DIFFERENT: see the changes above"; exit 1
 fi

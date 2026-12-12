@@ -11,7 +11,7 @@ public import ErdosStraus.Basic
   or nc + a + b = 4abcd, satisfies `ES n`. For a prime n every solution has one of these
   two shapes (n divides one or two of the denominators).
 * `ES_typeI_cong`, `ES_typeII_cong`: the same families as congruence conditions on n.
-* `okW_sound`: a witness (kind, a, b, x) checked against n mod M, for any modulus M
+* `witOK_sound`: a witness (kind, a, b, x) checked against n mod M, for any modulus M
   that the test's modulus divides, gives `ES n`. This is how whole residue classes are proved.
 -/
 
@@ -73,15 +73,16 @@ def Wit.modulus (w : Wit) : Nat :=
   if w.1 = 2 then 4 * w.2.1 * w.2.2.1 else 4 * w.2.1 * w.2.2.1 * w.2.2.2
 
 /-- Check witness w against a residue r mod M; the test's modulus must divide M. -/
-def okW (r M : Nat) (w : Wit) : Bool :=
+def witOK (r M : Nat) (w : Wit) : Bool :=
   let (k, a, b, x) := w
   0 < a && 0 < b && 0 < x && M % w.modulus == 0 &&
     (if k = 2 then (a + b) % x == 0 && (r + x) % (4 * a * b) == 0
      else k == 1 && (r * (a + b) + x) % (4 * a * b * x) == 0)
 
-theorem okW_sound {n M : Nat} {w : Wit} (hn : 0 < n) (h : okW (n % M) M w = true) : ES n := by
+/-- A witness that passes `witOK` for the class of n mod M gives a solution for n. -/
+theorem witOK_sound {n M : Nat} {w : Wit} (hn : 0 < n) (h : witOK (n % M) M w = true) : ES n := by
   obtain ⟨k, a, b, x⟩ := w
-  simp only [okW, Wit.modulus, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at h
+  simp only [witOK, Wit.modulus, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at h
   obtain ⟨⟨⟨⟨ha, hb⟩, hx⟩, hM⟩, h⟩ := h
   split at h <;> split at hM
   · obtain ⟨hdiv, hm⟩ := by simpa using h
