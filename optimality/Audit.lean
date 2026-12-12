@@ -49,3 +49,11 @@ target. -/
 #print axioms ErdosStrausOptimality.ES_prime_iff_witSearch
 #print axioms ErdosStrausOptimality.conjecture_iff_witnesses
 #print axioms ErdosStrausOptimality.conjecture_iff_witSearch
+#print axioms ErdosStrausOptimality.witness_neg_ab_nonres
+#print axioms ErdosStrausOptimality.witness_ab_nonres
+#print axioms ErdosStrausOptimality.witness_prime_nonres
+#print axioms ErdosStrausOptimality.leastNonRes_spec
+#print axioms ErdosStrausOptimality.leastNonRes_prime
+#print axioms ErdosStrausOptimality.leastNonRes_le_witness
+#print axioms ErdosStrausOptimality.infinite_primes_witness_factor_ge
+#print axioms ErdosStrausOptimality.no_uniform_witness_bound

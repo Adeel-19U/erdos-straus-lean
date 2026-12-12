@@ -122,6 +122,22 @@ the main package's own `ES` and `witOK`:
 
 These are reformulations: they prove nothing about any prime that is not already known.
 
+`Optimality/WitnessLower.lean` (Brief 19) bounds witnesses from below by the least quadratic
+non-residue n₂(p):
+
+* `witness_neg_ab_nonres`: for an odd prime p, every witness `(k, a, b, c)` passing
+  `witOK (p % M) M` has −ab a non-residue mod p (the Bright–Loughran constraint of
+  `PrimeConstraint.lean`, read off the witness: kind 2 needs p ∤ a, kind 1 needs p ∤ c, both
+  forced by size).
+* `witness_ab_nonres`, `witness_prime_nonres`: for p ≡ 1 (mod 4), ab is a non-residue, so some
+  prime q | ab is one. `leastNonRes p` is n₂(p) (`leastNonRes_spec`, `leastNonRes_prime`), and
+  `leastNonRes_le_witness` gives n₂(p) ≤ q ≤ ab ≤ M.
+* `infinite_primes_witness_factor_ge N`: infinitely many primes p ≡ 1 (mod 840) (those
+  ≡ 1 mod 840·N!, where every prime below N is a square) have, in every witness, a non-residue
+  prime factor q ≥ N of ab. `no_uniform_witness_bound C`: infinitely many primes in Mordell's
+  six classes have no witness with 0 < M ≤ C. Uses `Nat.exists_prime_gt_modEq_one` (primes
+  ≡ 1 mod k, elementary), not Dirichlet's theorem.
+
 `Density.lean` (a separate library, `Density`, which imports the main project) proves an
 explicit density bound from `ES_salez7` (`card_not_ES_le`): for every X, at most
 145,280 · (⌊X / 892,371,480⌋ + 1) integers 1 ≤ n ≤ X have no solution, where 145,280 = 142,560
