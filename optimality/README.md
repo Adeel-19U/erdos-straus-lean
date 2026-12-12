@@ -132,6 +132,15 @@ project's certificate mod 892,371,480 too (about 25 minutes on two cores). It is
 `Optimality` because the main project's `Poly` would clash with Mathlib's `Poly`
 (`Mathlib.NumberTheory.Dioph`); `Density` imports only the small part of Mathlib it needs.
 
+`Density/Zero.lean` (Brief 20, in the `Density` library) proves density zero
+(`density_not_ES_zero`: #{n ≤ X : ¬ ES n} / X → 0) through one explicit family: if n ≡ 1 (mod 4)
+and (n + 3)/4 has a divisor q ≡ 2 (mod 3), then (2, 1, q, 3) is a `witOK` witness mod 4q
+(`witOK_family`). With the sieve inequality `card_not_ES_le_sieve` (for any finite set Q of primes
+≡ 2 mod 3 with product P, at most φ(P)·((X + 3)/4 / P + 1) + 1 integers n ≤ X fail) and the
+divergence of Σ 1/q over primes q ≡ 2 (mod 3) (`not_summable_prime_mod_three_eq_two`, derived from
+Mathlib's L-series lower bound behind Dirichlet's theorem), ∏(1 − 1/q) → 0 gives o(X). It does not
+need the certificate: `lake build Density.Zero` takes seconds after `lake exe cache get`.
+
 ```
 cd optimality
 lake exe cache get
