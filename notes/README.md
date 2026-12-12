@@ -18,6 +18,7 @@ the compared theorems. Labels in each note: Lean, paper, computed, heuristic.
 | `p-residues.md`, `p-residues-data/` | 27 | the undecided P residues: real hard points need a second special prime; 16 of 18 have explicit candidate points excluded at all levels for one-sided classes (paper + computed), split classes only to 10⁷; none settled |
 | `cond-families.md`, `cond-families-data/` | 31 | divisor-conditional witness families C(T,e,a); greedy cover of all hard primes < 10⁹ by 33 conditions; under Schinzel's H no finite list suffices (least e unbounded) |
 | `sunit.md`, `sunit-data/` | 34 | one P residue (ℓ = 23, s = 19): strip lemma (each fixed T-part is finite, paper); strips searched to 7⁵ and 23³; not decided; Baker+LLL needs a bound on auxiliary parameters first |
+| `xi5-ad.md`, `xi5-ad-data/` | 21 | type ad for ξ₅: symmetric reduction (paper); level 2 bounded, p < ~6τ³ (paper); transfer test empty at level 2; no congruence obstruction mod 17²⁰·N′ for N′ ≤ 200 except 5 moduli (computed) |
 | `prime-powers.md`, `prime-powers-data/` | 2 | refining the p = 13 survivors by prime powers (computed, bounded) |
 
 The scripts are in `scripts/analysis/`. The parity rules of `frontier-theory.md` §3 are proved
