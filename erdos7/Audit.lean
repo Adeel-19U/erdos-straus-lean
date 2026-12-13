@@ -195,3 +195,17 @@ import Erdos7
 #print axioms Erdos7.fig1_F_le
 #print axioms Erdos7.zbar_le_half
 #print axioms Erdos7.zbar_one_le_third
+-- Brief 108 (SZForm)
+#print axioms Erdos7.Z_union_coprime
+#print axioms Erdos7.Z_clique
+#print axioms Erdos7.Z_clique_expand
+#print axioms Erdos7.not_MSLemma410_of
+#print axioms Erdos7.cover80
+#print axioms Erdos7.Z_D80
+#print axioms Erdos7.Z_B3_neg
+#print axioms Erdos7.not_MSLemma410
+#print axioms Erdos7.cT_succ
+#print axioms Erdos7.sum_powerset_prod_one_add
+#print axioms Erdos7.GP_insert
+#print axioms Erdos7.cT_one_eq_cTZ
+#print axioms Erdos7.cTZ_eq_compBell
