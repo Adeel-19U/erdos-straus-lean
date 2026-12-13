@@ -1,27 +1,61 @@
-# Erdős–Straus in Lean 4: Mordell's theorem and beyond
+# Erdős–Straus and Erdős Problem 7 in Lean 4
 
 [![build](https://github.com/Adeel-19U/erdos-straus-lean/actions/workflows/build.yml/badge.svg)](https://github.com/Adeel-19U/erdos-straus-lean/actions/workflows/build.yml)
 
-The Erdős–Straus conjecture (1948, Erdős problem 242) says that for every integer n > 2 there
-are positive integers x < y < z with
+This repository holds Lean 4 work on two open problems of Erdős. **Neither is proved here, either way.** What is
+here are machine-checked partial results, each using only Lean's standard axioms (`propext`, `Classical.choice`,
+`Quot.sound`) and checked by an axiom audit in CI.
+
+## Overview
+
+| | Erdős–Straus (Erdős problem 242) | Erdős Problem 7 (odd covering systems) |
+|---|---|---|
+| Question | For every n > 2, is 4/n = 1/x + 1/y + 1/z with positive integers x < y < z? | Is there a covering system whose moduli are distinct odd integers > 1? |
+| Where | repository root (Lean core, no Mathlib) and [`optimality/`](optimality/) (Mathlib) | [`erdos7/`](erdos7/) (Mathlib), independent of the rest |
+| Headline | the **eight compared theorems** of `Challenge.lean` (below): Mordell's theorem and its sharpenings, up to 2,720 classes mod 892,371,480 | **every odd covering has lcm > 100,000** (`odd_covering_lcm_gt_100000`); McNew–Setty's Lemma 4.10 for sets refuted (`not_MSLemma410`) |
+| Audit | `build` workflow: the eight theorems, then `scripts/audit_optimality.sh` (323 theorems in `optimality/Audit.lean`); [REVIEW.md](REVIEW.md) | `erdos7` workflow: `scripts/audit_erdos7.sh` (207 theorems in `erdos7/Audit.lean`); [erdos7/README.md](erdos7/README.md) |
+
+### Erdős–Straus
+
+The conjecture (1948) says that for every integer n > 2 there are positive integers x < y < z with
 
     4/n = 1/x + 1/y + 1/z.
 
-It is open. This repository does **not** prove it. It contains complete, machine-checked Lean 4
-proofs of Mordell's classical partial result, of Ionascu and Wilson's sharpenings of it, and of
-versions of Ionascu and Wilson's and Salez's computer sieves with fewer exceptional classes than
-those searches reported, together with further formal results described below. The main package (the repository root, with the eight
-statements) builds on Lean core alone (no Mathlib), with no `sorry` in any proof (the statement
-file `Challenge.lean` has them by design; see below), and depends only
-on Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`). The separate
-[`optimality/`](optimality/) project, about the limits of the method, uses Mathlib and
-erdos-tracka; its theorems are not among the eight statements and also use only the standard
-axioms (checked by `optimality/Audit.lean` in CI).
+It is open. This repository does **not** prove it. It contains complete, machine-checked Lean 4 proofs of Mordell's
+classical partial result, of Ionascu and Wilson's sharpenings of it, and of versions of Ionascu and Wilson's and
+Salez's computer sieves with fewer exceptional classes than those searches reported. The main package (the
+repository root, with the eight statements) builds on Lean core alone (no Mathlib), with no `sorry` in any proof (the
+statement file `Challenge.lean` has them by design; see below); the eight theorems are also replayed in two
+independent kernels (`lake comparator` with nanoda, and con-ron). The separate [`optimality/`](optimality/) project
+(Mathlib and erdos-tracka) proves, around the eight statements and not among them:
 
-A second, unrelated problem has its own package: [`erdos7/`](erdos7/) sets up Erdős Problem 7
-(covering systems with distinct odd moduli). That problem is open and nothing about it is proved yet.
+* the reduction to primes in Mordell's six classes (`erdos_242_of_primes`) and the equivalence with Type I/II
+  witnesses (`ES_prime_iff_witness`, `conjecture_iff_witnesses`);
+* density zero of possible counterexamples (`density_not_ES_zero`, classical) and an explicit count
+  (`card_not_ES_le`);
+* the exact limits of the covering method: squares of units are never covered (`not_covered_of_unit_square`), no
+  finite list of polynomial classes covers all primes (`infinite_primes_not_covered`), no bound on witness size
+  works (`no_uniform_witness_bound`), and the τ results in the tables below;
+* a conditional result under Schinzel's Hypothesis H, taken as a stated hypothesis (`prop3`), and a bridge to
+  Trybushnyi's third-party theorem (`primes_not_ES_density_zero`, in `external/trybushnyi/`).
 
-## The main results
+Computations beyond the Lean development (for example, every hard prime below 10¹² has a solution) are recorded in
+the research notes on the branch `research-notes` (`notes/README.md`); they are computed, not proved.
+
+### Erdős Problem 7
+
+[`erdos7/`](erdos7/) states the problem (`OddCoveringExists`, not proved either way) and proves, from the density
+lemma up: every odd covering has lcm ≥ 945 (`odd_covering_lcm_ge_945`), then > 100,000 (`odd_covering_lcm_gt_100000`,
+by Shearer's bound on the coprimality graph and kernel-checked certificates); Berger–Felzenbaum–Fraenkel's 1986
+condition I in full (`bff1`), with per-n certificates (`not_covers_lcm_4729725`); core lemmas of their 1987 paper;
+the product formula for the independence polynomial (`Z_union_coprime`); and a counterexample to McNew and Setty's
+Lemma 4.10 stated for sets (`not_MSLemma410`). The literature goes much further (BFF 1987
+excludes every odd lcm below 218,243,025, not yet certified here); the value of this package is kernel checking. File-by-file table, build and audit
+commands: [erdos7/README.md](erdos7/README.md).
+
+The rest of this README is about Erdős–Straus.
+
+## Erdős–Straus: the main results
 
 `Challenge.lean` holds the eight statements offered for audit:
 
@@ -118,7 +152,7 @@ or Elsholtz–Tao family classes, none about whether any n has a solution):
 | `two_not_in_witness`, `three_not_in_witness`, `five_not_in_witness`, `thirteen_not_in_witness` | For τ = 2 (every prime ℓ ≥ 7), τ = 3, 5 (ℓ ≥ 11) and τ = 13 (ℓ ∉ {2, 5, 7, 13}), no witness passes on any class agreeing with the point that is τ at ℓ and 1 at every other prime (also for τ⁻¹). |
 | `one_not_in_witness` … `thirteen_not_in_witness` (`Xi5/SmallTau.lean`) | The same for every τ = 1, …, 13, at every prime ℓ outside an explicit exceptional list (largest entry 47, for τ = 11); nothing is claimed at the listed ℓ. |
 | `two_infinite_primes_no_small_witness` | For every prime ℓ ≥ 7 and every X, infinitely many primes p ≡ 2 (mod ℓ) have no witness of modulus ≤ X. |
-| `TauOK.infinite_primes`, `three_infinite_primes_no_small_witness` (and `five_`, `thirteen_`) | The same for τ = 3, 5 (ℓ ≥ 11) and 13 (ℓ ∉ {2, 5, 7, 13}), and for every τ ≤ 13 at its non-exceptional ℓ. |
+| `TauOK.infinite_primes`, `three_infinite_primes_no_small_witness` (and `five_infinite_primes_no_small_witness`, `thirteen_infinite_primes_no_small_witness`) | The same for τ = 3, 5 (ℓ ≥ 11) and 13 (ℓ ∉ {2, 5, 7, 13}), and for every τ ≤ 13 at its non-exceptional ℓ. |
 | `prop3` | Assuming Schinzel's Hypothesis H for explicit linear forms (a stated hypothesis, not an axiom): for every finite set E, infinitely many primes in the six classes have no witness using any e ∈ E. |
 
 Notes on these, so none is read as more than it is:
@@ -242,13 +276,13 @@ reports that both the Lean kernel and the independent nanoda kernel accept the s
 the standard axioms. CI also prints the axioms of the eight theorems in `Solution.lean` and fails
 on `sorryAx` or any other axiom.
 
-GitHub Actions runs five workflows (`.github/workflows/`; table in section 4 of
-[REVIEW.md](REVIEW.md)): `build` (root build, the axiom audit of the eight theorems, the
-`optimality/` build and its axiom audit; about 2–4 minutes with the build cache), `independent-kernels` (`lake comparator`
-and con-ron, on pushes that touch the compared package; about 4 minutes), `xi5` (the Xi5 certificate
-library of `optimality/`, about 15–25 minutes since Briefs 70 and 80, on pushes that touch it), `trybushnyi` (the
-third-party package and our bridge, on pushes that touch `external/trybushnyi/`) and `reproducible`
-(weekly regeneration check).
+GitHub Actions runs six workflows (`.github/workflows/`; table in section 4 of
+[REVIEW.md](REVIEW.md)): `build` (every push except to `research-notes`: root build, the axiom audit of the eight
+theorems, the `optimality/` build and its axiom audit; about 2–4 minutes with the build cache), `independent-kernels`
+(`replay.yml`: `lake comparator` and con-ron, on pushes that touch the compared package; about 4 minutes), `xi5` (the
+Xi5 certificate library of `optimality/`, about 15–25 minutes, on pushes that touch it), `trybushnyi` (the
+third-party package and our bridge, on pushes that touch `external/trybushnyi/`), `erdos7` (the `erdos7/` package and
+its axiom audit, about 8 minutes, on pushes that touch it) and `reproducible` (weekly regeneration check).
 
 What to read first: `Challenge.lean`, then `Basic.lean` and `Distinct.lean`, which connect the
 internal definition to the statement. All witnesses, families and certificates were found by
@@ -264,6 +298,8 @@ See section 6 of [REVIEW.md](REVIEW.md) for a map of the Lean files, and
 | `Challenge.lean`, `Solution.lean`, `ErdosStraus.lean`, `ErdosStraus/` | The main package (Lean core): the eight statements, the checkers and the generated certificates. |
 | `optimality/` | A separate Mathlib project: limits of the method, density, witnesses, parity rules, and the `Xi5` library. |
 | `external/trybushnyi/` | Bridge files compiled inside Trybushnyi's third-party package by the `trybushnyi` workflow. |
+| `erdos7/` | Erdős Problem 7, a separate Mathlib project; see [erdos7/README.md](erdos7/README.md). |
+| `contrib/` | A patch offered to formal-conjectures (not submitted); see `contrib/README.md`. |
 | `scripts/` | Generators and searches; `scripts/xi5/` writes the Xi5 certificates. |
 | `notes/xi5-lean.md` | Notes on the Xi5 library; the research notes are on the `research-notes` branch. |
 
@@ -292,7 +328,8 @@ result is identical to the committed files.
 | `modulize.py`, `coverage.py` | Lean module headers (Palomar); the coverage figures quoted above. |
 | `check_reproducible.sh` | Regenerate in a clean checkout and compare. |
 | `analysis/` | Searches behind statistics quoted in the text (Elsholtz–Tao reach, split searches, Type II coverage). |
-| `audit_optimality.sh` | Axiom audit of the theorems listed in `optimality/Audit.lean` (run in CI). |
+| `audit_optimality.sh`, `audit_erdos7.sh` | Axiom audits of the theorems listed in `optimality/Audit.lean` and `erdos7/Audit.lean` (run in CI). |
+| `statement_types.sh`, `stmtdump/` | Dump the elaborated statements of the audited theorems, to check that a change leaves them identical. |
 | `xi5/` | Generators of the Xi5 certificates (`gen.py`) and of the limit-set certificates (`gen_limit_cert.py`); CI checks both regenerate identically. |
 | `palomar/` | The Palomar registry's source and `formalization.yaml` checks. |
 
