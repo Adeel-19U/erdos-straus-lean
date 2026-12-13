@@ -25,6 +25,7 @@ import Xi5.HardResidues
 import Xi5.TauGeneral
 import Xi5.SharpBound
 import Xi5.ExcBound
+import Xi5.SmallTau
 import Xi5.ExcSmall
 import Xi5.NonRes
 import Xi5.NonResWitness

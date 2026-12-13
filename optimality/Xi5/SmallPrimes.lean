@@ -44,14 +44,6 @@ open ErdosStrausOptimality
 
 /-! ## The square side -/
 
-/-- (ℓ^j·R).factorization ℓ = j for ℓ ∤ R. -/
-theorem factorization_pow_mul_small {ℓ j R : ℕ} (hℓ : ℓ.Prime) (hR : ¬ ℓ ∣ R) :
-    (ℓ ^ j * R).factorization ℓ = j := by
-  have hR0 : R ≠ 0 := by rintro rfl; exact hR (dvd_zero ℓ)
-  rw [Nat.factorization_mul (pow_ne_zero _ hℓ.ne_zero) hR0, Finsupp.add_apply,
-    hℓ.factorization_pow, Nat.factorization_eq_zero_of_not_dvd hR]
-  simp
-
 /-- If n ≡ x² modulo the ℓ-part of M (ℓ ∤ x) and n ≡ 1 modulo the rest, then no witness passes on the
 class of n mod M: the class is a square of a unit mod M. -/
 theorem noWitness_of_local_square {ℓ M n x : ℕ} (hℓ : ℓ.Prime) (hM : 0 < M)
@@ -210,15 +202,15 @@ theorem two_hard {τ : ℕ} (h : τ % 8 = 1) : NoWitnessAt 2 τ ∧ NoWitnessAtI
 /-! ## Witness side -/
 
 theorem factorization_24_3 : (24 : ℕ).factorization 3 = 1 := by
-  have h := factorization_pow_mul_small (j := 1) (R := 8) Nat.prime_three (by decide)
+  have h := factorization_powL_mul (j := 1) (R := 8) Nat.prime_three (by decide)
   rwa [show 3 ^ 1 * 8 = 24 by norm_num] at h
 
 theorem factorization_4_2 : (4 : ℕ).factorization 2 = 2 := by
-  have h := factorization_pow_mul_small (j := 2) (R := 1) Nat.prime_two (by decide)
+  have h := factorization_powL_mul (j := 2) (R := 1) Nat.prime_two (by decide)
   rwa [show 2 ^ 2 * 1 = 4 by norm_num] at h
 
 theorem factorization_8_2 : (8 : ℕ).factorization 2 = 3 := by
-  have h := factorization_pow_mul_small (j := 3) (R := 1) Nat.prime_two (by decide)
+  have h := factorization_powL_mul (j := 3) (R := 1) Nat.prime_two (by decide)
   rwa [show 2 ^ 3 * 1 = 8 by norm_num] at h
 
 /-- **ℓ = 3, witness side** [Lean]: τ ≡ 2 (mod 3) ⇒ ξ₃(τ) and ξ₃(τ⁻¹) are in the class 17 mod 24 of the

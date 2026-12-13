@@ -75,6 +75,14 @@ theorem powL_cancel {ℓ i k m n : ℕ} (hℓ : 2 ≤ ℓ) (hm : ¬ ℓ ∣ m) (
   · subst hik; exact ⟨rfl, Nat.eq_of_mul_eq_mul_left (hpos i) h⟩
   · exact (key hn hik h.symm).elim
 
+/-- (ℓ^j·R).factorization ℓ = j for ℓ ∤ R (one copy; used by `ExcSmall` and `SmallPrimes`). -/
+theorem factorization_powL_mul {ℓ j R : ℕ} (hℓ : ℓ.Prime) (hR : ¬ ℓ ∣ R) :
+    (ℓ ^ j * R).factorization ℓ = j := by
+  have hR0 : R ≠ 0 := by rintro rfl; exact hR (dvd_zero ℓ)
+  rw [Nat.factorization_mul (pow_ne_zero _ hℓ.ne_zero) hR0, Finsupp.add_apply,
+    hℓ.factorization_pow, Nat.factorization_eq_zero_of_not_dvd hR]
+  simp
+
 theorem coprime_powL {ℓ j Q : ℕ} (hℓ : ℓ.Prime) (h : ¬ ℓ ∣ Q) : Nat.Coprime (ℓ ^ j) Q :=
   Nat.Coprime.pow_left j ((Nat.Prime.coprime_iff_not_dvd hℓ).mpr h)
 
