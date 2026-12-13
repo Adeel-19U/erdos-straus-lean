@@ -1,0 +1,12 @@
+start score 0.001905862390096047
+19s accept e=(0, 2, 0, 0, 1, 1, 1) T=66 score -0.0166
+53s accept e=(1, 1, 2, 0, 1, 1, 1) T=69 score -0.0321
+142s accept e=(0, 0, 1, 0, 0, 1, 0) T=32 score -0.1176
+144s accept e=(0, 1, 2, 1, 1, 0, 1) T=80 score -0.1221
+181s accept e=(3, 2, 1, 1, 1, 1, 0) T=43 score -0.1414
+221s accept e=(3, 1, 2, 1, 1, 1, 0) T=29 score -0.1512
+223s accept e=(1, 2, 2, 1, 1, 1, 0) T=55 score -0.1513
+259s accept e=(3, 1, 0, 1, 0, 0, 0) T=9 score -0.1717
+276s accept e=(0, 1, 2, 0, 1, 1, 1) T=36 score -0.1866
+292s accept e=(0, 2, 0, 1, 1, 0, 1) T=74 score -0.1943
+tries 189 accepted 10 final score (poolLP - y_h) -0.1942798375698871

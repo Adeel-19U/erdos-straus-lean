@@ -1,0 +1,3 @@
+it 0 2s LP=38.2672 (y_h=41) pool=96 new=40
+LP >= y_h: no Theorem-F certificate (pending exact re-check)
+final pool LP 41.52104725350453 y_h 41

@@ -1,0 +1,12 @@
+it 0 1s LP=22.9044 (y_h=33) pool=46 new=40
+it 5 77s LP=32.7209 (y_h=33) pool=225 new=40
+it 10 164s LP=32.8091 (y_h=33) pool=419 new=39
+it 15 216s LP=32.8122 (y_h=33) pool=613 new=38
+it 20 266s LP=32.8985 (y_h=33) pool=808 new=39
+it 25 307s LP=32.9624 (y_h=33) pool=984 new=34
+it 30 350s LP=33.0340 (y_h=33) pool=1177 new=39
+it 35 387s LP=33.0515 (y_h=33) pool=1341 new=30
+it 40 430s LP=33.0761 (y_h=33) pool=1521 new=33
+it 45 466s LP=33.1853 (y_h=33) pool=1669 new=27
+LP >= y_h: no Theorem-F certificate (pending exact re-check)
+final pool LP 33.33357135291947 y_h 33
