@@ -234,6 +234,12 @@ target. -/
 #print axioms ErdosStrausOptimality.GTable.gEnum_ok
 #print axioms ErdosStrausOptimality.GTable.G_general
 #print axioms ErdosStrausOptimality.GTable.G_general_witOK
+#print axioms ErdosStrausOptimality.GTable.gEnum_bound
+#print axioms ErdosStrausOptimality.GTable.gSet_bound
+#print axioms ErdosStrausOptimality.GTable.noG_iff_bounded
+#print axioms ErdosStrausOptimality.GTable.noG_iff_bounded'
+#print axioms ErdosStrausOptimality.GTable.noG_of_noG_upTo
+#print axioms ErdosStrausOptimality.GTable.noG_upTo_40238641_200
 #print axioms Xi5.square_hard_odd
 #print axioms Xi5.three_iff
 #print axioms Xi5.three_inv_iff
