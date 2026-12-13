@@ -12,6 +12,7 @@ import Optimality.CondFamilies
 import Optimality.CondHe
 import Optimality.HalfSieve
 import Optimality.CondA1
+import Optimality.HeAlmostAll
 import Xi5.LimitCert
 import Optimality.GFamily
 import Optimality.GTable

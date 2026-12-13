@@ -555,7 +555,7 @@ Covering method only, as above.
   drops from (τ + 1)(3τ + 1)/4 ≈ 3τ²/4 to (τ² + 6τ + 1)/4 ≈ τ²/4, and is attained whenever τ ≡ 3 (mod 4)
   and (τ² + 6τ + 1)/4 is prime (that prime is then exceptional for τ).
 
-## (H_e) and the half-dimensional sieve: conditional statements (`Optimality/CondHe.lean`, brief 56; `Optimality/HalfSieve.lean`, brief 61)
+## (H_e) and the half-dimensional sieve: conditional statements (`Optimality/CondHe.lean`, brief 56; `Optimality/HalfSieve.lean`, brief 61; `Optimality/HeAlmostAll.lean`, brief 76)
 
 Notation of `Optimality/CondFamilies.lean`: `CondII e a n` is 4 ∣ n + e, a ∣ N = (n + e)/4 and N/a has a
 divisor d with e ∣ a + d; `CondI e a n` the same with N = (e·n + 1)/4.
@@ -576,5 +576,13 @@ divisor d with e ∣ a + d; `CondI e a n` the same with N = (e·n + 1)/4.
   using e, and there are infinitely many. The sieve bound itself (half-dimensional sieve with
   Bombieri–Vinogradov, brief 57) is paper only; in Lean these theorems are the step from it, one kind at
   a time. Two kinds at once, or several e, need Schinzel's H (`prop3`, brief 33).
+* `HeAlmostAll` (brief 73's upper bound): `condII_of_dvd`, `condI_of_dvd`: an odd q with e ∣ q + 1 dividing
+  p + e (resp. ep + 1) gives `CondII e 1 p` (resp. `CondI e 1 p`). `avoids_of_noA1`: for S a finite set of
+  e ≡ 3 (mod 4), a hard prime with no a = 1 condition at any e ∈ S (`NoA1 S p`) avoids 0, −e, −e⁻¹ modulo
+  every odd prime q ≡ −1 (mod e), q ≠ p (`Avoids S p`; residue form `avoidsZ_iff`). `theorem1`:
+  **assuming** `SieveHe S`, an explicit `Prop` (#{hard p ≤ x : `Avoids S p`} ≤ C·x/(log x)^{1+2σ(S)} for
+  x ≥ x₀, σ(S) = Σ 1/φ(e); an upper-bound sieve, paper), the same bound holds for #{hard p ≤ x : `NoA1 S p`};
+  `theorem1_density_zero`, `theorem1_little_o` (o(x/log x) for S nonempty). `theorem_e3`, `theorem_e3_any`:
+  S = {3}, exponent 2, also with any a (`noCond3_iff`, via `cond_three_one`).
 
 Neither file proves anything unconditional about the conjecture beyond the reformulations.
