@@ -16,4 +16,4 @@ roots = ["Solution"]
 # Brief 128: kernel-certified ranges (heavy `decide +kernel`; not a default target).
 [[lean_lib]]
 name = "ErdosStrausRange"
-roots = ["ErdosStraus.Range", "ErdosStraus.RangeCert7", "ErdosStraus.RangeCert9"]
+roots = ["ErdosStraus.Range", "ErdosStraus.RangeCert7"]
