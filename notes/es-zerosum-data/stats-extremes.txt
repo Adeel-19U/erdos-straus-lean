@@ -1,0 +1,20 @@
+== Type II, prime e, admissible (jac=-1)
+e  pairs  hit%  Zcert%  Bcert%  meanOmega  meanomega  meanbox  %box>=phi  Zthr(K=1): 2*Om>=e-2 %   |H|=e-1 %
+ 11    297  66.7   8.75  30.30   3.32   3.00     48.4   80.1    10.44  100.0
+ 19    890  57.3   0.00    -     3.32   3.10     68.4   70.1     0.00   95.3
+ 23    834  88.0   1.20  45.80   5.02   3.91    196.8  100.0     1.20  100.0
+ 31   1364  68.8   0.07    -     4.84   3.52    164.4   73.9     0.07   99.4
+ 43   1959  25.7   0.00    -     2.64   2.58     34.0   19.6     0.00   92.4
+ 67   5280  17.5   0.00    -     2.33   2.30     22.2    9.7     0.00   88.1
+ 83   5114  50.2   0.00   0.12   4.28   3.70    152.7   35.5     0.00  100.0
+103   5210  48.4   0.00    -     4.69   3.66    184.5   39.2     0.00  100.0
+127   5312  37.9   0.00    -     4.65   3.51    152.8   34.9     0.00   92.1
+163   5321   4.9   0.00    -     2.08   2.07     15.1    0.2     0.00   86.0
+199   5410  45.0   0.00    -     5.25   4.09    333.4   41.4     0.00  100.0
+all prime admissible e<200: pairs 88156 hit% 47.07 Z% 0.042 B% 0.634
+Type II admissible prime e: hit rate when Z fails 47.05 of 88119
+== per prime (both kinds, all e<200)
+primes 10349 max least-hit e 71 | certified by Z at some e<200: 5598 (54.09%) | by Z or B: 7280 (70.34%)
+least-hit e quartiles 3 7 11 71
+least certified e (Z or B) quartiles among certified 7 7 11
+witness at least e certified (rows): 3809
