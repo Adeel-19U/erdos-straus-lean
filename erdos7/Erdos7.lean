@@ -11,6 +11,7 @@ import Erdos7.ZBound
 import Erdos7.BFF1
 import Erdos7.BFF1Cert
 import Erdos7.BFF2Core
+import Erdos7.BFF2
 import Erdos7.SZForm
 import Erdos7.SZClosed
 import Erdos7.BFF1Range
