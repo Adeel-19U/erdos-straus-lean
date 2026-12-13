@@ -16,3 +16,5 @@ import Erdos7.SZForm
 import Erdos7.SZClosed
 import Erdos7.BFF1Range
 import Erdos7.BFF1RangeCert
+import Erdos7.SZDiv
+import Erdos7.SZN2
