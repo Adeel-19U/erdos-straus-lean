@@ -1,0 +1,74 @@
+pair 0 (a,c)=(1,1) new 84449667 left 15550333
+pair 1 (a,c)=(1,2) new 11346890 left 4203443
+pair 2 (a,c)=(2,1) new 3261842 left 941601
+pair 3 (a,c)=(1,3) new 341834 left 599767
+pair 4 (a,c)=(3,1) new 247939 left 351828
+pair 5 (a,c)=(1,4) new 105798 left 246030
+pair 6 (a,c)=(4,1) new 76910 left 169120
+pair 7 (a,c)=(1,5) new 58936 left 110184
+pair 8 (a,c)=(5,1) new 38031 left 72153
+pair 9 (a,c)=(1,6) new 22201 left 49952
+pair 10 (a,c)=(2,3) new 14610 left 35342
+pair 11 (a,c)=(3,2) new 10555 left 24787
+pair 12 (a,c)=(6,1) new 5823 left 18964
+pair 13 (a,c)=(1,7) new 780 left 18184
+pair 14 (a,c)=(7,1) new 868 left 17316
+pair 15 (a,c)=(1,8) new 1721 left 15595
+pair 16 (a,c)=(8,1) new 1336 left 14259
+pair 17 (a,c)=(1,9) new 1034 left 13225
+pair 18 (a,c)=(9,1) new 800 left 12425
+pair 19 (a,c)=(1,10) new 395 left 12030
+pair 20 (a,c)=(2,5) new 312 left 11718
+pair 21 (a,c)=(5,2) new 276 left 11442
+pair 22 (a,c)=(10,1) new 251 left 11191
+pair 23 (a,c)=(1,11) new 139 left 11052
+pair 24 (a,c)=(11,1) new 165 left 10887
+pair 25 (a,c)=(1,12) new 91 left 10796
+pair 26 (a,c)=(3,4) new 141 left 10655
+pair 27 (a,c)=(4,3) new 109 left 10546
+pair 28 (a,c)=(12,1) new 66 left 10480
+pair 29 (a,c)=(1,13) new 45 left 10435
+pair 30 (a,c)=(13,1) new 40 left 10395
+pair 31 (a,c)=(1,14) new 86 left 10309
+pair 32 (a,c)=(2,7) new 53 left 10256
+pair 33 (a,c)=(7,2) new 54 left 10202
+pair 34 (a,c)=(14,1) new 47 left 10155
+pair 35 (a,c)=(1,15) new 11 left 10144
+pair 36 (a,c)=(3,5) new 12 left 10132
+pair 37 (a,c)=(5,3) new 7 left 10125
+pair 38 (a,c)=(15,1) new 5 left 10120
+pair 39 (a,c)=(1,16) new 4 left 10116
+pair 40 (a,c)=(16,1) new 3 left 10113
+pair 41 (a,c)=(1,17) new 13 left 10100
+pair 42 (a,c)=(17,1) new 18 left 10082
+pair 43 (a,c)=(1,18) new 2 left 10080
+pair 44 (a,c)=(2,9) new 8 left 10072
+pair 45 (a,c)=(9,2) new 8 left 10064
+pair 46 (a,c)=(18,1) new 9 left 10055
+pair 47 (a,c)=(1,19) new 4 left 10051
+pair 48 (a,c)=(19,1) new 3 left 10048
+pair 49 (a,c)=(1,20) new 9 left 10039
+pair 50 (a,c)=(4,5) new 3 left 10036
+pair 51 (a,c)=(5,4) new 1 left 10035
+pair 52 (a,c)=(20,1) new 6 left 10029
+pair 53 (a,c)=(1,21) new 4 left 10025
+pair 54 (a,c)=(3,7) new 4 left 10021
+pair 55 (a,c)=(7,3) new 4 left 10017
+pair 56 (a,c)=(21,1) new 2 left 10015
+pair 57 (a,c)=(1,22) new 0 left 10015
+pair 58 (a,c)=(2,11) new 0 left 10015
+pair 59 (a,c)=(11,2) new 3 left 10012
+UNRESOLVED non-square 9121
+UNRESOLVED non-square 393465
+UNRESOLVED non-square 1663300
+UNRESOLVED non-square 2018241
+UNRESOLVED non-square 6940609
+UNRESOLVED non-square 7126596
+UNRESOLVED non-square 10178401
+UNRESOLVED non-square 16724481
+UNRESOLVED non-square 21081124
+UNRESOLVED non-square 42895185
+UNRESOLVED non-square 63952585
+UNRESOLVED non-square 89048976
+unresolved: 10000 squares, 12 non-squares
+squares resolved (must be 0): 0
