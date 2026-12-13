@@ -12,3 +12,9 @@ roots = ["Challenge"]
 [[lean_lib]]
 name = "Solution"
 roots = ["Solution"]
+
+# Brief 128: the kernel-checked range ES(n) for 2 ≤ n < 10¹⁰ (`ES_lt_1e10`). Not a default target: its kernel
+# checks take about half an hour. Build with `lake build ErdosStrausRange`.
+[[lean_lib]]
+name = "ErdosStrausRange"
+globs = ["ErdosStrausRange.+"]
