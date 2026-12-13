@@ -102,3 +102,10 @@ target. -/
 #print axioms ErdosStrausOptimality.CondFamilies.forms_admissible
 #print axioms ErdosStrausOptimality.CondFamilies.prop3
 #print axioms ErdosStrausOptimality.CondFamilies.prop3_no_cond
+#print axioms Xi5.infinite_primes_no_small_witness
+#print axioms Xi5.infinite_primes_no_small_witness_modulus
+#print axioms Xi5.infinite_primes_no_small_witness_inv
+#print axioms Xi5.two_infinite_primes_no_small_witness
+#print axioms Xi5.two_infinite_primes_no_small_witness_modulus
+#print axioms Xi5.two_infinite_primes_no_small_witness'
+#print axioms Xi5.two_inv_infinite_primes_no_small_witness
