@@ -201,11 +201,12 @@ each level: 34 classes mod 9,240, 192 mod 120,120, 1,507 mod 2,042,040, 13,380 m
 
 | Workflow | When | What |
 |---|---|---|
-| `build.yml` (`build`) | every push except notes, `scripts/analysis/` and Markdown | root `lake build` and the axiom audit of the eight theorems; `optimality/` build (Mathlib) and `scripts/audit_optimality.sh` |
+| `build.yml` (`build`) | every push except to `research-notes` (so every commit that can reach main carries the checks branch protection requires) | root `lake build` and the axiom audit of the eight theorems; `optimality/` build (Mathlib) and `scripts/audit_optimality.sh` |
 | `replay.yml` (`independent-kernels`) | pushes touching the compared package | `lake comparator` (Lean kernel and nanoda) and con-ron |
 | `xi5.yml` (`xi5`) | pushes touching `optimality/Xi5/` or `scripts/xi5/`; by hand | the Xi5 certificate library (about 15–25 minutes), its axioms, and that its certificates regenerate identically |
 | `trybushnyi.yml` (`trybushnyi`) | pushes touching `external/trybushnyi/`; by hand | builds Trybushnyi's pinned third-party Lean package and compiles our bridge files inside it (section 5) |
 | `reproducible.yml` (`reproducible`) | weekly; by hand | `scripts/check_reproducible.sh` |
+| `erdos7.yml` (`erdos7`) | pushes touching `erdos7/` or `scripts/audit_erdos7.sh`; by hand | the separate Erdős Problem 7 package and `scripts/audit_erdos7.sh` (not part of the Erdős–Straus claims; see `erdos7/README.md`) |
 
 To check it yourself: install Lean 4.36.0 (elan reads `lean-toolchain`), then run `lake build`.
 That takes about 100 seconds on two cores. `scripts/check_reproducible.sh` regenerates every
