@@ -3,7 +3,7 @@ name: independent-kernels
 # Replays the eight compared theorems in the independent kernels: `lake comparator` (Lean's kernel
 # and nanoda, with the statement-matching check) and con-ron, the second kernel Palomar requires.
 # The two run as parallel jobs. Logs are kept as artifacts.
-# Runs on every push to main, on every push to another branch that touches the compared package
+# Runs on every push (to main or any other branch) that touches the compared package
 # (so a branch is replayed before it is merged), and by hand from the Actions tab.
 on:
   push:

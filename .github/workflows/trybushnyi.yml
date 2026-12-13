@@ -1,7 +1,7 @@
 name: trybushnyi
 
 # Builds the third-party Lean supplement of Trybushnyi, arXiv:2611.14167 (see
-# external/trybushnyi/README.md). Manual trigger only. The archive is pinned by SHA-256; nothing is
+# external/trybushnyi/README.md). Runs by hand and on pushes that touch external/trybushnyi/. The archive is pinned by SHA-256; nothing is
 # copied into the repository. Read-only token, no secrets.
 on:
   workflow_dispatch:

@@ -1,7 +1,7 @@
 name: xi5
 
 # Builds the Xi5 library of optimality/ (about 2,600 kernel-checked certificate chunks; about
-# 35 minutes on CI after Brief 53), which is not a default target, and audits its main theorems' axioms.
+# 15–25 minutes on CI after Briefs 53, 70, 80), which is not a default target, and audits its main theorems' axioms.
 # Runs when Xi5 or its generator changes, and by hand from the Actions tab.
 on:
   push:
