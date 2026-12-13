@@ -92,3 +92,13 @@ target. -/
 #print axioms Xi5.two_inv_not_in_abL
 #print axioms Xi5.two_not_in_witness
 #print axioms Xi5.two_inv_not_in_witness
+#print axioms ErdosStrausOptimality.CondFamilies.witOK_of_condII
+#print axioms ErdosStrausOptimality.CondFamilies.witOK_of_condI
+#print axioms ErdosStrausOptimality.CondFamilies.ES_of_condII
+#print axioms ErdosStrausOptimality.CondFamilies.ES_of_condI
+#print axioms ErdosStrausOptimality.CondFamilies.noWitness_of_mod4
+#print axioms ErdosStrausOptimality.CondFamilies.not_dvd_add
+#print axioms ErdosStrausOptimality.CondFamilies.noWitness_of_cofactors
+#print axioms ErdosStrausOptimality.CondFamilies.forms_admissible
+#print axioms ErdosStrausOptimality.CondFamilies.prop3
+#print axioms ErdosStrausOptimality.CondFamilies.prop3_no_cond
