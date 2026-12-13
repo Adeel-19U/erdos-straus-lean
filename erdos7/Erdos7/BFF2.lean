@@ -457,4 +457,139 @@ theorem sum_Ubar (L p₁ : ℕ) (h1 : p₁ ∈ L.primeFactors) :
   unfold g1N
   ring
 
+/-! ## 5. BFF condition II -/
+
+/-- `z̄` of the prime with label `i` (labels `1..5` as in Figure 1; `z̄₁` at label 1, `0` off `1..5`). -/
+noncomputable def zLab (n : ℕ) (lab : ℕ → ℕ) (i : ℕ) : ℚ :=
+  if i = 1 then z1barQ (lab 1) (n.factorization (lab 1))
+  else if i ∈ Icc 2 5 then zbarQ (lab i) (n.factorization (lab i)) else 0
+
+/-- **BFF's `g(w̄, z̄)`** (eq. II.1.11): `g₁(w̄, z̄) − z̄₁(3z̄₂z̄₃z̄₄ + 3z̄₂z̄₃z̄₅ + 2z̄₂z̄₄z̄₅ + z̄₃z̄₄z̄₅)`, i.e.
+`g₁ − z̄₁z̄₂z̄₃z̄₄z̄₅(z̄₂⁻¹ + 2z̄₃⁻¹ + 3z̄₄⁻¹ + 3z̄₅⁻¹)`, for the labelling `p_i = lab i`. -/
+noncomputable def gN (n : ℕ) (lab : ℕ → ℕ) : ℚ :=
+  g1N n (lab 1) - zLab n lab 1 * (3 * zLab n lab 2 * zLab n lab 3 * zLab n lab 4 +
+    3 * zLab n lab 2 * zLab n lab 3 * zLab n lab 5 + 2 * zLab n lab 2 * zLab n lab 4 * zLab n lab 5 +
+    zLab n lab 3 * zLab n lab 4 * zLab n lab 5)
+
+theorem fig1_lab_facts : ∀ v < 10, fig1A v ∈ Icc 1 5 ∧ fig1B v ∈ Icc 1 5 ∧ fig1A v < fig1B v ∧ fig1B v ≠ 1 := by
+  decide
+
+theorem fig1_vert_inj : ∀ v < 10, ∀ v' < 10,
+    ({fig1A v, fig1B v} : Finset ℕ) = {fig1A v', fig1B v'} → v = v' := by decide
+
+theorem fig1E_disj : ∀ e ∈ fig1E, Disjoint ({fig1A e.1, fig1B e.1} : Finset ℕ) {fig1A e.2, fig1B e.2} := by
+  decide
+
+theorem image_eq_of_injOn {f : ℕ → ℕ} {D s s' : Finset ℕ} (hf : Set.InjOn f D) (hs : s ⊆ D) (hs' : s' ⊆ D)
+    (h : s.image f = s'.image f) : s = s' := by
+  have key : ∀ {s s' : Finset ℕ}, s ⊆ D → s' ⊆ D → s.image f = s'.image f → s ⊆ s' := by
+    intro s s' hs hs' h x hx
+    obtain ⟨y, hy, hfy⟩ := mem_image.mp (h ▸ mem_image_of_mem f hx)
+    rw [hf (hs' hy) (hs hx) hfy] at hy; exact hy
+  exact Subset.antisymm (key hs hs' h) (key hs' hs h.symm)
+
+theorem disjoint_image_of_injOn {f : ℕ → ℕ} {D s s' : Finset ℕ} (hf : Set.InjOn f D) (hs : s ⊆ D)
+    (hs' : s' ⊆ D) (h : Disjoint s s') : Disjoint (s.image f) (s'.image f) := by
+  rw [disjoint_left]
+  intro y hy hy'
+  obtain ⟨x, hx, rfl⟩ := mem_image.mp hy
+  obtain ⟨x', hx', hxx⟩ := mem_image.mp hy'
+  rw [hf (hs' hx') (hs hx) hxx] at hx'
+  exact disjoint_left.mp h hx hx'
+
+/-- **BFF 1987, condition II** (Berger–Felzenbaum–Fraenkel, Acta Arith. 48 (1987) 73–79; our proof in the CRT
+picture, `notes/e7/bff.md` §1–§8, with the gap G1 filled for `3 ∉ {p₂,…,p₅}`). Let `S` cover `ℤ` with distinct odd
+moduli `> 1`, `L` its lcm, and `p₁ = lab 1, …, p₅ = lab 5` distinct primes of `L` with `p₂, …, p₅ ≠ 3`. Then
+`g(w̄, z̄) ≥ 2`. -/
+theorem bff2 (S : CongSys) (hS : S.Covers) (hA : S.Admissible) (hodd : S.OddModuli) (lab : ℕ → ℕ)
+    (hlab : ∀ i ∈ Icc 1 5, lab i ∈ S.lcmModuli.primeFactors) (hinj : Set.InjOn lab (Icc 1 5 : Finset ℕ))
+    (h3 : ∀ i ∈ Icc 2 5, lab i ≠ 3) : 2 ≤ gN S.lcmModuli lab := by
+  classical
+  set L := S.lcmModuli with hLdef
+  have hL : L ≠ 0 := (lcm_pos (m := S.m) (T := univ) fun i _ => by have := hA.2 i; omega).ne'
+  set P := L.primeFactors with hPdef
+  set p₁ := lab 1 with hp₁
+  have hp₁P : p₁ ∈ P := hlab 1 (by decide)
+  have hPp : ∀ p ∈ P, p.Prime := fun p hp => Nat.prime_of_mem_primeFactors hp
+  -- `L` is odd, so every prime of `L` is `≥ 3`
+  have hLodd : ¬ 2 ∣ L := by
+    intro h2
+    have : L ∣ ∏ j, S.m j := Finset.lcm_dvd fun j _ => dvd_prod_of_mem _ (mem_univ j)
+    obtain ⟨j, -, hj⟩ := Nat.prime_two.prime.exists_mem_finset_dvd (h2.trans this)
+    exact (Nat.not_even_iff_odd.mpr (hodd j)) (even_iff_two_dvd.mpr hj)
+  have hP3 : ∀ p ∈ P, 3 ≤ p := by
+    intro p hp
+    have h2 := (hPp p hp).two_le
+    have : p ≠ 2 := fun h => hLodd (h ▸ Nat.dvd_of_mem_primeFactors hp)
+    omega
+  have hs1 : ∀ p ∈ P, 1 ≤ L.factorization p := fun p hp =>
+    (hPp p hp).factorization_pos_of_dvd hL (Nat.dvd_of_mem_primeFactors hp)
+  -- the residue sets `T_p` (note §2, §4)
+  set Av : ℕ → ℕ → Prop := fun p x =>
+    if p = p₁ then S.AvoidDvd (qL L p) x else S.AvoidDvd2 p₁ (qL L p) x with hAvdef
+  have hAv : ∀ p ∈ P, Periodic (qL L p) (Av p) := by
+    intro p _ x
+    simp only [hAvdef]
+    split_ifs
+    · exact S.avoidDvd_periodic _ x
+    · exact S.avoidDvd2_periodic _ _ x
+  -- `σ_p ≥ y_p > 0`
+  set y : ℕ → ℚ := fun p => if p = p₁ then (((p : ℚ) - 2) * (p : ℚ) ^ L.factorization p + 1) / ((p : ℚ) - 1)
+    else (((p : ℚ) - 3) * (p : ℚ) ^ L.factorization p + 2) / ((p : ℚ) - 1) with hydef
+  have hy0 : ∀ p ∈ P, 0 < y p := by
+    intro p hp
+    have : (3 : ℚ) ≤ p := by exact_mod_cast hP3 p hp
+    simp only [hydef]; split_ifs
+    · exact y_one_pos _ this _
+    · exact y_pos _ this _
+  have hσy : ∀ p ∈ P, y p ≤ sig Av L p := by
+    intro p hp
+    have hpp := hPp p hp
+    have hp1 : (p : ℚ) ≠ 1 := by exact_mod_cast hpp.one_lt.ne'
+    have hg : ∑ i ∈ range (L.factorization p), (p : ℚ) ^ i = ((p : ℚ) ^ L.factorization p - 1) / ((p : ℚ) - 1) :=
+      geom_sum_eq hp1 _
+    by_cases hpe : p = p₁
+    · have hc := S.pow_le_tq_add hA (L.factorization p) hpp
+      have hsig : sig Av L p = S.tq (p ^ L.factorization p) := by
+        unfold sig CongSys.tq; congr 1; apply filter_congr; intro x _; simp [hAvdef, hpe]
+      rw [hsig]
+      have hq : ((p : ℚ) ^ L.factorization p) ≤ S.tq (p ^ L.factorization p) +
+          ∑ i ∈ range (L.factorization p), (p : ℚ) ^ i := by exact_mod_cast hc
+      simp only [hydef, hpe, ite_true]
+      rw [hpe] at hq hg hp1
+      rw [← y_one_eq _ hp1, ← hg]; linarith
+    · have hc := S.pow_le_tq2_add hA p₁ (L.factorization p) hpp
+      have hsig : sig Av L p = ((range (p ^ L.factorization p)).filter
+          (S.AvoidDvd2 p₁ (p ^ L.factorization p))).card := by
+        unfold sig; congr 1; apply filter_congr; intro x _; simp [hAvdef, hpe]
+      rw [hsig]
+      have hq : ((p : ℚ) ^ L.factorization p) ≤ (((range (p ^ L.factorization p)).filter
+          (S.AvoidDvd2 p₁ (p ^ L.factorization p))).card : ℚ) +
+          2 * ∑ i ∈ range (L.factorization p), (p : ℚ) ^ i := by exact_mod_cast hc
+      simp only [hydef, hpe, ite_false]
+      rw [← y_eq _ hp1, ← hg]; linarith
+  have hσ : ∀ p ∈ P, 0 < sig Av L p := fun p hp => by
+    have := (hy0 p hp).trans_le (hσy p hp); exact_mod_cast this
+  set tP : ℚ := ∏ p ∈ P, (sig Av L p : ℚ) with htPdef
+  have htP : 0 < tP := prod_pos fun p hp => by exact_mod_cast hσ p hp
+  have hcardS : (((range L).filter (InSlab Av L)).card : ℚ) = tP := by
+    rw [card_slab Av hL hAv, htPdef]; push_cast; rfl
+  -- killed classes miss `𝒮` (note §2, §4)
+  set Killed : Fin S.n → Prop := fun j => (∃ p ∈ P, S.m j ∣ qL L p) ∨
+    (∃ p ∈ P, p ≠ p₁ ∧ ∃ d ∈ (qL L p).divisors.erase 1, S.m j = p₁ * d) with hKdef
+  have hmiss : ∀ j, Killed j → ∀ x, InClass (S.m j) (S.a j) x → ¬ InSlab Av L x := by
+    intro j hk x hx hsl
+    rcases hk with ⟨p, hp, hd⟩ | ⟨p, hp, hne, d, hd, hm⟩
+    · have := hsl p hp
+      by_cases hpe : p = p₁
+      · simp only [hAvdef, hpe, ite_true] at this
+        exact this j (hpe ▸ hd) hx
+      · simp only [hAvdef, hpe, ite_false] at this
+        refine this j (S.m j) (mem_erase.mpr ⟨(hA.2 j).ne', Nat.mem_divisors.mpr
+          ⟨hd, (pow_pos (hPp p hp).pos _).ne'⟩⟩) (Or.inl rfl) hx
+    · have := hsl p hp
+      simp only [hAvdef, hne, ite_false] at this
+      exact this j d hd (Or.inr hm) (Int.ModEq.of_dvd (by rw [hm]; exact_mod_cast dvd_mul_left d p₁) hx)
+  sorry
+
 end Erdos7
