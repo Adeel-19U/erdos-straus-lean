@@ -308,3 +308,53 @@ ones. Exceptional primes (ℓ = 2, ℓ ∣ τ, or ℓ^t a value of Z):
 
 "Exceptional" only means the reduction leaves a solution of (★) with Z a power of ℓ; it is not a
 proof that ξ_ℓ(τ) lies in a witness class. About the covering method only.
+
+## Every τ ≤ 13, and primes with large witnesses (`Xi5/PtsToPrimes.lean`, brief 37; `Xi5/HardResidues.lean`, brief 39)
+
+**From points to primes (brief 37).** `NoWitnessAt ℓ τ` says that for every M > 0 no witness
+passes `witOK` on the class mod M of any n agreeing with ξ_ℓ(τ) modulo M (`NoWitnessAtInv` for
+ξ_ℓ(τ⁻¹)). `Xi5.infinite_primes_no_small_witness`: if ℓ is prime, ℓ ∤ τ, Q > 0, ℓ ∤ Q and
+`NoWitnessAt ℓ τ`, then for every X there are infinitely many primes p ≡ τ (mod ℓ), p ≡ 1 (mod Q)
+with `witOK (p % M) M w = false` for all 0 < M ≤ X and all w (proof: CRT + Dirichlet modulo
+ℓ·Q·X!). The `_modulus` form says every witness that passes for p has modulus > X; `_inv` is the
+same for primes with τp ≡ 1 (mod ℓ).
+
+**All τ ≤ 13 (brief 39).** `starZCheck` and `exCheck` of brief 36 are run for every τ = 1, …, 13
+(`decide +kernel`; `exCheck` now allows Z < 128, needed for τ = 11), with `divCheck` for the primes
+dividing 4τ; `tauOK_of_checks` turns the checks into `TauOK τ ℓ Zs E` for every prime ℓ ∉ E. Each
+listed Z occurs (`star_sols*`), so the Z-lists are exact; removing any prime from an exceptional
+list makes a check fail (checked by `#eval`, not committed). The same lists serve ξ_ℓ(τ) and
+ξ_ℓ(τ⁻¹). Exceptional ℓ: 2, the primes dividing τ, and the primes ℓ with a power ℓ^t (t ≥ 1) in
+the Z-list.
+
+| τ | Z-list (exact) | exceptional ℓ | theorems (ξ_ℓ(τ), ξ_ℓ(τ⁻¹): no witness class) |
+|---|---|---|---|
+| 1 ★ | 2 | 2 | `one_not_in_witness`, `one_inv_not_in_witness` |
+| 2 | 3, 5 | 2, 3, 5 | `two_not_in_witness`, `two_inv_…` (brief 32) |
+| 3 | 2, 5, 7, 10 | 2, 3, 5, 7 | `three_not_in_witness`, `three_inv_…` (brief 36) |
+| 4 ★ | (empty) | 2 | `four_not_in_witness`, `four_inv_…` |
+| 5 | 2, 3, 6, 7, 8, 12 | 2, 3, 5, 7 | `five_not_in_witness`, `five_inv_…` (brief 36) |
+| 6 | 7, 13, 14, 26 | 2, 3, 7, 13 | `six_not_in_witness`, `six_inv_…` |
+| 7 | 2, 5, 10, 11, 15, 18, 22, 23, 30, 44 | 2, 5, 7, 11, 23 | `seven_not_in_witness`, `seven_inv_…` |
+| 8 | 3, 5, 11, 19 | 2, 3, 5, 11, 19 | `eight_not_in_witness`, `eight_inv_…` |
+| 9 ★ | 2, 10, 14, 30 | 2, 3 | `nine_not_in_witness`, `nine_inv_…` |
+| 10 | 7, 11, 17, 21, 23, 33, 63 | 2, 5, 7, 11, 17, 23 | `ten_not_in_witness`, `ten_inv_…` |
+| 11 | 2, 3, 6, 12, 13, 14, 15, 17, 23, 26, 34, 47, 58, 69, 102 | 2, 3, 11, 13, 17, 23, 47 | `eleven_not_in_witness`, `eleven_inv_…` |
+| 12 | 5, 7, 17, 19 | 2, 3, 5, 7, 17, 19 | `twelve_not_in_witness`, `twelve_inv_…` |
+| 13 | 2, 5, 7, 8, 10, 14, 15, 18, 20, 28, 30, 40, 56 | 2, 5, 7, 13 | `thirteen_not_in_witness`, `thirteen_inv_…` (brief 36) |
+
+★: the Z-list has no power of an odd prime (none at all for τ = 4), so the point is hard at every
+prime not dividing 2τ. For τ = 1, 4, 9 the points are squares of units at ℓ, so this agrees with the
+square obstruction (`Limit.lean`). Every Z-list is finite, so **every τ ≤ 13 is hard at every prime
+above a small bound** (the largest exceptional prime is 47, for τ = 11), and **no τ ≤ 13 is covered
+at infinitely many ℓ**. At the exceptional ℓ nothing is claimed either way: there the reduction
+leaves a (★) solution, which is not a proof that ξ_ℓ(τ) lies in a witness class.
+
+**Primes.** `TauOK.infinite_primes` (and `_modulus`, `_inv`, `'` for Q = 1) apply brief 37 to every
+τ above; named for τ = 3, 5, 13: `Xi5.three_infinite_primes_no_small_witness` (every prime ℓ ≥ 11,
+every X, every Q > 0 prime to ℓ: infinitely many primes p ≡ 3 (mod ℓ), p ≡ 1 (mod Q) have no
+witness of modulus ≤ X), `three_infinite_primes_no_small_witness_modulus`,
+`three_infinite_primes_no_small_witness'` (Q = 1), `three_inv_infinite_primes_no_small_witness`
+(3p ≡ 1 mod ℓ); the same for `five_` (ℓ ≥ 11) and `thirteen_` (ℓ ∉ {2, 5, 7, 13}).
+These primes may still have larger witnesses (`ES_prime_iff_witness`). About the covering method
+only: nothing here says that any n fails to have a solution.

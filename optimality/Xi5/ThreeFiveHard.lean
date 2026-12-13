@@ -19,7 +19,7 @@ in no witness class. Here the same is done for τ = 3, 5 and 13.
    * τ = 5:  Z ∈ {2, 3, 6, 7, 8, 12};
    * τ = 13: Z ∈ {2, 5, 7, 8, 10, 14, 15, 18, 20, 28, 30, 40, 56}.
    Each listed Z does occur (`star_sols3`, `star_sols5`, `star_sols13` give the solutions).
-4. `exCheck Zs E` (also `decide +kernel`) checks that every prime ℓ with a power ℓ^t (t ≥ 1) in
+4. `exCheck 128 Zs E` (also `decide +kernel`) checks that every prime ℓ with a power ℓ^t (t ≥ 1) in
    `Zs` lies in `E`. The prime powers in the lists are 2, 5, 7 (τ = 3); 2, 3, 7, 8 (τ = 5);
    2, 5, 7, 8 (τ = 13). So the exceptional primes, where the argument does not apply, are
    * τ = 3: ℓ ∈ {2, 3, 5, 7}  (3 ∣ τ; 5, 7 from Z = 5, 7);
@@ -212,11 +212,11 @@ def exCheck (B : ℕ) (Zs E : List ℕ) : Bool :=
     !(Zs.contains (ℓ ^ (t + 1))) || E.contains ℓ || !(primeB ℓ)
 
 /-- From the two checks: a prime outside `E` has no power ℓ^t, t ≥ 1, in `Zs`. -/
-theorem not_pow_of_exCheck {Zs E : List ℕ} (hB : ∀ Z ∈ Zs, Z < 64)
-    (hchk : exCheck 64 Zs E = true) {ℓ : ℕ} (hℓ : ℓ.Prime) (hE : ℓ ∉ E) :
+theorem not_pow_of_exCheck {Zs E : List ℕ} (hB : ∀ Z ∈ Zs, Z < 128)
+    (hchk : exCheck 128 Zs E = true) {ℓ : ℕ} (hℓ : ℓ.Prime) (hE : ℓ ∉ E) :
     ∀ Z ∈ Zs, ∀ t, 1 ≤ t → Z ≠ ℓ ^ t := by
   intro Z hZ t ht hZt
-  have hZ64 := hB Z hZ
+  have hZ128 := hB Z hZ
   have hℓ2 := hℓ.two_le
   have hℓZ : ℓ ≤ Z := by
     rw [hZt]; calc ℓ = ℓ ^ 1 := (pow_one ℓ).symm
@@ -239,7 +239,7 @@ theorem not_pow_of_exCheck {Zs E : List ℕ} (hB : ∀ Z ∈ Zs, Z < 64)
 
 /-- The ab shape at ℓ for a target τ ≤ 13 whose checks pass, for ℓ ∤ 4τ not in `E`. -/
 theorem abL_shape_tau {τ : ℕ} {Zs E : List ℕ} (hτ : τ ≤ 13) (hZs : starZCheck τ Zs = true)
-    (hB : ∀ Z ∈ Zs, Z < 64) (hEx : exCheck 64 Zs E = true)
+    (hB : ∀ Z ∈ Zs, Z < 128) (hEx : exCheck 128 Zs E = true)
     {ℓ j Q a b e : ℕ} (hℓ : ℓ.Prime) (hℓ4 : ¬ ℓ ∣ 4) (hℓτ : ¬ ℓ ∣ τ) (hℓE : ℓ ∉ E)
     (ha : 0 < a) (hb : 0 < b)
     (he : 0 < e) (h1 : 4 * a * b = ℓ ^ j * Q) (hQ : ¬ ℓ ∣ Q) (h2 : Q ∣ e + 1)
@@ -308,8 +308,8 @@ theorem abL_mem_false_of {inv : Bool} {τ ℓ j Q n : ℕ} (hℓ : ℓ.Prime)
 structure TauOK (τ ℓ : ℕ) (Zs E : List ℕ) : Prop where
   le13 : τ ≤ 13
   check : starZCheck τ Zs = true
-  bound : ∀ Z ∈ Zs, Z < 64
-  ex : exCheck 64 Zs E = true
+  bound : ∀ Z ∈ Zs, Z < 128
+  ex : exCheck 128 Zs E = true
   prime : ℓ.Prime
   not4 : ¬ ℓ ∣ 4
   notτ : ¬ ℓ ∣ τ
@@ -373,9 +373,9 @@ def E13 : List ℕ := [2, 5, 7]
 theorem starZCheck3 : starZCheck 3 Zs3 = true := by decide +kernel
 theorem starZCheck5 : starZCheck 5 Zs5 = true := by decide +kernel
 theorem starZCheck13 : starZCheck 13 Zs13 = true := by decide +kernel
-theorem exCheck3 : exCheck 64 Zs3 E3 = true := by decide +kernel
-theorem exCheck5 : exCheck 64 Zs5 E5 = true := by decide +kernel
-theorem exCheck13 : exCheck 64 Zs13 E13 = true := by decide +kernel
+theorem exCheck3 : exCheck 128 Zs3 E3 = true := by decide +kernel
+theorem exCheck5 : exCheck 128 Zs5 E5 = true := by decide +kernel
+theorem exCheck13 : exCheck 128 Zs13 E13 = true := by decide +kernel
 
 /-- Each listed Z occurs: (μ, k, a, b, c) solves (★) with a + τc = Zμ. (So the lists are exact.) -/
 def isSol (τ : ℕ) (s : ℕ × ℕ × ℕ × ℕ × ℕ × ℕ) : Bool :=
