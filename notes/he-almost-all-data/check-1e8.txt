@@ -1,0 +1,24 @@
+x=1e+06 hard=2371
+  E= 3 fail_full=     891 fail_primeonly=     891  full/hard=0.3758
+  E= 7 fail_full=     345 fail_primeonly=     582  full/hard=0.1455
+  E=11 fail_full=     123 fail_primeonly=     440  full/hard=0.0519
+  E=15 fail_full=      69 fail_primeonly=     342  full/hard=0.0291
+  E=19 fail_full=      41 fail_primeonly=     291  full/hard=0.0173
+  E=23 fail_full=      18 fail_primeonly=     275  full/hard=0.0076
+  E=27 fail_full=      15 fail_primeonly=     242  full/hard=0.0063
+x=1e+07 hard=20514
+  E= 3 fail_full=    6504 fail_primeonly=    6504  full/hard=0.3171
+  E= 7 fail_full=    2088 fail_primeonly=    3849  full/hard=0.1018
+  E=11 fail_full=     675 fail_primeonly=    2964  full/hard=0.0329
+  E=15 fail_full=     346 fail_primeonly=    2127  full/hard=0.0169
+  E=19 fail_full=     181 fail_primeonly=    1778  full/hard=0.0088
+  E=23 fail_full=      81 fail_primeonly=    1629  full/hard=0.0039
+  E=27 fail_full=      58 fail_primeonly=    1414  full/hard=0.0028
+x=1e+08 hard=179468
+  E= 3 fail_full=   49723 fail_primeonly=   49723  full/hard=0.2771
+  E= 7 fail_full=   14307 fail_primeonly=   27703  full/hard=0.0797
+  E=11 fail_full=    4091 fail_primeonly=   20606  full/hard=0.0228
+  E=15 fail_full=    1817 fail_primeonly=   14115  full/hard=0.0101
+  E=19 fail_full=     895 fail_primeonly=   11556  full/hard=0.0050
+  E=23 fail_full=     356 fail_primeonly=   10407  full/hard=0.0020
+  E=27 fail_full=     230 fail_primeonly=    8772  full/hard=0.0013
