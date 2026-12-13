@@ -1,0 +1,27 @@
+c0 = 0.32393   2*c0 = 0.64787
+E=      99  sigma=1.4535  sigma - c0 log E = -0.0350
+E=     999  sigma=2.1931  sigma - c0 log E = -0.0442
+E=    9999  sigma=2.9386  sigma - c0 log E = -0.0449
+E=   99999  sigma=3.6844  sigma - c0 log E = -0.0450
+E=  999999  sigma=4.4303  sigma - c0 log E = -0.0450
+E= 1999999  sigma=4.6549  sigma - c0 log E = -0.0450
+
+Theorem U main-term exponent (bound = x * exp(-expo), ignoring o(1)):
+ log10 x   C  delta   E=(log x)^C   kappa    expo    0.648*C*(loglog x)^2
+      10  1  0.1         23.03    2.94       nan      6.37
+      10  2  0.1         530.2    4.97       nan     12.75
+      20  1  0.1         46.05    3.39       nan      9.50
+      20  2  0.1          2121    5.87       nan     19.00
+      50  1  0.1         115.1    3.98       nan     14.59
+      50  2  0.1     1.325e+04    7.06       nan     29.19
+     100  1  0.1         230.3    4.43      1.82     19.17
+     100  2  0.1     5.302e+04    7.96       nan     38.33
+    1000  1  0.1          2303    5.93     12.99     38.83
+    1000  2  0.1     5.302e+06   10.94     17.28     77.66
+ 1000000  1  0.1     2.303e+06   10.40     81.62    139.04
+ 1000000  2  0.1     5.302e+12   19.89    143.19    278.08
+
+Crossover with Trybushnyi exp(-(log x)^{3/4}/8689) (leading terms only):
+ C=1: Trybushnyi's bound is smaller once log x > 2.73e+08
+ C=2: Trybushnyi's bound is smaller once log x > 7.93e+08
+ C=5: Trybushnyi's bound is smaller once log x > 3.21e+09
