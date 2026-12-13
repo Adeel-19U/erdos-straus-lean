@@ -10,11 +10,18 @@ V(z) = ∏_{q∈P, q<z} (1 − 2/(q − 1)); M = X·V(z) ≍ x/(log x)².
 
 | question | answer |
 |---|---|
-| threshold | **θ₀ = 0.9985** (to 4 places; 0.9982–0.9988 allowing the one unevaluated Euler factor, §3.3). Theorem A holds under A(θ) for any θ > θ₀ [paper] |
-| under EH (θ → 1) | ≥ (0.0052 − o(1))·X·V(x^{0.4978}) hard p ≤ x in each hard class r with N₁, N₂ free of P-primes, so e₀, e₁ ≥ 7 [paper] |
+| threshold | **θ₀ = 0.99963** after Brief 94's correction (the switching constant C below lacks a parity factor 2; see the box under this table). The uncorrected value 0.9985 is kept in §3–4 for reference. Theorem A holds under A(θ) for any θ > θ₀ [paper + computed] |
+| under EH (θ → 1) | corrected: ≥ (0.0013 − o(1))·X·V(x^{0.4995}) (uncorrected: ≥ (0.0052 − o(1))·X·V(x^{0.4978})) hard p ≤ x in each hard class r with N₁, N₂ free of P-primes, so e₀, e₁ ≥ 7 [paper] |
 | where the margin goes | the switching step: Selberg's upper bound in dimension 5/2 loses a factor Γ(7/2)·2^{5/2} = 18.80; the main term f(s) is the sharp linear-sieve function and cannot be improved by a sieve alone (parity) |
 | can a known conditional result reach θ₀? | **no.** The best known levels are 5/8 (Pascadi), 66/107 (Lichtman), 3/5 (Maynard), 4/7 (BFI). They need a *fixed* residue class and (triply) well-factorable weights, and our sieve uses two classes per prime (−3 and −3⁻¹), so none applies as stated. Even granting one, level 5/8 would need the switching loss cut from 18.80 to **1.23**, i.e. an essentially exact upper bound in dimension 5/2 (§4) |
 | what would move θ₀ | only a different switching (e.g. Chen-type, using distribution of the bilinear sequence 4mq₁q₂ − 3) or a better dimension-5/2 upper sieve; table in §4. Not attempted |
+
+> **Correction (Brief 94, `chen-e3.md` §2) [computed, checked on data].** N₁, N₂ ≡ 1 (mod 3), and that class carries
+> all integers with an even number of P-factors, so the P-free density is 2K·V, not K·V (K = e^{γ/2}/√π; data to
+> 4·10⁸: 1.521 and 1.520 against 2K = 1.506). The constant C of §3 must be doubled (9.4456, not 4.7228); §3.2's ratio
+> check B₂/B₀ cancels the 2, which is why it passed. With 2C: **θ₀ = 0.999629**, best α = 0.49945, margin at θ = 1
+> **0.00132** (`thmA_constants.theta0(2*C_of(LOSS_SELBERG))`; reproduced by the coordinating chat). The numbers below
+> in §3–4 are the uncorrected ones; the conclusions (no known level reaches θ₀) only get stronger.
 
 So Brief 83's Theorem A stands with explicit numbers. It is a statement about EH-strength hypotheses and no known
 result comes close: the gap from 5/8 to 0.9985 is structural, not a matter of tidying constants.
