@@ -31,7 +31,7 @@ distinct-moduli covering has all moduli dividing n).
 | BBMST 2022, Thm 1.4 | for a distinct covering: 2 ∣ Q, or 9 ∣ Q, or 15 ∣ Q. In the 9 case some single modulus is divisible by 9; in the 15 case there are moduli d₁, d₂ (possibly equal) with 3 ∣ d₁, 5 ∣ d₂ (not one modulus divisible by 15). Gives a short proof of Hough–Nielsen | "On the Erdős covering problem: the density of the uncovered set", Invent. Math. 228 (2022) 377–414; arXiv:1811.03547 | lit [read: theorem as summarised from the PDF] |
 | BBMST 2022, Thm 8.1 | min modulus of a distinct covering < 616000 | same | lit [read] |
 | BBMST 2022, Thm 1.2 | Schinzel: in any covering some modulus divides another (problem 586) | same | lit [read] |
-| **Dai–Li–Li–Yi 2026, Thm 1.1** | **odd covering ⇒ 45 ∣ Q** | "On the moduli of distinct covering systems", arXiv:2611.15110 (12 Nov 2026, preprint) | lit [read: abstract + theorem list] |
+| **Dai–Li–Li–Yi 2026, Thm 1.1** | **odd covering ⇒ 45 ∣ Q** | "On the moduli of distinct covering systems", arXiv:2611.15110v1 (11 Nov 2026, preprint) | lit [read: abstract + theorem list; §4–5 margins read in Brief 100, see §5.2] |
 | Dai–Li–Li–Yi, Thm 1.2 | **odd covering ⇒ some modulus ≤ 9** (Prop 5.1: no distinct odd moduli all ≥ 15 cover; Prop 5.2: least odd modulus is not 11 or 13) | same | lit [read] |
 | Dai–Li–Li–Yi, Thm 1.3 | general min modulus < 14000; square-free distinct coverings have min modulus ≤ 7 (Remark 1.4: computer refinement "indicates" 6) | same | lit [read]; computer-assisted inequalities (C++/Python, GMP), not a search |
 
@@ -57,9 +57,11 @@ Caveat: 2611.15110 is a one-month-old preprint, computer-assisted, not refereed.
 * Harrington–Sun–Wong, Discrete Math. 345 (2022) 112936, arXiv:2104.00602: odd coverings exist if one odd prime
   modulus may repeat (e.g. 7 four times; p ≥ 23 used p − 5 times); square-free variant too. lit [read: abstract +
   Dai et al. summary]
-* Bispels et al.(?) "A further investigation on covering systems with odd moduli", arXiv:2507.16135: t₉ ≤ 3,
-  t₁₅ ≤ 4, t₂₁ ≤ 5, t₂₅ ≤ 8 (Thms 2.5–2.8), where t_k = least multiplicity of k allowing an otherwise odd
-  distinct covering; t₃ ≤ 2. lit [read: table; author list not fully checked]
+* Bispels, Cohen, Harrington, Lowrance, Pontes, Schaumann, Wong, "A further investigation on covering systems
+  with odd moduli", arXiv:2507.16135v1 (22 Jul 2025): t₉ ≤ 3, t₁₅ ≤ 4, t₂₁ ≤ 5, t₂₅ ≤ 8 (Thms 2.5–2.8), t₄₉ ≤ 22,
+  t_p ≤ p − 5 for primes p ≥ 17, where t_k = least multiplicity of k allowing an otherwise odd distinct covering;
+  earlier t₃ ≤ 2, t₅ ≤ 3, t₇ ≤ 4. Constructions (upper bounds) only; nothing on the lcm of an odd covering.
+  lit [read: abstract, Tables 1–2, Brief 100]
 * Klein–Koukoulopoulos–Lemieux, on the j-th smallest modulus of a distinct covering. lit [memory; title only]
 
 ### 1.5 Computational results and formal work
@@ -73,12 +75,10 @@ Caveat: 2611.15110 is a one-month-old preprint, computer-assisted, not refereed.
   the method stalls at 10395, 12285, 17325. **This is exactly the "decidable check for small N" / density
   condition the brief asks about; it is done, in Lean, for Q ≤ 10⁴.**
 * McNew–Setty, "On the densities of covering numbers and abundant numbers", arXiv:2507.23041 (v2 Feb 2026):
-  all primitive covering numbers below 10⁶ classified except 773500 (status unknown); pipeline = divisibility by a
-  smaller covering number, an analytic filter h(n), a Sun-type bound c′(n), and Gurobi integer programs (hours for
-  one n; the first n needing it is 7700). lit [read: second-hand summary of the PDF]. They state no odd covering
-  number was found and treat the problem as open. **If** their Table 2 (all entries even, per the summary I read;
-  I did not read the table myself) is complete below 773500, it implies (solver-based, uncertified): **any odd
-  covering has Q ≥ 773500**. Label: lit, inferred by me, unverified. Worth confirming from the table directly.
+  all primitive covering numbers below 10⁶ classified except 773500 (even; status unknown). **Superseded by §5.1
+  (Brief 100, read in full):** Table 2's 95 entries are all even, so odd covering ⇒ Q > 10⁶; for odd n this rests
+  on their elementary filter c′(n) < 2 (no MIP), i.e. on their Lemma 4.10, which is **false as stated for
+  multisets** (counterexample in §5.1) and unproved but untested-false for distinct moduli.
 * Krukenberg 1971 (thesis), Nielsen 2009 (min modulus 40), Owens 2014 (42): constructions for the minimum modulus
   problem, not odd coverings. lit [read: table in Dai et al.]
 * I found no published search that looks for odd coverings directly (as opposed to excluding lcm values).
@@ -147,3 +147,129 @@ Worth running next:
 | 100 (E7) | `delegate/e7-lit2` (paper) | read McNew–Setty Table 2 and §4 filters, Dai et al. §5 (Props 5.1–5.2), Hough–Nielsen §2; decide whether {3,5,7}-smooth odd coverings are excluded in the literature; update this note | lit |
 
 Order: 97 first (it decides whether 99 is worth doing); 98 can run in parallel; 100 whenever.
+
+## 5. Second literature pass (Brief 100, 13 Dec 2026, branch `delegate/e7-lit2`)
+
+All six PDFs were downloaded from arXiv and read today (**[read]** below means the full text of the cited section,
+not just the abstract). Scripts are in `notes/e7/literature-data/lit2/`. Nothing here proves anything about
+Erdős #7.
+
+### 5.1 McNew–Setty, arXiv:2507.23041 (v2) [read: §1–4, §7, App. B, Tables 1–2]
+
+* **Definitions.** r(n) = max number of residues mod n coverable with distinct moduli > 1 dividing n; c(n) =
+  1 + r(n)/n; n is a covering number iff c(n) = 2. h(n) = σ(n)/n ≥ c(n) (Lemma 4.1).
+* **The classification method (§7).** For n in increasing order: (1) n is divisible by a known smaller primitive
+  covering number ⇒ skip; (2) h(n) ≤ 2 ⇒ not covering; (3) c′(n) < 2 ⇒ not covering, where c′ comes from
+  Theorem 4.11 (Def. 5.1); (4) Cor. 4.8 (Sun-type construction) ⇒ covering; (5) otherwise a 0/1 program solved by
+  Gurobi (App. B). They state the first n needing step (5) is 7700, all n < 773500 = 2²·5³·7·13·17 are resolved,
+  and every n < 10⁶ other than 773500 is resolved; Table 2 lists the 94 primitive covering numbers < 10⁶ plus the
+  candidate 773500, each with how it was determined (Thm 1.1, Thm 2.5, Cor. 4.8, Jones–White, or "MIP Solver").
+* **Table 2 is all even** [read: all 95 entries checked]. An odd covering number has an odd primitive covering
+  divisor, so the paper's classification implies **every odd covering has Q > 10⁶** (not ≥ 773500: 773500 is
+  even and cannot divide an odd Q). The paper does not state this corollary.
+* **For odd n the MIP is never used** (computed, `lit2/cprime.py`, exact integer arithmetic): Def. 4.7 sets ℓ(n) = 1
+  for odd n, so c′(n) = 1 + Σ_{d∣n, d>1} B(1, ω(d))/d with B(1, k) = 1, 0, −1, −1, 2, 9, 9, −50, … (k = 1, 2, …;
+  minus the complementary Bell numbers). Of the 1,996 odd non-deficient n < 10⁶, **all 1,996 have c′(n) < 2**; so
+  odd n < 10⁶ are excluded by steps (2)–(3) alone. Extending the same filter (`lit2/cmax.py`, 12 s): **all 20,661
+  odd non-deficient n < 10⁷ have c′(n) < 2** (largest c′ = 1.98383 at n = 4,729,725). The first stragglers 10395,
+  12285, 17325 have c′ = 1.8826, 1.8716, 1.8830.
+* **What step (3) rests on.** Theorem 4.11 with ℓ = 1 is exactly Lemma 4.10 applied to the set of all divisors > 1
+  of n: *for any set or multiset M of moduli, the proportion covered by any choice of one class per modulus is at
+  most Σ_{∅≠S⊆M pairwise coprime} (−1)^{|S|+1}/lcm S.* Its proof in the paper is one sentence ("follows likewise
+  from the Chinese remainder theorem by a similar inclusion-exclusion argument").
+  - **Lemma 4.10 is false for multisets** (computed, exact, `lit2/l410c.c`): the moduli {4, 3, 3, 3, 3, 2, 2} can
+    cover all of ℤ₁₂ (two classes mod 2 already do), but the bound is 11/12. Also {4,3,3,3,3,2,2,2} (bound 9/12),
+    {4,4,3,3,3,3,2,2} on ℤ₂₄ (20/24), {15,5,3,3,3,2,2,2} on ℤ₃₀ (29/30). All five violations found in 38k random
+    multisets use repeated moduli whose classes must overlap.
+  - **Distinct moduli: no counterexample found** (computed-bounded/heuristic): 25,761 random sets of 2–10 distinct
+    divisors of N ∈ {12, …, 240} with exact maximum coverage (`lit2/l410d.c`, 0 violations, about 58% tight); and
+    exact r(N) for the full divisor set (`lit2/rmax.c`) equals the bound for N = 45, 63, 75, 99, 105, 135, 147, 175,
+    189, 225, 245 and exceeds it for N = 441 (283 vs 173 uncovered; no violation). Exact min uncovered: 45→16,
+    63→26, 75→32, 99→46, 105→35, 135→43, 147→74, 175→108, 189→71, 225→71, 245→156.
+  - The form used for even n (Thm 4.11 with τ(ℓ) > 1: every divisor of b repeated τ(ℓ) times) held in every exact
+    test (`lit2/rk.c`: b ∈ {3, 5, 9, 15, 21, 25, 27, 33, 35, 39, 45, 55, 63}, k ∈ {2, 3}); the counterexamples need
+    unequal multiplicities. I did not check whether this affects any even entry of their Table 2.
+* **Certified?** No. Gurobi infeasibility is not certified and the code is not part of the paper (the
+  acknowledgements thank referees for reading "the associated code"). For odd n no solver is involved, but the
+  argument depends on Lemma 4.10 for sets, whose written proof does not work as stated. **Label: lit, conditional on
+  an unproved lemma.**
+* **Consequences if Lemma 4.10 holds for distinct moduli** (paper, conditional; mine):
+  1. every odd covering has Q > 10⁷, by a per-n decidable inequality (c′(n) < 2; one rational sum over the
+     divisors), a natural Lean certificate, much lighter than the fibre search;
+  2. **no odd covering with all moduli {3,5,7}-smooth, for all exponents**: for n = 3^a5^b7^c,
+     n(c′(n) − 1) / n = s₃ + s₅ + s₇ − s₃s₅s₇ with s_p = Σ_{e≤a_p} p^{−e}; this is increasing in each s_p and tends to
+     1/2 + 1/4 + 1/6 − 1/48 = 43/48 < 1;
+  3. min uncovered on ℤ₉₄₅ ≥ 179 (bound; best found 191), above the fibre-lemma threshold 175 for 10395 (Brief 97),
+     and on ℤ₁₅₇₅ ≥ 296.
+  So **Lemma 4.10 for distinct moduli is the single most valuable target** found in this pass: prove it (paper),
+  then formalise it (Lean).
+
+### 5.2 Dai–Li–Li–Yi, arXiv:2611.15110v1 (11 Nov 2026) [read: §1, §4 ends, §5, App. A.1, data statement]
+
+* **Thm 1.1 (45 ∣ Q):** 9 ∣ Q and 5 ∣ Q are proved separately. 9 ∣ Q: assuming 9 ∤ Q, restrict to the two other
+  classes mod 3, apply the convex comparison to each branch and average; final total Σ L_p ≤ 0.99944281… < 1
+  (**margin 5.6·10⁻⁴**). 5 ∣ Q: condition on the complement of the 3-power classes (each class mod 3e then has
+  probability ≤ 2/(3e)); final total 0.83649… < 1.
+* **Thm 1.2 (some modulus ≤ 9)** = Prop 5.1 + Prop 5.2.
+  - **Prop 5.1:** no finite family of residue classes with distinct odd moduli ≥ 15 covers ℤ. Finite recursion over
+    (τ(R), σ) with σ ∈ 48 exponent states for {3, 5, 7, 11, 13} (initial primes in the order 3, 5, 13, 7, 11), H =
+    36000, W = 10¹⁸; then primes to 10⁵ by Lemma 2.8, 10⁵ < p ≤ 10⁷ by a third-moment bound, p > 10⁷ by Lemma
+    2.10. Totals 0.37955 + 0.55549 + 0.00532 + 0.00008 = **0.94045 < 1**.
+  - **Prop 5.2:** the least modulus of an odd distinct covering is not 11 or 13 (translate the class mod q to 0 and
+    use the uniform measure on its complement in the q-coordinate). Totals **0.99377 (q = 11)** and **0.96160
+    (q = 13)**, both < 1. With Prop 5.1 the least modulus is ≤ 9 (odd: 3, 5, 7 or 9).
+* **How certified:** computer-assisted bounds, not a search. C++17 and Python with 128-bit / GMP / Boost integers at
+  scale W, directed rounding throughout, final inequalities checked by exact integer multiplication. Independent
+  Python re-implementations exist only for Thm 1.1 and Thm 1.3(ii); **Thm 1.2 (the three cases m ≥ 15, 11, 13) was
+  run only by C++ programs**. Code and data "available from the authors upon request" (not public). An AI-use
+  disclosure says generative AI helped develop parts of the proof; the authors take responsibility. Unrefereed
+  preprint, v1. **Label: lit (preprint), computer-assisted, not independently reproducible today.**
+* Thm 1.3: general min modulus < 14000 (margin > 0.003; Remark 1.4: ≤ 13278 by a further computation);
+  square-free min modulus ≤ 7 (Remark: "indicates" ≤ 6).
+
+### 5.3 Mian–Siddique, arXiv:2607.25628 (Jul 2026) [read: §1–4.5]
+
+* **Exact statement** (`odd_covering_lcm_gt_10000`): for `{ι} [Fintype ι] (n : ι → ℕ) (a : ι → ℤ)` with
+  `∀ i, 1 < n i`, `∀ i, Odd (n i)`, `Function.Injective n` and `∀ x : ℤ, ∃ i, (n i : ℤ) ∣ (x - a i)`, conclude
+  `10000 < Finset.univ.lcm n`; transported to formal-conjectures' `erdos_7` (structures mirrored field-for-field
+  against upstream commit 81e700d16ada), with a bidirectional ℤ ↔ ℤ/Nℤ periodicity bridge.
+* **How certified:** Lean 4.30.0 + Mathlib, kernel-checked; 63 theorems in a manifest plus a whole-library audit,
+  each depending only on propext, Classical.choice, Quot.sound; no sorry, no native_decide (CI axiom gate).
+  Steps: density lemma (2N ≤ σ(N)); `abundancy_floor_945` by `decide +kernel` (~80 s); capacity certificates
+  (Thm 4.4 `capacity_exclusion`: for a pairwise-coprime family T of divisors > 1 of N,
+  Σ_{d∣N, d>1, d∉T} N/d < (N/∏T)·∏(d − 1) ⇒ no covering by distinct divisors > 1 of N; with a monotone-relaxation
+  lemma), one per odd abundant N < 10⁴ (family {3,5,7} or a four-prime family); a fuel-recursion enumeration that
+  these 23 are all odd non-deficient N ≤ 10⁴. Soundness control: the certificate fails at N = 12; limit control:
+  it fails at 10395. They call the contribution "epistemic, not mathematical" and cite McNew–Setty's "far larger
+  uncertified classifications". **Label: Lean (external), certified.**
+* Note: their capacity test is a special case of Lemma 4.10 (one coprime family only), which is why it stalls
+  where c′ does not.
+
+### 5.4 The two Bispels-labelled arXiv numbers [read]
+
+* arXiv:2507.16135 is Bispels et al. (see §1.4): constructions with one repeated odd modulus; no lower bounds on Q.
+* **arXiv:2611.01282 is not by Bispels et al.**: it is J. Zhang, "Small-LCM distinct covering systems via segmented
+  local search" (31 Oct 2026). Coverings with min modulus 8, 9, 10, 11 and lcm 20160, 75600, 302400, 3326400
+  (all even), with residue lists and a Python verifier; exclusions below 20160 for min modulus 8 leave 10080, 15120
+  open. **Nothing about odd moduli.** (The brief's attribution came from the Brief 96 plan; corrected here.)
+
+### 5.5 Hough–Nielsen §2 and {3,5,7}-smooth odd coverings [read: §1–2 of arXiv:1703.02133v2]
+
+* Thm 1: every distinct covering has a modulus divisible by 2 or 3. §2 sets up R = ℤ \ ∪(a_m mod m), a
+  Shearer-type theorem (Thm 2) and a Lovász-local-lemma form (Thm 4): if weights x_p ≥ 0 satisfy
+  x_p ≥ Σ_{n: p∣n} |a_n|·∏_{p′∣n}(1 + x_{p′})/n for all p, then dens R ≥ exp(−Σ_n |a_n|∏_{p∣n}(1 + x_p)/n) > 0.
+* Applied directly to all {3,5,7}-smooth moduli (|a_n| = 1), the fixed-point iteration diverges (computed,
+  `lit2/hn4.py`; it diverges already for {3,5}), so Thm 4 alone does not exclude {3,5,7}-smooth coverings; HN use it
+  only after conditioning on small primes.
+* **No paper I read excludes {3,5,7}-smooth odd coverings for all exponents.** Known: square-free is excluded
+  (BBMST 2021), 45 ∣ Q (Dai et al., preprint) does not bite, capacity certificates handle 945 and 14175 only.
+  Lemma 4.10 for distinct moduli would exclude all of them (§5.1, item 2).
+
+### 5.6 Corrections to §1–4 and updated plan
+
+* The McNew–Setty bound is Q > 10⁶ (not ≥ 773500), and it is conditional on Lemma 4.10, not on Gurobi.
+* Dai et al. v1 is dated 11 Nov 2026 (not 12 Nov).
+* **New top priority:** a paper proof of Lemma 4.10 for distinct moduli (or a counterexample), then a Lean
+  formalisation with per-n decidable certificates c′(n) < 2. This would subsume Brief 97/99's fibre approach for
+  10395 etc. and give Q > 10⁷ and the {3,5,7}-smooth theorem. Keep Brief 97's fibre search as an independent
+  check (it should find min-|U|(945) ≥ 179 if the lemma holds).
