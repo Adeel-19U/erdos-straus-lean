@@ -28,6 +28,7 @@ the compared theorems. Labels in each note: Lean, paper, computed, heuristic.
 | `nonres.md` | 55 | proof (paper + Lean on `delegate/nonres`) that ℓ^t in the Z-list of (★) (ℓ odd prime) forces t odd and τ a non-residue mod ℓ; J(Z \| 4kab−1) = −1 for every Z; so every square τ is hard at every odd ℓ ∤ τ (Lean) |
 | `sharp-bound.md` | 59 | sharp bounds for (★): max Z = (τ+1)(3τ+1)/4 (Lean, attained for τ ≡ 3 mod 4), (τ+2)(2τ+1)/4 for τ ≢ 3 (Lean); odd Z prime to a ≤ (τ²+6τ+1)/4, so max E(τ) ≤ (τ²+6τ+1)/4 (paper τ ≥ 7, computed τ ≤ 200) |
 | `nonsq.md`, `nonsq-data/` | 64 | converse of Brief 55: Z-list = Type II-like divisor condition (Lemma 1, paper); every τ ≡ 2, 3 (4), 5 (8), 8, 12 (16) has an exceptional prime ≤ 2τ+1 (paper, elementary); non-squares without one are O_A(x/(log x)^A) (paper, large sieve); every non-square τ ≤ 10⁸ has one (computed-bounded); τ ≡ 1 (8), 0, 4 (16) open |
+| `g-share.md`, `g-share-data/` | 71 | share of hard primes < 10¹⁰ covered by Lean theorems through residues: `G_general` with ℓ ≤ 61 / 10³ / 10⁴ covers 93.96 / 99.922 / 99.9984 %; with `salez_892371480` all but 29 of 14.2M; 40,238,641 is in no G_ℓ at all (computed + elementary bound) |
 | `prime-powers.md`, `prime-powers-data/` | 2 | refining the p = 13 survivors by prime powers (computed, bounded) |
 
 The scripts are in `scripts/analysis/`. The parity rules of `frontier-theory.md` §3 are proved
