@@ -280,3 +280,4 @@ import Erdos7
 #print axioms Erdos7.bff2Range_218243025
 #print axioms Erdos7.odd_covering_lcm_ge_218243025
 #print axioms Erdos7.odd_covering_lcm_ge_6891885'
+#print axioms Erdos7.CongSys.not_covers_of_divisors

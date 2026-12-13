@@ -35,6 +35,10 @@ jobs:
           lake env lean .audit/Audit.lean | tee .audit/out.txt
           test "$(grep -c "depends on axioms: \[propext, Classical.choice, Quot.sound\]" .audit/out.txt)" = 8
           ! grep -q sorryAx .audit/out.txt
+      - name: Audit the root package's other headline theorems (RootAudit.lean; standard axioms only)
+        run: bash scripts/audit_root.sh
+      - name: Audit coverage (every headline theorem of every package has a `#print axioms` line)
+        run: python3 scripts/audit_coverage.py
 
   optimality:
     runs-on: ubuntu-latest

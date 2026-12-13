@@ -263,11 +263,13 @@ class Package:
     shown_lean: str | None = None  # #print lines printed but not checked
     inline_audit: list[str] = field(default_factory=list)  # dirs whose in-file #print lines a workflow checks
     skip: tuple[str, ...] = ()
+    extra_audit: list[str] = field(default_factory=list)  # further audit files checked in CI
 
 
 PACKAGES = [
     Package("root", ["ErdosStraus.lean", "ErdosStraus", "Solution.lean"], None,
-            audit_build_yml=".github/workflows/build.yml", shown_lean="ErdosStraus.lean"),
+            audit_build_yml=".github/workflows/build.yml", shown_lean="ErdosStraus.lean",
+            extra_audit=["RootAudit.lean"]),
     Package("optimality", ["optimality/Optimality.lean", "optimality/Optimality", "optimality/Density.lean",
                            "optimality/Density", "optimality/Xi5.lean", "optimality/Xi5"],
             "optimality/README.md", audit_lean="optimality/Audit.lean", inline_audit=["optimality/Xi5"]),
@@ -304,6 +306,11 @@ def check_package(base: str, p: Package, strict: bool = False) -> Result:
         names, opens = audit_names_from_lean(os.path.join(base, p.audit_lean))
     else:
         names, opens = audit_names_from_build_yml(os.path.join(base, p.audit_build_yml)), []
+    for extra in p.extra_audit:
+        if os.path.exists(os.path.join(base, extra)):
+            more, more_opens = audit_names_from_lean(os.path.join(base, extra))
+            names = list(names) + list(more)
+            opens = list(opens) + list(more_opens)
     audited, unresolved = set(), []
     for nm in names:
         r = resolve(nm, declared, opens)
