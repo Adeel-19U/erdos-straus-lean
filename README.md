@@ -2,6 +2,8 @@
 
 [![build](https://github.com/Adeel-19U/erdos-straus-lean/actions/workflows/build.yml/badge.svg)](https://github.com/Adeel-19U/erdos-straus-lean/actions/workflows/build.yml)
 
+How the repository fits together (packages, trust boundaries, CI, branches): [ARCHITECTURE.md](ARCHITECTURE.md).
+
 This repository holds Lean 4 work on two open problems of Erdős. **Neither is proved here, either way.** What is
 here are machine-checked partial results, each using only Lean's standard axioms (`propext`, `Classical.choice`,
 `Quot.sound`) and checked by an axiom audit in CI.
