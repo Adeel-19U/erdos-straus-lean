@@ -368,5 +368,19 @@ four-case analysis (j ≤ μ; j > μ with μ ≥ 2; μ = 1 with j = 2 or j ≥ 3
 * `Xi5.hard_of_starFree`: the chain (★) → family classes → witnesses for any hypothesis
   `StarFree τ ℓ` (no solution has Z a power of ℓ), so a later bound on prime-power Z plugs in directly.
 
-The largest *prime power* in the Z-list is smaller, (τ² + 6τ + 1)/4 for τ ≡ 3 (mod 4) (paper proof for
-odd Z prime to a in `notes/sharp-bound.md` on research-notes; not in Lean).
+The largest *prime power* in the Z-list is smaller: see the next section.
+
+## The exceptional-prime bound (`Xi5/ExcBound.lean`, brief 63)
+
+notes/sharp-bound.md Thm 3 (research-notes), now in Lean for every τ ≥ 3 with no finite check:
+
+* `Xi5.star_exc_bound`: if (★) holds with **Z odd, gcd(a, Z) = 1 and τ ≥ 3, then 4Z ≤ τ² + 6τ + 1**.
+  The arithmetic step is `star_mg`: gcd(a, Z) = 1 gives a ∣ μD, μD = am, and m(jc − a) = μ²(j + 1).
+  Then j = 1, μ ≤ 2 use g = jc − a ∣ 2μ² and parity; μ = 1, j ≥ 2 uses g ≤ j + 1 (this replaces the
+  note's τ ≥ 7 restriction); the other cases use size alone (`exc_case_j1_big`, `exc_case_mu2`).
+  τ = 2 is a real exception ((1, 1, 1, 1, 2), Z = 5).
+* `Xi5.star_exc_attained`: equality for τ = 4s − 1 at (1, 1, s, 2s + 1, s + 1), Z = 4s² + τ odd and prime to s.
+* `Xi5.tau_hard_exc` (τ ≥ 3, ℓ prime, 4ℓ > τ² + 6τ + 1): `NoWitnessAt ℓ τ ∧ NoWitnessAtInv ℓ τ`, with
+  Brief 37's corollaries `tau_infinite_primes_no_small_witness_exc`, `tau_inv_…_exc`. The threshold
+  drops from (τ + 1)(3τ + 1)/4 ≈ 3τ²/4 to (τ² + 6τ + 1)/4 ≈ τ²/4, and is attained whenever τ ≡ 3 (mod 4)
+  and (τ² + 6τ + 1)/4 is prime (that prime is then exceptional for τ).

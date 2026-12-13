@@ -195,3 +195,15 @@ target. -/
 #print axioms Xi5.tau_infinite_primes_no_small_witness_sharp
 #print axioms Xi5.tau_inv_infinite_primes_no_small_witness_sharp
 #print axioms Xi5.sharp_le_tauBound
+#print axioms Xi5.star_jc_le
+#print axioms Xi5.star_mg
+#print axioms Xi5.exc_case_j1_big
+#print axioms Xi5.exc_poly_mu1
+#print axioms Xi5.exc_case_mu2
+#print axioms Xi5.star_exc_bound
+#print axioms Xi5.star_exc_attained
+#print axioms Xi5.exc_starFree
+#print axioms Xi5.tau_hard_exc
+#print axioms Xi5.tau_infinite_primes_no_small_witness_exc
+#print axioms Xi5.tau_inv_infinite_primes_no_small_witness_exc
+#print axioms Xi5.exc_le_sharp
