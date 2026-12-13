@@ -1,0 +1,60 @@
+== C2 calibration, 50,065 hard primes in [1e9,1.1e9) (every 3rd), prime e = 3 mod 4 <= T ==
+T=11: fails 688 (pure R, M*=0: 436; subset, M*>0: 252); max M* among fails 6.00
+   M* in (0,0.5]: n=    30 observed P(S=0) 0.7667   Poisson mean exp(-M*) 0.6703
+   M* in (0.5,1]: n=   273 observed P(S=0) 0.3993   Poisson mean exp(-M*) 0.4535
+   M* in (1,2]: n=  1140 observed P(S=0) 0.0763   Poisson mean exp(-M*) 0.1954
+   M* in (2,3]: n=  1231 observed P(S=0) 0.0203   Poisson mean exp(-M*) 0.0757
+   M* in (3,5]: n=  4236 observed P(S=0) 0.0017   Poisson mean exp(-M*) 0.0192
+   M* in (5,8]: n=  9299 observed P(S=0) 0.0001   Poisson mean exp(-M*) 0.0020
+   M* in (8,1000000000.0]: n= 33420 observed P(S=0) 0.0000   Poisson mean exp(-M*) 0.0000
+T=19: fails 324 (pure R, M*=0: 72; subset, M*>0: 252); max M* among fails 6.89
+   M* in (0,0.5]: n=   144 observed P(S=0) 0.6528   Poisson mean exp(-M*) 0.7077
+   M* in (0.5,1]: n=   148 observed P(S=0) 0.3919   Poisson mean exp(-M*) 0.4445
+   M* in (1,2]: n=   546 observed P(S=0) 0.1044   Poisson mean exp(-M*) 0.2076
+   M* in (2,3]: n=   978 observed P(S=0) 0.0286   Poisson mean exp(-M*) 0.0821
+   M* in (3,5]: n=  3380 observed P(S=0) 0.0041   Poisson mean exp(-M*) 0.0191
+   M* in (5,8]: n=  8148 observed P(S=0) 0.0001   Poisson mean exp(-M*) 0.0020
+   M* in (8,1000000000.0]: n= 36649 observed P(S=0) 0.0000   Poisson mean exp(-M*) 0.0000
+T=23: fails 108 (pure R, M*=0: 19; subset, M*>0: 89); max M* among fails 6.89
+   M* in (0,0.5]: n=    30 observed P(S=0) 0.7333   Poisson mean exp(-M*) 0.7227
+   M* in (0.5,1]: n=    51 observed P(S=0) 0.3922   Poisson mean exp(-M*) 0.4498
+   M* in (1,2]: n=   228 observed P(S=0) 0.1360   Poisson mean exp(-M*) 0.2180
+   M* in (2,3]: n=   412 observed P(S=0) 0.0194   Poisson mean exp(-M*) 0.0813
+   M* in (3,5]: n=  1683 observed P(S=0) 0.0042   Poisson mean exp(-M*) 0.0187
+   M* in (5,8]: n=  5236 observed P(S=0) 0.0002   Poisson mean exp(-M*) 0.0018
+   M* in (8,1000000000.0]: n= 42406 observed P(S=0) 0.0000   Poisson mean exp(-M*) 0.0000
+T=31: fails 38 (pure R, M*=0: 3; subset, M*>0: 35); max M* among fails 7.42
+   M* in (0,0.5]: n=     6 observed P(S=0) 0.6667   Poisson mean exp(-M*) 0.8162
+   M* in (0.5,1]: n=    14 observed P(S=0) 0.2857   Poisson mean exp(-M*) 0.4779
+   M* in (1,2]: n=    81 observed P(S=0) 0.1728   Poisson mean exp(-M*) 0.2227
+   M* in (2,3]: n=   196 observed P(S=0) 0.0561   Poisson mean exp(-M*) 0.0787
+   M* in (3,5]: n=   883 observed P(S=0) 0.0000   Poisson mean exp(-M*) 0.0186
+   M* in (5,8]: n=  3497 observed P(S=0) 0.0006   Poisson mean exp(-M*) 0.0017
+   M* in (8,1000000000.0]: n= 45385 observed P(S=0) 0.0000   Poisson mean exp(-M*) 0.0000
+T=43: fails 32 (pure R, M*=0: 1; subset, M*>0: 31); max M* among fails 7.42
+   M* in (0,0.5]: n=     7 observed P(S=0) 0.7143   Poisson mean exp(-M*) 0.7076
+   M* in (0.5,1]: n=    10 observed P(S=0) 0.4000   Poisson mean exp(-M*) 0.4621
+   M* in (1,2]: n=    70 observed P(S=0) 0.1429   Poisson mean exp(-M*) 0.2099
+   M* in (2,3]: n=   164 observed P(S=0) 0.0549   Poisson mean exp(-M*) 0.0778
+   M* in (3,5]: n=   803 observed P(S=0) 0.0012   Poisson mean exp(-M*) 0.0183
+   M* in (5,8]: n=  3329 observed P(S=0) 0.0006   Poisson mean exp(-M*) 0.0017
+   M* in (8,1000000000.0]: n= 45681 observed P(S=0) 0.0000   Poisson mean exp(-M*) 0.0000
+
+== consistency with Brief 60 e1 (hardest primes); S uses prime e only ==
+k4-e1ge39.tsv: 1077 primes; contradictions with e1: 0; S=0 above a composite e1 (expected): 1237; failing cells 6329, max M* 8.70, median 1.07; median M*_103 5.95
+k4-top200.tsv: 200 primes; contradictions with e1: 0; S=0 above a composite e1 (expected): 272; failing cells 1609, max M* 6.70, median 1.37; median M*_103 4.70
+random hard 1e9: median M*_103 21.20
+
+== decade drift (prime e <= T): fails / max M* among fails / P(S=0 | M*>4) observed vs Poisson ==
+[1e6,2e6) n=2149  T11: 71/3.6/0.0000 v 0.0023 | T19: 40/2.3/0.0000 v 0.0023 | T23: 20/2.5/0.0000 v 0.0015 | T31: 13/3.1/0.0000 v 0.0012 | T43: 13/3.2/0.0000 v 0.0011 | T47: 5/3.7/0.0000 v 0.0008
+[1e7,2e7) n=18878  T11: 464/3.2/0.0000 v 0.0016 | T19: 250/4.4/0.0001 v 0.0015 | T23: 91/5.2/0.0001 v 0.0010 | T31: 43/4.8/0.0001 v 0.0007 | T43: 40/5.3/0.0002 v 0.0006 | T47: 23/6.3/0.0003 v 0.0004
+[1e8,2e8) n=41535  T11: 704/4.4/0.0001 v 0.0012 | T19: 324/3.3/0.0000 v 0.0011 | T23: 118/4.2/0.0000 v 0.0006 | T31: 46/5.0/0.0000 v 0.0004 | T43: 41/5.3/0.0000 v 0.0004 | T47: 19/5.5/0.0000 v 0.0002
+[1e9,2e9) n=41090  T11: 553/4.0/0.0000 v 0.0009 | T19: 245/5.1/0.0001 v 0.0008 | T23: 75/5.5/0.0001 v 0.0004 | T31: 27/6.3/0.0000 v 0.0003 | T43: 23/6.5/0.0000 v 0.0002 | T47: 11/8.2/0.0000 v 0.0001
+
+== squares s^2 in [1e9,2e9), gcd(s,210)=1: 2995 squares, nonzero (S or M*) entries: 0
+
+== C1 (seed = least prime non-residue q0) ==
+k1-hard-1e9.tsv: n=2003; no seeded witness with e<=20000: 22 (1.1%); seeded e > q0^2: 122; max log e_seed/log q0 3.89
+   by q0 (count, no-seed): 11:970/1, 13:535/3, 17:245/5, 19:135/4, 23:50/1, 29:41/4, 31:17/2, 37:8/2, 41:1/0, 47:1/0
+k1-top200.tsv: n=200; no seeded witness with e<=20000: 33 (16.5%); seeded e > q0^2: 56; max log e_seed/log q0 3.56
+   by q0 (count, no-seed): 11:25/5, 13:18/2, 17:32/1, 19:30/4, 23:17/2, 29:30/6, 31:18/3, 37:9/2, 41:9/0, 43:9/5, 47:1/1, 59:1/1, 61:1/1
