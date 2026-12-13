@@ -9,6 +9,7 @@ import Optimality.Lineage
 import Optimality.Witness
 import Optimality.WitnessLower
 import Optimality.CondFamilies
+import Optimality.HalfSieve
 import Xi5.LimitCert
 import Optimality.GFamily
 import Optimality.FamLink
