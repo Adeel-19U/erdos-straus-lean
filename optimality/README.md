@@ -476,3 +476,29 @@ four-case analysis (j ≤ μ; j > μ with μ ≥ 2; μ = 1 with j = 2 or j ≥ 3
 
 The largest *prime power* in the Z-list is smaller, (τ² + 6τ + 1)/4 for τ ≡ 3 (mod 4) (paper proof for
 odd Z prime to a in `notes/sharp-bound.md` on research-notes; not in Lean).
+
+## Exact Z-lists and exceptional primes for every τ ≤ 100 (`Xi5/ZLists*.lean`, brief 58)
+
+`Xi5/ZLists.lean` gives a search box for (★) valid for **every** τ: every solution has
+a·(4μk − 2μ − 1) ≤ τ (`star_a_mul_le`), so 2μ ≤ τ + 1, 4k ≤ τ + 3, a ≤ τ/(4μk − 2μ − 1), and
+b ≤ μ(1 + 2a) (`b_bound`); c is then determined. `starZCheckG τ Zs` runs through this box (8,850
+cases for τ = 60, 110,982 for τ = 200) and `star_Z_memG` proves it sound for every τ. Prime powers
+in the list are handled by a certificate per Z (`exCheckC`: a prime base in E, or two coprime
+divisors ≥ 2), primes dividing 4τ by `divCheckG`. `TauOKG τ ℓ Zs E` is the generic `TauOK`.
+
+`Xi5/ZListsTable.lean`: the table `zTable` (rows τ = 1..100 from brief 46's
+`notes/zlists-data/zlists.txt`, research-notes) passes every check (`decide +kernel`, in
+`Xi5/ZListsData1..5.lean`, each file under 30 s locally). For 1 ≤ τ ≤ 100, with `zZs τ`, `zExc τ`
+the lists of row τ:
+
+* `Xi5.zlists_hard`: for every prime ℓ ∉ zExc τ, ℓ ∤ 4τ and `NoWitnessAt ℓ τ ∧ NoWitnessAtInv ℓ τ`;
+  in brief 39's form `zlists_not_in_witness`, `zlists_inv_not_in_witness`;
+* brief 37: `zlists_infinite_primes`, `zlists_inv_infinite_primes`;
+* exactness: `zlists_zs_iff` (Z ∈ zZs τ ↔ some solution of (★) has value Z) and `zlists_exc_iff`
+  (for a prime ℓ: ℓ ∈ zExc τ ↔ ℓ ∣ 4τ ∨ some solution has Z = ℓ^t, t ≥ 1);
+* `zZs_brief39`, `zExc_brief39`: the rows τ ≤ 13 agree with brief 39's lists.
+
+So for τ ≤ 100 the exceptional lists are exactly the primes where `abL_shape` does not apply; at
+those primes nothing is claimed. Extending the table is data only (rows from `zlists.txt`); the
+box grows like τ⁴ in total (about 7.2·10⁶ cases for all τ ≤ 200, roughly 12 minutes of kernel time).
+Covering method only, as above.
