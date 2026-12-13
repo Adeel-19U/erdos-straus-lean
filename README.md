@@ -142,6 +142,7 @@ These are proved in the same library but are not among the eight statements in `
 | `density_not_ES_zero` (in `optimality/`) | #{n ≤ X : n has no solution} / X → 0 (classical, Vaughan 1970). |
 | `conjecture_iff_witnesses` (in `optimality/`) | The conjecture holds iff every prime in Mordell's six classes has a Type I/II congruence witness (`ES_prime_iff_witness`: for each prime, a solution exists iff a witness does). |
 | `ES_neg_one`, `ES_neg_two`, `ES_neg_three`, `ES_neg_seven` (in `optimality/`) | For every prime ℓ with −c a non-residue mod ℓ (c = 1, 2, 3, 7), every n ≡ 1 (mod 24) with n ≡ −c (mod ℓ) has a solution. |
+| `erdos_242_lt_1e10`, `ES_lt_1e10`, `ES_lt_10010080080` (library `ErdosStrausRange`, not a default target) | Every 2 < n < 10¹⁰ (indeed every n < 10,010,080,080) has a solution with 1 ≤ x < y < z, checked by the kernel (`decide +kernel`, no `native_decide`): the sieve of `ES_covered` leaves 543,243 such n, each certified by a divisor that the sieve solves or by a Type I/II witness (`ES_lt_of_range`; data from `scripts/es_range_gen.py`, 5.5 MB of Lean; about 25 min to build; audit `scripts/audit_range.sh`). |
 | `primes_not_ES_density_zero` (in `external/trybushnyi/`, third-party) | The primes with no solution have relative density 0 among the primes, from Trybushnyi's theorem as formalized in his package (see the notes below). |
 
 Results about the limits of the covering method (`optimality/`, all stated for Type I/II witnesses

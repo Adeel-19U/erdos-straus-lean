@@ -25,6 +25,7 @@ What counts as a package's audit:
               the `#print axioms` lines inside optimality/Xi5/ (full names only), which the xi5
               workflow checks in its build log (no sorryAx; at least 5 standard-axiom lines)
   erdos7      erdos7/Audit.lean
+  range       RangeAudit.lean (the ErdosStrausRange library, Brief 128; scripts/audit_range.sh)
 Challenge.lean is skipped: it is the statement file (its eight `sorry`s are by design).
 
 Exit status: 0 if every headline theorem is audited, 1 otherwise (the missing names are listed),
@@ -275,6 +276,8 @@ PACKAGES = [
             "optimality/README.md", audit_lean="optimality/Audit.lean", inline_audit=["optimality/Xi5"]),
     Package("erdos7", ["erdos7/Erdos7.lean", "erdos7/Erdos7"], "erdos7/README.md",
             audit_lean="erdos7/Audit.lean"),
+    # Brief 128: the range library (a separate, non-default lean_lib of the root package; heavy kernel checks).
+    Package("range", ["ErdosStrausRange"], None, audit_lean="RangeAudit.lean"),
 ]
 
 

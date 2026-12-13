@@ -13,7 +13,10 @@ roots = ["Challenge"]
 name = "Solution"
 roots = ["Solution"]
 
-# Brief 128: kernel-certified ranges (heavy `decide +kernel`; not a default target).
+# Brief 128: kernel-certified ranges (heavy `decide +kernel`; not a default target). `ErdosStraus.Range` /
+# `RangeCert7` (ES n < 10⁷) and the `ErdosStrausRange/` files (ES n < 10¹⁰, about 25 min).
+# Build with `lake build ErdosStrausRange`.
 [[lean_lib]]
 name = "ErdosStrausRange"
 roots = ["ErdosStraus.Range", "ErdosStraus.RangeCert7"]
+globs = ["ErdosStrausRange.+"]
