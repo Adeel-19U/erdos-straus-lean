@@ -50,6 +50,7 @@ the compared theorems. Labels in each note: Lean, paper, computed, heuristic.
 | `prime-powers.md`, `prime-powers-data/` | 2 | refining the p = 13 survivors by prime powers (computed, bounded) |
 | `e7/literature.md`, `e7/literature-data/` | 96 | **Erdős Problem 7** (odd coverings): literature with references (Hough–Nielsen, BBMST, Dai–Li–Li–Yi 45 ∣ Q, Lean Q > 10⁴ by Mian–Siddique), what is within reach in Lean, capacity-test survivors to 10⁷ (computed), plan for Briefs 97–100 |
 | `e7/fibre.md`, `e7/fibre-data/` | 97 | **E7 fibre lemma** (paper) and exact minU(945) = 191, minU(1575) = 314 (computed, 3 methods): no covering with distinct moduli > 1 dividing 10395, 12285 or 17325; with the capacity test, odd-covering lcm ≥ 33075 (computed + paper); small certificate traces for Brief 99 |
+| `e7/literature.md`, `e7/literature-data/` | 96, 100 | **Erdős Problem 7** (odd coverings): literature with references (Hough–Nielsen, BBMST, Dai–Li–Li–Yi 45 ∣ Q, Lean Q > 10⁴ by Mian–Siddique), what is within reach in Lean, capacity-test survivors to 10⁷ (computed), plan for Briefs 97–100; §5 (Brief 100): McNew–Setty read in full (odd Q > 10⁶ conditional on their Lemma 4.10, false for multisets, untested-false for distinct moduli), Dai et al. §5 margins, Mian–Siddique exact statement |
 
 The scripts are in `scripts/analysis/`. The parity rules of `frontier-theory.md` §3 are proved
 in Lean on main (`optimality/Optimality/Parity.lean`).
