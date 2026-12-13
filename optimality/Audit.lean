@@ -164,3 +164,9 @@ target. -/
 #print axioms Xi5.eleven_inv_not_in_witness
 #print axioms Xi5.twelve_not_in_witness
 #print axioms Xi5.twelve_inv_not_in_witness
+#print axioms Xi5.exc_covered
+#print axioms Xi5.exc_not_noWitnessAt
+#print axioms Xi5.exc_not_noWitnessAtInv
+#print axioms Xi5.hard_of_not_exc
+#print axioms Xi5.hard_iff_not_exc
+#print axioms Xi5.hard_inv_iff_not_exc
