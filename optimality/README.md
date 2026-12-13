@@ -167,6 +167,21 @@ for hard primes:
   Fridlender–Salié for `HypN2Log` with c < 1/5 unconditionally; Montgomery under GRH for `HypN2Mont`;
   Graham–Ringrose for `HypN2GR` expected but not checked) is the paper part of Brief 86 (`notes/witness-lower-gr.md`, research-notes), **not** proved in Lean.
 
+`Optimality/PaleyBridge.lean` (Brief 95) bridges a third-party theorem as a **hypothesis**:
+
+* `PaleyManySquaresThirdParty` is, verbatim, the statement of `Paley.many_squares_unconditional` from
+  github.com/amrehan/paley-nonresidue (commit 8f9ddd8; Lean 4.33.1, Mathlib 0df444a): for every X a prime
+  p > X, p ≡ 1 (mod 8), with every 1 ≤ n ≤ (log p · log log p)/8 a square mod p. `ManySquares c` is the
+  same with c in place of 1/8.
+* `manySquares_of_paleyThirdParty`, `hypN2Mont_of_manySquares` (`ManySquares c → HypN2Mont c`),
+  `hard_witness_lower_of_manySquares` and `hard_witness_lower_of_paleyThirdParty`: if that theorem holds,
+  infinitely many hard primes have every witness with ab ≥ (1/8) log p log log p and M ≥ the same.
+* **Status of the hypothesis, plainly:** it is proved in a third-party Lean development that we do not
+  build (it needs about 110 GB of disk; we have not built or checked it), and that development rests on
+  L. Alpöge's Lean proof of GRH for Dirichlet L-functions (leanprover-community/riemann-hypothesis),
+  which is machine-checked but **not refereed**. Nothing in this repository proves the hypothesis, and
+  no theorem here is unconditional because of it.
+
 `Optimality/GFamily.lean` (Brief 26) proves Theorem 1 of `notes/hard-primes.md` (branch
 research-notes) for every prime ℓ ≥ 5 at once:
 

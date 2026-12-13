@@ -9,6 +9,7 @@ import Optimality.Lineage
 import Optimality.Witness
 import Optimality.WitnessLower
 import Optimality.WitnessLowerGR
+import Optimality.PaleyBridge
 import Optimality.CondFamilies
 import Optimality.CondHe
 import Optimality.HalfSieve

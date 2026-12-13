@@ -72,6 +72,10 @@ target. -/
 #print axioms ErdosStrausOptimality.hard_witness_lower_log
 #print axioms ErdosStrausOptimality.hard_witness_lower_GR
 #print axioms ErdosStrausOptimality.hard_witness_lower_Mont
+#print axioms ErdosStrausOptimality.manySquares_of_paleyThirdParty
+#print axioms ErdosStrausOptimality.hypN2Mont_of_manySquares
+#print axioms ErdosStrausOptimality.hard_witness_lower_of_manySquares
+#print axioms ErdosStrausOptimality.hard_witness_lower_of_paleyThirdParty
 #print axioms Xi5.Fam.mem_iff_of_modEq
 #print axioms Xi5.LimitCert.mem_of_cert
 #print axioms Xi5.LimitCert.easy_direction_17_11
