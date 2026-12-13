@@ -3,7 +3,8 @@
 Third-party work, not part of this project's proofs:
 
 - Paper: V. Trybushnyi, arXiv:2611.14167 (November 2026, unrefereed): for 4 ≤ K ≤ (log N)³/B,
-  E_K(N) ≤ N·exp(−c((log N)³/K)^{1/4}); for K = 4, E₄(N) ≤ N·exp(−(log N)^{3/4}/8689).
+  E_K(N) ≤ N·exp(−c((log N)³/K)^{1/4}); for K = 4 and N in that range,
+  E₄(N) ≤ N·exp(−(log N)^{3/4}/8689) (in the Lean form used here: once ⌊log₂ N⌋ ≥ 2⁶⁴).
 - Lean supplement: Zenodo record 10.5281/zenodo.24017156 (version 2, 2026-11-06), archive
   `erdos-straus-34-supplement-lean-v2.zip`, 428,567 bytes,
   SHA-256 `5c49ec66c021f0923c4a20611405b2d5ef6e9e6e6f2d1ecf018abcf603f1b7bf`. Apache-2.0.
