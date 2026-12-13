@@ -18,3 +18,6 @@ import Erdos7.BFF1Range
 import Erdos7.BFF1RangeCert
 import Erdos7.SZDiv
 import Erdos7.SZN2
+import Erdos7.BFF2Cert
+import Erdos7.BFF2Range
+import Erdos7.BFF2RangeCert

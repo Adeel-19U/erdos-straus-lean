@@ -264,3 +264,19 @@ import Erdos7
 #print axioms Erdos7.Z_divisorsGtOne_one
 #print axioms Erdos7.Z_Dn2
 #print axioms Erdos7.not_MSLemma410_n2
+-- Brief 123 (BFF2Cert, BFF2Range, BFF2RangeCert): BFF II per-n certificate and range search
+#print axioms Erdos7.CongSys.not_covers_of_exclII
+#print axioms Erdos7.lprod_facts
+#print axioms Erdos7.gN_lprod
+#print axioms Erdos7.exclII_of_gCheck
+#print axioms Erdos7.CongSys.not_covers_of_gCheck
+#print axioms Erdos7.gCheck_11486475
+#print axioms Erdos7.gList_11486475
+#print axioms Erdos7.not_covers_lcm_11486475
+#print axioms Erdos7.go2_sound
+#print axioms Erdos7.exclII_of_bff2Range
+#print axioms Erdos7.odd_covering_lcm_ge_of_bff2Range
+#print axioms Erdos7.bff2Range_20000000
+#print axioms Erdos7.bff2Range_218243025
+#print axioms Erdos7.odd_covering_lcm_ge_218243025
+#print axioms Erdos7.odd_covering_lcm_ge_6891885'
