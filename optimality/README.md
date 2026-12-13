@@ -479,6 +479,25 @@ Elsholtz–Tao (2013), Proposition 1.6, in the project's divisor form, for **eve
   So Type I/II arguments for primes in Mordell's classes must use primality. (Every hard prime < 10¹² has a
   witness: computed, not formalised.)
 
+## The corrected main term M* (`Optimality/MStar.lean`, brief 135)
+
+Brief 131's main term for S_e(N) = #{d ∣ N : d ≡ −1 (mod e)} (prime e ≡ 3 (mod 4), e ∤ N): the principal and the
+real character give M_e = (τ(N) − J_e(N))/(e − 1) with J_e(N) = Σ_{d ∣ N} (d/e). Here `Mnum e N = τ − J = (e − 1)·M_e`
+(in ℤ) and `S e N`. The full decomposition S = M + Err (non-real characters) is not formalised.
+
+* `J_le_tau`, `J_eq_tau_iff`: J_e ≤ τ, with equality iff every divisor has (d/e) = 1; `J_eq_tau_iff_prime` (N ≠ 0):
+  iff every prime q ∣ N has (q/e) = 1 (multiplicativity). `S_eq_zero_of_J_eq_tau`, `S_eq_zero_of_Mnum_eq_zero`:
+  for e ≡ 3 (mod 4), M_e = 0 ⇒ S_e = 0. `Mnum_eq_two_mul_card` (e prime, e ∤ N): τ − J = 2·#{d ∣ N : (d/e) = −1}.
+* `mstar_square` (the main-term form of `square_wall`): gcd(s, 210) = 1, e prime ≡ 3 (mod 4), e ∤ s ⇒ s² mod 840 ∈
+  `EXC`, and M_e = S_e = 0 at N = (s² + e)/4 and at N = (e·s² + 1)/4 whenever 4 divides. General forms:
+  `J_eq_tau_typeII_square` (gcd(s, e) = 1) and `J_eq_tau_typeI_square` (no coprimality). So M* passes the square test.
+* `mstar_pos_of_admissible`: p mod 840 ∈ `EXC` (p prime) and e ≡ 3 (mod 4) with (e/p) = −1 (Legendre) ⇒
+  J_e((p + e)/4) < τ, i.e. M_e > 0. Proof (`exists_divisor_jacobi_neg`, any p ≡ 1 (mod 8)): the odd part y of
+  N = (p + e)/4 has (y/e) = (−e/y) = (p/y) = (y/p) = (N/p) = (e/p) = −1. Primality of p is not used in the proof;
+  it is what makes an admissible e exist (for p = s² none is).
+
+That S_e follows M* on hard primes is computed (Brief 131); a per-prime bound on Err is open.
+
 ## Lemma 1 and Theorem 2 of Brief 64: where (★) is not silent, the point is covered (`Xi5/NonSq.lean`, brief 67)
 
 (★) is 4μk·abc = μa + μc + ab + τbc with a + τc = μZ; `StarZL τ Z` says Z is such a value (same body
