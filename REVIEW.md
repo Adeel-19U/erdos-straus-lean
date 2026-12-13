@@ -317,7 +317,9 @@ no class of a given kind, at any modulus: type-ab classes (and so every Type I/I
 ξ₁₇(τ) and ξ₁₇(τ⁻¹) for 1 ≤ τ ≤ 7 (`xi_not_in_ab`, `no_witness_all`); every Type I/II witness misses
 ξ_ℓ(2) and ξ_ℓ(2⁻¹) for every prime ℓ ≥ 7 (`two_not_in_witness`), and ξ_ℓ(τ) and ξ_ℓ(τ⁻¹) for
 τ = 3, 5 (ℓ ≥ 11) and τ = 13 (ℓ ∉ {2, 5, 7, 13}) (`three_not_in_witness`, `five_not_in_witness`,
-`thirteen_not_in_witness`); all seven families miss ξ₅ and ξ₇ at 17 when v₁₇ of the modulus is at
+`thirteen_not_in_witness`), and for every τ = 1, …, 13 at every prime ℓ outside an explicit
+exceptional list, the largest entry being 47 (`Xi5/HardResidues.lean`, `one_not_in_witness` …
+`twelve_not_in_witness`; nothing is claimed at the listed ℓ); all seven families miss ξ₅ and ξ₇ at 17 when v₁₇ of the modulus is at
 most 5 (`xi5_not_in_family`). `Xi5/PtsToPrimes.lean` turns such a point into primes: for every prime
 ℓ ≥ 7 and every X, infinitely many primes p ≡ 2 (mod ℓ) have no witness of modulus ≤ X
 (`two_infinite_primes_no_small_witness`). These primes may have larger witnesses: like everything in
@@ -386,7 +388,7 @@ scripts has to be read to check the proofs.
 | `Optimality/GFamily.lean` | Explicit witnesses for every prime ℓ ≥ 5 (Theorem 1 of `notes/hard-primes.md`). |
 | `Optimality/CondFamilies.lean` | Divisor conditions; Proposition 3 under Hypothesis H (an explicit hypothesis). |
 | `Density.lean`, `Density/Count.lean`, `Density/Zero.lean` | The explicit bound from the certificate; density zero. |
-| `Xi5/` | Profinite points in no family or witness class: ξ₅, ξ₇ at 17 (certificate chunks `L*`, `Good*`, built by the `xi5` workflow), type ab at every level (`ABAll`, `WitnessAll`), the easy direction at 17 and U₁₁ = U₁₃ = ∅ (`LimitCert*`), τ = 2, 3, 5, 13 at every prime outside a short list (`TwoHard`, `ThreeFiveHard`), and primes with large witnesses (`PtsToPrimes`). |
+| `Xi5/` | Profinite points in no family or witness class: ξ₅, ξ₇ at 17 (certificate chunks `L*`, `Good*`, built by the `xi5` workflow), type ab at every level (`ABAll`, `WitnessAll`), the easy direction at 17 and U₁₁ = U₁₃ = ∅ (`LimitCert*`), τ = 1, …, 13 at every prime outside a short list (`TwoHard`, `ThreeFiveHard`, `HardResidues`), and primes with large witnesses (`PtsToPrimes`). |
 | `Audit.lean` | `#print axioms` for the main theorems, checked in CI by `scripts/audit_optimality.sh`. |
 
 **`external/trybushnyi/`**: `Bridge.lean` and `PrimesDensity.lean`, compiled inside Trybushnyi's
