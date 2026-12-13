@@ -24,10 +24,12 @@ e ≡ −1 (mod 4ab).
 
 **Results.**
 * `star_jacobi_Z`: for every solution of (★) (any Z), J(Z | 4kab − 1) = −1.
-* `star_nonres`: every solution of (★) with Z = ℓ^t (ℓ odd prime, ℓ ∤ τ, t ≥ 1) has t odd and
-  J(τ | ℓ) = −1; `star_not_square` states it as "τ is not a square mod ℓ".
+* `star_nonres`: every solution of (★) with Z = ℓ^t (ℓ odd prime, t ≥ 1) has t odd and
+  J(τ | ℓ) = −1 (so ℓ ∤ τ is a conclusion, not a hypothesis); `star_not_square` states it as
+  "τ is not a square mod ℓ".
 * `star_false_of_sq`: if τ is a square mod ℓ, (★) has no such solution. This is exactly the
-  hypothesis `hstar` of `abL_shape`, for every τ and every odd prime ℓ ∤ τ.
+  hypothesis `hstar` of `abL_shape`, for every τ and every odd prime ℓ (ℓ ∣ τ included: 0 is a
+  square, and then there is no such solution either).
 
 As for the rest of `Xi5`, this is about the covering method, not about the conjecture.
 -/

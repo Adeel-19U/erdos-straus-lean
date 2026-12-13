@@ -415,6 +415,9 @@ is the point's class modulo the witness's modulus M.
 ℓ = 2 and 3 are not covered here (`TauOK` needs ℓ ∤ 4τ; at ℓ = 3 brief 47 found the exceptional
 τ = 2, 5, 8, 11 covered by II (1, 6, 7) [computed]). About the covering method only.
 
+ℓ = 2 and 3 are not covered here (`TauOK` needs ℓ ∤ 4τ). Brief 47 found [computed] that at ℓ = 3 the
+exceptional τ = 2, 5, 8, 11 are covered by II (1, 6, 7); brief 62 (`Xi5/SmallPrimes.lean`, below) now
+proves ℓ = 2 and 3 exactly, for every τ [Lean]. About the covering method only.
 ## Every τ is hard at every large prime (`Xi5/TauGeneral.lean`, brief 45)
 
 `star_bounds13` only covers τ ≤ 13. `Xi5.star_Z_le` bounds (★) for **every** τ, by hand: every
@@ -433,7 +436,9 @@ and is too large to have a power in the Z-list, so `abL_shape` applies with no f
 
 The bound is not sharp: for τ ≤ 13 the exact exceptional lists above end at 47 (bound: 689 for
 τ = 13), and brief 46's computed Z-lists (τ ≤ 200, research-notes) have largest exceptional ℓ about
-τ²/4. Below τ(4τ + 1) these theorems claim nothing; the exact lists for τ ≤ 13 are brief 39's.
+τ²/4. Below τ(4τ + 1) these theorems claim nothing; the exact lists for τ ≤ 13 are brief 39's, the
+threshold is lowered to (τ + 1)(3τ + 1)/4 by brief 59 and the lists are exact for τ ≤ 100 by brief 58
+(both below).
 Covering method only, as above.
 ## Only non-residues are exceptional (`Xi5/NonRes.lean`, `Xi5/NonResWitness.lean`, brief 55)
 
@@ -530,7 +535,11 @@ the lists of row τ:
 * brief 37: `zlists_infinite_primes`, `zlists_inv_infinite_primes`;
 * exactness: `zlists_zs_iff` (Z ∈ zZs τ ↔ some solution of (★) has value Z) and `zlists_exc_iff`
   (for a prime ℓ: ℓ ∈ zExc τ ↔ ℓ ∣ 4τ ∨ some solution has Z = ℓ^t, t ≥ 1);
-* `zZs_brief39`, `zExc_brief39`: the rows τ ≤ 13 agree with brief 39's lists.
+* `zZs_brief39`: the Z-lists of rows τ ≤ 13 agree with briefs 32, 36 and 39 (`Zs1`…`Zs13`, and [3, 5]
+  for τ = 2); `zExc_brief39`: the exceptional lists agree with brief 39's `Exc1`, `Exc4`, `Exc6`…`Exc12`.
+  τ = 2, 3, 5, 13 have no named exceptional list in Lean (briefs 32, 36 state them inside the
+  theorems); their rows ({2, 3, 5}, {2, 3, 5, 7}, {2, 3, 5, 7}, {2, 5, 7, 13}) match the tables above
+  (checked by reading, not by a theorem).
 
 So for τ ≤ 100 the exceptional lists are exactly the primes where `abL_shape` does not apply; at
 those primes nothing is claimed. Extending the table is data only (rows from `zlists.txt`); the
@@ -546,3 +555,27 @@ Covering method only, as above.
   Brief 37's corollaries `tau_infinite_primes_no_small_witness_exc`, `tau_inv_…_exc`. The threshold
   drops from (τ + 1)(3τ + 1)/4 ≈ 3τ²/4 to (τ² + 6τ + 1)/4 ≈ τ²/4, and is attained whenever τ ≡ 3 (mod 4)
   and (τ² + 6τ + 1)/4 is prime (that prime is then exceptional for τ).
+
+## (H_e) and the half-dimensional sieve: conditional statements (`Optimality/CondHe.lean`, brief 56; `Optimality/HalfSieve.lean`, brief 61)
+
+Notation of `Optimality/CondFamilies.lean`: `CondII e a n` is 4 ∣ n + e, a ∣ N = (n + e)/4 and N/a has a
+divisor d with e ∣ a + d; `CondI e a n` the same with N = (e·n + 1)/4.
+
+* `HypHe B` (an explicit `Prop`, not an axiom): every prime p with p mod 840 in Mordell's six classes has
+  some 0 < e ≤ B p with `CondII e 1 p` or `CondI e 1 p`, i.e. (p + e)/4 or (ep + 1)/4 has a divisor
+  ≡ −1 (mod e). `conjecture_of_hypHe`: `HypHe B → ErdosStrausConjecture` for **every** B : ℕ → ℕ (brief 31's
+  target is B p = (log p)^C). `conjecture_iff_hypHeAny`: with no bound on e and a free (`HypHeAny`), the
+  statement is equivalent to the conjecture; so the bound on e (and a = 1) is the whole content of (H_e).
+  `hypHe_mod4`: every e in such a condition is ≡ 3 (mod 4). Not proved: conjecture ⇒ `HypHe1Any` (a = 1, e
+  unbounded).
+* `HalfSieve.lemmaA`: for e ≡ 3 (mod 4), n > 0 with every prime factor q of n having J(q | e) = 1
+  (`AllR e n`), no a, b ∣ n have e ∣ a + b. Hence `noKind2_of_allR`, `noKind1_of_allR`: no kind-2 (resp.
+  kind-1) witness using e, at any modulus. `lemmaB`: J(n | e) = (−1)^{Ω_P(n)} for n > 0 prime to e.
+* `HalfSieve.theorem1`, `theorem2`: for e ≡ 3 (mod 4), **assuming** `SieveKind2 e` (resp. `SieveKind1 e`),
+  an explicit `Prop` saying that ≫ x/(log x)^{3/2} hard primes p ≤ x have `AllR e ((p + e)/4)` (resp.
+  `AllR e ((ep + 1)/4)`), the same lower bound holds for hard primes with no kind-2 (resp. kind-1) witness
+  using e, and there are infinitely many. The sieve bound itself (half-dimensional sieve with
+  Bombieri–Vinogradov, brief 57) is paper only; in Lean these theorems are the step from it, one kind at
+  a time. Two kinds at once, or several e, need Schinzel's H (`prop3`, brief 33).
+
+Neither file proves anything unconditional about the conjecture beyond the reformulations.
