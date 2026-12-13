@@ -22,7 +22,7 @@ items would prove it except (H_e).
 |---|---|---|---|
 | 6 | Uniform (H_e) for almost all p: push past e = exp((log p)^{1/3}); per-e exponent ½ instead of 1/φ(e) ("no product of prime factors ≡ −1") | `he-uniform.md` §5 (Brief 77), Brief 73 | hard |
 | 7 | Lean: the sieve inputs `SieveHe`, `SieveKind1/2` are explicit Props; proving them needs a sieve library in Mathlib | Briefs 61, 76 | out of reach for a delegate (large Mathlib project) |
-| 8 | Graham–Ringrose for p ≡ 1 (mod 4) (`HypN2GR`): check their exceptional-zero handling; better constant than 1/5 in Theorem A | `witness-lower-gr.md` (Brief 86) | feasible once the text is accessible |
+| 8 | ~~Graham–Ringrose for p ≡ 1 (mod 4); better constant than 1/5~~ **moot (Brief 88):** GRH for Dirichlet L is now a certified Lean theorem (Alpöge, Nov 2026), so Theorem B (c log p log log p, c < 1/(2 log 2)) is unconditional and supersedes both; a third-party Lean proof of `HypN2Mont (1/8)` exists (amrehan/paley-nonresidue). Left: a 3-line Lean bridge `ManySquares c → HypN2Mont c` | `witness-lower-gr.md` §7 (Briefs 86, 88) | bridge: easy (Lean) |
 | 9 | Witness lower bounds beyond log² p (the n₂ route stops at Bach's bound; records ≈ 0.5–0.75·log³ p) | Brief 86, CORE §5.2 | out of reach by this route; needs a non-n₂ mechanism |
 | 10 | Two shifts at once (no witness of either kind with a fixed e) unconditionally; under EH sketched only | `half-sieve.md` (Brief 57) §3.2 | hard (EH version: feasible as paper, conditional) |
 

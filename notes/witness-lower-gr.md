@@ -13,6 +13,7 @@ lines in `optimality/Audit.lean` (standard axioms only).
 | Theorem A: for every c < 1/5, `HypN2Log c` holds, so infinitely many hard p have **every** witness with ab ≥ c·log p | **paper** (Linnik–Xylouris) + **Lean** |
 | Theorem B: under GRH for quadratic characters, for every c < 1/(2 log 2) ≈ 0.72, `HypN2Mont c` holds: every witness has ab ≥ c·log p·log log p for infinitely many hard p | **paper** (Montgomery's argument, adapted below) + **Lean** |
 | Theorem C: ab ≫ log p·log log log p unconditionally | **conditional** on Graham–Ringrose holding for p ≡ 1 (mod 4); expected, **not checked** against their text |
+| **Brief 88:** Theorem B holds unconditionally (c < 1/(2 log 2)), since GRH for Dirichlet L-functions is now a Lean theorem (Alpöge, Nov 2026); this supersedes Theorems A and C. See §7 | **paper** + **third-party Lean** (not rebuilt here) |
 | Ceiling of the method: under GRH, n₂(p) ≤ 2 log² p (Bach), so the n₂ route can never give more than O(log² p); the data have witness records ≈ 0.5–0.75·log³ p | paper (literature) + computed |
 
 ## 1. The bridge: hard classes are exactly n₂ ≥ 11 (Lean)
@@ -141,8 +142,73 @@ Per decade (`per-prime.md` §2.2, `per-prime-1e12.md`; L = log of the top of the
   must use more than one non-residue: e.g. the residue of p mod n₂ (per-prime.md §4, S_ℓ) or that ab needs a
   non-residue prime factor **and** a matching divisor ≡ −1 (mod e) (CORE.md §2).
 
-## 6. What is left
+## 6. What is left (as of Brief 86; see §7 for Brief 88)
 
 1. Read Graham–Ringrose §§ on the exceptional zero and confirm (C) (a library task).
 2. Improve the constant 1/5 in Theorem A via a smooth-moduli Linnik bound (Chang 2014 and successors), if wanted.
 3. Prove `HypN2Log c` in Lean? Needs Linnik's theorem; out of reach in Mathlib today.
+
+## 7. Brief 88 update: GRH is now a theorem, so Graham–Ringrose is no longer needed
+
+**What changed.** On 20 November 2026 L. Alpöge released a Lean 4 archive (about 17 million lines) proving RH and
+GRH for Dirichlet L-functions; on 21 November the Lean FRO and the Mathlib Initiative certified the statement and the
+proof (Buzzard's four criteria). The GRH statement is in `src/Statements.lean` of the archive,
+
+    def PrimitiveDirichletLZerosOnLine : Prop := ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N), χ.IsPrimitive →
+      ∀ s : ℂ, 0 < s.re → s.re < 1 → DirichletCharacter.LFunction χ s = 0 → s.re = 1 / 2
+
+proved as `LFunction_eq_zero_re_of_isPrimitive` in `src/Main.lean` (community repo
+`leanprover-community/riemann-hypothesis`). Status: machine-checked and certified, **not refereed**, no human-readable
+proof yet. It covers Dirichlet L-functions only (not Dedekind zeta functions or other families). Sources: the
+community statement (Lean community blog, 21 Nov 2026), arXiv 2609.16048 §6.2 and 2611.38553 §8 (secondary accounts).
+
+**Consequence 1: Theorem B is unconditional (paper, given the above).** §3(B) uses GRH only for the primitive real
+characters inducing the characters of ⟨G, χ₋₄⟩, exactly the statement above. So
+
+> **Theorem B′.** For every c < 1/(2 log 2) ≈ 0.721 there are infinitely many primes p ≡ 1 (mod 840) with
+> n₂(p) ≥ c·log p·log log p; hence (`hard_witness_lower_Mont`) every witness of such p has ab ≥ c·log p·log log p.
+> [paper (Montgomery's argument, §3B) + Alpöge's GRH + Lean bridge]
+
+**Consequence 2: there is already a Lean proof of `HypN2Mont (1/8)`, third party (not rebuilt here).** The
+repository `github.com/amrehan/paley-nonresidue` (Apache-2.0) formalises Montgomery's theorem on top of Alpöge's
+archive (pinned commit f28a764 of leanprover-community/riemann-hypothesis) and states, with standard axioms only
+and no sorry (its README and `#print axioms` lines; I read the source, I did not build it: it needs about 110 GB of
+disk and 12 GB of RAM, more than this machine has):
+
+    theorem Paley.many_squares_unconditional (X : ℝ) :
+        ∃ p : ℕ, p.Prime ∧ X < p ∧ p % 8 = 1 ∧
+          ∀ n : ℕ, 0 < n → (n : ℝ) ≤ Real.log p * Real.log (Real.log p) / 8 → IsSquare (n : ZMod p)
+
+Its primes are ≡ 1 (mod 8), so they are ≡ 1 (mod 4), and n₂(p) > (log p·log log p)/8: this is literally
+`HypN2Mont (1/8)` (our `HypN2` asks for p % 4 = 1 and f p ≤ n2 p). Its constant 1/8 is below 1/(4 log 2) because it
+takes p ∈ (√u, u] rather than (x, 2x] (loses a factor 2 in log p) and does not optimise; §3(B) gives 1/(2 log 2).
+A bridge in our repo would be a three-line lemma (proposed Lean follow-up, not done here):
+
+    def ManySquares (c : ℝ) : Prop := ∀ X : ℝ, ∃ p : ℕ, p.Prime ∧ X < p ∧ p % 8 = 1 ∧
+      ∀ n : ℕ, 0 < n → (n : ℝ) ≤ c * Real.log p * Real.log (Real.log p) → IsSquare (n : ZMod p)
+    theorem hypN2Mont_of_manySquares {c : ℝ} : ManySquares c → HypN2Mont c
+
+Importing the archive into `optimality/` is not realistic (size, toolchain pinning), so in our repo the input would
+stay an explicit Prop, but one that is now the verbatim statement of a certified theorem.
+
+**Consequence 3: open-list item 8 is moot.** (1) Graham–Ringrose's log p·log log log p is weaker than Theorem B′, and
+under GRH there is no exceptional zero, so the question of how their proof handles a Siegel zero with the extra
+condition p ≡ 1 (mod 4) no longer matters for us. I did **not** find an accessible copy of their text (Progr. Math.
+85, 269–309; searches found only citations: McGown–Treviño's survey, Moree's Artin survey, Lau–Wu, Chang 2014), so
+§3(C) remains unchecked, and is now unnecessary. (2) The constant in Theorem A: Theorem A is superseded by B′ (log p
+log log p beats c·log p for every c). For the record, its direct argument with the GRH bound for the least prime in
+a progression, P(a, q) ≤ (φ(q) log q)² for q > 3 (Lamzouri–Li–Soundararajan, Math. Comp. 84 (2015), Corollary 1.2),
+gives log p ≤ (2 + o(1))·y and so c < 1/2 in place of 1/5. Without GRH I found no Linnik exponent below Xylouris's 5
+for primorial-type square-free moduli: the smooth-modulus improvements (Chang, J. Anal. Math. 123 (2014): L ≤ 12/5;
+Banks–Shparlinski, J. Anal. Math. 139 (2019): L < 2.1115) are for powers of a fixed prime. So 1/5 is the best
+constant that avoids GRH, and it no longer matters.
+
+**Consequence 4: the ceiling is unconditional too.** LLS Corollary 1.1 (GRH): n₂(p) < log² p for every prime p ≥ 5.
+So, given Alpöge, the n₂ route provably stops at log² p, while the witness records are ≈ 0.5–0.75·log³ p (§5).
+Between proved lower bound and the ceiling there remains only the factor log p / log log p, and the heuristic
+(n₂ ≈ 1.44·log p log log p at the top) says Theorem B′ is already the right order for this route.
+
+**For the coordinating chat (not done here):** other GRH-conditional statements in the notes (`cond-clean.md`,
+`cond-families.md`, `conditional.md`, `e1-unbounded.md`, `he-records.md`, `nonsq.md`, `per-prime.md`) should be
+relabelled where they use GRH for Dirichlet L-functions only. GRH gives level of distribution ½, so Brief 83's
+level-near-1 condition is unaffected; it does not give EH or Schinzel's H.
