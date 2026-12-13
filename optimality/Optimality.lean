@@ -19,6 +19,7 @@ import Xi5.LimitCert
 import Optimality.GFamily
 import Optimality.GTable
 import Optimality.GGeneral
+import Optimality.GBound
 import Optimality.FamLink
 import Xi5.LimitCertSingle
 import Xi5.TwoHard
