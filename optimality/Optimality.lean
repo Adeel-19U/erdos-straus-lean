@@ -13,6 +13,7 @@ import Optimality.CondHe
 import Xi5.LimitCert
 import Optimality.GFamily
 import Optimality.GTable
+import Optimality.GGeneral
 import Optimality.FamLink
 import Xi5.LimitCertSingle
 import Xi5.TwoHard
@@ -23,3 +24,4 @@ import Xi5.ExcSmall
 import Xi5.TauGeneral
 import Xi5.NonRes
 import Xi5.NonResWitness
+import Xi5.SmallPrimes
