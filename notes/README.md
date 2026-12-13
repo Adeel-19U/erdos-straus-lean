@@ -19,6 +19,7 @@ the compared theorems. Labels in each note: Lean, paper, computed, heuristic.
 | `cond-families.md`, `cond-families-data/` | 31 | divisor-conditional witness families C(T,e,a); greedy cover of all hard primes < 10⁹ by 33 conditions; under Schinzel's H no finite list suffices (least e unbounded) |
 | `sunit.md`, `sunit-data/` | 34 | one P residue (ℓ = 23, s = 19): strip lemma (each fixed T-part is finite, paper); strips searched to 7⁵ and 23³; not decided; Baker+LLL needs a bound on auxiliary parameters first |
 | `xi5-ad.md`, `xi5-ad-data/` | 21 | type ad for ξ₅: symmetric reduction (paper); level 2 bounded, p < ~6τ³ (paper); transfer test empty at level 2; no congruence obstruction mod 17²⁰·N′ for N′ ≤ 200 except 5 moduli (computed) |
+| `xi5-fresh.md` | 41 | literature scouting for ξ₅ types B, ad: no viable method; parametric-family route tested and fails (works only for k ≡ 4 mod 5, which carries none of the relevant orbits) |
 | `prime-powers.md`, `prime-powers-data/` | 2 | refining the p = 13 survivors by prime powers (computed, bounded) |
 
 The scripts are in `scripts/analysis/`. The parity rules of `frontier-theory.md` §3 are proved
