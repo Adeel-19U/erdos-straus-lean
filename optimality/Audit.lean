@@ -281,3 +281,15 @@ target. -/
 #print axioms Xi5.tau_infinite_primes_no_small_witness_sharp
 #print axioms Xi5.tau_inv_infinite_primes_no_small_witness_sharp
 #print axioms Xi5.sharp_le_tauBound
+#print axioms Xi5.starZL_iff
+#print axioms Xi5.star_of_div
+#print axioms Xi5.div_of_star
+#print axioms Xi5.star_witOK
+#print axioms Xi5.star_witOK_inv
+#print axioms Xi5.star_not_noWitnessAt
+#print axioms Xi5.star_not_noWitnessAtInv
+#print axioms Xi5.star_covered
+#print axioms Xi5.exists_prime_dvd_neg_one
+#print axioms Xi5.exists_prime_three_mod_four
+#print axioms Xi5.exists_prime_five_seven_mod_eight
+#print axioms Xi5.nonsq_classA
