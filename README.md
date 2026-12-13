@@ -100,6 +100,23 @@ These are proved in the same library but are not among the eight statements in `
 | `ES_iff_distinct` | For n ≥ 3, repeated denominators make no difference. |
 | `ES_typeI_cong`, `ES_typeII_cong` | The two congruence tests, for all parameters. |
 | `card_not_ES_le` (in `optimality/`) | For every X, at most 145,280 · (⌊X / 892,371,480⌋ + 1) integers 1 ≤ n ≤ X have no solution. |
+| `density_not_ES_zero` (in `optimality/`) | #{n ≤ X : n has no solution} / X → 0 (classical, Vaughan 1970). |
+| `conjecture_iff_witnesses` (in `optimality/`) | The conjecture holds iff every prime in Mordell's six classes has a Type I/II congruence witness (`ES_prime_iff_witness`: for each prime, a solution exists iff a witness does). |
+| `ES_neg_one`, `ES_neg_two`, `ES_neg_three`, `ES_neg_seven` (in `optimality/`) | For every prime ℓ with −c a non-residue mod ℓ (c = 1, 2, 3, 7), every n ≡ 1 (mod 24) with n ≡ −c (mod ℓ) has a solution. |
+| `primes_not_ES_density_zero` (in `external/trybushnyi/`, third-party) | The primes with no solution have relative density 0 among the primes, from Trybushnyi's theorem as formalized in his package (see the notes below). |
+
+Results about the limits of the covering method (`optimality/`, all stated for Type I/II witnesses
+or Elsholtz–Tao family classes, none about whether any n has a solution):
+
+| Theorem | Statement |
+|---|---|
+| `infinite_primes_not_covered`, `Reason.not_covers_all_primes` | No finite list of classes solvable by polynomials, at any moduli, covers all primes; every reason the certificates use is such a class. |
+| `no_uniform_witness_bound` | For every C, infinitely many primes in the six classes have no witness of modulus ≤ C. |
+| `two_not_in_witness`, `three_not_in_witness`, `five_not_in_witness`, `thirteen_not_in_witness` | For τ = 2 (every prime ℓ ≥ 7), τ = 3, 5 (ℓ ≥ 11) and τ = 13 (ℓ ∉ {2, 5, 7, 13}), no witness passes on any class agreeing with the point that is τ at ℓ and 1 at every other prime (also for τ⁻¹). |
+| `one_not_in_witness` … `thirteen_not_in_witness` (`Xi5/HardResidues.lean`) | The same for every τ = 1, …, 13, at every prime ℓ outside an explicit exceptional list (largest entry 47, for τ = 11); nothing is claimed at the listed ℓ. |
+| `two_infinite_primes_no_small_witness` | For every prime ℓ ≥ 7 and every X, infinitely many primes p ≡ 2 (mod ℓ) have no witness of modulus ≤ X. |
+| `TauOK.infinite_primes`, `three_infinite_primes_no_small_witness` (and `five_`, `thirteen_`) | The same for τ = 3, 5 (ℓ ≥ 11) and 13 (ℓ ∉ {2, 5, 7, 13}), and for every τ ≤ 13 at its non-exceptional ℓ. |
+| `prop3` | Assuming Schinzel's Hypothesis H for explicit linear forms (a stated hypothesis, not an axiom): for every finite set E, infinitely many primes in the six classes have no witness using any e ∈ E. |
 
 Notes on these, so none is read as more than it is:
 
@@ -122,6 +139,17 @@ Notes on these, so none is read as more than it is:
   one explicit family; it does not use the certificate.) The
   subclasses of `ES_covered` would give a smaller constant (about 5.4·10⁻⁵, computed, not
   proved); this one is simply the one `ES_salez7` gives directly.
+* **The witness results** (`optimality/Optimality/Witness.lean`) are reformulations: they prove
+  nothing about any prime that is not already known.
+* **The third-party result** rests on V. Trybushnyi's unrefereed theorem (arXiv:2611.14167) as
+  formalized in his own Lean package (Lean 4.22, Mathlib v4.22), which is not copied here. The
+  `trybushnyi` workflow downloads it pinned by SHA-256, builds it, and compiles our bridge files
+  `external/trybushnyi/*.lean` inside it; the bridge proves that his `MyRep 4` is our `ES`
+  (`ES_iff_MyRep`). See [`external/trybushnyi/README.md`](external/trybushnyi/README.md).
+* **The limits of the method** say that this way of proving the conjecture (finitely many
+  identities, or witnesses of bounded size) cannot cover all primes; the primes they leave may
+  still have solutions, and by `ES_prime_iff_witness` they do iff they have a witness of some
+  larger modulus. Details in [`optimality/README.md`](optimality/README.md).
 
 ## Literature and previous formalizations
 
@@ -197,8 +225,10 @@ Requires Lean 4.36.0 (pinned in `lean-toolchain`; `elan` installs it automatical
 lake build
 ```
 
-`ErdosStraus.lean` prints the axioms of the main theorems. A clean build takes about
-80 seconds on two cores (about a minute of it for the certificate mod 892,371,480), almost all of it the kernel checks of the generated certificates. The repository follows the
+`ErdosStraus.lean` prints the axioms of the main theorems. A clean build takes about 100 seconds
+on two cores (1 min 44 s on a two-core sandbox and 1 min 37 s on a GitHub runner, December 2026),
+almost all of it the kernel checks of the generated certificates, about four fifths of the CPU time
+for the certificate mod 892,371,480. The repository follows the
 [Palomar](https://reservoir.lean-lang.org/@PalomarRegistry/PalomarTemplate) registry's layout:
 `Challenge.lean` (statement), `Solution.lean` (proof), `comparator.json` and
 `formalization.yaml`. `Challenge.lean` is the statement-only surface that Palomar compares
@@ -209,13 +239,30 @@ reports that both the Lean kernel and the independent nanoda kernel accept the s
 the standard axioms. CI also prints the axioms of the eight theorems in `Solution.lean` and fails
 on `sorryAx` or any other axiom.
 
+GitHub Actions runs five workflows (`.github/workflows/`; table in section 4 of
+[REVIEW.md](REVIEW.md)): `build` (root build, the axiom audit of the eight theorems, the
+`optimality/` build and its axiom audit; about 4 minutes), `independent-kernels` (`lake comparator`
+and con-ron, on pushes that touch the compared package; about 4 minutes), `xi5` (the Xi5 certificate
+library of `optimality/`, about 40–50 minutes, on pushes that touch it), `trybushnyi` (the
+third-party package and our bridge, on pushes that touch `external/trybushnyi/`) and `reproducible`
+(weekly regeneration check).
+
 What to read first: `Challenge.lean`, then `Basic.lean` and `Distinct.lean`, which connect the
 internal definition to the statement. All witnesses, families and certificates were found by
 the scripts in `scripts/` and are re-checked by Lean, so the scripts need not be trusted.
 
 ## Files
 
-See section 6 of [REVIEW.md](REVIEW.md) for a map of the Lean files.
+See section 6 of [REVIEW.md](REVIEW.md) for a map of the Lean files, and
+[`optimality/README.md`](optimality/README.md) for the theorems of `optimality/`. In short:
+
+| Path | Contents |
+|---|---|
+| `Challenge.lean`, `Solution.lean`, `ErdosStraus.lean`, `ErdosStraus/` | The main package (Lean core): the eight statements, the checkers and the generated certificates. |
+| `optimality/` | A separate Mathlib project: limits of the method, density, witnesses, parity rules, and the `Xi5` library. |
+| `external/trybushnyi/` | Bridge files compiled inside Trybushnyi's third-party package by the `trybushnyi` workflow. |
+| `scripts/` | Generators and searches; `scripts/xi5/` writes the Xi5 certificates. |
+| `notes/xi5-lean.md` | Notes on the Xi5 library; the research notes are on the `research-notes` branch. |
 
 ## Regenerating
 
@@ -242,6 +289,9 @@ result is identical to the committed files.
 | `modulize.py`, `coverage.py` | Lean module headers (Palomar); the coverage figures quoted above. |
 | `check_reproducible.sh` | Regenerate in a clean checkout and compare. |
 | `analysis/` | Searches behind statistics quoted in the text (Elsholtz–Tao reach, split searches, Type II coverage). |
+| `audit_optimality.sh` | Axiom audit of the theorems listed in `optimality/Audit.lean` (run in CI). |
+| `xi5/` | Generators of the Xi5 certificates (`gen.py`) and of the limit-set certificates (`gen_limit_cert.py`); CI checks both regenerate identically. |
+| `palomar/` | The Palomar registry's source and `formalization.yaml` checks. |
 
 ## License
 

@@ -202,7 +202,7 @@ explicit density bound from `ES_salez7` (`card_not_ES_le`): for every X, at most
 squares of units mod 892,371,480 (bounded via the Chinese remainder theorem in
 `Density/Count.lean`) plus 2,720 listed classes. Density zero is classical (Vaughan 1970); what
 is new is only that this explicit bound is formally checked. Building it builds the main
-project's certificate mod 892,371,480 too (about 25 minutes on two cores). It is not imported by
+project's certificate mod 892,371,480 too (a few minutes on two cores since Brief 38). It is not imported by
 `Optimality` because the main project's `Poly` would clash with Mathlib's `Poly`
 (`Mathlib.NumberTheory.Dioph`); `Density` imports only the small part of Mathlib it needs.
 
@@ -223,8 +223,7 @@ lake build
 
 ## ξ₅ and ξ₇ at 17 (`Xi5/`, brief 8)
 
-A separate library, not a default target: `lake build Xi5` (about an hour on two cores at
-level 5; see `notes/xi5-lean.md`). ξ(u) is the profinite point that is u at 17 and 1 at every
+A separate library, not a default target: `lake build Xi5` (about 35 minutes in CI after Brief 53; see `notes/xi5-lean.md`). ξ(u) is the profinite point that is u at 17 and 1 at every
 other prime.
 
 * `Xi5.xi5_not_in_family`, `Xi5.xi7_not_in_family`: no family class of Elsholtz–Tao
