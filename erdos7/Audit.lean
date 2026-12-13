@@ -133,3 +133,33 @@ import Erdos7
 #print axioms Erdos7.chkOddR_95945
 #print axioms Erdos7.okN_of_odd_lt
 #print axioms Erdos7.odd_covering_lcm_gt_100000
+
+-- Brief 106: BFF 1986 condition I
+#print axioms Erdos7.Periodic.of_dvd
+#print axioms Erdos7.card_filter_forall_crt
+#print axioms Erdos7.card_inClass_range_dvd
+#print axioms Erdos7.inClass_iff_forall_primeFactors
+#print axioms Erdos7.CongSys.avoidDvd_periodic
+#print axioms Erdos7.CongSys.pow_le_tq_add
+#print axioms Erdos7.CongSys.tq_pos
+#print axioms Erdos7.factProd_mul
+#print axioms Erdos7.factProd_one
+#print axioms Erdos7.factProd_prime_pow
+#print axioms Erdos7.factProd_eq_prod_of_subset
+#print axioms Erdos7.sum_divisors_factProd
+#print axioms Erdos7.psiOf_mono
+#print axioms Erdos7.xbar_nonneg
+#print axioms Erdos7.geom_div_le_xbar
+#print axioms Erdos7.bff1
+#print axioms Erdos7.not_covers_of_psiN_lt
+#print axioms Erdos7.noDivFrom_spec
+#print axioms Erdos7.prime_of_primeB
+#print axioms Erdos7.lprod_ne_zero
+#print axioms Erdos7.factorization_lprod
+#print axioms Erdos7.bcd_spec
+#print axioms Erdos7.sum_filter_key
+#print axioms Erdos7.psiN_lt_one_of_psiCheck
+#print axioms Erdos7.CongSys.not_covers_of_psiCheck
+#print axioms Erdos7.psiCheck_945
+#print axioms Erdos7.psiCheck_4729725
+#print axioms Erdos7.not_covers_lcm_4729725
