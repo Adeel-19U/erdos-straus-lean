@@ -194,22 +194,49 @@ def chk9 : Bool := (trips P).all fun t =>
 def chk10 : Bool := (trips P).all fun t =>
   (t.2.1 * t.2.2) % 17 != 0 || (R + (4 * t.1 * t.1 * t.2.1 + t.2.2)) % (4 * t.1 * t.2.1 * t.2.2) != 0
 
-set_option maxRecDepth 100000 in
-theorem chk1_ok : chk1 = true := by decide
-set_option maxRecDepth 100000 in
-theorem chk2_ok : chk2 = true := by decide
-set_option maxRecDepth 100000 in
-theorem chk5_ok : chk5 = true := by decide
-set_option maxRecDepth 100000 in
-theorem chk6_ok : chk6 = true := by decide
-set_option maxRecDepth 100000 in
-theorem chk7_ok : chk7 = true := by decide
-set_option maxRecDepth 100000 in
-theorem chk8_ok : chk8 = true := by decide
-set_option maxRecDepth 100000 in
-theorem chk9_ok : chk9 = true := by decide
-set_option maxRecDepth 100000 in
-theorem chk10_ok : chk10 = true := by decide
+/-- All eight checks in one pass over `trips P`: the conjunction of the bodies of `chk1` …
+`chk10`, in that order. Building `trips P` (16,384 triples) is most of the kernel's work, so one
+pass instead of eight makes this file about 5× faster. -/
+def chkAll : Bool := (trips P).all fun t =>
+  ((t.1 * t.2.1) % 17 != 0 || (R * (t.1 + t.2.1) + t.2.2) % (4 * t.1 * t.2.1 * t.2.2) != 0) && (
+  (t.2.2 != 1 || (t.1 * t.2.1) % 17 != 0 ||
+       ((4 * t.1 * t.2.1 - R % (4 * t.1 * t.2.1)) % (4 * t.1 * t.2.1) == 0 ||
+        (t.1 + t.2.1) % ((4 * t.1 * t.2.1 - R % (4 * t.1 * t.2.1)) % (4 * t.1 * t.2.1)) != 0)) && (
+  (t.2.2 != 1 || t.2.1 % 17 != 0 ||
+       (((4 * t.1 * t.2.1 - R % (4 * t.1 * t.2.1)) % (4 * t.1 * t.2.1) == 0 ||
+         (4 * t.1 * t.1 * t.2.1 + 1) % ((4 * t.1 * t.2.1 - R % (4 * t.1 * t.2.1)) % (4 * t.1 * t.2.1)) != 0) &&
+        ((4 * t.1 * t.2.1 - U % (4 * t.1 * t.2.1)) % (4 * t.1 * t.2.1) == 0 ||
+         (4 * t.1 * t.1 * t.2.1 + 1) % ((4 * t.1 * t.2.1 - U % (4 * t.1 * t.2.1)) % (4 * t.1 * t.2.1)) != 0))) && (
+  ((t.1 * t.2.1 * t.2.2) % 17 != 0 || (R + t.2.2) % (4 * t.1 * t.2.1) != 0 ||
+       (t.1 * R + t.2.1) % t.2.2 != 0) && (
+  (t.2.1 % 17 != 0 || (R + t.2.2) % (4 * t.1 * t.2.1) != 0 ||
+       (R * R + 4 * t.1 * t.1 * t.2.1) % t.2.2 != 0) && (
+  (t.2.2 != 1 || (t.1 * t.2.1) % 17 != 0 ||
+       ((4 * t.1 * t.2.1 - U % (4 * t.1 * t.2.1)) % (4 * t.1 * t.2.1) == 0 ||
+        (t.1 + t.2.1) % ((4 * t.1 * t.2.1 - U % (4 * t.1 * t.2.1)) % (4 * t.1 * t.2.1)) != 0)) && (
+  (t.2.1 != 1 || t.2.2 != 1 || t.1 % 17 != 0 || t.1 % 2 == 0 || (t.1 + 1) % 4 != 0 ||
+       (List.range 360).all fun s =>
+         ok9 t.1 s ((t.1 - s * U % t.1) % t.1) && ok9 t.1 ((t.1 - R * s % t.1) % t.1) s) && (
+  ((t.2.1 * t.2.2) % 17 != 0 || (R + (4 * t.1 * t.1 * t.2.1 + t.2.2)) % (4 * t.1 * t.2.1 * t.2.2) != 0))))))))
+
+theorem chkAll_ok : chkAll = true := by decide +kernel
+
+theorem chk1_ok : chk1 = true := List.all_eq_true.mpr fun _ ht => by
+  have h := List.all_eq_true.mp chkAll_ok _ ht; simp only [Bool.and_eq_true] at h; exact h.1
+theorem chk2_ok : chk2 = true := List.all_eq_true.mpr fun _ ht => by
+  have h := List.all_eq_true.mp chkAll_ok _ ht; simp only [Bool.and_eq_true] at h; exact h.2.1
+theorem chk5_ok : chk5 = true := List.all_eq_true.mpr fun _ ht => by
+  have h := List.all_eq_true.mp chkAll_ok _ ht; simp only [Bool.and_eq_true] at h; exact h.2.2.1
+theorem chk6_ok : chk6 = true := List.all_eq_true.mpr fun _ ht => by
+  have h := List.all_eq_true.mp chkAll_ok _ ht; simp only [Bool.and_eq_true] at h; exact h.2.2.2.1
+theorem chk7_ok : chk7 = true := List.all_eq_true.mpr fun _ ht => by
+  have h := List.all_eq_true.mp chkAll_ok _ ht; simp only [Bool.and_eq_true] at h; exact h.2.2.2.2.1
+theorem chk8_ok : chk8 = true := List.all_eq_true.mpr fun _ ht => by
+  have h := List.all_eq_true.mp chkAll_ok _ ht; simp only [Bool.and_eq_true] at h; exact h.2.2.2.2.2.1
+theorem chk9_ok : chk9 = true := List.all_eq_true.mpr fun _ ht => by
+  have h := List.all_eq_true.mp chkAll_ok _ ht; simp only [Bool.and_eq_true] at h; exact h.2.2.2.2.2.2.1
+theorem chk10_ok : chk10 = true := List.all_eq_true.mpr fun _ ht => by
+  have h := List.all_eq_true.mp chkAll_ok _ ht; simp only [Bool.and_eq_true] at h; exact h.2.2.2.2.2.2.2
 
 /-! ### Soundness of the checks -/
 

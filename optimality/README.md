@@ -164,6 +164,38 @@ research-notes) for every prime ℓ ≥ 5 at once:
   n ≡ −c (mod ℓ), with the note's explicit witnesses (`…_of_mod` give the witness and the
   congruence condition on ℓ). −3 and −7 use quadratic reciprocity (`isSquare_neg_prime_iff`).
 
+`Optimality/GTable.lean` (Brief 48) proves the G column of the note's table (§4) for every prime
+5 ≤ ℓ ≤ 61 (ℓ = 5, 7 added with the same definition):
+
+* `G_table_ℓ`: for every r in the listed `Finset` and every n ≡ 1 (mod 24) with n ≡ r (mod ℓ),
+  `ES n`. The witnesses (`gTable…`) are the note's, checked by `decide` against the hypotheses of
+  `G_family_II_witOK_of_coprime` / `G_family_I_witOK_of_coprime` (`gEntryOK`, `gEntry_sound`).
+* `gSet_eq_ℓ`: the listed set is exactly G_ℓ by its definition (`gSet`, enumerating all
+  k ∈ {1, 2, 3, 6}, a·b = kℓ, e ∣ a + b, e ≡ −1 mod 4k), so no residue is missing or extra.
+
+| ℓ | G_ℓ |
+|---|---|
+| 5 | 2, 3 |
+| 7 | 3, 5, 6 |
+| 11 | 7, 8, 10 |
+| 13 | 6, 11 |
+| 17 | 10, 11, 12, 14 |
+| 19 | 8, 12, 14, 15, 18 |
+| 23 | 11, 15, 20, 21, 22 |
+| 29 | 14, 18, 19, 21, 26, 27 |
+| 31 | 15, 22, 24, 29, 30 |
+| 37 | 18, 22, 32, 35 |
+| 41 | 26, 27, 30, 34, 35, 38 |
+| 43 | 20, 28, 32, 39, 42 |
+| 47 | 20, 23, 31, 40, 44, 45, 46 |
+| 53 | 23, 26, 30, 35, 50, 51 |
+| 59 | 39, 42, 44, 47, 52, 54, 55, 56, 58 |
+| 61 | 26, 30, 38, 53, 54, 59 |
+
+`Optimality/GGeneral.lean` (Brief 62) proves the same for **every** prime ℓ ≥ 5: `gEnum_ok` (every row of
+`gEnum ℓ` passes `gEntryOK ℓ`; the Type I residue exists because ℓ ∤ e), `G_general` (r ∈ `gSet ℓ`,
+n ≡ 1 mod 24, n ≡ r mod ℓ ⇒ `ES n`) and `G_general_witOK` (the witness itself).
+
 `Density.lean` (a separate library, `Density`, which imports the main project) proves an
 explicit density bound from `ES_salez7` (`card_not_ES_le`): for every X, at most
 145,280 · (⌊X / 892,371,480⌋ + 1) integers 1 ≤ n ≤ X have no solution, where 145,280 = 142,560
@@ -319,8 +351,9 @@ the Z-list.
 prime not dividing 2τ. For τ = 1, 4, 9 the points are squares of units at ℓ, so this agrees with the
 square obstruction (`Limit.lean`). Every Z-list is finite, so **every τ ≤ 13 is hard at every prime
 above a small bound** (the largest exceptional prime is 47, for τ = 11), and **no τ ≤ 13 is covered
-at infinitely many ℓ**. At the exceptional ℓ nothing is claimed either way: there the reduction
-leaves a (★) solution, which is not a proof that ξ_ℓ(τ) lies in a witness class.
+at infinitely many ℓ**. At the exceptional ℓ brief 39 claims nothing either way: there the reduction
+leaves a (★) solution, which is not a proof that ξ_ℓ(τ) lies in a witness class. For ℓ ≥ 5 brief 43
+(next section) shows every exceptional point is in fact covered.
 
 **Primes.** `TauOK.infinite_primes` (and `_modulus`, `_inv`, `'` for Q = 1) apply brief 37 to every
 τ above; named for τ = 3, 5, 13: `Xi5.three_infinite_primes_no_small_witness` (every prime ℓ ≥ 11,
@@ -330,6 +363,57 @@ witness of modulus ≤ X), `three_infinite_primes_no_small_witness_modulus`,
 (3p ≡ 1 mod ℓ); the same for `five_` (ℓ ≥ 11) and `thirteen_` (ℓ ∉ {2, 5, 7, 13}).
 These primes may still have larger witnesses (`ES_prime_iff_witness`). About the covering method
 only: nothing here says that any n fails to have a solution.
+
+## The exceptional pairs are covered: the τ ≤ 13 picture is exact for ℓ ≥ 5 (`Xi5/ExcSmall.lean`, brief 43)
+
+For 1 ≤ τ ≤ 13 and primes ℓ ≥ 5 with ℓ ∤ τ, brief 39's lists leave 26 exceptional pairs (τ, ℓ)
+(`Xi5.excPairs`), so 52 points ξ_ℓ(τ), ξ_ℓ(τ⁻¹). Brief 47 found an explicit II1 or I4 witness
+for each (`notes/consistency.md` §3 on `research-notes`). Here each is checked by `decide +kernel`.
+
+* `Xi5.exc_covered`: for each of the 52 rows of `Xi5.excRows` and **every** n agreeing with the
+  row's point modulo the witness's modulus, `witOK (n % M) M w = true` (so `ES n` for n > 0, by
+  `witOK_sound`).
+* `Xi5.exc_not_noWitnessAt`, `Xi5.exc_not_noWitnessAtInv`: ¬ `NoWitnessAt ℓ τ` and
+  ¬ `NoWitnessAtInv ℓ τ` for every pair in `excPairs`.
+* `Xi5.hard_iff_not_exc`, `Xi5.hard_inv_iff_not_exc`: for 1 ≤ τ ≤ 13 and every prime ℓ ≥ 5 with
+  ℓ ∤ τ, `NoWitnessAt ℓ τ ↔ (τ, ℓ) ∉ excPairs`, and the same for ξ_ℓ(τ⁻¹). Brief 39 gives one
+  direction, the table the other.
+
+Witnesses in `witOK` form: II (a, b, e) is n ≡ −e (mod 4ab) with e ∣ a + b; I (a, b, c) is
+4abc ∣ n(a + b) + c (the note's I(a, b, e), ne ≡ −1 mod 4ab, is I (a, b, (a + b)/e)). The residue
+is the point's class modulo the witness's modulus M.
+
+| τ | ℓ | ξ_ℓ(τ): witness, modulus, residue | ξ_ℓ(τ⁻¹): witness, modulus, residue |
+|---|---|---|---|
+| 2 | 5 | II (1, 5, 3), 20, 17 | I (1, 5, 2), 40, 33 |
+| 3 | 5 | I (1, 5, 2), 40, 33 | II (1, 5, 3), 20, 17 |
+| 3 | 7 | II (1, 21, 11), 84, 73 | I (1, 21, 2), 168, 145 |
+| 5 | 7 | I (1, 21, 2), 168, 145 | II (1, 21, 11), 84, 73 |
+| 6 | 7 | II (1, 14, 15), 56, 41 | II (1, 14, 15), 56, 41 |
+| 6 | 13 | II (1, 13, 7), 52, 45 | I (1, 13, 2), 104, 89 |
+| 7 | 5 | II (1, 5, 3), 20, 17 | I (1, 5, 2), 40, 33 |
+| 7 | 11 | I (1, 11, 4), 176, 161 | II (1, 11, 3), 44, 41 |
+| 7 | 23 | II (2, 115, 39), 920, 881 | I (2, 115, 3), 2760, 1321 |
+| 8 | 5 | I (1, 5, 2), 40, 33 | II (1, 5, 3), 20, 17 |
+| 8 | 11 | II (1, 11, 3), 44, 41 | I (1, 11, 4), 176, 161 |
+| 8 | 19 | I (2, 19, 3), 456, 217 | II (2, 19, 7), 152, 145 |
+| 10 | 7 | II (1, 21, 11), 84, 73 | I (1, 21, 2), 168, 145 |
+| 10 | 11 | II (1, 22, 23), 88, 65 | II (1, 22, 23), 88, 65 |
+| 10 | 17 | II (1, 34, 7), 136, 129 | I (1, 34, 5), 680, 641 |
+| 10 | 23 | I (2, 115, 3), 2760, 1321 | II (2, 115, 39), 920, 881 |
+| 11 | 13 | I (1, 13, 2), 104, 89 | II (1, 13, 7), 52, 45 |
+| 11 | 17 | I (1, 17, 6), 408, 385 | II (1, 17, 3), 68, 65 |
+| 11 | 23 | II (1, 69, 35), 276, 241 | I (1, 69, 2), 552, 481 |
+| 11 | 47 | II (3, 329, 83), 3948, 3865 | I (3, 329, 4), 15792, 10417 |
+| 12 | 5 | II (1, 5, 3), 20, 17 | I (1, 5, 2), 40, 33 |
+| 12 | 7 | I (1, 21, 2), 168, 145 | II (1, 21, 11), 84, 73 |
+| 12 | 17 | I (1, 34, 5), 680, 641 | II (1, 34, 7), 136, 129 |
+| 12 | 19 | II (2, 19, 7), 152, 145 | I (2, 19, 3), 456, 217 |
+| 13 | 5 | I (1, 5, 2), 40, 33 | II (1, 5, 3), 20, 17 |
+| 13 | 7 | II (1, 14, 15), 56, 41 | II (1, 14, 15), 56, 41 |
+
+ℓ = 2 and 3 are not covered here (`TauOK` needs ℓ ∤ 4τ; at ℓ = 3 brief 47 found the exceptional
+τ = 2, 5, 8, 11 covered by II (1, 6, 7) [computed]). About the covering method only.
 
 ## Every τ is hard at every large prime (`Xi5/TauGeneral.lean`, brief 45)
 
@@ -351,6 +435,31 @@ The bound is not sharp: for τ ≤ 13 the exact exceptional lists above end at 4
 τ = 13), and brief 46's computed Z-lists (τ ≤ 200, research-notes) have largest exceptional ℓ about
 τ²/4. Below τ(4τ + 1) these theorems claim nothing; the exact lists for τ ≤ 13 are brief 39's.
 Covering method only, as above.
+
+## Only non-residues are exceptional (`Xi5/NonRes.lean`, `Xi5/NonResWitness.lean`, brief 55)
+
+For every τ: if (★) has a solution with Z = ℓ^t (ℓ an odd prime, t ≥ 1), then t is odd and τ is a
+quadratic non-residue mod ℓ (so ℓ ∤ τ). Proof by Jacobi symbols, no bounds and no `decide`: with
+e = 4kab − 1 one has c·e = a + bZ and e ≡ −1 (mod 4ab), so J(Z | e) = −1 for every solution
+(`Xi5.star_jacobi_Z`); for Z = ℓ^t reciprocity turns this into the statement.
+
+* `Xi5.star_nonres` (J(τ | ℓ) = −1 and t odd), `Xi5.star_not_square`, `Xi5.star_false_of_sq` (the
+  hypothesis of `abL_shape` when τ is a square mod ℓ).
+* `Xi5.sq_not_in_abL`, `Xi5.sq_inv_not_in_abL`, `Xi5.sq_not_in_witness`,
+  `Xi5.sq_inv_not_in_witness`: for every τ and every odd prime ℓ ∤ τ with τ a square mod ℓ,
+  ξ_ℓ(τ) and ξ_ℓ(τ⁻¹) lie in no type-ab class and no witness class; `Xi5.square_not_in_witness`
+  for τ = s². This agrees with the classical square obstruction (ξ_ℓ(τ) is then a square of a
+  unit); it is reached here through the (★) route. Covering method only.
+
+## ℓ = 2 and ℓ = 3 (`Xi5/SmallPrimes.lean`, brief 62)
+
+For every τ (not only τ ≤ 13): ξ₃(τ) and ξ₃(τ⁻¹) (3 ∤ τ) lie in no witness class iff τ ≡ 1 (mod 3)
+(`three_iff`, `three_inv_iff`); ξ₂(τ), ξ₂(τ⁻¹) (τ odd) iff τ ≡ 1 (mod 8) (`two_iff`, `two_inv_iff`).
+Covered side: explicit witnesses `(2, 1, 6, 7)` mod 24, `(2, 1, 1, 1)` mod 4, `(2, 1, 2, 3)` mod 8.
+Square side: `noWitnessAt_of_sqrt` (a square of a unit mod M is not solvable by polynomials,
+`Squares.lean`, while a witness class is, `Bridge.lean`), with square roots modulo every power from
+Mathlib's Hensel lemma (`sqrt_pow_odd`, `sqrt_pow_two`). By-product: `square_hard_odd`, every non-zero
+square τ mod an odd prime ℓ is hard at ℓ. `small_tau_two_three` lists τ ≤ 13.
 
 ## The sharp bound for (★) (`Xi5/SharpBound.lean`, brief 59)
 

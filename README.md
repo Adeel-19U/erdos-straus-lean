@@ -173,6 +173,9 @@ result modulo 2,762,760.
   supersede the literature.
 * Trybushnyi (arXiv:2611.14167, Lean with Mathlib) formalizes analytic bounds on the exceptional
   set; like the previous entry, it does not overlap with the residue-class results here.
+  `external/trybushnyi/` (not vendored; built inside his package by a CI workflow) connects his
+  statement to our `ES` and derives that the primes failing ES have relative density 0 among
+  primes; that rests on his unrefereed theorem as formalised in his package.
 * [planicrand/erdos-straus-depth-lean](https://github.com/planicrand/erdos-straus-depth-lean)
   proves conditional bounds on Type II search depth.
 
