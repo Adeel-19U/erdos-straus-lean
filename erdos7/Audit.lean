@@ -142,3 +142,8 @@ import Erdos7
 #print axioms Erdos7.Z_D80
 #print axioms Erdos7.Z_B3_neg
 #print axioms Erdos7.not_MSLemma410
+#print axioms Erdos7.cT_succ
+#print axioms Erdos7.sum_powerset_prod_one_add
+#print axioms Erdos7.GP_insert
+#print axioms Erdos7.cT_one_eq_cTZ
+#print axioms Erdos7.cTZ_eq_compBell

@@ -9,3 +9,4 @@ import Erdos7.ZRange3
 import Erdos7.ZRange4
 import Erdos7.ZBound
 import Erdos7.SZForm
+import Erdos7.SZClosed
