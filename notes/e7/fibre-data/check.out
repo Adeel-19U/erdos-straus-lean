@@ -1,0 +1,78 @@
+== small cases: fibre (each p || N) vs plain exhaustive search (brute, no pruning) ==
+brute minU(105) = 35 (leaves 1157625)
+brute minU(135) = 43 (leaves 2460375)
+brute minU(165) = 63 (leaves 4492125)
+brute minU(189) = 71 (leaves 6751269)
+minU(105) = 35
+minU(105) = 35
+minU(105) = 35
+minU(135) = 43
+minU(165) = 63
+minU(165) = 63
+minU(165) = 63
+minU(189) = 71
+== medium cases: fibre vs brute with pruning ==
+brute minU(315) = 74 (leaves 19530, with pruning)
+brute minU(375) = 157 (leaves 8250, with pruning)
+brute minU(495) = 138 (leaves 43065, with pruning)
+brute minU(525) = 155 (leaves 35175, with pruning)
+brute minU(585) = 170 (leaves 57330, with pruning)
+brute minU(693) = 230 (leaves 71379, with pruning)
+brute minU(735) = 231 (leaves 69090, with pruning)
+minU(315) = 74
+minU(315) = 74
+minU(375) = 157
+minU(495) = 138
+minU(495) = 138
+minU(525) = 155
+minU(525) = 155
+minU(585) = 170
+minU(693) = 230
+minU(693) = 230
+minU(735) = 231
+minU(735) = 231
+== exact minima for 945 and 1575, three ways where possible ==
+minU(945) = 191 ; witness classes for d|135: 0:3 0:5 1:9 2:15 4:27 7:45 13:135
+minU(945) = 191 ; witness classes for d|189: 0:3 0:7 1:9 2:21 4:27 5:63 13:189
+brute minU(945) = 191 (leaves 214515, with pruning); witness 0:3 0:5 0:7 1:9 2:15 2:21 4:27 1:35 7:45 5:63 8:105 13:135 76:189 11:315 16:945
+minU(1575) = 314 ; witness classes for d|225: 0:3 0:5 1:9 2:15 1:25 4:45 11:75 22:225
+brute minU(1575) = 314 (leaves 620550, with pruning); witness 0:3 0:5 0:7 1:9 2:15 2:21 1:25 3:35 4:45 16:63 11:75 8:105 6:175 22:225 13:315 29:525 31:1575
+== thresholds with certificate traces (certs/) ==
+minU(945) >= 175 (no configuration with <= 174 uncovered)
+minU(945) >= 175 (no configuration with <= 174 uncovered)
+minU(1575) >= 294 (no configuration with <= 293 uncovered)
+brute minU(945) >= 175 (leaves 0)
+brute minU(1575) >= 294 (leaves 0)
+== sweep over capacity-test survivors <= 10^5 ==
+10395 excluded: p=11 M=945 minU(M)>=175, p*175=1925 > sigma(M)=1920
+12285 excluded: p=13 M=945 minU(M)>=148, p*148=1924 > sigma(M)=1920
+17325 excluded: p=11 M=1575 minU(M)>=294, p*294=3234 > sigma(M)=3224
+20475 excluded: p=13 M=1575 minU(M)>=249, p*249=3237 > sigma(M)=3224
+24255 excluded: p=11 M=2205 minU(M)>=405, p*405=4455 > sigma(M)=4446
+26775 excluded: p=17 M=1575 minU(M)>=190, p*190=3230 > sigma(M)=3224
+31185 excluded: p=11 M=2835 minU(M)>=529, p*529=5819 > sigma(M)=5808
+36855 excluded: p=13 M=2835 minU(M)>=447, p*447=5811 > sigma(M)=5808
+45045 excluded: p=13 M=3465 minU(M)>=577, p*577=7501 > sigma(M)=7488
+48195 excluded: p=17 M=2835 minU(M)>=342, p*342=5814 > sigma(M)=5808
+58905 excluded: p=17 M=3465 minU(M)>=441, p*441=7497 > sigma(M)=7488
+65835 excluded: p=19 M=3465 minU(M)>=395, p*395=7505 > sigma(M)=7488
+69615 excluded: p=17 M=4095 minU(M)>=514, p*514=8738 > sigma(M)=8736
+77805 excluded: p=19 M=4095 minU(M)>=460, p*460=8740 > sigma(M)=8736
+79695 excluded: p=23 M=3465 minU(M)>=326, p*326=7498 > sigma(M)=7488
+94185 excluded: p=23 M=4095 minU(M)>=380, p*380=8740 > sigma(M)=8736
+candidates: 27 excluded: 16
+33075 {3: 3, 5: 2, 7: 2} not excluded: no prime p || N
+51975 {3: 3, 5: 2, 7: 1, 11: 1} not excluded: [(11, 'undecided'), (7, 'undecided')]
+61425 {3: 3, 5: 2, 7: 1, 13: 1} not excluded: [(13, 'undecided'), (7, 'undecided')]
+72765 {3: 3, 5: 1, 7: 2, 11: 1} not excluded: [(11, 'undecided'), (5, 'undecided')]
+80325 {3: 3, 5: 2, 7: 1, 17: 1} not excluded: [(17, 'undecided'), (7, 'undecided')]
+85995 {3: 3, 5: 1, 7: 2, 13: 1} not excluded: [(13, 'undecided'), (5, 'undecided')]
+86625 {3: 2, 5: 3, 7: 1, 11: 1} not excluded: [(11, 'undecided'), (7, 'undecided')]
+89775 {3: 3, 5: 2, 7: 1, 19: 1} not excluded: [(19, 'undecided'), (7, 'undecided')]
+93555 {3: 5, 5: 1, 7: 1, 11: 1} not excluded: [(11, 'undecided'), (7, 'undecided'), (5, 'undecided')]
+96525 {3: 3, 5: 2, 11: 1, 13: 1} not excluded: [(13, 'undecided'), (11, 'undecided')]
+99225 {3: 4, 5: 2, 7: 2} not excluded: no prime p || N
+
+real	0m5.809s
+user	0m5.709s
+sys	0m0.108s
