@@ -22,10 +22,11 @@ import Xi5.TwoHard
 import Xi5.ThreeFiveHard
 import Xi5.PtsToPrimes
 import Xi5.HardResidues
-import Xi5.ExcSmall
 import Xi5.TauGeneral
+import Xi5.SharpBound
+import Xi5.ExcBound
+import Xi5.ExcSmall
 import Xi5.NonRes
 import Xi5.NonResWitness
 import Xi5.SmallPrimes
-import Xi5.SharpBound
 import Xi5.ZListsTable

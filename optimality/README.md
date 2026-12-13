@@ -414,6 +414,7 @@ is the point's class modulo the witness's modulus M.
 
 ℓ = 2 and 3 are not covered here (`TauOK` needs ℓ ∤ 4τ; at ℓ = 3 brief 47 found the exceptional
 τ = 2, 5, 8, 11 covered by II (1, 6, 7) [computed]). About the covering method only.
+
 ## Every τ is hard at every large prime (`Xi5/TauGeneral.lean`, brief 45)
 
 `star_bounds13` only covers τ ≤ 13. `Xi5.star_Z_le` bounds (★) for **every** τ, by hand: every
@@ -436,6 +437,8 @@ The bound is not sharp: for τ ≤ 13 the exact exceptional lists above end at 4
 Covering method only, as above.
 ## Only non-residues are exceptional (`Xi5/NonRes.lean`, `Xi5/NonResWitness.lean`, brief 55)
 
+## Only non-residues are exceptional (`Xi5/NonRes.lean`, `Xi5/NonResWitness.lean`, brief 55)
+
 For every τ: if (★) has a solution with Z = ℓ^t (ℓ an odd prime, t ≥ 1), then t is odd and τ is a
 quadratic non-residue mod ℓ (so ℓ ∤ τ). Proof by Jacobi symbols, no bounds and no `decide`: with
 e = 4kab − 1 one has c·e = a + bZ and e ≡ −1 (mod 4ab), so J(Z | e) = −1 for every solution
@@ -448,7 +451,38 @@ e = 4kab − 1 one has c·e = a + bZ and e ≡ −1 (mod 4ab), so J(Z | e) = −
   ξ_ℓ(τ) and ξ_ℓ(τ⁻¹) lie in no type-ab class and no witness class; `Xi5.square_not_in_witness`
   for τ = s². This agrees with the classical square obstruction (ξ_ℓ(τ) is then a square of a
   unit); it is reached here through the (★) route. Covering method only.
+
 ## ℓ = 2 and ℓ = 3 (`Xi5/SmallPrimes.lean`, brief 62)
+
+For every τ (not only τ ≤ 13): ξ₃(τ) and ξ₃(τ⁻¹) (3 ∤ τ) lie in no witness class iff τ ≡ 1 (mod 3)
+(`three_iff`, `three_inv_iff`); ξ₂(τ), ξ₂(τ⁻¹) (τ odd) iff τ ≡ 1 (mod 8) (`two_iff`, `two_inv_iff`).
+Covered side: explicit witnesses `(2, 1, 6, 7)` mod 24, `(2, 1, 1, 1)` mod 4, `(2, 1, 2, 3)` mod 8.
+Square side: `noWitnessAt_of_sqrt` (a square of a unit mod M is not solvable by polynomials,
+`Squares.lean`, while a witness class is, `Bridge.lean`), with square roots modulo every power from
+Mathlib's Hensel lemma (`sqrt_pow_odd`, `sqrt_pow_two`). By-product: `square_hard_odd`, every non-zero
+square τ mod an odd prime ℓ is hard at ℓ. `small_tau_two_three` lists τ ≤ 13.
+
+## The sharp bound for (★) (`Xi5/SharpBound.lean`, brief 59)
+
+With j = 4μka − τ ≥ 1 and D = jb − μ ≥ 1, every solution of (★) has c·D = a(μ + b) (`star_jD`), and a
+four-case analysis (j ≤ μ; j > μ with μ ≥ 2; μ = 1 with j = 2 or j ≥ 3) gives
+
+* `Xi5.star_sharp`: 4(a + τc) ≤ μ(τ + 1)(3τ + 1), so **4Z ≤ (τ + 1)(3τ + 1)** (`star_Z_sharp`).
+  Attained for every τ ≡ 3 (mod 4) by (μ, k, a, b, c) = (1, 1, s, 2, 3s), τ = 4s − 1
+  (`star_sharp_attained`): this is the exact maximum of the Z-list for those τ.
+* `Xi5.star_sharp_ne3`: if τ ≢ 3 (mod 4), 4(a + τc) ≤ μ(τ + 2)(2τ + 1); attained for τ ≡ 2 (mod 4)
+  by (1, 1, s, 1, 2s), τ = 4s − 2 (`star_sharp_ne3_attained`).
+* `Xi5.tau_hard_sharp` (τ ≥ 1, ℓ prime, 4ℓ > (τ + 1)(3τ + 1)): `NoWitnessAt ℓ τ ∧ NoWitnessAtInv ℓ τ`,
+  and Brief 37's corollaries `tau_infinite_primes_no_small_witness_sharp`, `tau_inv_…_sharp`.
+  The threshold drops from τ(4τ + 1) ≈ 4τ² to (τ + 1)(3τ + 1)/4 ≈ 3τ²/4.
+* `Xi5.hard_of_starFree`: the chain (★) → family classes → witnesses for any hypothesis
+  `StarFree τ ℓ` (no solution has Z a power of ℓ), so a later bound on prime-power Z plugs in directly.
+
+The largest *prime power* in the Z-list is smaller: see the next section.
+
+## The exceptional-prime bound (`Xi5/ExcBound.lean`, brief 63)
+
+notes/sharp-bound.md Thm 3 (research-notes), now in Lean for every τ ≥ 3 with no finite check:
 
 For every τ (not only τ ≤ 13): ξ₃(τ) and ξ₃(τ⁻¹) (3 ∤ τ) lie in no witness class iff τ ≡ 1 (mod 3)
 (`three_iff`, `three_inv_iff`); ξ₂(τ), ξ₂(τ⁻¹) (τ odd) iff τ ≡ 1 (mod 8) (`two_iff`, `two_inv_iff`).
@@ -502,3 +536,13 @@ So for τ ≤ 100 the exceptional lists are exactly the primes where `abL_shape`
 those primes nothing is claimed. Extending the table is data only (rows from `zlists.txt`); the
 box grows like τ⁴ in total (about 7.2·10⁶ cases for all τ ≤ 200, roughly 12 minutes of kernel time).
 Covering method only, as above.
+* `Xi5.star_exc_bound`: if (★) holds with **Z odd, gcd(a, Z) = 1 and τ ≥ 3, then 4Z ≤ τ² + 6τ + 1**.
+  The arithmetic step is `star_mg`: gcd(a, Z) = 1 gives a ∣ μD, μD = am, and m(jc − a) = μ²(j + 1).
+  Then j = 1, μ ≤ 2 use g = jc − a ∣ 2μ² and parity; μ = 1, j ≥ 2 uses g ≤ j + 1 (this replaces the
+  note's τ ≥ 7 restriction); the other cases use size alone (`exc_case_j1_big`, `exc_case_mu2`).
+  τ = 2 is a real exception ((1, 1, 1, 1, 2), Z = 5).
+* `Xi5.star_exc_attained`: equality for τ = 4s − 1 at (1, 1, s, 2s + 1, s + 1), Z = 4s² + τ odd and prime to s.
+* `Xi5.tau_hard_exc` (τ ≥ 3, ℓ prime, 4ℓ > τ² + 6τ + 1): `NoWitnessAt ℓ τ ∧ NoWitnessAtInv ℓ τ`, with
+  Brief 37's corollaries `tau_infinite_primes_no_small_witness_exc`, `tau_inv_…_exc`. The threshold
+  drops from (τ + 1)(3τ + 1)/4 ≈ 3τ²/4 to (τ² + 6τ + 1)/4 ≈ τ²/4, and is attained whenever τ ≡ 3 (mod 4)
+  and (τ² + 6τ + 1)/4 is prime (that prime is then exceptional for τ).
