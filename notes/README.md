@@ -40,3 +40,4 @@ the compared theorems. Labels in each note: Lean, paper, computed, heuristic.
 
 The scripts are in `scripts/analysis/`. The parity rules of `frontier-theory.md` §3 are proved
 in Lean on main (`optimality/Optimality/Parity.lean`).
+| per-prime-1e12.md | Least witnesses for all hard primes in [10¹¹, 8·10¹¹): table, records (least e 87, least ab 11,035), Type II for every prime [computed] |
