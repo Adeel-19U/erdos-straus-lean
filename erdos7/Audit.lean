@@ -209,3 +209,22 @@ import Erdos7
 #print axioms Erdos7.GP_insert
 #print axioms Erdos7.cT_one_eq_cTZ
 #print axioms Erdos7.cTZ_eq_compBell
+-- Brief 116 (BFF1Range, BFF1RangeCert)
+#print axioms Erdos7.noDivFrom_of_prime
+#print axioms Erdos7.primeB_of_prime
+#print axioms Erdos7.PrefixOK.cons
+#print axioms Erdos7.xbar_le_inv
+#print axioms Erdos7.mono_k
+#print axioms Erdos7.le_tcnt
+#print axioms Erdos7.psiN_mul_le
+#print axioms Erdos7.bcd_facts
+#print axioms Erdos7.psiN_lt_of_gOK
+#print axioms Erdos7.psiN_lt_of_leaf
+#print axioms Erdos7.primes_ge_add_two
+#print axioms Erdos7.go_sound
+#print axioms Erdos7.psiN_lt_one_of_bffRange
+#print axioms Erdos7.odd_covering_lcm_ge_of_bffRange
+#print axioms Erdos7.bffRange_1000000
+#print axioms Erdos7.bffRange_6891885
+#print axioms Erdos7.odd_covering_lcm_ge_6891885
+#print axioms Erdos7.odd_covering_lcm_gt_100000'
