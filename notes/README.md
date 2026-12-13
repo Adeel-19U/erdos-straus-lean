@@ -55,3 +55,4 @@ the compared theorems. Labels in each note: Lean, paper, computed, heuristic.
 
 The scripts are in `scripts/analysis/`. The parity rules of `frontier-theory.md` §3 are proved
 in Lean on main (`optimality/Optimality/Parity.lean`).
+| `es-descent.md`, `es-descent-data/` | 112 | **descent from a minimal counterexample: not viable.** Prime factors q of N_T(e) at the e failing for a hard p are no harder than a matched baseline (same class, same e, e failing for p′): Mordell-rate excess −0.0008 [−0.0017, +0.0001] on the 10,349 extremes of 10⁹–10¹¹, same e₁(q) and Pmin(q)/log³ q, no trend with e₁(p) (computed); a transfer "q solvable in shape S ⇒ p solvable" holds iff p already has a witness of modulus dividing 4k·m_q, so q contributes only m_q (paper); lift applies in 0.1% of records, every hit is p's own witness (computed) |
