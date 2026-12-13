@@ -42,6 +42,7 @@ the compared theorems. Labels in each note: Lean, paper, computed, heuristic.
 | `per-prime-1e12.md` | 42 | least witnesses for all hard primes in [10¹¹, 10¹²) (all 36 shards): table, records (least e 87, least ab 11,035), Type I and Type II witness for every prime (computed) |
 | `cond-clean.md` | 85 | (H_e) split into HypE (GRH, Lamzouri–Li–Soundararajan Thm 1.4) and a prime-factor part; HypE ∧ HypQ inconsistent (Lean, p = 1201); prime-factor HypEQ heuristically false, data to 10¹²; divisor form HypED viable but no more standard than (H_e) (paper, computed, heuristic) |
 | `open-list.md` | 87 | the concrete open items a future phase could take up, each with its source and a one-line assessment |
+| `barriers.md` | 93 | why each known method (coverings, finite incompatibility, sieves, least non-residue, conditional reformulations) stops short of ES, with the result against each and what would get past it; the per-prime divisor core (paper, summary of Briefs 8–88) |
 | `prime-powers.md`, `prime-powers-data/` | 2 | refining the p = 13 survivors by prime powers (computed, bounded) |
 
 The scripts are in `scripts/analysis/`. The parity rules of `frontier-theory.md` §3 are proved
