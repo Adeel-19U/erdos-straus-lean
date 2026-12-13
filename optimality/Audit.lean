@@ -102,6 +102,11 @@ target. -/
 #print axioms ErdosStrausOptimality.CondFamilies.forms_admissible
 #print axioms ErdosStrausOptimality.CondFamilies.prop3
 #print axioms ErdosStrausOptimality.CondFamilies.prop3_no_cond
+#print axioms ErdosStrausOptimality.CondFamilies.conjecture_of_hypHe
+#print axioms ErdosStrausOptimality.CondFamilies.conjecture_of_hypHe1Any
+#print axioms ErdosStrausOptimality.CondFamilies.cond_of_witOK
+#print axioms ErdosStrausOptimality.CondFamilies.conjecture_iff_hypHeAny
+#print axioms ErdosStrausOptimality.CondFamilies.hypHe_mod4
 #print axioms Xi5.infinite_primes_no_small_witness
 #print axioms Xi5.infinite_primes_no_small_witness_modulus
 #print axioms Xi5.infinite_primes_no_small_witness_inv
