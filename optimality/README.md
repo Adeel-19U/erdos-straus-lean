@@ -347,8 +347,9 @@ the Z-list.
 prime not dividing 2τ. For τ = 1, 4, 9 the points are squares of units at ℓ, so this agrees with the
 square obstruction (`Limit.lean`). Every Z-list is finite, so **every τ ≤ 13 is hard at every prime
 above a small bound** (the largest exceptional prime is 47, for τ = 11), and **no τ ≤ 13 is covered
-at infinitely many ℓ**. At the exceptional ℓ nothing is claimed either way: there the reduction
-leaves a (★) solution, which is not a proof that ξ_ℓ(τ) lies in a witness class.
+at infinitely many ℓ**. At the exceptional ℓ brief 39 claims nothing either way: there the reduction
+leaves a (★) solution, which is not a proof that ξ_ℓ(τ) lies in a witness class. For ℓ ≥ 5 brief 43
+(next section) shows every exceptional point is in fact covered.
 
 **Primes.** `TauOK.infinite_primes` (and `_modulus`, `_inv`, `'` for Q = 1) apply brief 37 to every
 τ above; named for τ = 3, 5, 13: `Xi5.three_infinite_primes_no_small_witness` (every prime ℓ ≥ 11,
@@ -358,3 +359,54 @@ witness of modulus ≤ X), `three_infinite_primes_no_small_witness_modulus`,
 (3p ≡ 1 mod ℓ); the same for `five_` (ℓ ≥ 11) and `thirteen_` (ℓ ∉ {2, 5, 7, 13}).
 These primes may still have larger witnesses (`ES_prime_iff_witness`). About the covering method
 only: nothing here says that any n fails to have a solution.
+
+## The exceptional pairs are covered: the τ ≤ 13 picture is exact for ℓ ≥ 5 (`Xi5/ExcSmall.lean`, brief 43)
+
+For 1 ≤ τ ≤ 13 and primes ℓ ≥ 5 with ℓ ∤ τ, brief 39's lists leave 26 exceptional pairs (τ, ℓ)
+(`Xi5.excPairs`), so 52 points ξ_ℓ(τ), ξ_ℓ(τ⁻¹). Brief 47 found an explicit II1 or I4 witness
+for each (`notes/consistency.md` §3 on `research-notes`). Here each is checked by `decide +kernel`.
+
+* `Xi5.exc_covered`: for each of the 52 rows of `Xi5.excRows` and **every** n agreeing with the
+  row's point modulo the witness's modulus, `witOK (n % M) M w = true` (so `ES n` for n > 0, by
+  `witOK_sound`).
+* `Xi5.exc_not_noWitnessAt`, `Xi5.exc_not_noWitnessAtInv`: ¬ `NoWitnessAt ℓ τ` and
+  ¬ `NoWitnessAtInv ℓ τ` for every pair in `excPairs`.
+* `Xi5.hard_iff_not_exc`, `Xi5.hard_inv_iff_not_exc`: for 1 ≤ τ ≤ 13 and every prime ℓ ≥ 5 with
+  ℓ ∤ τ, `NoWitnessAt ℓ τ ↔ (τ, ℓ) ∉ excPairs`, and the same for ξ_ℓ(τ⁻¹). Brief 39 gives one
+  direction, the table the other.
+
+Witnesses in `witOK` form: II (a, b, e) is n ≡ −e (mod 4ab) with e ∣ a + b; I (a, b, c) is
+4abc ∣ n(a + b) + c (the note's I(a, b, e), ne ≡ −1 mod 4ab, is I (a, b, (a + b)/e)). The residue
+is the point's class modulo the witness's modulus M.
+
+| τ | ℓ | ξ_ℓ(τ): witness, modulus, residue | ξ_ℓ(τ⁻¹): witness, modulus, residue |
+|---|---|---|---|
+| 2 | 5 | II (1, 5, 3), 20, 17 | I (1, 5, 2), 40, 33 |
+| 3 | 5 | I (1, 5, 2), 40, 33 | II (1, 5, 3), 20, 17 |
+| 3 | 7 | II (1, 21, 11), 84, 73 | I (1, 21, 2), 168, 145 |
+| 5 | 7 | I (1, 21, 2), 168, 145 | II (1, 21, 11), 84, 73 |
+| 6 | 7 | II (1, 14, 15), 56, 41 | II (1, 14, 15), 56, 41 |
+| 6 | 13 | II (1, 13, 7), 52, 45 | I (1, 13, 2), 104, 89 |
+| 7 | 5 | II (1, 5, 3), 20, 17 | I (1, 5, 2), 40, 33 |
+| 7 | 11 | I (1, 11, 4), 176, 161 | II (1, 11, 3), 44, 41 |
+| 7 | 23 | II (2, 115, 39), 920, 881 | I (2, 115, 3), 2760, 1321 |
+| 8 | 5 | I (1, 5, 2), 40, 33 | II (1, 5, 3), 20, 17 |
+| 8 | 11 | II (1, 11, 3), 44, 41 | I (1, 11, 4), 176, 161 |
+| 8 | 19 | I (2, 19, 3), 456, 217 | II (2, 19, 7), 152, 145 |
+| 10 | 7 | II (1, 21, 11), 84, 73 | I (1, 21, 2), 168, 145 |
+| 10 | 11 | II (1, 22, 23), 88, 65 | II (1, 22, 23), 88, 65 |
+| 10 | 17 | II (1, 34, 7), 136, 129 | I (1, 34, 5), 680, 641 |
+| 10 | 23 | I (2, 115, 3), 2760, 1321 | II (2, 115, 39), 920, 881 |
+| 11 | 13 | I (1, 13, 2), 104, 89 | II (1, 13, 7), 52, 45 |
+| 11 | 17 | I (1, 17, 6), 408, 385 | II (1, 17, 3), 68, 65 |
+| 11 | 23 | II (1, 69, 35), 276, 241 | I (1, 69, 2), 552, 481 |
+| 11 | 47 | II (3, 329, 83), 3948, 3865 | I (3, 329, 4), 15792, 10417 |
+| 12 | 5 | II (1, 5, 3), 20, 17 | I (1, 5, 2), 40, 33 |
+| 12 | 7 | I (1, 21, 2), 168, 145 | II (1, 21, 11), 84, 73 |
+| 12 | 17 | I (1, 34, 5), 680, 641 | II (1, 34, 7), 136, 129 |
+| 12 | 19 | II (2, 19, 7), 152, 145 | I (2, 19, 3), 456, 217 |
+| 13 | 5 | I (1, 5, 2), 40, 33 | II (1, 5, 3), 20, 17 |
+| 13 | 7 | II (1, 14, 15), 56, 41 | II (1, 14, 15), 56, 41 |
+
+ℓ = 2 and 3 are not covered here (`TauOK` needs ℓ ∤ 4τ; at ℓ = 3 brief 47 found the exceptional
+τ = 2, 5, 8, 11 covered by II (1, 6, 7) [computed]). About the covering method only.
