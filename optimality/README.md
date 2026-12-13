@@ -152,6 +152,21 @@ non-residue n₂(p):
   six classes have no witness with 0 < M ≤ C. Uses `Nat.exists_prime_gt_modEq_one` (primes
   ≡ 1 mod k, elementary), not Dirichlet's theorem.
 
+`Optimality/WitnessLowerGR.lean` (Brief 86) turns lower bounds for n₂(p) into witness lower bounds
+for hard primes:
+
+* `exc_iff_leastNonRes`: for a prime p ≡ 1 (mod 4), p mod 840 is in Mordell's six classes iff
+  n₂(p) ≥ 11 (2, 3, 5, 7 all squares mod p).
+* `HypN2 f` (an explicit `Prop`, not an axiom): for every X some prime p > X, p ≡ 1 (mod 4), has
+  n₂(p) ≥ f(p). `hard_witness_lower_of_hypN2`, `hard_modulus_lower_of_hypN2`: if `HypN2 f` holds and
+  f ≥ 11 eventually, infinitely many hard primes have every witness with a non-residue prime q | ab,
+  f(p) ≤ q ≤ ab ≤ M.
+* The shapes `HypN2Log c` (n₂ ≥ c log p), `HypN2GR c` (c log p log log log p) and `HypN2Mont c`
+  (c log p log log p), each for primes p ≡ 1 (mod 4), with consequences `hard_witness_lower_log`,
+  `hard_witness_lower_GR`, `hard_witness_lower_Mont`. That these hypotheses hold (Linnik /
+  Fridlender–Salié for `HypN2Log` with c < 1/5 unconditionally; Montgomery under GRH for `HypN2Mont`;
+  Graham–Ringrose for `HypN2GR` expected but not checked) is the paper part of Brief 86 (`notes/witness-lower-gr.md`, research-notes), **not** proved in Lean.
+
 `Optimality/GFamily.lean` (Brief 26) proves Theorem 1 of `notes/hard-primes.md` (branch
 research-notes) for every prime ℓ ≥ 5 at once:
 

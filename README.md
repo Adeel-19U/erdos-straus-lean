@@ -113,7 +113,7 @@ or Elsholtz–Tao family classes, none about whether any n has a solution):
 | `infinite_primes_not_covered`, `Reason.not_covers_all_primes` | No finite list of classes solvable by polynomials, at any moduli, covers all primes; every reason the certificates use is such a class. |
 | `no_uniform_witness_bound` | For every C, infinitely many primes in the six classes have no witness of modulus ≤ C. |
 | `two_not_in_witness`, `three_not_in_witness`, `five_not_in_witness`, `thirteen_not_in_witness` | For τ = 2 (every prime ℓ ≥ 7), τ = 3, 5 (ℓ ≥ 11) and τ = 13 (ℓ ∉ {2, 5, 7, 13}), no witness passes on any class agreeing with the point that is τ at ℓ and 1 at every other prime (also for τ⁻¹). |
-| `one_not_in_witness` … `thirteen_not_in_witness` (`Xi5/HardResidues.lean`) | The same for every τ = 1, …, 13, at every prime ℓ outside an explicit exceptional list (largest entry 47, for τ = 11); nothing is claimed at the listed ℓ. |
+| `one_not_in_witness` … `thirteen_not_in_witness` (`Xi5/SmallTau.lean`) | The same for every τ = 1, …, 13, at every prime ℓ outside an explicit exceptional list (largest entry 47, for τ = 11); nothing is claimed at the listed ℓ. |
 | `two_infinite_primes_no_small_witness` | For every prime ℓ ≥ 7 and every X, infinitely many primes p ≡ 2 (mod ℓ) have no witness of modulus ≤ X. |
 | `TauOK.infinite_primes`, `three_infinite_primes_no_small_witness` (and `five_`, `thirteen_`) | The same for τ = 3, 5 (ℓ ≥ 11) and 13 (ℓ ∉ {2, 5, 7, 13}), and for every τ ≤ 13 at its non-exceptional ℓ. |
 | `prop3` | Assuming Schinzel's Hypothesis H for explicit linear forms (a stated hypothesis, not an axiom): for every finite set E, infinitely many primes in the six classes have no witness using any e ∈ E. |
@@ -241,9 +241,9 @@ on `sorryAx` or any other axiom.
 
 GitHub Actions runs five workflows (`.github/workflows/`; table in section 4 of
 [REVIEW.md](REVIEW.md)): `build` (root build, the axiom audit of the eight theorems, the
-`optimality/` build and its axiom audit; about 4 minutes), `independent-kernels` (`lake comparator`
+`optimality/` build and its axiom audit; about 2–4 minutes with the build cache), `independent-kernels` (`lake comparator`
 and con-ron, on pushes that touch the compared package; about 4 minutes), `xi5` (the Xi5 certificate
-library of `optimality/`, about 40–50 minutes, on pushes that touch it), `trybushnyi` (the
+library of `optimality/`, about 15–25 minutes since Briefs 70 and 80, on pushes that touch it), `trybushnyi` (the
 third-party package and our bridge, on pushes that touch `external/trybushnyi/`) and `reproducible`
 (weekly regeneration check).
 

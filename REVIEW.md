@@ -203,7 +203,7 @@ each level: 34 classes mod 9,240, 192 mod 120,120, 1,507 mod 2,042,040, 13,380 m
 |---|---|---|
 | `build.yml` (`build`) | every push except notes, `scripts/analysis/` and Markdown | root `lake build` and the axiom audit of the eight theorems; `optimality/` build (Mathlib) and `scripts/audit_optimality.sh` |
 | `replay.yml` (`independent-kernels`) | pushes touching the compared package | `lake comparator` (Lean kernel and nanoda) and con-ron |
-| `xi5.yml` (`xi5`) | pushes touching `optimality/Xi5/` or `scripts/xi5/`; by hand | the Xi5 certificate library (about 40–50 minutes), its axioms, and that its certificates regenerate identically |
+| `xi5.yml` (`xi5`) | pushes touching `optimality/Xi5/` or `scripts/xi5/`; by hand | the Xi5 certificate library (about 15–25 minutes), its axioms, and that its certificates regenerate identically |
 | `trybushnyi.yml` (`trybushnyi`) | pushes touching `external/trybushnyi/`; by hand | builds Trybushnyi's pinned third-party Lean package and compiles our bridge files inside it (section 5) |
 | `reproducible.yml` (`reproducible`) | weekly; by hand | `scripts/check_reproducible.sh` |
 
@@ -318,7 +318,7 @@ no class of a given kind, at any modulus: type-ab classes (and so every Type I/I
 ξ_ℓ(2) and ξ_ℓ(2⁻¹) for every prime ℓ ≥ 7 (`two_not_in_witness`), and ξ_ℓ(τ) and ξ_ℓ(τ⁻¹) for
 τ = 3, 5 (ℓ ≥ 11) and τ = 13 (ℓ ∉ {2, 5, 7, 13}) (`three_not_in_witness`, `five_not_in_witness`,
 `thirteen_not_in_witness`), and for every τ = 1, …, 13 at every prime ℓ outside an explicit
-exceptional list, the largest entry being 47 (`Xi5/HardResidues.lean`, `one_not_in_witness` …
+exceptional list, the largest entry being 47 (`Xi5/SmallTau.lean`, `one_not_in_witness` …
 `twelve_not_in_witness`; nothing is claimed at the listed ℓ); all seven families miss ξ₅ and ξ₇ at 17 when v₁₇ of the modulus is at
 most 5 (`xi5_not_in_family`). `Xi5/PtsToPrimes.lean` turns such a point into primes: for every prime
 ℓ ≥ 7 and every X, infinitely many primes p ≡ 2 (mod ℓ) have no witness of modulus ≤ X
@@ -384,11 +384,12 @@ scripts has to be read to check the proofs.
 | `Optimality/Bridge.lean` | Every reason the certificates use is solvable by polynomials. |
 | `Optimality/PrimeConstraint.lean`, `Reciprocity.lean` | Bright–Loughran's constraint for prime n. |
 | `Optimality/Parity.lean`, `NearSquare.lean`, `ParityTree.lean`, `FamLink.lean`, `Lineage.lean` | Parity rules for the seven families at a near-square; their link to the tree's reasons; the 1801801 lineage. |
-| `Optimality/Witness.lean`, `WitnessLower.lean` | The conjecture as a statement about witnesses; lower bounds by the least non-residue. |
-| `Optimality/GFamily.lean` | Explicit witnesses for every prime ℓ ≥ 5 (Theorem 1 of `notes/hard-primes.md`). |
+| `Optimality/Witness.lean`, `WitnessLower.lean`, `WitnessLowerGR.lean` | The conjecture as a statement about witnesses; lower bounds by the least non-residue; Mordell's classes are n₂(p) ≥ 11, and n₂ lower bounds (explicit Props) give witness lower bounds for infinitely many hard primes. |
+| `Optimality/GFamily.lean`, `GTable.lean`, `GGeneral.lean` | Explicit witnesses for every prime ℓ ≥ 5 (Theorem 1 of `notes/hard-primes.md`); the exact G sets for ℓ ≤ 61 and in general. |
 | `Optimality/CondFamilies.lean` | Divisor conditions; Proposition 3 under Hypothesis H (an explicit hypothesis). |
+| `Optimality/CondHe.lean`, `CondA1.lean`, `CondClean.lean`, `HalfSieve.lean`, `HeAlmostAll.lean` | Conditional statements, every hypothesis an explicit `Prop`: (H_e) ⇒ the conjecture; a = 1 facts; the GRH-style split of (H_e) (the universal form refuted at p = 1201); the steps from the sieve bounds of Briefs 57 and 73 (the sieve bounds themselves are not proved in Lean). |
 | `Density.lean`, `Density/Count.lean`, `Density/Zero.lean` | The explicit bound from the certificate; density zero. |
-| `Xi5/` | Profinite points in no family or witness class: ξ₅, ξ₇ at 17 (certificate chunks `L*`, `Good*`, built by the `xi5` workflow), type ab at every level (`ABAll`, `WitnessAll`), the easy direction at 17 and U₁₁ = U₁₃ = ∅ (`LimitCert*`), τ = 1, …, 13 at every prime outside a short list (`TwoHard`, `ThreeFiveHard`, `HardResidues`), and primes with large witnesses (`PtsToPrimes`). |
+| `Xi5/` | Profinite points in no family or witness class: ξ₅, ξ₇ at 17 (certificate chunks `L*`, `Good*`, built by the `xi5` workflow), type ab at every level (`ABAll`, `WitnessAll`), the easy direction at 17 and U₁₁ = U₁₃ = ∅ (`LimitCert*`), τ = 1, …, 13 at every prime outside a short list (`TwoHard`, `ThreeFiveHard`, `HardResidues`, `SmallTau`), and primes with large witnesses (`PtsToPrimes`). |
 | `Audit.lean` | `#print axioms` for the main theorems, checked in CI by `scripts/audit_optimality.sh`. |
 
 **`external/trybushnyi/`**: `Bridge.lean` and `PrimesDensity.lean`, compiled inside Trybushnyi's
