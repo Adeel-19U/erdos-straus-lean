@@ -31,12 +31,7 @@ import Xi5.L5AB3_5
 import Xi5.L5AB3_6
 import Xi5.L5AB3_7
 import Xi5.L5AB3_8
-import Xi5.L5B_0
-import Xi5.L5B_1
-import Xi5.L5B_2
-import Xi5.L5B_3
-import Xi5.L5B_4
-import Xi5.L5B_5
+import Xi5.L5B
 import Xi5.L5AD5m0
 import Xi5.L5AD5m1
 import Xi5.L5AD5m2
@@ -95,7 +90,7 @@ theorem abOK3 : ABOK 1419857 811347 7 :=
 
 theorem bOK : BOK 1419857 ok :=
   BOK.of_box (M := 709929) (by norm_num)
-    (Box.mergeA (Box.mergeA L5B_0_all (Box.mergeA L5B_1_all L5B_2_all)) (Box.mergeA L5B_3_all (Box.mergeA L5B_4_all L5B_5_all)))
+    L5B_all
 
 theorem adOK5_0 : ADOK 1419857 1419857 567943 :=
   ADOK.of_box (X := 597) (by norm_num) (by norm_num)

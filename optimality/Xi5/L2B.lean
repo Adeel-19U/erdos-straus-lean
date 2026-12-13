@@ -6,10 +6,13 @@ type B. Each chunk is `boxCheck_sound` or `boxCheck_sound_of` applied to a `deci
 namespace Xi5.L2
 open Xi5
 
-theorem L2B_c0_0 : Box (fun m d => d < (2 * 289 + 1) / (4 * m) + 1 → bOne 289 ok m d = true) 1 145 1 580 :=
+theorem L2B_c0_0 : Box (fun m d => d < (2 * 289 + 1) / (4 * m) + 1 → bOne 289 ok m d = true) 1 73 1 580 :=
+  bFast (by decide +kernel)
+
+theorem L2B_c1_0 : Box (fun m d => d < (2 * 289 + 1) / (4 * m) + 1 → bOne 289 ok m d = true) 73 145 1 580 :=
   boxCheck_sound (lim := fun m => (2 * 289 + 1) / (4 * m) + 1) (q := bOne 289 ok) (by decide +kernel)
 
 theorem L2B_all : Box (fun m d => d < (2 * 289 + 1) / (4 * m) + 1 → bOne 289 ok m d = true) 1 145 1 580 :=
-  L2B_c0_0
+  (Box.mergeA L2B_c0_0 L2B_c1_0)
 
 end Xi5.L2

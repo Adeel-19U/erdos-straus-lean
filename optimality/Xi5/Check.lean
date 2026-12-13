@@ -22,6 +22,8 @@ about the data needs to be trusted, because each soundness lemma holds for all i
 The generated files run the copies of these checkers written in the kernel's primitive `Nat`
 operations (`abTwoF`, `limABF`, `adQF`, `adLimF`; Brief 53), through `boxCheck_sound_of`; each copy
 is proved equal to the readable checker.
+For type B, most of the box is checked one m at a time for all d at once (`bRow`, `bRows_sound`
+in `Cores.lean`; Brief 70).
 
 The loops are `allBelow`, a plain `Nat.rec`, and `boxCheck`, which runs a check over a box of
 pairs (a, t), t below a bound depending on a. `Box` and its merge lemmas let the generated files
