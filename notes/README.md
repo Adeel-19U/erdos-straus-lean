@@ -28,6 +28,7 @@ the compared theorems. Labels in each note: Lean, paper, computed, heuristic.
 | `nonres.md` | 55 | proof (paper + Lean on `delegate/nonres`) that ℓ^t in the Z-list of (★) (ℓ odd prime) forces t odd and τ a non-residue mod ℓ; J(Z \| 4kab−1) = −1 for every Z; so every square τ is hard at every odd ℓ ∤ τ (Lean) |
 | `sharp-bound.md` | 59 | sharp bounds for (★): max Z = (τ+1)(3τ+1)/4 (Lean, attained for τ ≡ 3 mod 4), (τ+2)(2τ+1)/4 for τ ≢ 3 (Lean); odd Z prime to a ≤ (τ²+6τ+1)/4, so max E(τ) ≤ (τ²+6τ+1)/4 (paper τ ≥ 7, computed τ ≤ 200) |
 | `nonsq.md`, `nonsq-data/` | 64 | converse of Brief 55: Z-list = Type II-like divisor condition (Lemma 1, paper); every τ ≡ 2, 3 (4), 5 (8), 8, 12 (16) has an exceptional prime ≤ 2τ+1 (paper, elementary); non-squares without one are O_A(x/(log x)^A) (paper, large sieve); every non-square τ ≤ 10⁸ has one (computed-bounded); τ ≡ 1 (8), 0, 4 (16) open |
+| `nonsq-b.md`, `nonsq-b-data/` | 68 | class B of Brief 64: Lemma A (Type II family j = 4abk − 1); exactly 11 "full" residues r (paper; only ones for p, q ≤ 100, computed-bounded); Thm 4: τ resolved when (−pq/N*) = −1 for N = qτ + p; class B covered when τ ≡ 2 (3), (τ/7) = −1, (τ/15) = −1 or τ ≡ 20 (32) (11/15, paper), ≈ 89% with all forms (computed); no-go for character arguments (paper); τ → τ/4 false (computed) |
 | `prime-powers.md`, `prime-powers-data/` | 2 | refining the p = 13 survivors by prime powers (computed, bounded) |
 
 The scripts are in `scripts/analysis/`. The parity rules of `frontier-theory.md` §3 are proved
