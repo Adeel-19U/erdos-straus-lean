@@ -436,7 +436,7 @@ theorem nearSquare_1801801 : NearSquareClass 17 2042040 1801801 :=
 /-- **The tree has to list 1801801 mod 2,042,040.** At every modulus `m ∣ 2,042,040`, no reason
 of nonzero kind that the tree checker `entryOK` accepts covers the class `1801801 mod m`,
 whatever the exclusion list. -/
-theorem not_covered_1801801 {m : ℕ} (hm : m ∣ 2042040) (exc : List ℕ) (w : Wit)
+theorem not_covered_1801801 {m : ℕ} (hm : m ∣ 2042040) (exc : NatTree) (w : Wit)
     (hk : w.1 ≠ 0) : entryOK m exc (1801801 % m) w = false := by
   by_contra hne
   have h : entryOK m exc (1801801 % m) w = true := by simpa using hne
@@ -453,13 +453,13 @@ theorem not_covered_1801801 {m : ℕ} (hm : m ∣ 2042040) (exc : List ℕ) (w :
   exact no_family hfam' hown' h17
 
 /-- The same for the class itself at the tree's level 2,042,040. -/
-theorem not_covered_1801801_top (exc : List ℕ) (w : Wit) (hk : w.1 ≠ 0) :
+theorem not_covered_1801801_top (exc : NatTree) (w : Wit) (hk : w.1 ≠ 0) :
     entryOK 2042040 exc 1801801 w = false :=
   not_covered_1801801 dvd_rfl exc w hk
 
 /-- **The lineage at 14,280.** `1801801 ≡ 2521 (mod 14280)`, so at every modulus `m ∣ 14,280` no
 reason of nonzero kind accepted by `entryOK` covers `2521 mod m`. -/
-theorem not_covered_2521 {m : ℕ} (hm : m ∣ 14280) (exc : List ℕ) (w : Wit) (hk : w.1 ≠ 0) :
+theorem not_covered_2521 {m : ℕ} (hm : m ∣ 14280) (exc : NatTree) (w : Wit) (hk : w.1 ≠ 0) :
     entryOK m exc (2521 % m) w = false := by
   have hm' : m ∣ 2042040 := hm.trans ⟨143, by norm_num⟩
   have : 2521 % m = 1801801 % m :=

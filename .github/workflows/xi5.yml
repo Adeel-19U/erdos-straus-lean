@@ -8,6 +8,7 @@ on:
     paths:
       - "optimality/Xi5/**"
       - "scripts/xi5/**"
+      - "optimality/Xi5/LimitCert*"
       - ".github/workflows/xi5.yml"
   workflow_dispatch:
 
@@ -33,3 +34,16 @@ jobs:
         run: |
           python3 scripts/xi5/gen.py 5
           git diff --exit-code optimality/Xi5
+      - name: Limit-set certificates regenerate identically (inputs from research-notes)
+        run: |
+          git fetch -q --depth=1 origin research-notes
+          C="$RUNNER_TEMP/cert"; mkdir -p "$C"
+          for f in cert-17-11.txt cert-17-13.txt cert-single-11-13.txt; do
+            git show FETCH_HEAD:notes/limit-set-data/$f > "$C/$f"
+          done
+          python3 scripts/xi5/gen_limit_cert.py "$C/cert-17-11.txt" "$C/cert-17-13.txt" \
+            | diff - optimality/Xi5/LimitCertData.lean
+          if [ -f optimality/Xi5/LimitCertSingleData.lean ]; then
+            python3 scripts/xi5/gen_limit_cert.py --single "$C/cert-single-11-13.txt" \
+              | diff - optimality/Xi5/LimitCertSingleData.lean
+          fi

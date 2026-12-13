@@ -96,3 +96,24 @@ theorem witOK_sound {n M : Nat} {w : Wit} (hn : 0 < n) (h : witOK (n % M) M w = 
     refine ES_typeI_cong hn ha hb hc ?_
     rw [Nat.add_mod, Nat.mul_mod, ← Nat.mod_mod_of_dvd n hdvd, ← Nat.mul_mod, ← Nat.add_mod]
     exact hm
+
+theorem Nat.beq_false_of_ne' {a b : Nat} (h : a ≠ b) : Nat.beq a b = false :=
+  Bool.eq_false_iff.mpr (fun h' => h (Nat.eq_of_beq_eq_true h'))
+
+/-- `witOK` with the kernel's primitive operations (`cond`, `Nat.beq`, `Nat.mod`, …) in place of
+`if`, `==` and `%`: the same function (`witF_eq`), but faster for `decide +kernel`. -/
+def witF (r M : Nat) (w : Wit) : Bool :=
+  let ab4 := Nat.mul (Nat.mul 4 w.2.1) w.2.2.1
+  Nat.blt 0 w.2.1 && Nat.blt 0 w.2.2.1 && Nat.blt 0 w.2.2.2 &&
+    Nat.beq (Nat.mod M (bif Nat.beq w.1 2 then ab4 else Nat.mul ab4 w.2.2.2)) 0 &&
+    (bif Nat.beq w.1 2 then
+      Nat.beq (Nat.mod (Nat.add w.2.1 w.2.2.1) w.2.2.2) 0 && Nat.beq (Nat.mod (Nat.add r w.2.2.2) ab4) 0
+     else Nat.beq w.1 1 &&
+      Nat.beq (Nat.mod (Nat.add (Nat.mul r (Nat.add w.2.1 w.2.2.1)) w.2.2.2) (Nat.mul ab4 w.2.2.2)) 0)
+
+theorem witF_eq (r M : Nat) (w : Wit) : witF r M w = witOK r M w := by
+  obtain ⟨k, a, b, c⟩ := w
+  simp only [witF, witOK, Wit.modulus]
+  by_cases h2 : k = 2
+  · subst h2; rfl
+  · simp only [Nat.beq_false_of_ne' h2, h2, ↓reduceIte, Bool.cond_false]; rfl
