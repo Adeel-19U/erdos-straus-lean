@@ -217,7 +217,7 @@ def BBMSTLcmStatement : Prop :=
     2 ∣ S.lcmModuli ∨ (∃ i, 9 ∣ S.m i) ∨ ((∃ i, 3 ∣ S.m i) ∧ ∃ j, 5 ∣ S.m j)
 
 /-- **Dai–Li–Li–Yi**, Theorem 1.1 (preprint, computer-assisted, not refereed): the lcm of the moduli of an odd
-covering is divisible by 45. *On the moduli of distinct covering systems*, arXiv:2611.15110 (12 Nov 2026). -/
+covering is divisible by 45. *On the moduli of distinct covering systems*, arXiv:2611.15110 (v1, 11 Nov 2026). -/
 def DaiLiLiYi45Statement : Prop :=
   ∀ S : CongSys, S.Covers → S.Admissible → S.OddModuli → 45 ∣ S.lcmModuli
 
