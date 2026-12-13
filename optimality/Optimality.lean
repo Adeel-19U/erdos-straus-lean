@@ -14,7 +14,7 @@ import Optimality.GFamily
 import Optimality.FamLink
 import Xi5.LimitCertSingle
 import Xi5.TwoHard
-import Xi5.ThreeFiveHard
 import Xi5.PtsToPrimes
+import Xi5.ThreeFiveHard
 import Xi5.HardResidues
 import Xi5.TauGeneral
