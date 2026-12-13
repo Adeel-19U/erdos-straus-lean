@@ -6,10 +6,12 @@ type ab, target (7, 5). Each chunk is `boxCheck_sound` applied to a `decide +ker
 namespace Xi5.L1
 open Xi5
 
-theorem L1AB1_c0_0 : Box (fun a t => t < limAB 17 7 a → abOne 17 a t 7 5 = true) 1 13 1 52 :=
-  boxCheck_sound (lim := limAB 17 7) (q := fun a t => abOne 17 a t 7 5) (by decide +kernel)
+theorem L1AB1_c0_0 : Box (fun a t => t < limAB 17 7 a → abTwo 17 a t 7 = true) 1 13 1 52 :=
+  boxCheck_sound_of (lim := limAB 17 7) (q := fun a t => abTwo 17 a t 7)
+    (lim' := limABF 17 7) (q' := fun a t => abTwoF 17 a t 7)
+    (fun a => limABF_eq 17 7 a) (fun a t => abTwoF_eq 17 a t 7) (by decide +kernel)
 
-theorem L1AB1_all : Box (fun a t => t < limAB 17 7 a → abOne 17 a t 7 5 = true) 1 13 1 52 :=
+theorem L1AB1_all : Box (fun a t => t < limAB 17 7 a → abTwo 17 a t 7 = true) 1 13 1 52 :=
   L1AB1_c0_0
 
 end Xi5.L1

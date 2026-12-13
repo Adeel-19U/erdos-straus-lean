@@ -7,8 +7,10 @@ namespace Xi5.L4
 open Xi5
 
 theorem L4AD6m0_c0_0 : Box (fun x i => i < (x + 24137569) / (4 * x - 1) / 83521 + 1 → adOne 24137569 x ((83521 - 66817 * x % 83521) % 83521 + i * 83521) = true) 1 2457 0 24140027 :=
-  boxCheck_sound (lim := fun x => (x + 24137569) / (4 * x - 1) / 83521 + 1)
-    (q := fun x i => adOne 24137569 x ((83521 - 66817 * x % 83521) % 83521 + i * 83521)) (by decide +kernel)
+  boxCheck_sound_of (lim := fun x => (x + 24137569) / (4 * x - 1) / 83521 + 1)
+    (q := fun x i => adOne 24137569 x ((83521 - 66817 * x % 83521) % 83521 + i * 83521))
+    (lim' := adLimF 83521 24137569) (q' := adQF 83521 24137569 66817)
+    (fun x => adLimF_eq 83521 24137569 x) (fun x i => adQF_eq 83521 24137569 66817 x i) (by decide +kernel)
 
 theorem L4AD6m0_all : Box (fun x i => i < (x + 24137569) / (4 * x - 1) / 83521 + 1 → adOne 24137569 x ((83521 - 66817 * x % 83521) % 83521 + i * 83521) = true) 1 2457 0 24140027 :=
   L4AD6m0_c0_0

@@ -7,8 +7,10 @@ namespace Xi5.L3
 open Xi5
 
 theorem L3AD6m2_c0_0 : Box (fun x i => i < (x + 24137569) / (4 * x - 1) / 4913 + 1 → adOne 24137569 x ((4913 - 702 * x % 4913) % 4913 + i * 4913) = true) 1 2457 0 24140027 :=
-  boxCheck_sound (lim := fun x => (x + 24137569) / (4 * x - 1) / 4913 + 1)
-    (q := fun x i => adOne 24137569 x ((4913 - 702 * x % 4913) % 4913 + i * 4913)) (by decide +kernel)
+  boxCheck_sound_of (lim := fun x => (x + 24137569) / (4 * x - 1) / 4913 + 1)
+    (q := fun x i => adOne 24137569 x ((4913 - 702 * x % 4913) % 4913 + i * 4913))
+    (lim' := adLimF 4913 24137569) (q' := adQF 4913 24137569 702)
+    (fun x => adLimF_eq 4913 24137569 x) (fun x i => adQF_eq 4913 24137569 702 x i) (by decide +kernel)
 
 theorem L3AD6m2_all : Box (fun x i => i < (x + 24137569) / (4 * x - 1) / 4913 + 1 → adOne 24137569 x ((4913 - 702 * x % 4913) % 4913 + i * 4913) = true) 1 2457 0 24140027 :=
   L3AD6m2_c0_0

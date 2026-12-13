@@ -3,10 +3,10 @@
 
 For each level j (P = 17^j) it emits, for the targets of u = 5 and u = 7:
   * ab:  for each target pair (τ, τ'), a Box (a, t), 1 ≤ a < A, 1 ≤ t < 3P + 1, t < limAB P τ a,
-         checked by `abOne P a t τ τ'`;
+         checked by `abTwo P a t τ` (kernel: `abTwoF`, Brief 53);
   * B:   a Box (m, d), 1 ≤ m < M, 1 ≤ d < 2P + 2, checked by `bOne P ok`;
   * ad:  for each K = 17^k (j ≤ k ≤ 2j) and each multiplier μ, a Box (x, i), y = y0(x) + iP,
-         checked by `adOne K x y`.
+         checked by `adOne K x y` (kernel: `adQF`, Brief 53).
 Each Box is cut into chunks of bounded kernel work, each proved by `decide +kernel`, and the
 chunks are merged with `Box.mergeT` / `Box.mergeA`. Large boxes are spread over several part
 files so that `lake` can check them in parallel. Nothing here is trusted: Lean checks every
@@ -140,13 +140,15 @@ def gen_level(j):
     for ti, (tau, taup) in enumerate(ABT):
         tmax = lambda a, tau=tau: lim_ab(P, tau, a)
         def cost(a, t0, t1, tau=tau):
+            # abTwo: about one value of c per (a, t), plus 1 + a/(P − τ); and a fixed cost per a
             n = max(0, min(t1, lim_ab(P, tau, a)) - t0 + 1)
-            return n * (1 + (4 * a * a + P) // max(1, P - tau) // P)
+            return n * (2 + a // max(1, P - tau)) + 3
         rows = chunks_2d(1, A, tmax, cost, BUDGET) if A > 1 else [(1, 1, 1, None)]
         bt = lambda a0, a1, t0, t1, tau=tau, taup=taup: (
-            f"Box (fun a t => t < limAB {P} {tau} a → abOne {P} a t {tau} {taup} = true) {a0} {a1} {t0} {t1}")
-        pf = (f"boxCheck_sound (lim := limAB {P} {tau}) (q := fun a t => abOne {P} a t {tau} {taup})"
-              f" (by decide +kernel)")
+            f"Box (fun a t => t < limAB {P} {tau} a → abTwo {P} a t {tau} = true) {a0} {a1} {t0} {t1}")
+        pf = (f"boxCheck_sound_of (lim := limAB {P} {tau}) (q := fun a t => abTwo {P} a t {tau})\n"
+              f"    (lim' := limABF {P} {tau}) (q' := fun a t => abTwoF {P} a t {tau})\n"
+              f"    (fun a => limABF_eq {P} {tau} a) (fun a t => abTwoF_eq {P} a t {tau}) (by decide +kernel)")
         fs, expr, mods = box_files(f"L{j}AB{ti}", ns, hdr(j, P, f"type ab, target ({tau}, {taup})"),
                                    bt, pf, rows, 3 * P + 1, ["Xi5.Families"])
         files.update(fs)
@@ -186,9 +188,10 @@ def gen_level(j):
             bt = lambda a0, a1, t0, t1, mu=mu: (
                 f"Box (fun x i => i < (x + {K}) / (4 * x - 1) / {P} + 1 → "
                 f"adOne {K} x (({P} - {mu} * x % {P}) % {P} + i * {P}) = true) {a0} {a1} {t0} {t1}")
-            pf = (f"boxCheck_sound (lim := fun x => (x + {K}) / (4 * x - 1) / {P} + 1)\n"
-                  f"    (q := fun x i => adOne {K} x (({P} - {mu} * x % {P}) % {P} + i * {P}))"
-                  f" (by decide +kernel)")
+            pf = (f"boxCheck_sound_of (lim := fun x => (x + {K}) / (4 * x - 1) / {P} + 1)\n"
+                  f"    (q := fun x i => adOne {K} x (({P} - {mu} * x % {P}) % {P} + i * {P}))\n"
+                  f"    (lim' := adLimF {P} {K}) (q' := adQF {P} {K} {mu})\n"
+                  f"    (fun x => adLimF_eq {P} {K} x) (fun x i => adQF_eq {P} {K} {mu} x i) (by decide +kernel)")
             fs, expr, mods = box_files(f"L{j}AD{k}m{mi}", ns, hdr(j, P, f"type ad, K = 17^{k}, μ = {mu}"),
                                        bt, pf, rows, X + K + 1, ["Xi5.Families"])
             files.update(fs)

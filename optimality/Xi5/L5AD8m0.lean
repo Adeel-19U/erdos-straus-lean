@@ -7,16 +7,22 @@ namespace Xi5.L5
 open Xi5
 
 theorem L5AD8m0_c0_0 : Box (fun x i => i < (x + 6975757441) / (4 * x - 1) / 1419857 + 1 → adOne 6975757441 x ((1419857 - 567943 * x % 1419857) % 1419857 + i * 1419857) = true) 1 15453 0 6975799203 :=
-  boxCheck_sound (lim := fun x => (x + 6975757441) / (4 * x - 1) / 1419857 + 1)
-    (q := fun x i => adOne 6975757441 x ((1419857 - 567943 * x % 1419857) % 1419857 + i * 1419857)) (by decide +kernel)
+  boxCheck_sound_of (lim := fun x => (x + 6975757441) / (4 * x - 1) / 1419857 + 1)
+    (q := fun x i => adOne 6975757441 x ((1419857 - 567943 * x % 1419857) % 1419857 + i * 1419857))
+    (lim' := adLimF 1419857 6975757441) (q' := adQF 1419857 6975757441 567943)
+    (fun x => adLimF_eq 1419857 6975757441 x) (fun x i => adQF_eq 1419857 6975757441 567943 x i) (by decide +kernel)
 
 theorem L5AD8m0_c1_0 : Box (fun x i => i < (x + 6975757441) / (4 * x - 1) / 1419857 + 1 → adOne 6975757441 x ((1419857 - 567943 * x % 1419857) % 1419857 + i * 1419857) = true) 15453 40453 0 6975799203 :=
-  boxCheck_sound (lim := fun x => (x + 6975757441) / (4 * x - 1) / 1419857 + 1)
-    (q := fun x i => adOne 6975757441 x ((1419857 - 567943 * x % 1419857) % 1419857 + i * 1419857)) (by decide +kernel)
+  boxCheck_sound_of (lim := fun x => (x + 6975757441) / (4 * x - 1) / 1419857 + 1)
+    (q := fun x i => adOne 6975757441 x ((1419857 - 567943 * x % 1419857) % 1419857 + i * 1419857))
+    (lim' := adLimF 1419857 6975757441) (q' := adQF 1419857 6975757441 567943)
+    (fun x => adLimF_eq 1419857 6975757441 x) (fun x i => adQF_eq 1419857 6975757441 567943 x i) (by decide +kernel)
 
 theorem L5AD8m0_c2_0 : Box (fun x i => i < (x + 6975757441) / (4 * x - 1) / 1419857 + 1 → adOne 6975757441 x ((1419857 - 567943 * x % 1419857) % 1419857 + i * 1419857) = true) 40453 41761 0 6975799203 :=
-  boxCheck_sound (lim := fun x => (x + 6975757441) / (4 * x - 1) / 1419857 + 1)
-    (q := fun x i => adOne 6975757441 x ((1419857 - 567943 * x % 1419857) % 1419857 + i * 1419857)) (by decide +kernel)
+  boxCheck_sound_of (lim := fun x => (x + 6975757441) / (4 * x - 1) / 1419857 + 1)
+    (q := fun x i => adOne 6975757441 x ((1419857 - 567943 * x % 1419857) % 1419857 + i * 1419857))
+    (lim' := adLimF 1419857 6975757441) (q' := adQF 1419857 6975757441 567943)
+    (fun x => adLimF_eq 1419857 6975757441 x) (fun x i => adQF_eq 1419857 6975757441 567943 x i) (by decide +kernel)
 
 theorem L5AD8m0_all : Box (fun x i => i < (x + 6975757441) / (4 * x - 1) / 1419857 + 1 → adOne 6975757441 x ((1419857 - 567943 * x % 1419857) % 1419857 + i * 1419857) = true) 1 41761 0 6975799203 :=
   (Box.mergeA L5AD8m0_c0_0 (Box.mergeA L5AD8m0_c1_0 L5AD8m0_c2_0))

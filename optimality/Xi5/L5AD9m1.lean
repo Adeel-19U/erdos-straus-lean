@@ -7,72 +7,106 @@ namespace Xi5.L5
 open Xi5
 
 theorem L5AD9m1_c0_0 : Box (fun x i => i < (x + 118587876497) / (4 * x - 1) / 1419857 + 1 → adOne 118587876497 x ((1419857 - 5 * x % 1419857) % 1419857 + i * 1419857) = true) 1 2 0 25000 :=
-  boxCheck_sound (lim := fun x => (x + 118587876497) / (4 * x - 1) / 1419857 + 1)
-    (q := fun x i => adOne 118587876497 x ((1419857 - 5 * x % 1419857) % 1419857 + i * 1419857)) (by decide +kernel)
+  boxCheck_sound_of (lim := fun x => (x + 118587876497) / (4 * x - 1) / 1419857 + 1)
+    (q := fun x i => adOne 118587876497 x ((1419857 - 5 * x % 1419857) % 1419857 + i * 1419857))
+    (lim' := adLimF 1419857 118587876497) (q' := adQF 1419857 118587876497 5)
+    (fun x => adLimF_eq 1419857 118587876497 x) (fun x i => adQF_eq 1419857 118587876497 5 x i) (by decide +kernel)
 
 theorem L5AD9m1_c0_1 : Box (fun x i => i < (x + 118587876497) / (4 * x - 1) / 1419857 + 1 → adOne 118587876497 x ((1419857 - 5 * x % 1419857) % 1419857 + i * 1419857) = true) 1 2 25000 118588048682 :=
-  boxCheck_sound (lim := fun x => (x + 118587876497) / (4 * x - 1) / 1419857 + 1)
-    (q := fun x i => adOne 118587876497 x ((1419857 - 5 * x % 1419857) % 1419857 + i * 1419857)) (by decide +kernel)
+  boxCheck_sound_of (lim := fun x => (x + 118587876497) / (4 * x - 1) / 1419857 + 1)
+    (q := fun x i => adOne 118587876497 x ((1419857 - 5 * x % 1419857) % 1419857 + i * 1419857))
+    (lim' := adLimF 1419857 118587876497) (q' := adQF 1419857 118587876497 5)
+    (fun x => adLimF_eq 1419857 118587876497 x) (fun x i => adQF_eq 1419857 118587876497 5 x i) (by decide +kernel)
 
 theorem L5AD9m1_c1_0 : Box (fun x i => i < (x + 118587876497) / (4 * x - 1) / 1419857 + 1 → adOne 118587876497 x ((1419857 - 5 * x % 1419857) % 1419857 + i * 1419857) = true) 2 4 0 118588048682 :=
-  boxCheck_sound (lim := fun x => (x + 118587876497) / (4 * x - 1) / 1419857 + 1)
-    (q := fun x i => adOne 118587876497 x ((1419857 - 5 * x % 1419857) % 1419857 + i * 1419857)) (by decide +kernel)
+  boxCheck_sound_of (lim := fun x => (x + 118587876497) / (4 * x - 1) / 1419857 + 1)
+    (q := fun x i => adOne 118587876497 x ((1419857 - 5 * x % 1419857) % 1419857 + i * 1419857))
+    (lim' := adLimF 1419857 118587876497) (q' := adQF 1419857 118587876497 5)
+    (fun x => adLimF_eq 1419857 118587876497 x) (fun x i => adQF_eq 1419857 118587876497 5 x i) (by decide +kernel)
 
 theorem L5AD9m1_c2_0 : Box (fun x i => i < (x + 118587876497) / (4 * x - 1) / 1419857 + 1 → adOne 118587876497 x ((1419857 - 5 * x % 1419857) % 1419857 + i * 1419857) = true) 4 11 0 118588048682 :=
-  boxCheck_sound (lim := fun x => (x + 118587876497) / (4 * x - 1) / 1419857 + 1)
-    (q := fun x i => adOne 118587876497 x ((1419857 - 5 * x % 1419857) % 1419857 + i * 1419857)) (by decide +kernel)
+  boxCheck_sound_of (lim := fun x => (x + 118587876497) / (4 * x - 1) / 1419857 + 1)
+    (q := fun x i => adOne 118587876497 x ((1419857 - 5 * x % 1419857) % 1419857 + i * 1419857))
+    (lim' := adLimF 1419857 118587876497) (q' := adQF 1419857 118587876497 5)
+    (fun x => adLimF_eq 1419857 118587876497 x) (fun x i => adQF_eq 1419857 118587876497 5 x i) (by decide +kernel)
 
 theorem L5AD9m1_c3_0 : Box (fun x i => i < (x + 118587876497) / (4 * x - 1) / 1419857 + 1 → adOne 118587876497 x ((1419857 - 5 * x % 1419857) % 1419857 + i * 1419857) = true) 11 34 0 118588048682 :=
-  boxCheck_sound (lim := fun x => (x + 118587876497) / (4 * x - 1) / 1419857 + 1)
-    (q := fun x i => adOne 118587876497 x ((1419857 - 5 * x % 1419857) % 1419857 + i * 1419857)) (by decide +kernel)
+  boxCheck_sound_of (lim := fun x => (x + 118587876497) / (4 * x - 1) / 1419857 + 1)
+    (q := fun x i => adOne 118587876497 x ((1419857 - 5 * x % 1419857) % 1419857 + i * 1419857))
+    (lim' := adLimF 1419857 118587876497) (q' := adQF 1419857 118587876497 5)
+    (fun x => adLimF_eq 1419857 118587876497 x) (fun x i => adQF_eq 1419857 118587876497 5 x i) (by decide +kernel)
 
 theorem L5AD9m1_c4_0 : Box (fun x i => i < (x + 118587876497) / (4 * x - 1) / 1419857 + 1 → adOne 118587876497 x ((1419857 - 5 * x % 1419857) % 1419857 + i * 1419857) = true) 34 110 0 118588048682 :=
-  boxCheck_sound (lim := fun x => (x + 118587876497) / (4 * x - 1) / 1419857 + 1)
-    (q := fun x i => adOne 118587876497 x ((1419857 - 5 * x % 1419857) % 1419857 + i * 1419857)) (by decide +kernel)
+  boxCheck_sound_of (lim := fun x => (x + 118587876497) / (4 * x - 1) / 1419857 + 1)
+    (q := fun x i => adOne 118587876497 x ((1419857 - 5 * x % 1419857) % 1419857 + i * 1419857))
+    (lim' := adLimF 1419857 118587876497) (q' := adQF 1419857 118587876497 5)
+    (fun x => adLimF_eq 1419857 118587876497 x) (fun x i => adQF_eq 1419857 118587876497 5 x i) (by decide +kernel)
 
 theorem L5AD9m1_c5_0 : Box (fun x i => i < (x + 118587876497) / (4 * x - 1) / 1419857 + 1 → adOne 118587876497 x ((1419857 - 5 * x % 1419857) % 1419857 + i * 1419857) = true) 110 360 0 118588048682 :=
-  boxCheck_sound (lim := fun x => (x + 118587876497) / (4 * x - 1) / 1419857 + 1)
-    (q := fun x i => adOne 118587876497 x ((1419857 - 5 * x % 1419857) % 1419857 + i * 1419857)) (by decide +kernel)
+  boxCheck_sound_of (lim := fun x => (x + 118587876497) / (4 * x - 1) / 1419857 + 1)
+    (q := fun x i => adOne 118587876497 x ((1419857 - 5 * x % 1419857) % 1419857 + i * 1419857))
+    (lim' := adLimF 1419857 118587876497) (q' := adQF 1419857 118587876497 5)
+    (fun x => adLimF_eq 1419857 118587876497 x) (fun x i => adQF_eq 1419857 118587876497 5 x i) (by decide +kernel)
 
 theorem L5AD9m1_c6_0 : Box (fun x i => i < (x + 118587876497) / (4 * x - 1) / 1419857 + 1 → adOne 118587876497 x ((1419857 - 5 * x % 1419857) % 1419857 + i * 1419857) = true) 360 1167 0 118588048682 :=
-  boxCheck_sound (lim := fun x => (x + 118587876497) / (4 * x - 1) / 1419857 + 1)
-    (q := fun x i => adOne 118587876497 x ((1419857 - 5 * x % 1419857) % 1419857 + i * 1419857)) (by decide +kernel)
+  boxCheck_sound_of (lim := fun x => (x + 118587876497) / (4 * x - 1) / 1419857 + 1)
+    (q := fun x i => adOne 118587876497 x ((1419857 - 5 * x % 1419857) % 1419857 + i * 1419857))
+    (lim' := adLimF 1419857 118587876497) (q' := adQF 1419857 118587876497 5)
+    (fun x => adLimF_eq 1419857 118587876497 x) (fun x i => adQF_eq 1419857 118587876497 5 x i) (by decide +kernel)
 
 theorem L5AD9m1_c7_0 : Box (fun x i => i < (x + 118587876497) / (4 * x - 1) / 1419857 + 1 → adOne 118587876497 x ((1419857 - 5 * x % 1419857) % 1419857 + i * 1419857) = true) 1167 3642 0 118588048682 :=
-  boxCheck_sound (lim := fun x => (x + 118587876497) / (4 * x - 1) / 1419857 + 1)
-    (q := fun x i => adOne 118587876497 x ((1419857 - 5 * x % 1419857) % 1419857 + i * 1419857)) (by decide +kernel)
+  boxCheck_sound_of (lim := fun x => (x + 118587876497) / (4 * x - 1) / 1419857 + 1)
+    (q := fun x i => adOne 118587876497 x ((1419857 - 5 * x % 1419857) % 1419857 + i * 1419857))
+    (lim' := adLimF 1419857 118587876497) (q' := adQF 1419857 118587876497 5)
+    (fun x => adLimF_eq 1419857 118587876497 x) (fun x i => adQF_eq 1419857 118587876497 5 x i) (by decide +kernel)
 
 theorem L5AD9m1_c8_0 : Box (fun x i => i < (x + 118587876497) / (4 * x - 1) / 1419857 + 1 → adOne 118587876497 x ((1419857 - 5 * x % 1419857) % 1419857 + i * 1419857) = true) 3642 10164 0 118588048682 :=
-  boxCheck_sound (lim := fun x => (x + 118587876497) / (4 * x - 1) / 1419857 + 1)
-    (q := fun x i => adOne 118587876497 x ((1419857 - 5 * x % 1419857) % 1419857 + i * 1419857)) (by decide +kernel)
+  boxCheck_sound_of (lim := fun x => (x + 118587876497) / (4 * x - 1) / 1419857 + 1)
+    (q := fun x i => adOne 118587876497 x ((1419857 - 5 * x % 1419857) % 1419857 + i * 1419857))
+    (lim' := adLimF 1419857 118587876497) (q' := adQF 1419857 118587876497 5)
+    (fun x => adLimF_eq 1419857 118587876497 x) (fun x i => adQF_eq 1419857 118587876497 5 x i) (by decide +kernel)
 
 theorem L5AD9m1_c9_0 : Box (fun x i => i < (x + 118587876497) / (4 * x - 1) / 1419857 + 1 → adOne 118587876497 x ((1419857 - 5 * x % 1419857) % 1419857 + i * 1419857) = true) 10164 24170 0 118588048682 :=
-  boxCheck_sound (lim := fun x => (x + 118587876497) / (4 * x - 1) / 1419857 + 1)
-    (q := fun x i => adOne 118587876497 x ((1419857 - 5 * x % 1419857) % 1419857 + i * 1419857)) (by decide +kernel)
+  boxCheck_sound_of (lim := fun x => (x + 118587876497) / (4 * x - 1) / 1419857 + 1)
+    (q := fun x i => adOne 118587876497 x ((1419857 - 5 * x % 1419857) % 1419857 + i * 1419857))
+    (lim' := adLimF 1419857 118587876497) (q' := adQF 1419857 118587876497 5)
+    (fun x => adLimF_eq 1419857 118587876497 x) (fun x i => adQF_eq 1419857 118587876497 5 x i) (by decide +kernel)
 
 theorem L5AD9m1_c10_0 : Box (fun x i => i < (x + 118587876497) / (4 * x - 1) / 1419857 + 1 → adOne 118587876497 x ((1419857 - 5 * x % 1419857) % 1419857 + i * 1419857) = true) 24170 49170 0 118588048682 :=
-  boxCheck_sound (lim := fun x => (x + 118587876497) / (4 * x - 1) / 1419857 + 1)
-    (q := fun x i => adOne 118587876497 x ((1419857 - 5 * x % 1419857) % 1419857 + i * 1419857)) (by decide +kernel)
+  boxCheck_sound_of (lim := fun x => (x + 118587876497) / (4 * x - 1) / 1419857 + 1)
+    (q := fun x i => adOne 118587876497 x ((1419857 - 5 * x % 1419857) % 1419857 + i * 1419857))
+    (lim' := adLimF 1419857 118587876497) (q' := adQF 1419857 118587876497 5)
+    (fun x => adLimF_eq 1419857 118587876497 x) (fun x i => adQF_eq 1419857 118587876497 5 x i) (by decide +kernel)
 
 theorem L5AD9m1_c11_0 : Box (fun x i => i < (x + 118587876497) / (4 * x - 1) / 1419857 + 1 → adOne 118587876497 x ((1419857 - 5 * x % 1419857) % 1419857 + i * 1419857) = true) 49170 74170 0 118588048682 :=
-  boxCheck_sound (lim := fun x => (x + 118587876497) / (4 * x - 1) / 1419857 + 1)
-    (q := fun x i => adOne 118587876497 x ((1419857 - 5 * x % 1419857) % 1419857 + i * 1419857)) (by decide +kernel)
+  boxCheck_sound_of (lim := fun x => (x + 118587876497) / (4 * x - 1) / 1419857 + 1)
+    (q := fun x i => adOne 118587876497 x ((1419857 - 5 * x % 1419857) % 1419857 + i * 1419857))
+    (lim' := adLimF 1419857 118587876497) (q' := adQF 1419857 118587876497 5)
+    (fun x => adLimF_eq 1419857 118587876497 x) (fun x i => adQF_eq 1419857 118587876497 5 x i) (by decide +kernel)
 
 theorem L5AD9m1_c12_0 : Box (fun x i => i < (x + 118587876497) / (4 * x - 1) / 1419857 + 1 → adOne 118587876497 x ((1419857 - 5 * x % 1419857) % 1419857 + i * 1419857) = true) 74170 99170 0 118588048682 :=
-  boxCheck_sound (lim := fun x => (x + 118587876497) / (4 * x - 1) / 1419857 + 1)
-    (q := fun x i => adOne 118587876497 x ((1419857 - 5 * x % 1419857) % 1419857 + i * 1419857)) (by decide +kernel)
+  boxCheck_sound_of (lim := fun x => (x + 118587876497) / (4 * x - 1) / 1419857 + 1)
+    (q := fun x i => adOne 118587876497 x ((1419857 - 5 * x % 1419857) % 1419857 + i * 1419857))
+    (lim' := adLimF 1419857 118587876497) (q' := adQF 1419857 118587876497 5)
+    (fun x => adLimF_eq 1419857 118587876497 x) (fun x i => adQF_eq 1419857 118587876497 5 x i) (by decide +kernel)
 
 theorem L5AD9m1_c13_0 : Box (fun x i => i < (x + 118587876497) / (4 * x - 1) / 1419857 + 1 → adOne 118587876497 x ((1419857 - 5 * x % 1419857) % 1419857 + i * 1419857) = true) 99170 124170 0 118588048682 :=
-  boxCheck_sound (lim := fun x => (x + 118587876497) / (4 * x - 1) / 1419857 + 1)
-    (q := fun x i => adOne 118587876497 x ((1419857 - 5 * x % 1419857) % 1419857 + i * 1419857)) (by decide +kernel)
+  boxCheck_sound_of (lim := fun x => (x + 118587876497) / (4 * x - 1) / 1419857 + 1)
+    (q := fun x i => adOne 118587876497 x ((1419857 - 5 * x % 1419857) % 1419857 + i * 1419857))
+    (lim' := adLimF 1419857 118587876497) (q' := adQF 1419857 118587876497 5)
+    (fun x => adLimF_eq 1419857 118587876497 x) (fun x i => adQF_eq 1419857 118587876497 5 x i) (by decide +kernel)
 
 theorem L5AD9m1_c14_0 : Box (fun x i => i < (x + 118587876497) / (4 * x - 1) / 1419857 + 1 → adOne 118587876497 x ((1419857 - 5 * x % 1419857) % 1419857 + i * 1419857) = true) 124170 149170 0 118588048682 :=
-  boxCheck_sound (lim := fun x => (x + 118587876497) / (4 * x - 1) / 1419857 + 1)
-    (q := fun x i => adOne 118587876497 x ((1419857 - 5 * x % 1419857) % 1419857 + i * 1419857)) (by decide +kernel)
+  boxCheck_sound_of (lim := fun x => (x + 118587876497) / (4 * x - 1) / 1419857 + 1)
+    (q := fun x i => adOne 118587876497 x ((1419857 - 5 * x % 1419857) % 1419857 + i * 1419857))
+    (lim' := adLimF 1419857 118587876497) (q' := adQF 1419857 118587876497 5)
+    (fun x => adLimF_eq 1419857 118587876497 x) (fun x i => adQF_eq 1419857 118587876497 5 x i) (by decide +kernel)
 
 theorem L5AD9m1_c15_0 : Box (fun x i => i < (x + 118587876497) / (4 * x - 1) / 1419857 + 1 → adOne 118587876497 x ((1419857 - 5 * x % 1419857) % 1419857 + i * 1419857) = true) 149170 172184 0 118588048682 :=
-  boxCheck_sound (lim := fun x => (x + 118587876497) / (4 * x - 1) / 1419857 + 1)
-    (q := fun x i => adOne 118587876497 x ((1419857 - 5 * x % 1419857) % 1419857 + i * 1419857)) (by decide +kernel)
+  boxCheck_sound_of (lim := fun x => (x + 118587876497) / (4 * x - 1) / 1419857 + 1)
+    (q := fun x i => adOne 118587876497 x ((1419857 - 5 * x % 1419857) % 1419857 + i * 1419857))
+    (lim' := adLimF 1419857 118587876497) (q' := adQF 1419857 118587876497 5)
+    (fun x => adLimF_eq 1419857 118587876497 x) (fun x i => adQF_eq 1419857 118587876497 5 x i) (by decide +kernel)
 
 theorem L5AD9m1_all : Box (fun x i => i < (x + 118587876497) / (4 * x - 1) / 1419857 + 1 → adOne 118587876497 x ((1419857 - 5 * x % 1419857) % 1419857 + i * 1419857) = true) 1 172184 0 118588048682 :=
   (Box.mergeA (Box.mergeA (Box.mergeA (Box.mergeA (Box.mergeT L5AD9m1_c0_0 L5AD9m1_c0_1) L5AD9m1_c1_0) (Box.mergeA L5AD9m1_c2_0 L5AD9m1_c3_0)) (Box.mergeA (Box.mergeA L5AD9m1_c4_0 L5AD9m1_c5_0) (Box.mergeA L5AD9m1_c6_0 L5AD9m1_c7_0))) (Box.mergeA (Box.mergeA (Box.mergeA L5AD9m1_c8_0 L5AD9m1_c9_0) (Box.mergeA L5AD9m1_c10_0 L5AD9m1_c11_0)) (Box.mergeA (Box.mergeA L5AD9m1_c12_0 L5AD9m1_c13_0) (Box.mergeA L5AD9m1_c14_0 L5AD9m1_c15_0))))

@@ -12,12 +12,16 @@ This file defines three Boolean checkers, one per parameter type of `notes/front
 modulus. The checkers are run by `decide +kernel` in the generated files `Xi5/L*.lean`; nothing
 about the data needs to be trusted, because each soundness lemma holds for all inputs.
 
-* `abOne P a t τ τ'`: no solution of the **ab core** at (a, t):
-  c, e ≥ 1 with 4atce = 4a²t + Pe + P and P ∣ e + τ (`abOne_sound`).
+* `abTwo P a t τ` (and the earlier `abOne P a t τ τ'`): no solution of the **ab core** at (a, t):
+  c, e ≥ 1 with 4atce = 4a²t + Pe + P and P ∣ e + τ (`abTwo_sound`, `abOne_sound`).
 * `bOne P T m d`: no solution of the **B core** with min(a, w) = m:
   4adw = Pg + 1, g ∣ a + w, P ∣ τ + 4a²d, τ ∈ T (`bCore_false`).
 * `adOne P K x y`: no solution of the **ad core** at (x, y) with 17^k = K:
   a₁(4d₁xy) = x + y + a₁K (`adOne_sound`).
+
+The generated files run the copies of these checkers written in the kernel's primitive `Nat`
+operations (`abTwoF`, `limABF`, `adQF`, `adLimF`; Brief 53), through `boxCheck_sound_of`; each copy
+is proved equal to the readable checker.
 
 The loops are `allBelow`, a plain `Nat.rec`, and `boxCheck`, which runs a check over a box of
 pairs (a, t), t below a bound depending on a. `Box` and its merge lemmas let the generated files
@@ -72,6 +76,17 @@ theorem boxCheck_sound {lim : ℕ → ℕ} {q : ℕ → ℕ → Bool} {a0 a1 t0 
   rw [Nat.add_sub_cancel' ha0] at h1
   have h2 := allBelow_spec h1 (t - t0) (by have := Nat.lt_min.mpr ⟨ht1, hl⟩; omega)
   rwa [Nat.add_sub_cancel' ht0] at h2
+
+/-- `boxCheck_sound` for a faster checker: `lim'` and `q'` agree with `lim` and `q` everywhere
+(they are typically the same functions written with the kernel's primitive `Nat` operations), and
+the conclusion is stated for `lim` and `q`. -/
+theorem boxCheck_sound_of {lim lim' : ℕ → ℕ} {q q' : ℕ → ℕ → Bool} {a0 a1 t0 t1 : ℕ}
+    (hl : ∀ a, lim' a = lim a) (hq : ∀ a t, q' a t = q a t)
+    (h : boxCheck lim' q' a0 a1 t0 t1 = true) :
+    Box (fun a t => t < lim a → q a t = true) a0 a1 t0 t1 := by
+  intro a t ha0 ha1 ht0 ht1 hl'
+  rw [← hq]
+  exact boxCheck_sound h a t ha0 ha1 ht0 ht1 (by rw [hl]; exact hl')
 
 /-! ## A residue lemma -/
 

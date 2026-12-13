@@ -7,8 +7,10 @@ namespace Xi5.L2
 open Xi5
 
 theorem L2AD4m0_c0_0 : Box (fun x i => i < (x + 83521) / (4 * x - 1) / 289 + 1 → adOne 83521 x ((289 - 58 * x % 289) % 289 + i * 289) = true) 1 145 0 83667 :=
-  boxCheck_sound (lim := fun x => (x + 83521) / (4 * x - 1) / 289 + 1)
-    (q := fun x i => adOne 83521 x ((289 - 58 * x % 289) % 289 + i * 289)) (by decide +kernel)
+  boxCheck_sound_of (lim := fun x => (x + 83521) / (4 * x - 1) / 289 + 1)
+    (q := fun x i => adOne 83521 x ((289 - 58 * x % 289) % 289 + i * 289))
+    (lim' := adLimF 289 83521) (q' := adQF 289 83521 58)
+    (fun x => adLimF_eq 289 83521 x) (fun x i => adQF_eq 289 83521 58 x i) (by decide +kernel)
 
 theorem L2AD4m0_all : Box (fun x i => i < (x + 83521) / (4 * x - 1) / 289 + 1 → adOne 83521 x ((289 - 58 * x % 289) % 289 + i * 289) = true) 1 145 0 83667 :=
   L2AD4m0_c0_0

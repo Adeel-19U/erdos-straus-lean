@@ -6,247 +6,407 @@ type ab, target (567943, 5). Each chunk is `boxCheck_sound` applied to a `decide
 namespace Xi5.L5
 open Xi5
 
-theorem L5AB1_2_c0_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 13965 14986 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c1_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 14986 16085 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c2_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 16085 17258 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c3_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 17258 18527 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c4_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 18527 19883 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c5_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 19883 21334 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c6_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 21334 22897 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c7_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 22897 24578 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c8_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 24578 26379 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c9_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 26379 28307 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c10_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 28307 30390 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c11_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 30390 32635 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c12_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 32635 35039 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c13_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 35039 37586 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c14_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 37586 40363 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c15_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 40363 43351 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c16_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 43351 46476 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c17_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 46476 49978 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c18_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 49978 53549 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c19_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 53549 57615 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c20_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 57615 61781 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c21_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 61781 66344 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c22_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 66344 71344 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c23_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 71344 76344 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c24_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 76344 82138 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c25_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 82138 88388 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c26_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 88388 94638 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c27_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 94638 100974 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c28_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 100974 109307 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c29_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 109307 117640 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c30_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 117640 125973 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c31_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 125973 134306 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c32_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 134306 142966 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c33_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 142966 155466 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c34_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 155466 167966 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c35_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 167966 180466 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c36_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 180466 192966 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c37_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 192966 205466 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c38_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 205466 217966 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c39_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 217966 230466 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c40_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 230466 242966 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c41_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 242966 258870 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c42_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 258870 283870 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c43_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 283870 308870 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c44_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 308870 333870 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c45_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 333870 358870 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c46_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 358870 383870 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c47_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 383870 408870 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c48_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 408870 433870 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c49_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 433870 458870 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c50_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 458870 483870 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c51_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 483870 508870 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c52_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 508870 533870 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c53_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 533870 554389 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c54_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 554389 566889 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c55_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 566889 579389 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c56_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 579389 591889 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c57_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 591889 604389 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c58_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 604389 616889 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c59_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 616889 629389 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c60_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 629389 641889 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c61_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 641889 654389 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c62_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 654389 666889 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c63_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 666889 679389 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c64_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 679389 691889 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c65_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 691889 704389 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c66_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 704389 716889 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c67_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 716889 729389 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c68_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 729389 741889 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c69_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 741889 754389 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c70_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 754389 766889 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c71_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 766889 778822 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c72_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 778822 787155 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c73_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 787155 795488 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c74_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 795488 803821 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c75_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 803821 812154 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c76_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 812154 820487 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c77_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 820487 828820 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c78_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 828820 837153 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_c79_0 : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 837153 845486 1 4259572 :=
-  boxCheck_sound (lim := limAB 1419857 567943) (q := fun a t => abOne 1419857 a t 567943 5) (by decide +kernel)
-
-theorem L5AB1_2_all : Box (fun a t => t < limAB 1419857 567943 a → abOne 1419857 a t 567943 5 = true) 13965 845486 1 4259572 :=
+theorem L5AB1_2_c0_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 59 61 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c1_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 61 63 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c2_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 63 65 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c3_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 65 67 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c4_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 67 69 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c5_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 69 71 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c6_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 71 73 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c7_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 73 75 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c8_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 75 77 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c9_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 77 79 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c10_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 79 81 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c11_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 81 83 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c12_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 83 85 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c13_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 85 88 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c14_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 88 91 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c15_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 91 94 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c16_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 94 97 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c17_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 97 100 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c18_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 100 103 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c19_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 103 106 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c20_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 106 109 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c21_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 109 112 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c22_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 112 115 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c23_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 115 119 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c24_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 119 123 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c25_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 123 127 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c26_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 127 131 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c27_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 131 135 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c28_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 135 139 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c29_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 139 143 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c30_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 143 148 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c31_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 148 153 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c32_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 153 158 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c33_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 158 163 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c34_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 163 168 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c35_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 168 173 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c36_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 173 179 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c37_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 179 185 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c38_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 185 191 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c39_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 191 197 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c40_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 197 204 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c41_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 204 211 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c42_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 211 218 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c43_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 218 225 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c44_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 225 233 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c45_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 233 241 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c46_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 241 249 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c47_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 249 257 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c48_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 257 266 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c49_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 266 275 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c50_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 275 284 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c51_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 284 294 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c52_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 294 304 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c53_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 304 314 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c54_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 314 325 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c55_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 325 336 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c56_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 336 348 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c57_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 348 360 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c58_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 360 372 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c59_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 372 385 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c60_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 385 398 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c61_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 398 412 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c62_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 412 426 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c63_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 426 441 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c64_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 441 456 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c65_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 456 472 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c66_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 472 488 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c67_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 488 505 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c68_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 505 523 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c69_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 523 541 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c70_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 541 560 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c71_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 560 580 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c72_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 580 600 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c73_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 600 621 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c74_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 621 643 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c75_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 643 665 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c76_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 665 688 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c77_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 688 712 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c78_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 712 737 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_c79_0 : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 737 763 1 4259572 :=
+  boxCheck_sound_of (lim := limAB 1419857 567943) (q := fun a t => abTwo 1419857 a t 567943)
+    (lim' := limABF 1419857 567943) (q' := fun a t => abTwoF 1419857 a t 567943)
+    (fun a => limABF_eq 1419857 567943 a) (fun a t => abTwoF_eq 1419857 a t 567943) (by decide +kernel)
+
+theorem L5AB1_2_all : Box (fun a t => t < limAB 1419857 567943 a → abTwo 1419857 a t 567943 = true) 59 763 1 4259572 :=
   (Box.mergeA (Box.mergeA (Box.mergeA (Box.mergeA (Box.mergeA (Box.mergeA L5AB1_2_c0_0 L5AB1_2_c1_0) (Box.mergeA L5AB1_2_c2_0 (Box.mergeA L5AB1_2_c3_0 L5AB1_2_c4_0))) (Box.mergeA (Box.mergeA L5AB1_2_c5_0 L5AB1_2_c6_0) (Box.mergeA L5AB1_2_c7_0 (Box.mergeA L5AB1_2_c8_0 L5AB1_2_c9_0)))) (Box.mergeA (Box.mergeA (Box.mergeA L5AB1_2_c10_0 L5AB1_2_c11_0) (Box.mergeA L5AB1_2_c12_0 (Box.mergeA L5AB1_2_c13_0 L5AB1_2_c14_0))) (Box.mergeA (Box.mergeA L5AB1_2_c15_0 L5AB1_2_c16_0) (Box.mergeA L5AB1_2_c17_0 (Box.mergeA L5AB1_2_c18_0 L5AB1_2_c19_0))))) (Box.mergeA (Box.mergeA (Box.mergeA (Box.mergeA L5AB1_2_c20_0 L5AB1_2_c21_0) (Box.mergeA L5AB1_2_c22_0 (Box.mergeA L5AB1_2_c23_0 L5AB1_2_c24_0))) (Box.mergeA (Box.mergeA L5AB1_2_c25_0 L5AB1_2_c26_0) (Box.mergeA L5AB1_2_c27_0 (Box.mergeA L5AB1_2_c28_0 L5AB1_2_c29_0)))) (Box.mergeA (Box.mergeA (Box.mergeA L5AB1_2_c30_0 L5AB1_2_c31_0) (Box.mergeA L5AB1_2_c32_0 (Box.mergeA L5AB1_2_c33_0 L5AB1_2_c34_0))) (Box.mergeA (Box.mergeA L5AB1_2_c35_0 L5AB1_2_c36_0) (Box.mergeA L5AB1_2_c37_0 (Box.mergeA L5AB1_2_c38_0 L5AB1_2_c39_0)))))) (Box.mergeA (Box.mergeA (Box.mergeA (Box.mergeA (Box.mergeA L5AB1_2_c40_0 L5AB1_2_c41_0) (Box.mergeA L5AB1_2_c42_0 (Box.mergeA L5AB1_2_c43_0 L5AB1_2_c44_0))) (Box.mergeA (Box.mergeA L5AB1_2_c45_0 L5AB1_2_c46_0) (Box.mergeA L5AB1_2_c47_0 (Box.mergeA L5AB1_2_c48_0 L5AB1_2_c49_0)))) (Box.mergeA (Box.mergeA (Box.mergeA L5AB1_2_c50_0 L5AB1_2_c51_0) (Box.mergeA L5AB1_2_c52_0 (Box.mergeA L5AB1_2_c53_0 L5AB1_2_c54_0))) (Box.mergeA (Box.mergeA L5AB1_2_c55_0 L5AB1_2_c56_0) (Box.mergeA L5AB1_2_c57_0 (Box.mergeA L5AB1_2_c58_0 L5AB1_2_c59_0))))) (Box.mergeA (Box.mergeA (Box.mergeA (Box.mergeA L5AB1_2_c60_0 L5AB1_2_c61_0) (Box.mergeA L5AB1_2_c62_0 (Box.mergeA L5AB1_2_c63_0 L5AB1_2_c64_0))) (Box.mergeA (Box.mergeA L5AB1_2_c65_0 L5AB1_2_c66_0) (Box.mergeA L5AB1_2_c67_0 (Box.mergeA L5AB1_2_c68_0 L5AB1_2_c69_0)))) (Box.mergeA (Box.mergeA (Box.mergeA L5AB1_2_c70_0 L5AB1_2_c71_0) (Box.mergeA L5AB1_2_c72_0 (Box.mergeA L5AB1_2_c73_0 L5AB1_2_c74_0))) (Box.mergeA (Box.mergeA L5AB1_2_c75_0 L5AB1_2_c76_0) (Box.mergeA L5AB1_2_c77_0 (Box.mergeA L5AB1_2_c78_0 L5AB1_2_c79_0)))))))
 
 end Xi5.L5
