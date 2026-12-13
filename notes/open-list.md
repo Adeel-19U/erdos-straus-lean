@@ -33,7 +33,7 @@ items would prove it except (H_e).
 | 11 | ξ₅ types B and ad at all levels (Pell / S-unit equations) | `xi5-pell.md`, `xi5-ad.md`, `xi5-fresh.md` (Briefs 11, 21, 41) | hard; parked, no viable method found |
 | 12 | The 18 undecided P residues: bound for the split equation; three-prime T beyond 10⁵; ℓ = 59 | `p-residues.md` (Briefs 27, 49), `sunit.md` | hard (Baker + LLL after a bound on auxiliary parameters) |
 | 13 | Conjecture A: U(ℓ, s) finitely witness-coverable iff s ∈ G_ℓ | `hard-primes.md` (Brief 22) | hard |
-| 14 | Converse of Brief 55 for class B (τ ≡ 1 (8), 0, 4 (16)): the ~2.7% of τ the explicit argument misses | `nonsq.md`, `nonsq-b.md` (Briefs 64, 68) | hard (needs prime-factor information); almost-all by a sieve is feasible as paper |
+| 14 | Converse of Brief 55 for class B (τ ≡ 1 (8), 0, 4 (16)): the ~2.7% of τ the explicit argument misses | `nonsq.md`, `nonsq-b.md` (Briefs 64, 68) | hard (needs prime-factor information); almost-all by a sieve is feasible as paper. **Brief 92:** almost all done, ≪ x/(log x)^{11/2} (any power with more pairs), paper, `classB-sieve.md`; every τ still open |
 | 15 | Primes in no G_ℓ: infinitely many? (only 40,238,641 below 10¹¹) | `no-g.md` (Brief 75) | out of reach (heuristically finitely many) |
 | 16 | Lean: §3 bound of `g-share.md` (every G_ℓ hit has ℓ ≤ 13p) | Brief 71 "Not done" | feasible |
 

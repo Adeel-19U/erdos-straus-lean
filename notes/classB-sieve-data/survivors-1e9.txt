@@ -1,0 +1,7 @@
+X=1000 surv=32 survNS=1 survB=1 totB=219 fracB=4.566e-03
+X=10000 surv=105 survNS=5 survB=5 totB=2400 fracB=2.083e-03
+X=100000 surv=341 survNS=25 survB=25 totB=24684 fracB=1.013e-03
+X=1000000 surv=1146 survNS=146 survB=146 totB=249000 fracB=5.863e-04
+X=10000000 surv=3996 survNS=834 survB=834 totB=2496838 fracB=3.340e-04
+X=100000000 surv=14507 survNS=4507 survB=4507 totB=24990000 fracB=1.804e-04
+X=1000000000 surv=56782 survNS=25160 survB=25160 totB=249968378 fracB=1.007e-04
