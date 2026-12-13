@@ -22,6 +22,7 @@ the compared theorems. Labels in each note: Lean, paper, computed, heuristic.
 | `consistency.md`, `consistency-data/` | 47 | Brief 39's Lean table (τ ≤ 13) against Briefs 13 and 22 for ℓ ≤ 61: no disagreement; every exceptional pair (ℓ ≥ 5, ℓ ∤ τ) is covered by an explicit witness (computed, verified) |
 | `xi5-ad.md`, `xi5-ad-data/` | 21 | type ad for ξ₅: symmetric reduction (paper); level 2 bounded, p < ~6τ³ (paper); transfer test empty at level 2; no congruence obstruction mod 17²⁰·N′ for N′ ≤ 200 except 5 moduli (computed) |
 | `xi5-fresh.md` | 41 | literature scouting for ξ₅ types B, ad: no viable method; parametric-family route tested and fails (works only for k ≡ 4 mod 5, which carries none of the relevant orbits) |
+| `half-sieve.md`, `half-sieve-data/` | 57 | unconditional (semi-linear sieve + Bombieri–Vinogradov, paper): for each fixed e ≡ 3 (mod 4), ≫ x/(log x)^{3/2} hard primes have no kind-2 witness using e; same for kind 1 alone; both kinds or two e's at once fail unconditionally (κ = 1), plausible under EH (sketch) |
 | `zlists.md`, `zlists-data/` | 46 | exact Z-lists of (★) and exceptional primes for every τ ≤ 200 (computed; reproduces Brief 39's Lean table for τ ≤ 13); hard at every ℓ ∤ 2τ exactly for the squares; largest exceptional ℓ ≈ τ²/4 from the family Z = (τ²+6τ+1)/4 |
 | `prime-powers.md`, `prime-powers-data/` | 2 | refining the p = 13 survivors by prime powers (computed, bounded) |
 

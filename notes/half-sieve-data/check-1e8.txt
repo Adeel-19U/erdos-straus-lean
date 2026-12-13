@@ -1,0 +1,31 @@
+# ./half_sieve_check 100000000 3 7 11 15 19 23   (scripts/analysis/half_sieve_check.c, 5 s)
+# res: all prime factors of N have Jacobi (q/e)=+1; now: no a*b|N with e|a+b (brute force); bad: res and a witness (must be 0)
+# r/sc = res / (x / (log x)^{3/2});  k2: N=(p+e)/4, k1: N=(e p+1)/4
+x=1000609     hard=2371     
+ e=3 k2 res=1510 now=1510 bad=0 r/sc=0.0775 k1 res=1450 now=1450 bad=0 r/sc=0.0744 
+ e=7 k2 res=1566 now=1566 bad=0 r/sc=0.0804 k1 res=1446 now=1446 bad=0 r/sc=0.0742 
+ e=11 k2 res=767 now=894 bad=0 r/sc=0.0394 k1 res=1442 now=1579 bad=0 r/sc=0.0740 
+ e=15 k2 res=1524 now=1524 bad=0 r/sc=0.0782 k1 res=1394 now=1394 bad=0 r/sc=0.0715 
+ e=19 k2 res=785 now=1506 bad=0 r/sc=0.0403 k1 res=1469 now=1883 bad=0 r/sc=0.0754 
+ e=23 k2 res=777 now=818 bad=0 r/sc=0.0399 k1 res=1438 now=1469 bad=0 r/sc=0.0738
+x=10001209    hard=20514    
+ e=3 k2 res=11923 now=11923 bad=0 r/sc=0.0771 k1 res=11495 now=11495 bad=0 r/sc=0.0744 
+ e=7 k2 res=12469 now=12469 bad=0 r/sc=0.0807 k1 res=11559 now=11559 bad=0 r/sc=0.0748 
+ e=11 k2 res=6309 now=7200 bad=0 r/sc=0.0408 k1 res=11791 now=12817 bad=0 r/sc=0.0763 
+ e=15 k2 res=12156 now=12156 bad=0 r/sc=0.0787 k1 res=10972 now=10972 bad=0 r/sc=0.0710 
+ e=19 k2 res=6551 now=12221 bad=0 r/sc=0.0424 k1 res=11995 now=15558 bad=0 r/sc=0.0776 
+ e=23 k2 res=6378 now=6661 bad=0 r/sc=0.0413 k1 res=11613 now=11881 bad=0 r/sc=0.0751
+x=100000000   hard=179468   
+ e=3 k2 res=97374 now=97374 bad=0 r/sc=0.0770 k1 res=94041 now=94041 bad=0 r/sc=0.0743 
+ e=7 k2 res=100392 now=100392 bad=0 r/sc=0.0794 k1 res=94825 now=94825 bad=0 r/sc=0.0750 
+ e=11 k2 res=51520 now=58615 bad=0 r/sc=0.0407 k1 res=96286 now=104811 bad=0 r/sc=0.0761 
+ e=15 k2 res=98684 now=98684 bad=0 r/sc=0.0780 k1 res=90963 now=90963 bad=0 r/sc=0.0719 
+ e=19 k2 res=53368 now=100497 bad=0 r/sc=0.0422 k1 res=98405 now=129165 bad=0 r/sc=0.0778 
+ e=23 k2 res=51981 now=54092 bad=0 r/sc=0.0411 k1 res=94761 now=97045 bad=0 r/sc=0.0749
+x=100000000   hard=179468   
+ e=3 k2 res=97374 now=97374 bad=0 r/sc=0.0770 k1 res=94041 now=94041 bad=0 r/sc=0.0743 
+ e=7 k2 res=100392 now=100392 bad=0 r/sc=0.0794 k1 res=94825 now=94825 bad=0 r/sc=0.0750 
+ e=11 k2 res=51520 now=58615 bad=0 r/sc=0.0407 k1 res=96286 now=104811 bad=0 r/sc=0.0761 
+ e=15 k2 res=98684 now=98684 bad=0 r/sc=0.0780 k1 res=90963 now=90963 bad=0 r/sc=0.0719 
+ e=19 k2 res=53368 now=100497 bad=0 r/sc=0.0422 k1 res=98405 now=129165 bad=0 r/sc=0.0778 
+ e=23 k2 res=51981 now=54092 bad=0 r/sc=0.0411 k1 res=94761 now=97045 bad=0 r/sc=0.0749
