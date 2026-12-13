@@ -1,0 +1,9 @@
+$ python3 bff_scan.py 220000000      (1 min 55 s, ~2.5 GB)
+odd non-deficient <= 220000000 : 450566  BFF survivors: 1  first: [218243025]
+11486475 [(3, 3), (5, 2), (7, 1), (11, 1), (13, 1), (17, 1)] f= 2.091597156954887 g= 1.8972027972027972
+10395 [(3, 3), (5, 1), (7, 1), (11, 1)] f= 1.6485119047619048 g= None
+4729725 [(3, 3), (5, 2), (7, 2), (11, 1), (13, 1)] f= 1.9911921572223241 g= 1.8051359414995778
+$ python3 bff_scan.py 100000000      (47 s)
+odd non-deficient <= 100000000 : 205366  BFF survivors: 0  first: []
+$ (BFF I alone, g test disabled) python3 bff_scan.py 10000000
+odd non-deficient <= 10000000 : 20661  BFF survivors: 1  first: [6891885]

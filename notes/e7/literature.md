@@ -273,3 +273,106 @@ Erdős #7.
   formalisation with per-n decidable certificates c′(n) < 2. This would subsume Brief 97/99's fibre approach for
   10395 etc. and give Q > 10⁷ and the {3,5,7}-smooth theorem. Keep Brief 97's fibre search as an independent
   check (it should find min-|U|(945) ≥ 179 if the lemma holds).
+
+## 6. Third literature pass (Brief 103, 13 Dec 2026, branch `delegate/e7-lit3`): is Brief 101's bound new?
+
+**[read]** below = I read the full text of the cited part today (arXiv PDFs; the Acta Arithmetica papers as page scans
+from matwbn.icm.edu.pl, OCR'd and the key formulas checked against the page images). **[memory]** = not read today.
+Scripts and outputs: `notes/e7/literature-data/lit3/` (exact rational arithmetic; guides, not proofs).
+
+### 6.1 Verdict
+
+**Mostly known, and the known results are stronger.** (a) The method (Shearer's lemma on the CRT dependency graph,
+grouped by prime support) is Simpson–Zeilberger 1991 for square-free moduli and Hough–Nielsen 2019, Thm 2, for all
+moduli; Brief 101's closed form for Z_{D(n)} is SZ Theorem 3 verbatim, already for non-square-free n. (b) "No
+{3,5,7,11}-smooth odd covering" is **old**: Churchhouse 1968 (per BFF), Berger–Felzenbaum–Fraenkel 1986 (all
+exponents), and **BFF 1987 proves ω(Q) ≥ 6 for every odd covering**, which excludes all {3,5,7,11,13}-smooth ones too.
+(c) The numerical lcm bound is not stated in any paper I found, but **BFF's two per-lcm tests (1986–87), evaluated
+exactly for every odd non-deficient n, exclude every odd lcm below 218,243,025** (computed, §6.4), 19× Brief 101's
+11,486,475. So the only new items from Brief 101 are the McNew–Setty Lemma 4.10 counterexample and the explicit
+numerical evaluations; the best route to a large lcm bound is BFF II, not Theorem A.
+
+### 6.2 What each paper says
+
+* **Hough–Nielsen**, Duke 168 (2019), arXiv:1703.02133v2 **[read: §1–2, §5, App. A, App. C]**.
+  - Thm 2 (Shearer-type): events A_T (∅ ≠ T ⊆ [n]) with P(A_T) ≤ ∏_{t∈T} π_t, 1 ≥ π_1 ≥ … ≥ π_n, A_T independent of
+    σ(A_S : S ∩ T = ∅); ρ(T) = Σ over families of disjoint nonempty S_i ⊆ T of (−1)^k ∏ π_{S_i}; if ρ([1]) ≥ … ≥
+    ρ([n]) > 0 then P(∩ A_S^c) ≥ ρ(T) > 0, plus the ratio bound (3). "Essentially due to [Simpson–Zeilberger] in this
+    context." Proof in App. C via a clique-Shearer theorem (Thm 16) and affine-linearity of ρ in each π (exploited
+    from Scott–Sokal); a θ-generalisation is proved there.
+  - Thm 3: primes p_1 < … < p_n, π_i = 1/(p_i − 1); if the chain ρ(p_1) ≥ ρ(p_1p_2) ≥ … > 0 holds, **no distinct
+    congruence system with moduli composed only of p_1, …, p_n covers**. §2: this rules out all primes 5…631 and then
+    "the Shearer function becomes negative". Recomputed (`hnchain.py`): from 5 the chain holds through 619, fails at
+    631 (matches); **from 3 it holds through 11 (ρ = 1/32) and fails at 13**. So Brief 101's {3,5,7,11} result (min
+    Z = 1/32, same number) is HN Thm 3 with p_1 = 3, which HN do not state (they start at 5).
+  - With π_p = s_p = Σ_{e≤a_p} p^{−e} instead of 1/(p−1), Thm 2 is a per-n test on the lcm (Brief 101's
+    `hn_chain.py`). HN do not apply it to odd coverings or state any lcm bound; their Thm 1 (modulus divisible by 2 or
+    3) uses it only in the initial stage (primes 5 ≤ p < 222, App. A, with the SZ elementary-symmetric formula).
+* **Simpson–Zeilberger**, Acta Arith. 59 (1991) 59–70 **[read: full, scan]**.
+  - X(𝒟) = Σ_{pairwise coprime sub(multi)sets} (−1)^{|D|}/∏d — exactly Z_V. Lemmas 1–4: monotonicity
+    X(𝒟) ≤ X(𝒟₁) for 𝒟₁ ⊆ 𝒟 under positivity of intermediate X; X multiplicative over coprime lcms (Lemma 3 — the
+    mechanism of Brief 101's counterexample); regularity is order-independent (Lemma 4).
+  - Thm 2: **square-free** moduli, primes p_1, …, p_{n+1}; if X(𝒟_i) > 0 for the prime-prefix families, the minimum
+    uncovered proportion M(𝒟) ≥ X(𝒟). This is Theorem A for square-free moduli with a prefix-chain hypothesis.
+  - Thm 3: for 𝒟 = all divisors > 1 of P = ∏ p_j^{a_j} (**any exponents**), X(𝒟) = Σ_j A_j σ_j(x), x_j =
+    p_j^{−1} + … + p_j^{−a_j}, A_n = 1, −1, 0, 1, 1, −2, −9, −9, 50, … (signed-partition numbers). = Brief 101's formula.
+  - Remarks: "we have not been able to extend Theorem 2 to apply to non-square-free moduli. We believe this is
+    possible." All other results hold for non-square-free moduli. Thm 1 / Cor 1: a DCS with primes in {q_1..q_k} ⊆ 𝒫
+    can be moved to the k smallest primes of 𝒫 (any exponents).
+  - Cor 2: odd square-free ⇒ ≥ 18 primes (X > 0 for 3·5·…·61, X = 0.002596… with 17 odd primes).
+* **Simpson**, "Regular coverings of the integers by arithmetic progressions", Acta Arith. 45 (1985) 145–152
+  **[read: full, scan]**: proves Znám's conjecture: a regular (minimal) covering has ≥ Σ a_i(p_i − 1) + 1 progressions
+  (Cor. 2), via Thm 2 (count of moduli not dividing D). Nothing on odd moduli or lcm bounds.
+* **Berger–Felzenbaum–Fraenkel I**, Acta Arith. 45 (1986) 375–379 **[read: full, scan]**. Theorem (product-set
+  covers of the parallelepiped ∏[0, p_i^{s_i}), equivalently residue classes mod N = ∏ p_i^{s_i}, N odd): if
+  ψ(N) = ∏(1 + x_i) − Σ x_i − 1 < 1, x_i = (p_i^{s_i} − 1)/((p_i − 2)p_i^{s_i} + 1), then **no odd covering with
+  distinct moduli and lcm N**. Remark: x_i < 1/(p_i − 2) gives the exponent-free condition ∏(p_i−1)/(p_i−2) −
+  Σ 1/(p_i−2) > 2; "if n ≤ 4 then ψ < 1 (worst case 3, 5, 7, 11)". Intro: Selfridge's condition handles {3,5,7},
+  theirs {3,5,7,11}, "first proved by Churchhouse [1968], who conjectures the further extension to 3, 5, 7, 11, 13".
+* **BFF II**, Acta Arith. 48 (1987) 73–79 **[read: full, scan; proof read, not re-verified]**. Theorem: for an odd
+  covering with distinct moduli and lcm N = ∏_{i=1}^n p_i^{s_i}, necessarily g(w̄, z̄) ≥ 2, where
+  g = (1+w)∏_{i≥2}(1+z_i) − w − (1+w−z_1)Σ_{i≥2} z_i − z_1z_2z_3z_4z_5(z_2^{−1} + 2z_3^{−1} + 3z_4^{−1} + 3z_5^{−1}),
+  w̄ = (p_1^{s_1}−1)/((p_1−2)p_1^{s_1}+1), z̄_1 = (p_1^{s_1−1}−1)/((p_1−2)p_1^{s_1}+1),
+  z̄_i = (p_i^{s_i}−1)/((p_i−3)p_i^{s_i}+2) (i ≥ 2). Consequence stated: **n ≥ 6, i.e. ω(Q) ≥ 6**, which proves
+  Churchhouse's {3,5,7,11,13} conjecture. Proof: product-set geometry plus a forest inclusion–exclusion lemma.
+* **Guo–Sun**, arXiv:math/0412217 **[read: §1]**: summarises BFF (11 primes for square-free via their second
+  inequality) and SZ (18); proves 22. **Dai–Li–Li–Yi**, arXiv:2611.15110 **[read: §1, §2.4, App. A.1]**: Lemma 2.11 is
+  Shearer's lemma with proof (= Theorem A); used for the min-modulus bound (Thm 1.3(i), 23-smooth block, 512 "Shearer
+  support polynomials"), not for odd lcm bounds. **BBMST** Invent. 2022 (arXiv:1811.03547) **[read: grep of full text]**:
+  the distortion method explicitly avoids the local lemma; nothing on Shearer. **BBMST square-free** (arXiv:1901.11465)
+  cites SZ only historically. **Klein–Koukoulopoulos–Lemieux** (arXiv:2212.01299v2) and **Cummings–Filaseta–Trifonov**
+  (arXiv:2211.08548) **[read: full-text search]**: distortion method; no Shearer/Lovász, nothing on odd coverings.
+* **Crittenden–Vanden Eynden**, PAMS 24 (1970) 475–481 **[read: title/abstract only]**: n progressions covering
+  [1, 2ⁿ] cover ℤ. Not about odd coverings or lcm bounds.
+* **Churchhouse 1968** (Computers in Mathematical Research, 20–36) **[not reachable; content per BFF I]**.
+
+### 6.3 McNew–Setty (arXiv:2507.23041)
+
+arXiv lists only v1 (30 Jul 2025) and v2 (10 Feb 2026), no comments field, no journal reference. Lemma 4.10 is
+word-for-word the same in v1 and v2 ("any set (or multiset) of moduli", one-line proof) **[read: both versions]**.
+Neither version cites SZ, BFF or Shearer. No erratum or later version found (arXiv listing; web search).
+
+### 6.4 The BFF tests as an lcm bound (computed exact, `lit3/bff_scan.py`)
+
+For every odd non-deficient n (deficient n are excluded by 2L ≤ σ(L), Lean), test BFF I (f(x̄) = ψ + 1 ≥ 2) and, for
+ω(n) ≥ 5, BFF II (g ≥ 2), primes labelled increasingly (any labeling is allowed by the theorem; `bffperm.py`
+checks that increasing is the minimiser on the tested n). Counts of odd non-deficient n match Briefs 100–101.
+
+* ≤ 10⁸: all 205,366 excluded (47 s). ≤ 2.2·10⁸: 450,566 tested, **one survivor, 218,243,025 = 3³5²7·11·13·17·19**
+  (g = 2.0578). Brief 101's barrier 11,486,475 has g = 1.897 < 2 (excluded); its worst case 4,729,725 has g = 1.805.
+* BFF I alone stops at 6,891,885 (below Brief 101's bound); BFF II is what carries the range.
+* Heuristic (`bffsearch.py`, 31-smooth n ≤ 10¹²): 4906 survivors, the smallest three 218,243,025, 241,215,975,
+  264,188,925.
+
+**So: every odd covering has lcm ≥ 218,243,025** (lit: BFF II 1987, refereed, proof read but not re-checked here; +
+computed exact). I found this number nowhere in print; the papers that cite BFF quote only the prime-count
+consequences. It supersedes Brief 101's 11,486,475 and the Theorem A route for the lcm question; Theorem A's value is
+now the minU lower bounds and the Lemma 4.10 analysis.
+
+### 6.5 Consequences for the plan
+
+* Brief 102 (Theorem A in Lean) still gives a certified bound past 10⁴ up to 11,486,475 and subsumes the fibre route;
+  it is the right first formal target because its proof is short. A Lean proof of BFF II (combinatorial geometry of
+  product sets, a forest lemma, explicit rational g) would push the certified bound to 218,243,025; it should be
+  preceded by an independent paper check of BFF II's proof (§2 of the paper, two pages).
+* Anything stated as new about {3,5,7,11}-smooth or ω(Q) ≤ 5 odd coverings should cite Churchhouse 1968 / BFF 1986–87.
