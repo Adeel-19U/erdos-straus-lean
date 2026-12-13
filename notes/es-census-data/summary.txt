@@ -1,0 +1,103 @@
+## 0. cross-check p < 1e5: primes 273 solutions 17137 mismatches (fI,fII) 0
+
+## 1. exact census, all hard primes < 1e6: 2370 primes; 285716 solutions
+[1e+03,1e+04) n=27 mean f=30.4 (fI 19.8, fII 10.6) min f=9 max f=59 f/log^3p=0.0499 var/mean=5.03 share TypeI=0.652 share a>1=0.663 share e composite=0.437 share TypeI with e>1e4=0.048
+[1e+04,1e+05) n=246 mean f=66.3 (fI 43.6, fII 22.7) min f=23 max f=116 f/log^3p=0.0526 var/mean=5.54 share TypeI=0.658 share a>1=0.720 share e composite=0.505 share TypeI with e>1e4=0.135
+[1e+05,3e+05) n=492 mean f=100.0 (fI 66.4, fII 33.7) min f=45 max f=175 f/log^3p=0.0554 var/mean=5.90 share TypeI=0.664 share a>1=0.741 share e composite=0.544 share TypeI with e>1e4=0.190
+[3e+05,6e+05) n=704 mean f=125.5 (fI 83.6, fII 41.9) min f=52 max f=209 f/log^3p=0.0572 var/mean=6.14 share TypeI=0.666 share a>1=0.755 share e composite=0.563 share TypeI with e>1e4=0.225
+[6e+05,1e+06) n=901 mean f=145.4 (fI 97.8, fII 47.6) min f=73 max f=284 f/log^3p=0.0580 var/mean=7.02 share TypeI=0.673 share a>1=0.766 share e composite=0.576 share TypeI with e>1e4=0.251
+fit log f = -4.021 + 3.441 log log p over p in [1e4,1e6) (exponent of log p; Elsholtz-Tao average: 3)
+ten smallest f (p, f, fI, fII): [(2521, 9, 6, 3), (1201, 11, 7, 4), (3361, 15, 13, 2), (1009, 19, 11, 8), (1129, 19, 14, 5), (4201, 20, 13, 7), (1801, 23, 12, 11), (2689, 23, 14, 9), (9601, 23, 17, 6), (20521, 23, 14, 9)]
+p<1e6: first solution (least e; all kinds present at that e), n=2370:
+    595 I a=1 e prime & I a>1 e prime
+    558 II a=1 e prime & II a>1 e prime
+    334 II a=1 e prime
+    314 I a=1 e prime
+    175 I a=1 e prime & I a>1 e prime & II a=1 e prime & II a>1 e prime
+    120 I a=1 e prime & I a>1 e prime & II a=1 e prime
+    102 I a=1 e prime & II a=1 e prime & II a>1 e prime
+    58 I a=1 e prime & II a=1 e prime
+    35 II a>1 e prime
+    15 I a=1 e comp & I a>1 e comp
+    12 II a=1 e comp & II a>1 e comp
+    10 I a=1 e prime & I a>1 e prime & II a>1 e prime
+    8 I a=1 e comp
+    7 I a=1 e prime & II a>1 e prime
+    4 I a>1 e prime & II a=1 e prime & II a>1 e prime
+    4 I a=1 e comp & I a>1 e comp & II a=1 e comp & II a>1 e comp
+    3 I a=1 e comp & I a>1 e comp & II a=1 e comp
+    3 I a>1 e prime
+    3 II a=1 e comp
+    2 I a>1 e prime & II a=1 e prime
+    2 II a>1 e comp
+    2 I a=1 e comp & I a>1 e comp & II a>1 e comp
+    2 I a>1 e prime & II a>1 e prime
+    1 I a=1 e comp & II a>1 e comp
+    1 I a=1 e comp & II a=1 e comp
+   rank of least e in the list 3,7,11,...: median 1.0, max 15; least e max 59
+p<1e6: least e overall = least e with a=1 for 2328/2370; otherwise a=1 needs e larger by factor median 1.5714285714285714 (max 12.272727272727273)
+
+## 2. the 200 hardest primes < 1e10 vs 2,000 matched hard primes (Type II exact; Type I exact for e <= 2e4)
+top200: n=200 fII mean 137.4 median 144.0 min 11 var/mean 14.61; fII/log^3p mean 0.0146; fI(e<=2e4) mean 110.5 min 13; TypeII a=1 share 0.222, e composite share 0.658
+matched: n=2000 fII mean 192.3 median 199.0 min 15 var/mean 19.75; fII/log^3p mean 0.0208; fI(e<=2e4) mean 172.4 min 22; TypeII a=1 share 0.260, e composite share 0.589
+top200 fII percentile within its 10 matched controls: mean 0.050 (0.5 = no difference); share below all 10: 0.720
+top200 (e<=2e4 both types): first solution (least e; all kinds present at that e), n=200:
+    110 II a>1 e prime
+    30 I a>1 e prime
+    22 I a>1 e comp
+    21 II a>1 e comp
+    4 I a>1 e prime & II a>1 e prime
+    2 I a=1 e comp & I a>1 e comp
+    2 II a=1 e comp & II a>1 e comp
+    1 II a=1 e prime
+    1 I a>1 e prime & II a=1 e prime
+    1 I a=1 e prime & I a>1 e prime
+    1 I a>1 e comp & II a=1 e comp & II a>1 e comp
+    1 I a=1 e prime & I a>1 e prime & II a=1 e prime & II a>1 e prime
+    1 I a=1 e comp
+    1 I a=1 e comp & I a>1 e comp & II a>1 e comp
+    1 I a=1 e comp & I a>1 e comp & II a=1 e comp & II a>1 e comp
+    1 I a>1 e comp & II a>1 e comp
+   rank of least e in the list 3,7,11,...: median 6.0, max 18; least e max 71
+matched (e<=2000 both types): first solution (least e; all kinds present at that e), n=2000:
+    518 I a=1 e prime & I a>1 e prime
+    443 II a=1 e prime & II a>1 e prime
+    424 I a=1 e prime & I a>1 e prime & II a=1 e prime & II a>1 e prime
+    162 I a=1 e prime
+    152 II a=1 e prime
+    129 I a=1 e prime & I a>1 e prime & II a=1 e prime
+    104 I a=1 e prime & II a=1 e prime & II a>1 e prime
+    36 I a=1 e prime & II a=1 e prime
+    6 II a>1 e prime
+    5 I a=1 e comp & I a>1 e comp
+    5 I a=1 e prime & I a>1 e prime & II a>1 e prime
+    4 I a=1 e comp & I a>1 e comp & II a=1 e comp & II a>1 e comp
+    4 II a=1 e comp & II a>1 e comp
+    3 I a>1 e prime & II a=1 e prime
+    2 I a=1 e comp
+    1 I a>1 e prime & II a=1 e prime & II a>1 e prime
+    1 II a=1 e comp
+    1 I a>1 e prime
+   rank of least e in the list 3,7,11,...: median 1.0, max 7; least e max 27
+top200: least e overall = least e with a=1 for 12/200; otherwise a=1 needs e larger by factor median 2.5652173913043477 (max 12.272727272727273)
+matched: least e overall = least e with a=1 for 1993/2000; otherwise a=1 needs e larger by factor median 1.5714285714285714 (max 1.7272727272727273)
+
+## 3. generalised main term (all real characters: MR; principal + Jacobi: MJ); W = ordered witness pairs (a,b), ab | N, e | a+b
+p<1e6 E=103: sum W/sum MR=0.972 (MJ 0.968); Spearman(MR,W)=0.971, (MR,f)=0.778; AUC(bottom-10% W by MR)=0.985; #W=0: 0; MR==MJ for 1/2370
+p<1e6 E=499: sum W/sum MR=0.900 (MJ 0.889); Spearman(MR,W)=0.939, (MR,f)=0.860; AUC(bottom-10% W by MR)=0.975; #W=0: 0; MR==MJ for 0/2370
+p<1e6 E=1999: sum W/sum MR=0.815 (MJ 0.802); Spearman(MR,W)=0.917, (MR,f)=0.895; AUC(bottom-10% W by MR)=0.975; #W=0: 0; MR==MJ for 0/2370
+top200 E=103: sum W/sum MR=0.877 (MJ 0.871); Spearman(MR,W)=0.916, (MR,f)=0.447; AUC(bottom-10% W by MR)=0.953; #W=0: 0; MR==MJ for 3/200
+top200 E=499: sum W/sum MR=0.912 (MJ 0.905); Spearman(MR,W)=0.934, (MR,f)=0.728; AUC(bottom-10% W by MR)=0.970; #W=0: 0; MR==MJ for 0/200
+top200 E=1999: sum W/sum MR=0.886 (MJ 0.877); Spearman(MR,W)=0.939, (MR,f)=0.827; AUC(bottom-10% W by MR)=0.978; #W=0: 0; MR==MJ for 0/200
+matched E=103: sum W/sum MR=0.990 (MJ 0.988); Spearman(MR,W)=0.992, (MR,f)=0.745; AUC(bottom-10% W by MR)=0.997; #W=0: 0; MR==MJ for 2/2000
+matched E=499: sum W/sum MR=0.965 (MJ 0.959); Spearman(MR,W)=0.984, (MR,f)=0.858; AUC(bottom-10% W by MR)=0.992; #W=0: 0; MR==MJ for 0/2000
+matched E=1999: sum W/sum MR=0.935 (MJ 0.927); Spearman(MR,W)=0.977, (MR,f)=0.909; AUC(bottom-10% W by MR)=0.992; #W=0: 0; MR==MJ for 0/2000
+squares (Brief 131 list, 2995 squares in [1e9,2e9), e <= 9999 both kinds, prime and composite e): nonzero W/MR/MJ entries: 0; solutions found: 0
+
+## 4. main term vs the total count f (normalised by log^3 p; f = fI + fII, fI truncated at e <= 2e4 for the big runs)
+p<1e6 E = 103 : AUC(bottom-10% of f/log^3 p by MR/log^3 p) = 0.871 ; Spearman = 0.713
+p<1e6 E = 1999 : AUC(bottom-10% of f/log^3 p by MR/log^3 p) = 0.83 ; Spearman = 0.675
+top200 E = 103 : AUC(bottom-10% of f/log^3 p by MR/log^3 p) = 0.624 ; Spearman = 0.405
+top200 E = 1999 : AUC(bottom-10% of f/log^3 p by MR/log^3 p) = 0.729 ; Spearman = 0.61
+matched E = 103 : AUC(bottom-10% of f/log^3 p by MR/log^3 p) = 0.911 ; Spearman = 0.794
+matched E = 1999 : AUC(bottom-10% of f/log^3 p by MR/log^3 p) = 0.92 ; Spearman = 0.84
