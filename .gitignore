@@ -5,3 +5,4 @@ scripts/*.json
 .audit/
 scripts/data/
 optimality/.lake
+optimality/.stmt/
