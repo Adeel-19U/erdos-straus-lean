@@ -88,3 +88,10 @@ target. -/
 #print axioms Xi5.thirteen_inv_not_in_witness
 #print axioms Xi5.tau_not_in_witness
 #print axioms Xi5.tau_inv_not_in_witness
+#print axioms Xi5.infinite_primes_no_small_witness
+#print axioms Xi5.infinite_primes_no_small_witness_modulus
+#print axioms Xi5.infinite_primes_no_small_witness_inv
+#print axioms Xi5.two_infinite_primes_no_small_witness
+#print axioms Xi5.two_infinite_primes_no_small_witness_modulus
+#print axioms Xi5.two_infinite_primes_no_small_witness'
+#print axioms Xi5.two_inv_infinite_primes_no_small_witness
