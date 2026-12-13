@@ -12,7 +12,11 @@ way.**
 
 ## Headline results (Lean, standard axioms only)
 
-* **`odd_covering_lcm_gt_100000`: every odd covering (distinct moduli `> 1`) has lcm `> 100000`.**
+* **`odd_covering_lcm_ge_6891885`: every odd covering (distinct moduli `> 1`) has lcm `≥ 6891885`** (BFF 1986 condition I's
+  frontier; supersedes `odd_covering_lcm_gt_100000`).
+* `bff2`: Berger–Felzenbaum–Fraenkel's 1987 condition II, `g(w̄, z̄) ≥ 2` for the lcm of any odd covering (labels with
+  `3 ∉ {p₂..p₅}`, gap G1 as filled in `notes/e7/bff.md`). No per-n certificate yet.
+* `Z_divisorsGtOne`: Simpson–Zeilberger's closed form for Z over divisor sets (Touchard form); `not_MSLemma410_n2`.
 * `bff1`: Berger–Felzenbaum–Fraenkel's 1986 condition I, `ψ(lcm) ≥ 1` for every covering with distinct moduli
   `> 1` (oddness not needed), with per-`n` certificates.
 * `not_MSLemma410`: McNew–Setty's Lemma 4.10 (arXiv:2507.23041), stated for arbitrary finite sets of moduli, is
@@ -39,6 +43,9 @@ All under `Erdos7/`; `Erdos7.lean` imports them all, and `Audit.lean` lists the 
 | `BFF1.lean` | **`bff1`**: BFF 1986 condition I, `1 ≤ psiN lcm` for every covering with distinct moduli `> 1`; `not_covers_of_psiN_lt`. Our own write-up of BFF's argument in the CRT picture. |
 | `BFF1Cert.lean` | Per-`n` certificates for condition I: `psiN_lt_one_of_psiCheck`, `CongSys.not_covers_of_psiCheck` (trial-division factorisation and `ψ(n) < 1` in `ℕ`); `psiCheck_945`, `psiCheck_4729725`, `not_covers_lcm_4729725`. |
 | `BFF2Core.lean` | Core lemmas of BFF 1987 (condition II), not yet assembled: forest lemma `forest_union_card` and its Figure 1 instance `fig1_union_card` (edges checked, `fig1_edges`, `fig1_disjoint`); product sets and blocks (`card_filter_restr`, `card_image_restr`, `uI_le` = (★), `card_filter_restr_pair`); block counts `alpha_prod`; slab identities (`y_eq`, `wbar_eq`, `zbar_eq`); `multilinear_le` and `fig1_F_le` (gap G1 on Figure 1). |
+| `BFF1Range.lean`, `BFF1RangeCert.lean` | Pruned DFS over factorisations run in the kernel (`go_sound`, `psiN_mul_le`); **`odd_covering_lcm_ge_6891885`**; general `odd_covering_lcm_ge_of_bffRange`. |
+| `BFF2.lean` | **`bff2`**: BFF 1987 condition II assembled (CRT slabs, enlargement, block counts, forest lemma, G1). |
+| `SZDiv.lean`, `SZN2.lean` | **`Z_divisorsGtOne`** (SZ closed form, divisor side), `cTZ_eq_compBell_all`; `Z_Dn2` and **`not_MSLemma410_n2`** (Brief 101's original counterexample D(80) ∪ D(n₂)). |
 | `SZForm.lean` | Product formula `Z_union_coprime` (`Z_{A∪B} = Z_A·Z_B` for coprime blocks); cliques `Z_clique`, `Z_clique_expand`; `MSLemma410` (McNew–Setty's Lemma 4.10 for sets), the refutation scheme `not_MSLemma410_of`, `cover80`, `Z_D80`, and **`not_MSLemma410`** (with the clique `B₃` of 136 moduli). |
 | `SZClosed.lean` | The prime-set side of the Simpson–Zeilberger closed form: Touchard values `cT`, the recursion `GP_insert`, and `cTZ_eq_compBell` (complementary Bell numbers, `k ≤ 12`). The divisor side, hence the closed form itself, is **not** done. |
 
