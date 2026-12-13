@@ -257,7 +257,9 @@ v_p(f); I1: v_p(d); I2: v_p(acf); II3: v_p(de); I3: v_p(d), with p ∤ f). They 
 integers and for classes (`II1_class` … `I3_class`), and for the Type II witnesses the
 certificates use (`witII_parity`). These are necessary conditions on any family class that
 covers a near-square; they settle no new class of the eight statements. The families are taken
-as tabled; their match with Elsholtz–Tao's paper and with `famOK` kinds 5–10 is not formalized.
+as tabled; their match with Elsholtz–Tao's paper was checked by hand (Brief 16), not formalized. Their
+link to the tree's `famOK` kinds 5–10 is formalized (`Optimality/FamLink.lean`: `famOfTag_fam`,
+`entryOK_toFam`).
 
 **An explicit density bound, proved.** `optimality/Density.lean` derives from `ES_salez7`
 that for every X at most 145,280 · (⌊X / 892,371,480⌋ + 1) integers 1 ≤ n ≤ X have no solution

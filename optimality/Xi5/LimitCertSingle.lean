@@ -9,8 +9,8 @@ residue mod 13 is a non-residue lies in a family class whose modulus divides 13�
 
 Because the class is determined modulo p·N, this is the profinite statement: the point ξ(u), which
 is u at p and 1 at every other prime, lies in a family class for every non-residue u at p = 11 or 13.
-(Indeed every ξ with ξ ≡ 1 mod N and ξ_p a non-residue does.) So no single-prime point at 11 or 13
-is in X. The modulus dividing p·N records level 1 at p.
+(Indeed every ξ with ξ ≡ 1 mod N and ξ_p a non-residue does.) So no point ξ(u) with u a non-residue
+at 11 or 13 is in X. (For u a square, ξ(u) is a square of a unit, which no family class contains.) The modulus dividing p·N records level 1 at p.
 
 The certificates (`LimitCertSingleData.lean`, 5 and 6 entries) are checked by `decide +kernel`: each
 entry's residues, positivity of the parameters, membership of its residue in its class, and that
