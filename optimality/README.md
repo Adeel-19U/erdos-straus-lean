@@ -462,6 +462,23 @@ divisor d with e ∣ a + d; `CondI e a n` the same with N = (e·n + 1)/4.
   `conjecture_of_hypED`. Whether `HypEQ`/`HypED` hold for any B is open (data and heuristics: brief 85 note).
 
 No file here proves anything unconditional about the conjecture beyond the reformulations.
+
+## The square barrier (`Optimality/SquareBarrier.lean`, brief 125)
+
+Elsholtz–Tao (2013), Proposition 1.6, in the project's divisor form, for **every** s (no coprimality, no descent):
+
+* `typeII_square`: a, b > 0 and e ∣ a + b ⇒ ¬ 4ab ∣ s² + e. Proof: with a + b = ef, s² + e = 4abc,
+  (4acf − 1)(4bcf − 1) = c(2fs)² + 1, so J(−c | 4acf − 1) = 1, against `jacobi_neg_of_succ_eq` (J(−c | M) = −1
+  whenever M ≡ −1 (mod 4c)).
+* `typeI_square`: a, b > 0 and e ∣ a + b ⇒ ¬ 4ab ∣ e·s² + 1. Proof: e ≡ 3 (mod 4), and every x with 4x ∣ es² + 1
+  has J(x | e) = 1 (`jacobi_eq_one_of_dvd`, via `jacobi_recip_three`); but J(b | e) = −J(a | e).
+* `noWitnessWith_square`, `not_condII_square`, `not_condI_square`: no kind-2 `witOK` witness and no kind-1 witness
+  with c·e = a + b, at any modulus; no `CondII`/`CondI`. `witOK_nine`: the restriction c·e = a + b is needed
+  (9 has the imprimitive kind-1 witness (1, 1, 4, 3)).
+* `square_wall`: gcd(s, 210) = 1 ⇒ s² mod 840 ∈ `EXC` and no such witness (`sq_mod_840_mem_EXC`, by `decide`).
+  So Type I/II arguments for primes in Mordell's classes must use primality. (Every hard prime < 10¹² has a
+  witness: computed, not formalised.)
+
 ## Lemma 1 and Theorem 2 of Brief 64: where (★) is not silent, the point is covered (`Xi5/NonSq.lean`, brief 67)
 
 (★) is 4μk·abc = μa + μc + ab + τbc with a + τc = μZ; `StarZL τ Z` says Z is such a value (same body
