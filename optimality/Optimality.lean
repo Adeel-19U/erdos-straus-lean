@@ -21,3 +21,4 @@ import Xi5.PtsToPrimes
 import Xi5.HardResidues
 import Xi5.ExcSmall
 import Xi5.TauGeneral
+import Xi5.ZListsTable
