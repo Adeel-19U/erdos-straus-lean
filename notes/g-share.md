@@ -124,7 +124,61 @@ python3 scripts/analysis/gshare_check.py 100000000 Base.lean               # ind
 Checks done: prime counts per decade equal Brief 15's `decades.tsv`; `gshare_check.py` (sympy primes,
 G_ℓ by the note's −e / −1/e formula, unit squares by brute force) reproduces every count of
 `gshare.c` for p < 10⁸ (`g-share-data/check-1e8.txt`); `gshare_one.c` reproduces ℓ(p) = 49,697 and
-541,631 from the table route. Not done: an independent re-run of the S7/G counts above 10⁸.
+541,631 from the table route. The independent re-run of the S7/G counts above 10⁸ was done by Brief 91 (§4).
 
 Files: `g-share-data/gshare-1e10.txt` (D = per-decade counts, H = histogram of ℓ(p), R = records),
 `g-share-data/nohit-1e10.tsv` (the 230 primes, S7 flag, ℓ(p), 0 = none ≤ 10⁷), `g-share-data/check-1e8.txt`.
+
+## 4. Independent re-run to 10¹⁰ (Brief 91)
+
+Branch `delegate/g-share-check` (from `research-notes`), 2026-12-13. New code in `scripts/analysis/gcheck/`,
+written from the Lean statements on main, without reading Brief 71's scripts (only its output files, for the
+comparison at the end). **Computed.**
+
+What was recomputed, and how it differs from Brief 71's route:
+- **G_ℓ** (`gsets.c lit`): `gEnum`/`gSet` of `GTable.lean` transcribed loop for loop (e over `List.range (a+b+1)`,
+  Type I residue by the first r in `List.range ℓ`, `getD 0`). It equals all 16 `gSet_eq_ℓ` Finsets of GTable.lean
+  (`check_gtable.py`) and the divisor/inverse version (`gsets.c fast`) for every prime 5 ≤ ℓ ≤ 30,000; mean |G_ℓ| 14.04 for ℓ ≤ 10⁴.
+- **S7** (`gcheck.c`): the hypothesis `hsq` of `salez_892371480` read literally: a bitmap of a·a mod 892,371,480 over
+  every a < M prime to M (142,560 unit squares). The 2,720 classes are read from the theorem's own statement in
+  `Solution.lean` (`extract_listed.py`; identical as a set to `salez7Listed0..2` in Base.lean). None of the
+  listed classes is a unit square.
+- **Hard primes**: sieved class by class (n = c + 840j, c ∈ {1, 121, 169, 289, 361, 529}), not a segmented sieve of all n.
+
+**Result: everything matches.** Total 14,215,707 hard primes < 10¹⁰. All seven per-decade rows of `gshare-1e10.txt`
+(D lines: N, S7-left, covered/left at ℓ ≤ 13, 61, 1000, 10⁴, Salez-7-left and left, max ℓ(p) and where, none) are
+identical, so are the 15 record rows (R) and the histogram of ℓ(p) (H; Brief 71's file has one more row, `H 0 230 29`,
+the "none ≤ 10⁴" bucket, which here is the `none` column). The 230 primes with no ℓ ≤ 10⁴ are the same, with the same
+S7 flag, and the least ℓ found by `tail.c` (ℓ ≤ 10⁷, from `gsets fast`) equals `nohit-1e10.tsv` for all 230;
+p = 40,238,641 again has none ≤ 10⁷. Nothing failed to match. Run time: about 5 s for the main count, 9 s for the tail.
+
+**The Salez-7-left primes split** (unit square mod 892,371,480 vs one of the 2,720 listed classes; the two are disjoint):
+
+| p in | hard primes | Salez-7-left | unit square | listed |
+|---|---|---|---|---|
+| [10³, 10⁴) | 27 | 0 | 0 | 0 |
+| [10⁴, 10⁵) | 246 | 2 (0.813%) | 1 (0.407%) | 1 (0.407%) |
+| [10⁵, 10⁶) | 2,097 | 31 (1.478%) | 30 (1.431%) | 1 (0.048%) |
+| [10⁶, 10⁷) | 18,143 | 441 (2.431%) | 427 (2.354%) | 14 (0.077%) |
+| [10⁷, 10⁸) | 158,955 | 4,663 (2.934%) | 4,567 (2.873%) | 96 (0.060%) |
+| [10⁸, 10⁹) | 1,408,113 | 43,807 (3.111%) | 42,949 (3.050%) | 858 (0.061%) |
+| [10⁹, 10¹⁰) | 12,628,126 | 400,000 (3.168%) | 392,433 (3.108%) | 7,567 (0.060%) |
+| **all** | **14,215,707** | **448,944 (3.158%)** | **440,407 (3.098%)** | **8,537 (0.060%)** |
+
+Limits [paper, as in §2]: unit squares 142,560/4,561,920 = 3.125 %, listed 2,720/4,561,920 = 0.0596 %. The listed
+share is already at its limit from 10⁷; the unit-square share approaches 3.125 % from below (3.108 % in the last
+decade), so 97.6 % of the Salez-7-left primes are unit squares, the classes no polynomial identity reaches
+(`no_poly_of_unit_square`). All 29 primes left by both theorems (S7 and G with ℓ ≤ 10⁴), including 40,238,641, are unit squares; none is in a listed class.
+
+Reproduce (from `scripts/analysis/gcheck/`, main checked out as `<main>`):
+
+```
+gcc -O2 -o gsets gsets.c && ./gsets 5 10000 lit > gsets.txt
+python3 check_gtable.py <main>/optimality/Optimality/GTable.lean gsets.txt     # 16 tables, no mismatch
+python3 extract_listed.py <main>/Solution.lean <main>/ErdosStraus/Salez7/Base.lean > listed.txt
+gcc -O3 -march=native -o gcheck gcheck.c -lm && ./gcheck 10000000000 gsets.txt listed.txt nohit.tsv > check.txt   # 5 s, 1.1 GB
+gcc -O2 -o tail tail.c && ./gsets 5 10000000 fast | ./tail nohit.tsv > tail.tsv                                  # 9 s
+```
+
+Files: `g-share-data/check-1e10-b91.txt` (D, R, H as in `gshare-1e10.txt`; SPLIT = the table above),
+`g-share-data/tail-1e7-b91.tsv` (the 230 primes, S7 flag, least ℓ ≤ 10⁷, 0 = none).
