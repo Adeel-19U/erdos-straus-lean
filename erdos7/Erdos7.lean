@@ -13,3 +13,5 @@ import Erdos7.BFF1Cert
 import Erdos7.BFF2Core
 import Erdos7.SZForm
 import Erdos7.SZClosed
+import Erdos7.SZDiv
+import Erdos7.SZN2

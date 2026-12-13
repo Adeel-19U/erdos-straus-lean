@@ -209,3 +209,13 @@ import Erdos7
 #print axioms Erdos7.GP_insert
 #print axioms Erdos7.cT_one_eq_cTZ
 #print axioms Erdos7.cTZ_eq_compBell
+-- Brief 118: Simpson–Zeilberger closed form, divisor side; n₂; general cT(1,k) = B̃(k)
+#print axioms Erdos7.sum_fF
+#print axioms Erdos7.Z_DF
+#print axioms Erdos7.Z_divisorsGtOne
+#print axioms Erdos7.sum_choose_stirling
+#print axioms Erdos7.cT_eq_touchard
+#print axioms Erdos7.cTZ_eq_compBell_all
+#print axioms Erdos7.Z_divisorsGtOne_one
+#print axioms Erdos7.Z_Dn2
+#print axioms Erdos7.not_MSLemma410_n2
