@@ -1,0 +1,18 @@
+# Brief 53: print the elaborated type (pp.all) of every theorem in Audit.lean, for diffing before/after a change.
+# usage: python3 scripts/xi5/statement_dump.py optimality/Audit.lean > Dump.lean; (cd optimality && lake env lean ../Dump.lean)
+import re,sys
+src=open(sys.argv[1]).read()
+names=re.findall(r'^#print axioms (\S+)',src,re.M)
+imps=re.findall(r'^import \S+',src,re.M)
+print("\n".join(imps))
+print("open Lean Meta Elab Command")
+print("set_option pp.all true")
+print("set_option pp.oneline false")
+print("#eval show CommandElabM Unit from do")
+print("  let env ← getEnv")
+print("  for n in ([" + ", ".join("`"+n for n in names) + "] : List Name) do")
+print("    match env.find? n with")
+print("    | none => IO.println s!\"MISSING {n}\"")
+print("    | some ci => do")
+print("      let s ← liftTermElabM (do let f ← ppExpr ci.type; pure (toString f))")
+print("      IO.println s!\"=== {n}\\n{s}\"")

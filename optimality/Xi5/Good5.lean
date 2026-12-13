@@ -2,18 +2,35 @@ import Xi5.L5AB0_0
 import Xi5.L5AB0_1
 import Xi5.L5AB0_2
 import Xi5.L5AB0_3
+import Xi5.L5AB0_4
+import Xi5.L5AB0_5
+import Xi5.L5AB0_6
+import Xi5.L5AB0_7
 import Xi5.L5AB1_0
 import Xi5.L5AB1_1
 import Xi5.L5AB1_2
 import Xi5.L5AB1_3
+import Xi5.L5AB1_4
+import Xi5.L5AB1_5
+import Xi5.L5AB1_6
+import Xi5.L5AB1_7
 import Xi5.L5AB2_0
 import Xi5.L5AB2_1
 import Xi5.L5AB2_2
 import Xi5.L5AB2_3
+import Xi5.L5AB2_4
+import Xi5.L5AB2_5
+import Xi5.L5AB2_6
+import Xi5.L5AB2_7
 import Xi5.L5AB3_0
 import Xi5.L5AB3_1
 import Xi5.L5AB3_2
 import Xi5.L5AB3_3
+import Xi5.L5AB3_4
+import Xi5.L5AB3_5
+import Xi5.L5AB3_6
+import Xi5.L5AB3_7
+import Xi5.L5AB3_8
 import Xi5.L5B_0
 import Xi5.L5B_1
 import Xi5.L5B_2
@@ -62,19 +79,19 @@ open Xi5
 
 theorem abOK0 : ABOK 1419857 5 567943 :=
   ABOK.of_box (A := 1064893) (by norm_num)
-    (Box.mergeA (Box.mergeA L5AB0_0_all L5AB0_1_all) (Box.mergeA L5AB0_2_all L5AB0_3_all))
+    (Box.mergeA (Box.mergeA (Box.mergeA L5AB0_0_all L5AB0_1_all) (Box.mergeA L5AB0_2_all L5AB0_3_all)) (Box.mergeA (Box.mergeA L5AB0_4_all L5AB0_5_all) (Box.mergeA L5AB0_6_all L5AB0_7_all)))
 
 theorem abOK1 : ABOK 1419857 567943 5 :=
   ABOK.of_box (A := 1064893) (by norm_num)
-    (Box.mergeA (Box.mergeA L5AB1_0_all L5AB1_1_all) (Box.mergeA L5AB1_2_all L5AB1_3_all))
+    (Box.mergeA (Box.mergeA (Box.mergeA L5AB1_0_all L5AB1_1_all) (Box.mergeA L5AB1_2_all L5AB1_3_all)) (Box.mergeA (Box.mergeA L5AB1_4_all L5AB1_5_all) (Box.mergeA L5AB1_6_all L5AB1_7_all)))
 
 theorem abOK2 : ABOK 1419857 7 811347 :=
   ABOK.of_box (A := 1064893) (by norm_num)
-    (Box.mergeA (Box.mergeA L5AB2_0_all L5AB2_1_all) (Box.mergeA L5AB2_2_all L5AB2_3_all))
+    (Box.mergeA (Box.mergeA (Box.mergeA L5AB2_0_all L5AB2_1_all) (Box.mergeA L5AB2_2_all L5AB2_3_all)) (Box.mergeA (Box.mergeA L5AB2_4_all L5AB2_5_all) (Box.mergeA L5AB2_6_all L5AB2_7_all)))
 
 theorem abOK3 : ABOK 1419857 811347 7 :=
   ABOK.of_box (A := 1064893) (by norm_num)
-    (Box.mergeA (Box.mergeA L5AB3_0_all L5AB3_1_all) (Box.mergeA L5AB3_2_all L5AB3_3_all))
+    (Box.mergeA (Box.mergeA (Box.mergeA L5AB3_0_all L5AB3_1_all) (Box.mergeA L5AB3_2_all L5AB3_3_all)) (Box.mergeA (Box.mergeA L5AB3_4_all L5AB3_5_all) (Box.mergeA L5AB3_6_all (Box.mergeA L5AB3_7_all L5AB3_8_all))))
 
 theorem bOK : BOK 1419857 ok :=
   BOK.of_box (M := 709929) (by norm_num)

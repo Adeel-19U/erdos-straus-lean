@@ -16,7 +16,8 @@ namespace Xi5
 
 /-! ## Type ab -/
 
-/-- No ab-core solution at (a, t) for the target τ, where τ' is an inverse of τ mod P. The
+/-- No ab-core solution at (a, t) for the target τ, where τ' is an inverse of τ mod P. (The
+earlier checker; since Brief 53 the generated files use `abTwo` below.) The
 candidates A = 4atc − P are the A ≡ −4a²tτ' (mod P) with A ≤ (4a²t + P)/(P − τ). -/
 def abOne (P a t τ τ' : ℕ) : Bool :=
   allBelow ((4 * a * a * t + P) / (P - τ) / P + 1) fun i =>
@@ -71,12 +72,110 @@ theorem abOne_sound {P a t τ τ' c e : ℕ} (hP : 0 < P) (hτ : τ < P) (hinv :
 def limAB (P τ a : ℕ) : ℕ :=
   min (3 * P / (4 * a)) (if a < P - τ then P * (P - τ + 1) / (4 * a * (P - τ - a)) else 3 * P) + 1
 
+/-! ### The faster ab check (Brief 53)
+
+`abTwo` enumerates c directly: A = 4atc − P must be positive, so c ≥ P/(4at) + 1, and
+A ≤ (4a²t + P)/(P − τ). Usually one or two values of c remain, where `abOne` walked the
+residue class of A mod P (dozens of values). `abTwoF` is the same function in the kernel's
+primitive `Nat` operations (`abTwoF_eq`), and `limABF` is `limAB` written the same way. -/
+
+/-- The ab check at c = c₀ + j, with N = 4a²t + P and q = 4at: A = qc − P does not divide N, or
+N/A + τ ≢ 0 (mod P). -/
+def abTwoStep (P τ N q c₀ j : ℕ) : Bool :=
+  cond (Nat.beq (N % (q * (c₀ + j) - P)) 0)
+    (!Nat.beq ((N / (q * (c₀ + j) - P) + τ) % P) 0) true
+
+/-- No ab-core solution at (a, t) for the target τ: every c with
+P < 4atc ≤ (4a²t + P)/(P − τ) + P is ruled out by `abTwoStep`. -/
+def abTwo (P a t τ : ℕ) : Bool :=
+  allBelow (((4 * a * a * t + P) / (P - τ) + P) / (4 * a * t) + 1 - (P / (4 * a * t) + 1))
+    (abTwoStep P τ (4 * a * a * t + P) (4 * a * t) (P / (4 * a * t) + 1))
+
+/-- `abTwoStep` in primitive operations. -/
+def abTwoStepF (P τ N q c₀ j : ℕ) : Bool :=
+  cond (Nat.beq (Nat.mod N (Nat.sub (Nat.mul q (Nat.add c₀ j)) P)) 0)
+    (!Nat.beq (Nat.mod (Nat.add (Nat.div N (Nat.sub (Nat.mul q (Nat.add c₀ j)) P)) τ) P) 0) true
+
+/-- `abTwo` in primitive operations. -/
+def abTwoF (P a t τ : ℕ) : Bool :=
+  allBelow (Nat.sub (Nat.add (Nat.div (Nat.add (Nat.div (Nat.add (Nat.mul (Nat.mul (Nat.mul 4 a) a) t) P)
+      (Nat.sub P τ)) P) (Nat.mul (Nat.mul 4 a) t)) 1) (Nat.add (Nat.div P (Nat.mul (Nat.mul 4 a) t)) 1))
+    (abTwoStepF P τ (Nat.add (Nat.mul (Nat.mul (Nat.mul 4 a) a) t) P) (Nat.mul (Nat.mul 4 a) t)
+      (Nat.add (Nat.div P (Nat.mul (Nat.mul 4 a) t)) 1))
+
+theorem abTwoF_eq (P a t τ : ℕ) : abTwoF P a t τ = abTwo P a t τ := rfl
+
+theorem abTwo_sound {P a t τ c e : ℕ} (hP : 0 < P) (hτ : τ < P)
+    (hchk : abTwo P a t τ = true) (he : 0 < e)
+    (heq : 4 * a * t * c * e = 4 * a * a * t + P * e + P) (hd : P ∣ e + τ) : False := by
+  unfold abTwo abTwoStep at hchk
+  have h4 : P < 4 * a * t * c := by
+    have : P * e < 4 * a * t * c * e := by rw [heq]; omega
+    exact Nat.lt_of_mul_lt_mul_right this
+  set N := 4 * a * a * t + P with hN
+  set q := 4 * a * t with hq
+  have hq0 : 0 < q := by
+    rcases Nat.eq_zero_or_pos q with h | h
+    · rw [h, Nat.zero_mul] at h4; omega
+    · exact h
+  set A := q * c - P with hAdef
+  have hAe : A * e = N := by
+    rw [hAdef, Nat.sub_mul, heq]; omega
+  have hA0 : 0 < A := by omega
+  have heτ : P ≤ e + τ := Nat.le_of_dvd (by omega) hd
+  have hAle : A ≤ N / (P - τ) := by
+    rw [Nat.le_div_iff_mul_le (by omega)]
+    calc A * (P - τ) ≤ A * e := Nat.mul_le_mul_left _ (by omega)
+      _ = N := hAe
+  -- c₀ ≤ c ≤ (N/(P − τ) + P)/q
+  have hc0 : P / q + 1 ≤ c := by
+    have : P / q < c := (Nat.div_lt_iff_lt_mul hq0).mpr (by rw [Nat.mul_comm]; exact h4)
+    omega
+  have hc1 : c ≤ (N / (P - τ) + P) / q :=
+    (Nat.le_div_iff_mul_le hq0).mpr (by rw [Nat.mul_comm]; omega)
+  have hs := allBelow_spec hchk (c - (P / q + 1)) (by omega)
+  rw [show P / q + 1 + (c - (P / q + 1)) = c by omega, ← hAdef] at hs
+  have k1 : Nat.beq (N % A) 0 = true := by
+    rw [Nat.beq_eq, ← hAe]; simp
+  have hNA : N / A = e := by rw [← hAe, Nat.mul_div_cancel_left _ hA0]
+  have k2 : Nat.beq ((N / A + τ) % P) 0 = true := by
+    rw [Nat.beq_eq, hNA]; exact Nat.mod_eq_zero_of_dvd hd
+  rw [k1, k2] at hs
+  exact absurd hs (by decide)
+
+/-- `limAB` in primitive operations. -/
+def limABF (P τ a : ℕ) : ℕ :=
+  Nat.add (cond (Nat.blt a (Nat.sub P τ))
+    (cond (Nat.ble (Nat.div (Nat.mul 3 P) (Nat.mul 4 a))
+        (Nat.div (Nat.mul P (Nat.add (Nat.sub P τ) 1)) (Nat.mul (Nat.mul 4 a) (Nat.sub (Nat.sub P τ) a))))
+      (Nat.div (Nat.mul 3 P) (Nat.mul 4 a))
+      (Nat.div (Nat.mul P (Nat.add (Nat.sub P τ) 1)) (Nat.mul (Nat.mul 4 a) (Nat.sub (Nat.sub P τ) a))))
+    (Nat.div (Nat.mul 3 P) (Nat.mul 4 a))) 1
+
+theorem limABF_eq (P τ a : ℕ) : limABF P τ a = limAB P τ a := by
+  have hb : ∀ x y : ℕ, Nat.blt x y = decide (x < y) := fun x y =>
+    Bool.eq_iff_iff.mpr (by rw [Nat.blt_eq, decide_eq_true_iff])
+  have hl : ∀ x y : ℕ, Nat.ble x y = decide (x ≤ y) := fun x y =>
+    Bool.eq_iff_iff.mpr (by rw [Nat.ble_eq, decide_eq_true_iff])
+  show (cond (Nat.blt a (P - τ)) (cond (Nat.ble (3 * P / (4 * a)) (P * (P - τ + 1) / (4 * a * (P - τ - a))))
+      (3 * P / (4 * a)) (P * (P - τ + 1) / (4 * a * (P - τ - a)))) (3 * P / (4 * a))) + 1 = limAB P τ a
+  unfold limAB
+  rw [hb, hl]
+  by_cases h : a < P - τ
+  · simp only [h, decide_true, Bool.cond_true, ite_true]
+    by_cases h' : 3 * P / (4 * a) ≤ P * (P - τ + 1) / (4 * a * (P - τ - a))
+    · simp [h']
+    · simp [h']; omega
+  · simp only [h, decide_false, Bool.cond_false, ite_false]
+    have : 3 * P / (4 * a) ≤ 3 * P := Nat.div_le_self _ _
+    simp [this]
+
 /-- The ab check passes for the target (τ, τ') on the whole searched range. -/
-def ABOK (P τ τ' : ℕ) : Prop :=
-  ∀ a t, 1 ≤ a → 1 ≤ t → t < limAB P τ a → abOne P a t τ τ' = true
+def ABOK (P τ _τ' : ℕ) : Prop :=
+  ∀ a t, 1 ≤ a → 1 ≤ t → t < limAB P τ a → abTwo P a t τ = true
 
 theorem ABOK.of_box {P τ τ' A : ℕ} (hA : 3 * P < 4 * A)
-    (hb : Box (fun a t => t < limAB P τ a → abOne P a t τ τ' = true) 1 A 1 (3 * P + 1)) :
+    (hb : Box (fun a t => t < limAB P τ a → abTwo P a t τ = true) 1 A 1 (3 * P + 1)) :
     ABOK P τ τ' := by
   intro a t ha ht hl
   have h3 : t ≤ 3 * P / (4 * a) := by
@@ -116,7 +215,7 @@ theorem ab_tight {P a t c e τ : ℕ} (hc : 1 ≤ c) (heτ : P ≤ e + τ)
 /-- The ab core: no a, t, c, e ≥ 1 with 4at ≤ 3P, 4atce = 4a²t + Pe + P and P ∣ e + τ, once
 `ABOK P τ τ'` holds. -/
 theorem ab_core {P τ τ' : ℕ} (hP : 0 < P) (hok : ABOK P τ τ') (hτ : τ < P)
-    (hinv : τ * τ' % P = 1 % P)
+    (_hinv : τ * τ' % P = 1 % P)
     {a t c e : ℕ} (ha : 1 ≤ a) (ht : 1 ≤ t) (he : 0 < e) (hat : 4 * a * t ≤ 3 * P)
     (heq : 4 * a * t * c * e = 4 * a * a * t + P * e + P) (hd : P ∣ e + τ) : False := by
   have hc : 1 ≤ c := by
@@ -136,7 +235,7 @@ theorem ab_core {P τ τ' : ℕ} (hP : 0 < P) (hok : ABOK P τ τ') (hτ : τ < 
       omega
     · have : t ≤ 3 * P := le_trans h3 (Nat.div_le_self _ _)
       omega
-  exact abOne_sound hP hτ hinv (hok a t ha ht hl) he heq hd
+  exact abTwo_sound hP hτ (hok a t ha ht hl) he heq hd
 
 /-! ## Type B -/
 
@@ -295,6 +394,31 @@ theorem adOne_sound {K x y a₁ d₁ : ℕ} (hx : 1 ≤ x) (hxy : x ≤ y) (ha :
   have k3 : Nat.beq ((x + y) % δ) 0 = true := by rw [Nat.beq_eq]; exact hdiv
   rw [k1, k2, k3] at hchk
   exact absurd hchk (by decide)
+
+/-- `adOne` in the kernel's primitive operations (Brief 53), at y = y₀(x) + iP with
+y₀(x) = (P − μx mod P) mod P, as in the generated ad chunks. -/
+def adOneF (K x y : ℕ) : Bool :=
+  cond (Nat.blt y x) true
+    (cond (Nat.beq (Nat.mod (Nat.sub (Nat.mul (Nat.mul 4 x) y) (Nat.mod K (Nat.mul (Nat.mul 4 x) y)))
+        (Nat.mul (Nat.mul 4 x) y)) 0) true
+      (!Nat.beq (Nat.mod (Nat.add x y) (Nat.mod (Nat.sub (Nat.mul (Nat.mul 4 x) y)
+        (Nat.mod K (Nat.mul (Nat.mul 4 x) y))) (Nat.mul (Nat.mul 4 x) y))) 0))
+
+theorem adOneF_eq (K x y : ℕ) : adOneF K x y = adOne K x y := by
+  unfold adOneF adOne
+  cases Nat.blt y x <;> cases Nat.beq ((4 * x * y - K % (4 * x * y)) % (4 * x * y)) 0 <;> rfl
+
+/-- The generated ad chunks' check at (x, i), in primitive operations. -/
+def adQF (P K μ x i : ℕ) : Bool :=
+  adOneF K x (Nat.add (Nat.mod (Nat.sub P (Nat.mod (Nat.mul μ x) P)) P) (Nat.mul i P))
+
+theorem adQF_eq (P K μ x i : ℕ) :
+    adQF P K μ x i = adOne K x ((P - μ * x % P) % P + i * P) := adOneF_eq _ _ _
+
+/-- The generated ad chunks' bound on i, in primitive operations. -/
+def adLimF (P K x : ℕ) : ℕ := Nat.add (Nat.div (Nat.div (Nat.add x K) (Nat.sub (Nat.mul 4 x) 1)) P) 1
+
+theorem adLimF_eq (P K x : ℕ) : adLimF P K x = (x + K) / (4 * x - 1) / P + 1 := rfl
 
 /-- The ad check passes at every (x, y) with 1 ≤ x ≤ y, P ∣ y + μx and 4xy ≤ x + y + K. -/
 def ADOK (P K μ : ℕ) : Prop :=
