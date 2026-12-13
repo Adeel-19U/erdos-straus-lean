@@ -256,7 +256,7 @@ lake build
 ## ξ₅ and ξ₇ at 17 (`Xi5/`, brief 8)
 
 A separate library, not a default target: `lake build Xi5` (about an hour on two cores at
-level 5; see `notes/xi5-lean.md`). ξ(u) is the profinite point that is u at 17 and 1 at every
+level 5; see `notes/xi5-lean.md` on the `research-notes` branch). ξ(u) is the profinite point that is u at 17 and 1 at every
 other prime.
 
 * `Xi5.xi5_not_in_family`, `Xi5.xi7_not_in_family`: no family class of Elsholtz–Tao

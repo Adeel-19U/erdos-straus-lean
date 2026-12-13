@@ -303,7 +303,7 @@ See section 6 of [REVIEW.md](REVIEW.md) for a map of the Lean files, and
 | `erdos7/` | Erdős Problem 7, a separate Mathlib project; see [erdos7/README.md](erdos7/README.md). |
 | `contrib/` | A patch offered to formal-conjectures (not submitted); see `contrib/README.md`. |
 | `scripts/` | Generators and searches; `scripts/xi5/` writes the Xi5 certificates. |
-| `notes/xi5-lean.md` | Notes on the Xi5 library; the research notes are on the `research-notes` branch. |
+| `attic/` | Retired files kept for history (one-off scripts, duplicate tools, Palomar checks); nothing builds or runs them. See `attic/README.md`. |
 
 ## Regenerating
 
@@ -329,11 +329,10 @@ result is identical to the committed files.
 | `gen_mordell.py`, `gen_sub.py`, `gen_iw.py` | Write the other generated Lean files. |
 | `modulize.py`, `coverage.py` | Lean module headers (Palomar); the coverage figures quoted above. |
 | `check_reproducible.sh` | Regenerate in a clean checkout and compare. |
-| `analysis/` | Searches behind statistics quoted in the text (Elsholtz–Tao reach, split searches, Type II coverage). |
+| `analysis/` | Searches behind statistics quoted in the text (Elsholtz–Tao reach, split searches); older one-off searches are in `attic/scripts/analysis/`. |
 | `audit_optimality.sh`, `audit_erdos7.sh` | Axiom audits of the theorems listed in `optimality/Audit.lean` and `erdos7/Audit.lean` (run in CI). |
-| `statement_types.sh`, `stmtdump/` | Dump the elaborated statements of the audited theorems, to check that a change leaves them identical. |
+| `stmtdump/` | Dump the elaborated statements of the audited theorems (and the eight compared ones), to check that a change leaves them identical. |
 | `xi5/` | Generators of the Xi5 certificates (`gen.py`) and of the limit-set certificates (`gen_limit_cert.py`); CI checks both regenerate identically. |
-| `palomar/` | The Palomar registry's source and `formalization.yaml` checks. |
 
 ## License
 
