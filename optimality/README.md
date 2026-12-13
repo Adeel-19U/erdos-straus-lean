@@ -172,6 +172,8 @@ research-notes) for every prime ℓ ≥ 5 at once:
   `G_family_II_witOK_of_coprime` / `G_family_I_witOK_of_coprime` (`gEntryOK`, `gEntry_sound`).
 * `gSet_eq_ℓ`: the listed set is exactly G_ℓ by its definition (`gSet`, enumerating all
   k ∈ {1, 2, 3, 6}, a·b = kℓ, e ∣ a + b, e ≡ −1 mod 4k), so no residue is missing or extra.
+* `G_tables` (Brief 78): the conjunction of all 32 statements above, proved by listing them. It is
+  the one table theorem in the audit list.
 
 | ℓ | G_ℓ |
 |---|---|
@@ -437,3 +439,34 @@ as `StarZ` in `ZLists.lean`).
 Not in Lean: the remaining classes τ ≡ 1 (mod 8), 4 (mod 16), 0 (mod 16) (open; Brief 68), and the
 covering conclusion at solutions with ℓ ∣ 4abc (none occur in Theorem 2). Covering method only, not
 the conjecture.
+
+## The audit list outside the hard side (Brief 78)
+
+`Audit.lean` now lists only main results here too, by the rule of the hard side ("Checking and
+layout" above): a theorem leaves the audit only if it is used in the proof of a theorem that is still
+audited (checked mechanically: every dropped name lies in the proof closure of the remaining audit list,
+so `#print axioms` still covers it) and is not cited by a README or `claude/SUMMARY.md`. All dropped
+theorems still exist with unchanged statements (statement dump before vs after: identical).
+
+* **GTable** (32 → 1, plus a helper): `G_table_ℓ` and `gSet_eq_ℓ` for ℓ = 5, 7, 11, 13, 17, 19, 23, 29,
+  31, 37, 41, 43, 47, 53, 59, 61, replaced in the audit by `G_tables`, whose proof uses each of them;
+  `of_table` (the step from a checked table to `ES`, used in every `G_table_ℓ`). Kept: `gEntry_sound`,
+  `gEnum_ok`, `G_general`, `G_general_witOK` (cited above).
+* **CondFamilies** (Brief 33), proof steps of `prop3`: `noWitness_of_mod4`, `not_dvd_add`,
+  `noWitness_of_cofactors` (used in `prop3` and `prop3_no_cond`).
+* **CondHe** (Brief 56): `cond_of_witOK` (the converse step of `conjecture_iff_hypHeAny`).
+* **CondA1** (Brief 65), the halves of the a = 1 statements: `condII_one_of_pm1`, `condI_one_of_pm1`,
+  `condII_three_one`, `condI_three_one` (used in `cond_three_one`, `cond_three_one_iff`, `hypHe3_iff_any`),
+  `condI_one_iff` (used in `condI_one_iff'`), `cond_three_one_iff` (used in `hypHe3_iff_any`).
+* **HalfSieve** (Brief 61), proof steps: `lemmaA_mul`, `noWitnessWith_of_allR`, `allR_quarter`,
+  `noWitness_of_cofactors_allR` (used in `noKind1/2_of_allR` or `noWitness_of_cofactors'`),
+  `tendsto_div_log32`, `LowerBound32.infinite` (used in `theorem1`, `theorem2`).
+
+Nothing dropped from **Witness**, **WitnessLower**, **ParityTree** or **Lineage**: every audited theorem
+there is either used by no other audited theorem, or cited in this README (sections above) or SUMMARY.md.
+
+Duplicates: an alpha-equivalence check over every theorem of the `Optimality` and `Xi5` modules that
+`Optimality` imports finds one pair with the same statement, `CondFamilies.noWitness_of_cofactors` and
+`HalfSieve.noWitness_of_cofactors'`. It is kept on purpose: the second is Brief 33's lemma re-proved
+from Lemma A (see the HalfSieve section), and its proof is different.
+
