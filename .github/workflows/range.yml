@@ -1,0 +1,34 @@
+name: range
+
+# Builds the kernel-checked Erdős–Straus range (library ErdosStrausRange: ES n for every 2 ≤ n < 10¹⁰, Brief 128; about
+# 25 minutes), which is not a default target, and audits its headline theorems (RangeAudit.lean, standard axioms only).
+# Also builds the first-run library ErdosStrausRange7 (n < 10⁷). Runs when the range files change, and by hand.
+on:
+  push:
+    paths:
+      - "ErdosStrausRange/**"
+      - "ErdosStraus/Range*"
+      - "RangeAudit.lean"
+      - "scripts/audit_range.sh"
+      - "scripts/es_range_gen.py"
+      - ".github/workflows/range.yml"
+  workflow_dispatch:
+
+jobs:
+  range:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean (version from lean-toolchain)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build the range libraries
+        run: |
+          lake build ErdosStrausRange7
+          lake build ErdosStrausRange 2>&1 | tee range.log
+          ! grep -q sorryAx range.log
+      - name: Audit the range headline theorems (standard axioms only)
+        run: bash scripts/audit_range.sh
