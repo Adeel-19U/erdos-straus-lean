@@ -164,6 +164,34 @@ research-notes) for every prime ℓ ≥ 5 at once:
   n ≡ −c (mod ℓ), with the note's explicit witnesses (`…_of_mod` give the witness and the
   congruence condition on ℓ). −3 and −7 use quadratic reciprocity (`isSquare_neg_prime_iff`).
 
+`Optimality/GTable.lean` (Brief 48) proves the G column of the note's table (§4) for every prime
+5 ≤ ℓ ≤ 61 (ℓ = 5, 7 added with the same definition):
+
+* `G_table_ℓ`: for every r in the listed `Finset` and every n ≡ 1 (mod 24) with n ≡ r (mod ℓ),
+  `ES n`. The witnesses (`gTable…`) are the note's, checked by `decide` against the hypotheses of
+  `G_family_II_witOK_of_coprime` / `G_family_I_witOK_of_coprime` (`gEntryOK`, `gEntry_sound`).
+* `gSet_eq_ℓ`: the listed set is exactly G_ℓ by its definition (`gSet`, enumerating all
+  k ∈ {1, 2, 3, 6}, a·b = kℓ, e ∣ a + b, e ≡ −1 mod 4k), so no residue is missing or extra.
+
+| ℓ | G_ℓ |
+|---|---|
+| 5 | 2, 3 |
+| 7 | 3, 5, 6 |
+| 11 | 7, 8, 10 |
+| 13 | 6, 11 |
+| 17 | 10, 11, 12, 14 |
+| 19 | 8, 12, 14, 15, 18 |
+| 23 | 11, 15, 20, 21, 22 |
+| 29 | 14, 18, 19, 21, 26, 27 |
+| 31 | 15, 22, 24, 29, 30 |
+| 37 | 18, 22, 32, 35 |
+| 41 | 26, 27, 30, 34, 35, 38 |
+| 43 | 20, 28, 32, 39, 42 |
+| 47 | 20, 23, 31, 40, 44, 45, 46 |
+| 53 | 23, 26, 30, 35, 50, 51 |
+| 59 | 39, 42, 44, 47, 52, 54, 55, 56, 58 |
+| 61 | 26, 30, 38, 53, 54, 59 |
+
 `Density.lean` (a separate library, `Density`, which imports the main project) proves an
 explicit density bound from `ES_salez7` (`card_not_ES_le`): for every X, at most
 145,280 · (⌊X / 892,371,480⌋ + 1) integers 1 ≤ n ≤ X have no solution, where 145,280 = 142,560
