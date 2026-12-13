@@ -1,0 +1,13 @@
+X=1e3  W=9.2491e-04  sum w/l=6.3232  5.5*loglogX=10.6295  W*(logX)^5.5=38.2341
+X=1e4  W=1.9080e-04  sum w/l=7.8995  5.5*loglogX=12.2118  W*(logX)^5.5=38.3801
+X=1e5  W=5.5927e-05  sum w/l=9.1265  5.5*loglogX=13.4391  W*(logX)^5.5=38.3831
+X=1e6  W=2.0515e-05  sum w/l=10.1294  5.5*loglogX=14.4419  W*(logX)^5.5=38.3784
+X=1e7  W=8.7865e-06  sum w/l=10.9773  5.5*loglogX=15.2897  W*(logX)^5.5=38.3744
+X=1e8  W=4.2154e-06  sum w/l=11.7118  5.5*loglogX=16.0241  W*(logX)^5.5=38.3725
+X=1e9  W=2.2054e-06  sum w/l=12.3596  5.5*loglogX=16.6719  W*(logX)^5.5=38.3720
+
+real	2m45.757s
+user	2m44.825s
+sys	0m0.398s
+
+[exited with code 0]
