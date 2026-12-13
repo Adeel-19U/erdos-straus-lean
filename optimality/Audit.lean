@@ -66,6 +66,12 @@ target. -/
 #print axioms ErdosStrausOptimality.leastNonRes_le_witness
 #print axioms ErdosStrausOptimality.infinite_primes_witness_factor_ge
 #print axioms ErdosStrausOptimality.no_uniform_witness_bound
+#print axioms ErdosStrausOptimality.exc_iff_leastNonRes
+#print axioms ErdosStrausOptimality.hard_witness_lower_of_hypN2
+#print axioms ErdosStrausOptimality.hard_modulus_lower_of_hypN2
+#print axioms ErdosStrausOptimality.hard_witness_lower_log
+#print axioms ErdosStrausOptimality.hard_witness_lower_GR
+#print axioms ErdosStrausOptimality.hard_witness_lower_Mont
 #print axioms Xi5.Fam.mem_iff_of_modEq
 #print axioms Xi5.LimitCert.mem_of_cert
 #print axioms Xi5.LimitCert.easy_direction_17_11
