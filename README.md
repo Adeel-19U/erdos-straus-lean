@@ -117,7 +117,9 @@ Notes on these, so none is read as more than it is:
   or 2,720 listed classes, and each class has at most ⌊X / 892,371,480⌋ + 1 members up to X. That
   possible counterexamples have density zero is classical (Vaughan 1970), with far stronger
   bounds since; the fraction here, about 1.63·10⁻⁴, does not even tend to zero. What is new is
-  only that this explicit bound is checked by the Lean kernel from the certificate. The
+  only that this explicit bound is checked by the Lean kernel from the certificate. (Density zero
+  itself, #{n ≤ X : ¬ES n} = o(X), is proved separately in `optimality/Density/Zero.lean` through
+  one explicit family; it does not use the certificate.) The
   subclasses of `ES_covered` would give a smaller constant (about 5.4·10⁻⁵, computed, not
   proved); this one is simply the one `ES_salez7` gives directly.
 
@@ -193,7 +195,7 @@ lake build
 ```
 
 `ErdosStraus.lean` prints the axioms of the main theorems. A clean build takes about
-10 minutes on two cores (7 of them for the certificate mod 892,371,480), almost all of it the kernel checks of the generated certificates. The repository follows the
+80 seconds on two cores (about a minute of it for the certificate mod 892,371,480), almost all of it the kernel checks of the generated certificates. The repository follows the
 [Palomar](https://reservoir.lean-lang.org/@PalomarRegistry/PalomarTemplate) registry's layout:
 `Challenge.lean` (statement), `Solution.lean` (proof), `comparator.json` and
 `formalization.yaml`. `Challenge.lean` is the statement-only surface that Palomar compares

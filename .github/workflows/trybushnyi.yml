@@ -5,6 +5,11 @@ name: trybushnyi
 # copied into the repository. Read-only token, no secrets.
 on:
   workflow_dispatch:
+  # Also when the bridge files in external/trybushnyi/ change (so delegates' pushes are checked).
+  push:
+    paths:
+      - "external/trybushnyi/**"
+      - ".github/workflows/trybushnyi.yml"
 
 permissions:
   contents: read
@@ -14,6 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 180
     steps:
+      - uses: actions/checkout@v4
       - name: Download and verify the pinned archive
         run: |
           cd "$RUNNER_TEMP"
@@ -33,6 +39,16 @@ jobs:
           cat lean-toolchain
           mkdir -p "$RUNNER_TEMP/logs"
           ./compile.sh --lean4checker 2>&1 | tee "$RUNNER_TEMP/logs/compile.txt"
+      - name: Build our bridge files (external/trybushnyi/*.lean) inside the package
+        run: |
+          cd "$RUNNER_TEMP/erdos-straus-34-supplement-lean-v2"
+          shopt -s nullglob
+          for f in "$GITHUB_WORKSPACE"/external/trybushnyi/*.lean; do
+            echo "== $(basename "$f")"
+            cp "$f" .
+            lake env lean "$(basename "$f")" 2>&1 | tee -a "$RUNNER_TEMP/logs/compile.txt"
+            test "${PIPESTATUS[0]}" = 0
+          done
       - name: Axiom summary
         if: always()
         run: |
