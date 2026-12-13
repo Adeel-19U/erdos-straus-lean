@@ -17,7 +17,8 @@ read-only token and no secrets.
 
 Review so far (Brief 30, `notes/preprints.md` on research-notes): the source scan is clean (no sorry,
 axiom, native_decide, unsafe, extern, elaborator tricks), and `ImprovedStatementAudit.lean` states
-Theorem 1.1(a), (b) and the barrier from Mathlib definitions. The build had not been reproduced by us.
+Theorem 1.1(a), (b) and the barrier from Mathlib definitions. At that time the build had not been
+reproduced by us; Brief 35's workflow run (49041222181) has since built the package with our bridge files.
 
 Bridge files here (Brief 35; compiled inside their package by the workflow, standard axioms):
 
