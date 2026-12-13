@@ -145,6 +145,59 @@ theorem mem_of_cert {q N : ℕ} {cert : List Entry} (hq : Nat.Coprime 17 q)
   have hd : e.F.modulus ∣ 17 * q * N := Nat.dvd_of_mod_eq_zero hdvd
   exact ⟨e.F, hpos, (Fam.mem_iff_of_modEq (mall.of_dvd hd)).mpr hmem, hd⟩
 
+/-! ### Single-prime certificates (Brief 23 + 28: Theorem 5.3, U₁₁ = U₁₃ = ∅)
+
+An entry `⟨u, R, F⟩` for a prime p and a number N coprime to p says: the residue R mod p·N with
+R ≡ 1 (mod N) and R ≡ u (mod p) lies in the family class F, and F's modulus divides p·N. -/
+
+/-- A single-prime certificate entry: u at p, the residue R mod p·N that is u at p and 1 modulo N,
+and the family class F that contains it. -/
+structure Entry1 where
+  u : ℕ
+  R : ℕ
+  F : Fam
+
+/-- The checks for one single-prime entry (p, N fixed). -/
+def Entry1.ok (p N : ℕ) (e : Entry1) : Bool :=
+  e.R % N == 1 % N && e.R % p == e.u && p * N % e.F.modulus == 0 &&
+    decide e.F.Pos && decide (e.F.Mem e.R)
+
+/-- u is a non-residue mod p (u < p): no x < p has x² ≡ u. -/
+def nonres (p u : ℕ) : Bool := (List.range p).all fun x => x * x % p != u
+
+/-- Every non-residue u mod p has an entry. -/
+def covers1 (p : ℕ) (cert : List Entry1) : Bool :=
+  (List.range p).all fun u => !nonres p u || cert.any fun e => e.u == u
+
+theorem nonres_of {p n : ℕ} (h : ∀ x : ℕ, x ^ 2 % p ≠ n % p) : nonres p (n % p) = true := by
+  simp only [nonres, List.all_eq_true, List.mem_range, bne_iff_ne, ne_eq]
+  intro x _
+  have := h x
+  rwa [pow_two] at this
+
+/-- The generic single-prime covering theorem: if every entry checks out and the entries cover
+every non-residue mod p, then every n ≡ 1 (mod N) that is a non-residue at p lies in a family class
+of the certificate with modulus dividing p·N. -/
+theorem mem_of_cert1 {p N : ℕ} {cert : List Entry1} (hp : 0 < p) (hN : Nat.Coprime p N)
+    (hok : cert.all (Entry1.ok p N) = true) (hcov : covers1 p cert = true) (n : ℕ)
+    (hn : n ≡ 1 [MOD N]) (hnr : ∀ x : ℕ, x ^ 2 % p ≠ n % p) :
+    ∃ F : Fam, F.Pos ∧ F.Mem n ∧ F.modulus ∣ p * N := by
+  have hr := nonres_of hnr
+  simp only [covers1, List.all_eq_true, List.mem_range] at hcov
+  have hc := hcov (n % p) (Nat.mod_lt _ hp)
+  rw [hr] at hc
+  simp only [Bool.not_true, Bool.false_or, List.any_eq_true, beq_iff_eq] at hc
+  obtain ⟨e, he, hu⟩ := hc
+  have hoke := List.all_eq_true.mp hok e he
+  simp only [Entry1.ok, Bool.and_eq_true, beq_iff_eq, decide_eq_true_eq] at hoke
+  obtain ⟨⟨⟨⟨hRN, hRp⟩, hdvd⟩, hpos⟩, hmem⟩ := hoke
+  have mp : n ≡ e.R [MOD p] := by
+    show n % p = e.R % p; rw [hRp, hu]
+  have mN : n ≡ e.R [MOD N] := hn.trans hRN.symm
+  have mall : n ≡ e.R [MOD p * N] := (Nat.modEq_and_modEq_iff_modEq_mul hN).mp ⟨mp, mN⟩
+  have hd : e.F.modulus ∣ p * N := Nat.dvd_of_mod_eq_zero hdvd
+  exact ⟨e.F, hpos, (Fam.mem_iff_of_modEq (mall.of_dvd hd)).mpr hmem, hd⟩
+
 end LimitCert
 
 end Xi5
