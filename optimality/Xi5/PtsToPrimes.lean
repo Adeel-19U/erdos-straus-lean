@@ -4,7 +4,9 @@ import Mathlib.NumberTheory.LSeries.PrimesInAP
 /-!
 # From uncovered points to primes with large witnesses (brief 37)
 
-Brief 22's compactness + Dirichlet argument, in Lean. Suppose the profinite point ξ_ℓ(τ) (τ at the
+Brief 22's compactness + Dirichlet argument, in Lean, in a weaker form: it bounds the witness
+modulus (`w.modulus > X`) and does not fix the least non-residue n₂(p) = ℓ or bound ab, as
+Brief 22's paper version does. Suppose the profinite point ξ_ℓ(τ) (τ at the
 prime ℓ, 1 at every other prime) lies in no witness class: for every modulus M > 0, no witness
 passes `witOK` on the class mod M of any n that agrees with ξ_ℓ(τ) modulo M (`NoWitnessAt ℓ τ`;
 this is exactly what `two_not_in_witness` concludes for τ = 2). Then for every bound X and every
