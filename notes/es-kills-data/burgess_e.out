@@ -1,0 +1,5 @@
+primes 10349
+e0 (n2 divides N): median 87, max 359
+Type II holds at e0: 6178/10349 = 0.597
+Type II holds at least admissible e: 5359/10349 = 0.518
+least Type II e (eII) <= e0 in 10102/10349
