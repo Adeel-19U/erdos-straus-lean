@@ -298,3 +298,14 @@ target. -/
 #print axioms Xi5.zlists_exc_iff
 #print axioms Xi5.zZs_brief39
 #print axioms Xi5.zExc_brief39
+#print axioms ErdosStrausOptimality.CondFamilies.condII_one_of_pm1
+#print axioms ErdosStrausOptimality.CondFamilies.condI_one_of_pm1
+#print axioms ErdosStrausOptimality.CondFamilies.condII_three_one
+#print axioms ErdosStrausOptimality.CondFamilies.condI_three_one
+#print axioms ErdosStrausOptimality.CondFamilies.cond_three_one
+#print axioms ErdosStrausOptimality.CondFamilies.condII_one_iff
+#print axioms ErdosStrausOptimality.CondFamilies.condI_one_iff
+#print axioms ErdosStrausOptimality.CondFamilies.condI_one_iff'
+#print axioms ErdosStrausOptimality.CondFamilies.cond_three_one_iff
+#print axioms ErdosStrausOptimality.CondFamilies.hypHe3_iff_any
+#print axioms ErdosStrausOptimality.CondFamilies.hypHe_of_hypHe3
