@@ -6,13 +6,16 @@ type ad, K = 17^4, μ = 58. Each chunk is `boxCheck_sound` or `boxCheck_sound_of
 namespace Xi5.L2
 open Xi5
 
-theorem L2AD4m0_c0_0 : Box (fun x i => i < (x + 83521) / (4 * x - 1) / 289 + 1 → adOne 83521 x ((289 - 58 * x % 289) % 289 + i * 289) = true) 1 145 0 83667 :=
-  boxCheck_sound_of (lim := fun x => (x + 83521) / (4 * x - 1) / 289 + 1)
-    (q := fun x i => adOne 83521 x ((289 - 58 * x % 289) % 289 + i * 289))
-    (lim' := adLimF 289 83521) (q' := adQF 289 83521 58)
-    (fun x => adLimF_eq 289 83521 x) (fun x i => adQF_eq 289 83521 58 x i) (by decide +kernel)
+theorem L2AD4m0_c0_0 : Box (fun x i => i < (x + 83521) / (4 * x - 1) / 289 + 1 → adOne 83521 x ((289 - 58 * x % 289) % 289 + i * 289) = true) 1 4 0 83667 :=
+  adRows_sound (D := 6) (by norm_num) (by norm_num) (by decide +kernel)
+
+theorem L2AD4m0_c1_0 : Box (fun x i => i < (x + 83521) / (4 * x - 1) / 289 + 1 → adOne 83521 x ((289 - 58 * x % 289) % 289 + i * 289) = true) 4 19 0 83667 :=
+  adRows_sound (D := 2) (by norm_num) (by norm_num) (by decide +kernel)
+
+theorem L2AD4m0_c2_0 : Box (fun x i => i < (x + 83521) / (4 * x - 1) / 289 + 1 → adOne 83521 x ((289 - 58 * x % 289) % 289 + i * 289) = true) 19 145 0 83667 :=
+  adRows_sound (D := 0) (by norm_num) (by norm_num) (by decide +kernel)
 
 theorem L2AD4m0_all : Box (fun x i => i < (x + 83521) / (4 * x - 1) / 289 + 1 → adOne 83521 x ((289 - 58 * x % 289) % 289 + i * 289) = true) 1 145 0 83667 :=
-  L2AD4m0_c0_0
+  (Box.mergeA L2AD4m0_c0_0 (Box.mergeA L2AD4m0_c1_0 L2AD4m0_c2_0))
 
 end Xi5.L2

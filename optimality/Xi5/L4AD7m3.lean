@@ -6,13 +6,25 @@ type ad, K = 17^7, μ = 7. Each chunk is `boxCheck_sound` or `boxCheck_sound_of`
 namespace Xi5.L4
 open Xi5
 
-theorem L4AD7m3_c0_0 : Box (fun x i => i < (x + 410338673) / (4 * x - 1) / 83521 + 1 → adOne 410338673 x ((83521 - 7 * x % 83521) % 83521 + i * 83521) = true) 1 10129 0 410348803 :=
-  boxCheck_sound_of (lim := fun x => (x + 410338673) / (4 * x - 1) / 83521 + 1)
-    (q := fun x i => adOne 410338673 x ((83521 - 7 * x % 83521) % 83521 + i * 83521))
-    (lim' := adLimF 83521 410338673) (q' := adQF 83521 410338673 7)
-    (fun x => adLimF_eq 83521 410338673 x) (fun x i => adQF_eq 83521 410338673 7 x i) (by decide +kernel)
+theorem L4AD7m3_c0_0 : Box (fun x i => i < (x + 410338673) / (4 * x - 1) / 83521 + 1 → adOne 410338673 x ((83521 - 7 * x % 83521) % 83521 + i * 83521) = true) 1 4 0 410348803 :=
+  adRows_sound (D := 33) (by norm_num) (by norm_num) (by decide +kernel)
+
+theorem L4AD7m3_c1_0 : Box (fun x i => i < (x + 410338673) / (4 * x - 1) / 83521 + 1 → adOne 410338673 x ((83521 - 7 * x % 83521) % 83521 + i * 83521) = true) 4 11 0 410348803 :=
+  adRows_sound (D := 15) (by norm_num) (by norm_num) (by decide +kernel)
+
+theorem L4AD7m3_c2_0 : Box (fun x i => i < (x + 410338673) / (4 * x - 1) / 83521 + 1 → adOne 410338673 x ((83521 - 7 * x % 83521) % 83521 + i * 83521) = true) 11 26 0 410348803 :=
+  adRows_sound (D := 8) (by norm_num) (by norm_num) (by decide +kernel)
+
+theorem L4AD7m3_c3_0 : Box (fun x i => i < (x + 410338673) / (4 * x - 1) / 83521 + 1 → adOne 410338673 x ((83521 - 7 * x % 83521) % 83521 + i * 83521) = true) 26 103 0 410348803 :=
+  adRows_sound (D := 4) (by norm_num) (by norm_num) (by decide +kernel)
+
+theorem L4AD7m3_c4_0 : Box (fun x i => i < (x + 410338673) / (4 * x - 1) / 83521 + 1 → adOne 410338673 x ((83521 - 7 * x % 83521) % 83521 + i * 83521) = true) 103 410 0 410348803 :=
+  adRows_sound (D := 1) (by norm_num) (by norm_num) (by decide +kernel)
+
+theorem L4AD7m3_c5_0 : Box (fun x i => i < (x + 410338673) / (4 * x - 1) / 83521 + 1 → adOne 410338673 x ((83521 - 7 * x % 83521) % 83521 + i * 83521) = true) 410 10129 0 410348803 :=
+  adRows_sound (D := 0) (by norm_num) (by norm_num) (by decide +kernel)
 
 theorem L4AD7m3_all : Box (fun x i => i < (x + 410338673) / (4 * x - 1) / 83521 + 1 → adOne 410338673 x ((83521 - 7 * x % 83521) % 83521 + i * 83521) = true) 1 10129 0 410348803 :=
-  L4AD7m3_c0_0
+  (Box.mergeA (Box.mergeA L4AD7m3_c0_0 (Box.mergeA L4AD7m3_c1_0 L4AD7m3_c2_0)) (Box.mergeA L4AD7m3_c3_0 (Box.mergeA L4AD7m3_c4_0 L4AD7m3_c5_0)))
 
 end Xi5.L4

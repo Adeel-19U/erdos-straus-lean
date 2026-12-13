@@ -520,6 +520,117 @@ def adLimF (P K x : ℕ) : ℕ := Nat.add (Nat.div (Nat.div (Nat.add x K) (Nat.s
 
 theorem adLimF_eq (P K x : ℕ) : adLimF P K x = (x + K) / (4 * x - 1) / P + 1 := rfl
 
+/-! ### The faster ad check (Brief 80)
+
+`adOne K x y` fails (with 1 ≤ x ≤ y) only if δ = (−K mod 4xy) divides x + y; then d = K/(4xy) + 1
+has 4dxy = K + δ ∈ (K, K + x + y] (`adOne_false_window`). So y lies in the window
+K/(4dx) < y ≤ (x + K)/(4dx − 1). For d ≤ D these windows are short; for d > D, y ≤ (x + K)/(4(D+1)x − 1).
+`adRow` checks the lattice points y = y₀ + iP (as before) only for i in those ranges: all i up to the
+d = D + 1 bound, and for each d ≤ D the i between the window's ends divided by P. `adRow_sound` shows
+this covers every i of the old box. `adRowF` is the copy in primitive operations (`adRowF_eq`). -/
+
+theorem adOne_false_window {K x y : ℕ} (hx : 1 ≤ x) (h : adOne K x y = false) :
+    x ≤ y ∧ ∃ d, 1 ≤ d ∧ K < 4 * d * x * y ∧ 4 * d * x * y ≤ x + y + K := by
+  unfold adOne at h
+  simp only [Bool.or_eq_false_iff, Bool.not_eq_false'] at h
+  obtain ⟨h1, h2, h3⟩ := h
+  have hxy : x ≤ y := by
+    by_contra hc; rw [Nat.blt_eq.mpr (by omega)] at h1; exact absurd h1 (by decide)
+  refine ⟨hxy, ?_⟩
+  have hM : 0 < 4 * x * y := Nat.mul_pos (Nat.mul_pos (by norm_num) (by omega)) (by omega)
+  set M := 4 * x * y with hMdef
+  have hδ0 : (M - K % M) % M ≠ 0 := by
+    intro hc; rw [hc] at h2; exact absurd h2 (by decide)
+  have hdiv : (x + y) % ((M - K % M) % M) = 0 := Nat.eq_of_beq_eq_true h3
+  have hKM : K % M < M := Nat.mod_lt _ hM
+  have hr0 : K % M ≠ 0 := by
+    intro hc; rw [hc, Nat.sub_zero, Nat.mod_self] at hδ0; exact hδ0 rfl
+  have hδ : (M - K % M) % M = M - K % M := Nat.mod_eq_of_lt (by omega)
+  rw [hδ] at hdiv
+  have hle : M - K % M ≤ x + y := Nat.le_of_dvd (by omega) (Nat.dvd_of_mod_eq_zero hdiv)
+  refine ⟨K / M + 1, Nat.le_add_left 1 _, ?_, ?_⟩
+  · have := Nat.div_add_mod K M
+    have e : 4 * (K / M + 1) * x * y = M * (K / M) + M := by rw [hMdef]; ring
+    omega
+  · have := Nat.div_add_mod K M
+    have e : 4 * (K / M + 1) * x * y = M * (K / M) + M := by rw [hMdef]; ring
+    omega
+
+/-- The ad checks at one x, for the i of the old box: all i ≤ (x + K)/(4(D+1)x − 1)/P, and for each
+d = e + 1 ≤ D the i from (K/(4dx) + 1)/P to (x + K)/(4dx − 1)/P. -/
+def adRow (P K μ D x : ℕ) : Bool :=
+  allBelow ((x + K) / (4 * (D + 1) * x - 1) / P + 1)
+      (fun i => adOne K x ((P - μ * x % P) % P + i * P)) &&
+    allBelow D fun e =>
+      allBelow ((x + K) / (4 * (e + 1) * x - 1) / P + 1 - (K / (4 * (e + 1) * x) + 1) / P)
+        fun s => adOne K x ((P - μ * x % P) % P + ((K / (4 * (e + 1) * x) + 1) / P + s) * P)
+
+theorem adRow_sound {P K μ D x i : ℕ} (hP : 0 < P) (hx : 1 ≤ x) (hrow : adRow P K μ D x = true) :
+    adOne K x ((P - μ * x % P) % P + i * P) = true := by
+  cases hv : adOne K x ((P - μ * x % P) % P + i * P) with
+  | true => rfl
+  | false =>
+    exfalso
+    set y := (P - μ * x % P) % P + i * P with hy
+    obtain ⟨hxy, d, hd1, hlo, hhi⟩ := adOne_false_window hx hv
+    have hy0 : (P - μ * x % P) % P < P := Nat.mod_lt _ hP
+    have hyi : y / P = i := by
+      rw [hy, Nat.add_mul_div_right _ _ hP, Nat.div_eq_of_lt hy0, Nat.zero_add]
+    -- y ≤ (x + K) / (4cx − 1) whenever c ≤ d
+    have hup : ∀ c, 1 ≤ c → c ≤ d → i ≤ (x + K) / (4 * c * x - 1) / P := by
+      intro c hc hcd
+      have h1 : 4 * c * x * y ≤ x + y + K :=
+        le_trans (Nat.mul_le_mul_right y (Nat.mul_le_mul_right x (Nat.mul_le_mul_left 4 hcd))) hhi
+      have h2 : y * (4 * c * x - 1) ≤ x + K := by
+        rw [Nat.mul_sub, Nat.mul_one]
+        have : y * (4 * c * x) = 4 * c * x * y := by ring
+        omega
+      have h3 : y ≤ (x + K) / (4 * c * x - 1) :=
+        (Nat.le_div_iff_mul_le (by have : 4 ≤ 4 * c * x := by nlinarith
+                                   omega)).mpr h2
+      rw [← hyi]; exact Nat.div_le_div_right h3
+    unfold adRow at hrow
+    rw [Bool.and_eq_true] at hrow
+    obtain ⟨hA, hB⟩ := hrow
+    rcases Nat.lt_or_ge D d with hDd | hDd
+    · have := allBelow_spec hA i (Nat.lt_succ_of_le (hup (D + 1) (by omega) hDd))
+      rw [← hy, hv] at this; exact absurd this (by decide)
+    · have hrowd := allBelow_spec hB (d - 1) (by omega)
+      rw [show d - 1 + 1 = d by omega] at hrowd
+      have hlo' : (K / (4 * d * x) + 1) / P ≤ i := by
+        have : K / (4 * d * x) < y := by
+          rw [Nat.div_lt_iff_lt_mul (by positivity)]
+          have : y * (4 * d * x) = 4 * d * x * y := by ring
+          omega
+        rw [← hyi]; exact Nat.div_le_div_right this
+      have hhi' := hup d hd1 le_rfl
+      have := allBelow_spec hrowd (i - (K / (4 * d * x) + 1) / P) (by omega)
+      rw [Nat.add_sub_cancel' hlo', ← hy, hv] at this
+      exact absurd this (by decide)
+
+/-- `adRow` in the kernel's primitive operations. -/
+def adRowF (P K μ D x : ℕ) : Bool :=
+  allBelow (Nat.add (Nat.div (Nat.div (Nat.add x K) (Nat.sub (Nat.mul (Nat.mul 4 (Nat.add D 1)) x) 1)) P) 1)
+      (fun i => adQF P K μ x i) &&
+    allBelow D fun e =>
+      (fun l => allBelow (Nat.sub (Nat.add (Nat.div (Nat.div (Nat.add x K)
+          (Nat.sub (Nat.mul (Nat.mul 4 (Nat.add e 1)) x) 1)) P) 1) l) fun s => adQF P K μ x (Nat.add l s))
+        (Nat.div (Nat.add (Nat.div K (Nat.mul (Nat.mul 4 (Nat.add e 1)) x)) 1) P)
+
+theorem adRowF_eq (P K μ D x : ℕ) : adRowF P K μ D x = adRow P K μ D x := by
+  simp only [adRowF, adRow, adQF_eq]
+  rfl
+
+/-- A box of ad checks (the old chunk statement) from `adRowF` rows with a fixed D. -/
+theorem adRows_sound {P K μ D x0 x1 t0 t1 : ℕ} (hP : 0 < P) (hx0 : 1 ≤ x0)
+    (h : allBelow (x1 - x0) (fun i => adRowF P K μ D (x0 + i)) = true) :
+    Box (fun x i => i < (x + K) / (4 * x - 1) / P + 1 →
+      adOne K x ((P - μ * x % P) % P + i * P) = true) x0 x1 t0 t1 := by
+  intro x i hx0' hx1 _ _ _
+  have := allBelow_spec h (x - x0) (by omega)
+  rw [Nat.add_sub_cancel' hx0', adRowF_eq] at this
+  exact adRow_sound hP (le_trans hx0 hx0') this
+
 /-- The ad check passes at every (x, y) with 1 ≤ x ≤ y, P ∣ y + μx and 4xy ≤ x + y + K. -/
 def ADOK (P K μ : ℕ) : Prop :=
   ∀ x y, 1 ≤ x → x ≤ y → P ∣ y + μ * x → 4 * x * y ≤ x + y + K → adOne K x y = true
