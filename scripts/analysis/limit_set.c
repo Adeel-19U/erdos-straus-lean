@@ -18,6 +18,7 @@
 //
 // usage: limit_set p q J K [dumpfile]      levels v_p <= J, v_q <= K   (q = 0 for one prime, then K = 0)
 // env NOPARITY=1: also search D = 1 in type ad (cross-check of the parity lemma).
+// env ONLYAB=1: mark only the type-ab centres (Brief 47: compare with Lean's tau_not_in_abL).
 // output: for every level (j, k), the number of surviving pairs (u mod p^j a non-residue mod p, v mod q^k a unit).
 // dumpfile: one uint16 per cell (u mod p^J, v mod q^K), bit j*(K+1)+k set iff covered by a class of level (j, k).
 #include <stdio.h>
@@ -214,7 +215,7 @@ int main(int argc, char **argv){
   PJ = pp[J]; QK = qp[K]; cov = calloc(PJ * QK, 2);
   for (int j = 0; j <= J; j++) for (int k = 0; k <= K; k++) seen[j][k] = calloc(pp[j] * qp[k] / 8 + 1, 1);
   for (int j = 0; j <= J; j++) for (int k = 0; k <= K; k++) { if (!j && !k) continue;
-    type_ab(j, k); type_ad(j, k); type_B(j, k);
+    type_ab(j, k); if (!getenv("ONLYAB")) { type_ad(j, k); type_B(j, k); }
     fprintf(stderr, "level (%d,%d) pure types done\n", j, k); }
   if (q) for (int j = 1; j <= J; j++) for (int k = 1; k <= K; k++) {
     type_mx3(j, 0, 0, k); type_mx3(0, k, j, 0); type_mx2(j, 0, 0, k); type_mx2(0, k, j, 0);
