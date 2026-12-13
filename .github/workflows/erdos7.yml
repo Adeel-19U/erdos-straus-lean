@@ -1,0 +1,39 @@
+name: erdos7
+
+# Erdős Problem 7 (odd covering systems): builds the separate Lean package erdos7/ (Mathlib, same pin as
+# optimality/) and runs its axiom audit (standard axioms only, no sorryAx). Runs only on changes to erdos7/.
+on:
+  push:
+    paths:
+      - "erdos7/**"
+      - "scripts/audit_erdos7.sh"
+      - ".github/workflows/erdos7.yml"
+  workflow_dispatch:
+
+jobs:
+  erdos7:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Lake checks every restored .olean against the hash trace of its inputs, so a stale restore is never used.
+      - name: Restore Lean build outputs and the Mathlib download cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            erdos7/.lake/build
+            ~/.cache/mathlib
+          key: lean-e7-${{ hashFiles('erdos7/lean-toolchain', 'erdos7/lake-manifest.json') }}-${{ hashFiles('erdos7/**/*.lean', 'erdos7/lakefile.toml') }}
+          restore-keys: |
+            lean-e7-${{ hashFiles('erdos7/lean-toolchain', 'erdos7/lake-manifest.json') }}-
+      - name: Install Lean (version from erdos7/lean-toolchain)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build erdos7/
+        working-directory: erdos7
+        run: |
+          lake exe cache get
+          lake build
+      - name: Axiom audit of the erdos7 theorems (standard axioms only, no sorryAx)
+        run: bash scripts/audit_erdos7.sh

@@ -7,6 +7,10 @@ on:
       - "notes/**"
       - "scripts/analysis/**"
       - "**.md"
+      # Erdős Problem 7 has its own workflow (erdos7.yml).
+      - "erdos7/**"
+      - "scripts/audit_erdos7.sh"
+      - ".github/workflows/erdos7.yml"
   pull_request:
   workflow_dispatch:
 
