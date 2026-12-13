@@ -12,6 +12,12 @@ way.**
 
 ## Headline results (Lean, standard axioms only)
 
+* **`odd_covering_omega_ge_six`: the lcm of every odd covering has at least six distinct prime factors** (BFF 1987),
+  and **`no_odd_covering_smooth13`**: no covering with distinct moduli `> 1` has all moduli `{3,5,7,11,13}`-smooth
+  (any exponents). One certificate for a whole family (Brief 133's Theorem C, Brief 141): Theorem B with BFF's
+  enlargement and exponent-free weights (Lemma 1: `alphaN_le_bff`, `ratio_hub`, `ratio_other`, `ratio_pair`),
+  `Z^∞(λ) = 1 − (65/64)λ + (103/1920)λ²` on `{3,…,13}` (`ZG_base`), transported to any five odd primes
+  `p_i ≥ (3,5,7,11,13)_i` by relabelling (`not_covers_five`, `not_covers_of_card_primeFactors_le_five`).
 * **`odd_covering_lcm_ge_218243027`: every odd covering has lcm `≥ 218243027`**, one odd step past BFF's frontier:
   **`not_covers_dvd_218243025`** excludes every covering with distinct moduli `> 1` dividing `N₀ = 218,243,025` by
   **Theorem B** (`CongSys.not_covers_slabB`: BFF slab removal + Shearer, Brief 127's `notes/e7/beyond-bff.md`), which
@@ -56,6 +62,7 @@ All under `Erdos7/`; `Erdos7.lean` imports them all, and `Audit.lean` lists the 
 | `ShearerG.lean` | Shearer for an abstract dependency graph with `P(A) ≤ q` (counting form): `ZG_insert`, `ZG_pos_of_path`, **`shearerG`**, `exists_avoid_of_path`. |
 | `SlabZ.lean` | `Z` of the index-set graph (`VS U`, disjointness): `ZG_clique`, `ZG_VS_split` (recursion on one prime), the kernel recursion `zP` over `ℚ` and `evalQ_zP`. |
 | `SlabB.lean` | **Theorem B**, `CongSys.not_covers_slabB`: any enlargement `φ` (`φ m ∣ m`), `α_φ` (`alphaN`), `y_p > 0`, `ū_I ≥ α_φ(I)/∏ y`, `Z(λū) > 0` on `[0, 1]` ⇒ no covering with distinct moduli `> 1` dividing `N`. |
+| `Families.lean` | Theorem C for five primes: **`not_covers_five`**, **`odd_covering_omega_ge_six`**, **`no_odd_covering_smooth13`**. |
 | `SlabCert.lean`, `SlabN0.lean` | `slabCheck` and **`not_covers_of_slabCheck`**; at `N₀`: `zP_N0` (Brief 127's cubic), **`not_covers_dvd_218243025`**, **`odd_covering_lcm_ge_218243027`**. |
 | `SZDiv.lean`, `SZN2.lean` | **`Z_divisorsGtOne`** (SZ closed form, divisor side), `cTZ_eq_compBell_all`; `Z_Dn2` and **`not_MSLemma410_n2`** (Brief 101's original counterexample D(80) ∪ D(n₂)). |
 | `SZForm.lean` | Product formula `Z_union_coprime` (`Z_{A∪B} = Z_A·Z_B` for coprime blocks); cliques `Z_clique`, `Z_clique_expand`; `MSLemma410` (McNew–Setty's Lemma 4.10 for sets), the refutation scheme `not_MSLemma410_of`, `cover80`, `Z_D80`, and **`not_MSLemma410`** (with the clique `B₃` of 136 moduli). |
