@@ -26,3 +26,6 @@ import Erdos7.SlabZ
 import Erdos7.SlabB
 import Erdos7.SlabCert
 import Erdos7.SlabN0
+import Erdos7.SlabRange
+import Erdos7.SlabLeafList
+import Erdos7.SlabRangeCert

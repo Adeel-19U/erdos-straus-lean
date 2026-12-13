@@ -303,3 +303,11 @@ import Erdos7
 #print axioms Erdos7.not_covers_dvd_218243025
 #print axioms Erdos7.not_covers_lcm_218243025
 #print axioms Erdos7.odd_covering_lcm_ge_218243027
+#print axioms Erdos7.slabGood_of_check
+#print axioms Erdos7.go3_sound
+#print axioms Erdos7.excl3_of_slabRange
+#print axioms Erdos7.odd_covering_lcm_ge_of_slabRange
+#print axioms Erdos7.slabGood_slabLeaves
+#print axioms Erdos7.slabRange_1673196525
+#print axioms Erdos7.odd_covering_lcm_ge_1673196525
+#print axioms Erdos7.odd_covering_lcm_ge_218243027'
