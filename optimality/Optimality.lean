@@ -10,6 +10,7 @@ import Optimality.Witness
 import Optimality.WitnessLower
 import Optimality.CondFamilies
 import Optimality.CondHe
+import Optimality.HalfSieve
 import Xi5.LimitCert
 import Optimality.GFamily
 import Optimality.GTable
