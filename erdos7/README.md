@@ -19,7 +19,18 @@ integer satisfies at least one of them.
 - `classical`: Erdős's covering `0 mod 2, 0 mod 3, 1 mod 4, 5 mod 6, 7 mod 12`, with
   `classical_covers` and `classical_admissible` (a sanity check that the definitions are right; it uses even moduli).
 
-Nothing about the problem itself is proved yet. Status: **open**.
+`Erdos7/Density.lean` (own proofs, nothing ported):
+
+- `lcm_le_sum_div`: density lemma, `L ≤ ∑ᵢ L / mᵢ` for any covering with lcm `L` (and `one_le_sum_inv`: `1 ≤ ∑ 1/mᵢ`).
+- `two_mul_lcm_le_sigma`: a covering with distinct moduli `> 1` has `2 L ≤ σ(L)`.
+- `ge_945_of_odd_of_two_mul_le_sigma`: no odd `L < 945` has `2 L ≤ σ(L)` (`decide +kernel`, a few seconds).
+- `odd_covering_lcm_ge_945`: **every odd covering has lcm ≥ 945.** (Mian–Siddique's `centurion` already has
+  lcm > 10000 in Lean; this is our own foundation for going further.)
+- Literature results as `Prop`s with references (Hough–Nielsen, BBMST square-free and Thm 1.4, Dai–Li–Li–Yi
+  45 ∣ lcm and min modulus ≤ 9, Mian–Siddique), **not proved and not axioms**, plus two corollaries that take a
+  statement as a hypothesis.
+
+The problem itself is not settled. Status: **open**.
 
 ## Checking
 
