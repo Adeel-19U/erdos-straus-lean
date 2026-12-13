@@ -1,0 +1,94 @@
+## totals by range: count / mean f / mean H / mean f/H / min f / #f=0 / dispersion var/mean
+hard  [1e+04,1e+05) N=   246 meanf=   9.35 meanH= 11.68 f/H=0.801 min=  0 zero=1 disp=1.84
+hard  [1e+05,1e+06) N=  2097 meanf=  15.78 meanH= 18.46 f/H=0.855 min=  1 zero=0 disp=2.28
+hard  [1e+06,1e+07) N= 18143 meanf=  23.76 meanH= 26.91 f/H=0.883 min=  2 zero=0 disp=2.46
+hard  [1e+07,5e+07) N= 72944 meanf=  31.00 meanH= 34.46 f/H=0.899 min=  4 zero=0 disp=2.50
+hard  [5e+07,1e+08) N= 86011 meanf=  35.48 meanH= 39.12 f/H=0.907 min=  5 zero=0 disp=2.48
+ctrl  [1e+04,1e+05) N=   261 meanf=  13.62 meanH= 11.47 f/H=1.192 min=  1 zero=0 disp=1.61
+ctrl  [1e+05,1e+06) N=  2094 meanf=  21.18 meanH= 18.46 f/H=1.147 min=  3 zero=0 disp=2.01
+ctrl  [1e+06,1e+07) N= 18213 meanf=  29.83 meanH= 26.90 f/H=1.109 min=  4 zero=0 disp=2.35
+ctrl  [1e+07,5e+07) N= 73071 meanf=  37.68 meanH= 34.46 f/H=1.094 min=  6 zero=0 disp=2.46
+ctrl  [5e+07,1e+08) N= 85791 meanf=  42.56 meanH= 39.12 f/H=1.088 min=  8 zero=0 disp=2.48
+sq    [1e+04,1e+05) N=    50 meanf=   0.00 meanH= 11.11 f/H=0.000 min=  0 zero=50 disp=0.00
+sq    [1e+05,1e+06) N=   156 meanf=   0.00 meanH= 17.88 f/H=0.000 min=  0 zero=156 disp=0.00
+sq    [1e+06,1e+07) N=   494 meanf=   0.00 meanH= 26.23 f/H=0.000 min=  0 zero=494 disp=0.00
+sq    [1e+07,5e+07) N=   894 meanf=   0.00 meanH= 34.05 f/H=0.000 min=  0 zero=894 disp=0.00
+sq    [5e+07,1e+08) N=   669 meanf=   0.00 meanH= 39.03 f/H=0.000 min=  0 zero=669 disp=0.00
+
+## large witnesses: min(k,e) >= n^theta, n in [5e7,1e8): mean count / H_theta / #zero / Poisson-expected #zero / min
+hard  theta=0.10 N=86011 mean=25.313 H=26.394 ratio=0.959 zero=0 poisson0=0.0 negbin-ish disp=1.96 min=3
+hard  theta=0.20 N=86011 mean=14.123 H=13.575 ratio=1.040 zero=4 poisson0=0.1 negbin-ish disp=1.79 min=0
+hard  theta=0.25 N=86011 mean= 9.351 H= 8.909 ratio=1.050 zero=47 poisson0=7.5 negbin-ish disp=1.81 min=0
+hard  theta=0.30 N=86011 mean= 5.517 H= 5.212 ratio=1.059 zero=1217 poisson0=345.5 negbin-ish disp=1.81 min=0
+hard  theta=0.35 N=86011 mean= 2.706 H= 2.498 ratio=1.083 zero=11163 poisson0=5746.4 negbin-ish disp=1.77 min=0
+hard  theta=0.40 N=86011 mean= 0.896 H= 0.761 ratio=1.178 zero=42773 poisson0=35099.4 negbin-ish disp=1.54 min=0
+ctrl  theta=0.10 N=85791 mean=28.708 H=26.397 ratio=1.088 zero=0 poisson0=0.0 negbin-ish disp=2.00 min=4
+ctrl  theta=0.20 N=85791 mean=15.057 H=13.577 ratio=1.109 zero=1 poisson0=0.0 negbin-ish disp=1.92 min=0
+ctrl  theta=0.25 N=85791 mean= 9.969 H= 8.910 ratio=1.119 zero=42 poisson0=4.0 negbin-ish disp=1.94 min=0
+ctrl  theta=0.30 N=85791 mean= 6.002 H= 5.213 ratio=1.151 zero=860 poisson0=212.2 negbin-ish disp=1.92 min=0
+ctrl  theta=0.35 N=85791 mean= 3.028 H= 2.498 ratio=1.212 zero=8509 poisson0=4154.2 negbin-ish disp=1.81 min=0
+ctrl  theta=0.40 N=85791 mean= 1.040 H= 0.761 ratio=1.367 zero=37054 poisson0=30310.0 negbin-ish disp=1.50 min=0
+
+## per e-box (j: e in [2^j,2^{j+1}), summed over all k-boxes), n in [5e7,1e8): hard mean, ctrl mean, H(1e8), hard/H, ctrl/H
+e-box j= 1 hard=2.0496 ctrl=3.0549 H=2.8823 hard/H=0.711 ctrl/H=1.060
+e-box j= 2 hard=1.4011 ctrl=2.8195 H=2.5241 hard/H=0.555 ctrl/H=1.117
+e-box j= 3 hard=2.2289 ctrl=3.2479 H=2.8996 hard/H=0.769 ctrl/H=1.120
+e-box j= 4 hard=2.4295 ctrl=2.8412 H=2.7531 hard/H=0.882 ctrl/H=1.032
+e-box j= 5 hard=2.6099 ctrl=2.9549 H=2.8353 hard/H=0.920 ctrl/H=1.042
+e-box j= 6 hard=2.5758 ctrl=2.6942 H=2.6516 hard/H=0.971 ctrl/H=1.016
+e-box j= 7 hard=2.4804 ctrl=2.6315 H=2.5683 hard/H=0.966 ctrl/H=1.025
+e-box j= 8 hard=2.3297 ctrl=2.4574 H=2.4125 hard/H=0.966 ctrl/H=1.019
+e-box j= 9 hard=2.1947 ctrl=2.3320 H=2.2829 hard/H=0.961 ctrl/H=1.022
+e-box j=10 hard=2.0506 ctrl=2.1747 H=2.1321 hard/H=0.962 ctrl/H=1.020
+e-box j=11 hard=1.9095 ctrl=2.0357 H=1.9895 hard/H=0.960 ctrl/H=1.023
+e-box j=12 hard=1.7498 ctrl=1.8976 H=1.8432 hard/H=0.949 ctrl/H=1.030
+e-box j=13 hard=1.6062 ctrl=1.7433 H=1.6978 hard/H=0.946 ctrl/H=1.027
+e-box j=14 hard=1.4680 ctrl=1.5956 H=1.5516 hard/H=0.946 ctrl/H=1.028
+e-box j=15 hard=1.3202 ctrl=1.4528 H=1.4058 hard/H=0.939 ctrl/H=1.033
+e-box j=16 hard=1.1839 ctrl=1.3074 H=1.2598 hard/H=0.940 ctrl/H=1.038
+e-box j=17 hard=1.0432 ctrl=1.1574 H=1.1141 hard/H=0.936 ctrl/H=1.039
+e-box j=18 hard=0.8601 ctrl=1.0237 H=0.9684 hard/H=0.888 ctrl/H=1.057
+e-box j=19 hard=0.7639 ctrl=0.8723 H=0.8232 hard/H=0.928 ctrl/H=1.060
+e-box j=20 hard=0.5607 ctrl=0.7436 H=0.6786 hard/H=0.826 ctrl/H=1.096
+e-box j=21 hard=0.4023 ctrl=0.5755 H=0.5354 hard/H=0.751 ctrl/H=1.075
+e-box j=22 hard=0.2274 ctrl=0.5492 H=0.3960 hard/H=0.574 ctrl/H=1.387
+e-box j=23 hard=0.0303 ctrl=0.3989 H=0.2589 hard/H=0.117 ctrl/H=1.541
+e-box j=24 hard=0.0000 ctrl=0.0000 H=0.1271 hard/H=0.000 ctrl/H=0.000
+
+## per k-box (i), same
+k-box i= 0 hard=2.5770 ctrl=2.9755 H=2.9676 hard/H=0.868 ctrl/H=1.003
+k-box i= 1 hard=2.9750 ctrl=5.5676 H=4.8270 hard/H=0.616 ctrl/H=1.153
+k-box i= 2 hard=2.9664 ctrl=3.0504 H=3.0397 hard/H=0.976 ctrl/H=1.004
+k-box i= 3 hard=2.7871 ctrl=3.3668 H=3.1814 hard/H=0.876 ctrl/H=1.058
+k-box i= 4 hard=2.6427 ctrl=2.7503 H=2.7121 hard/H=0.974 ctrl/H=1.014
+k-box i= 5 hard=2.4229 ctrl=2.7148 H=2.6261 hard/H=0.923 ctrl/H=1.034
+k-box i= 6 hard=2.3109 ctrl=2.4695 H=2.4140 hard/H=0.957 ctrl/H=1.023
+k-box i= 7 hard=2.1767 ctrl=2.3236 H=2.2732 hard/H=0.958 ctrl/H=1.022
+k-box i= 8 hard=2.0172 ctrl=2.1717 H=2.1128 hard/H=0.955 ctrl/H=1.028
+k-box i= 9 hard=1.8614 ctrl=2.0279 H=1.9701 hard/H=0.945 ctrl/H=1.029
+k-box i=10 hard=1.7159 ctrl=1.8707 H=1.8212 hard/H=0.942 ctrl/H=1.027
+k-box i=11 hard=1.5700 ctrl=1.7246 H=1.6754 hard/H=0.937 ctrl/H=1.029
+k-box i=12 hard=1.4269 ctrl=1.5814 H=1.5286 hard/H=0.933 ctrl/H=1.035
+k-box i=13 hard=1.2662 ctrl=1.4399 H=1.3827 hard/H=0.916 ctrl/H=1.041
+k-box i=14 hard=1.1605 ctrl=1.2827 H=1.2367 hard/H=0.938 ctrl/H=1.037
+k-box i=15 hard=0.9798 ctrl=1.1523 H=1.0908 hard/H=0.898 ctrl/H=1.056
+k-box i=16 hard=0.8279 ctrl=1.0123 H=0.9452 hard/H=0.876 ctrl/H=1.071
+k-box i=17 hard=0.7324 ctrl=0.8490 H=0.8000 hard/H=0.916 ctrl/H=1.061
+k-box i=18 hard=0.5096 ctrl=0.6949 H=0.6560 hard/H=0.777 ctrl/H=1.059
+k-box i=19 hard=0.3186 ctrl=0.6823 H=0.5140 hard/H=0.620 ctrl/H=1.327
+k-box i=20 hard=0.2146 ctrl=0.5079 H=0.3650 hard/H=0.588 ctrl/H=1.392
+k-box i=21 hard=0.0157 ctrl=0.2402 H=0.2493 hard/H=0.063 ctrl/H=0.963
+k-box i=22 hard=0.0000 ctrl=0.1049 H=0.1283 hard/H=0.000 ctrl/H=0.817
+k-box i=23 hard=0.0000 ctrl=0.0000 H=0.0738 hard/H=0.000 ctrl/H=0.000
+
+## hard primes with the smallest f/H (n, f, H, counts min(k,e)>=n^0.25)
+2521 0 7.84 0
+66529 0 12.53 0
+241921 1 16.29 1
+225289 1 16.07 1
+2654401 2 24.63 1
+2031121 2 23.63 1
+5410441 3 27.49 1
+375841 2 17.7 1
+4206721 3 26.46 2
+3990001 3 26.25 0
