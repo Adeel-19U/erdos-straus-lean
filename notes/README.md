@@ -24,6 +24,7 @@ the compared theorems. Labels in each note: Lean, paper, computed, heuristic.
 | `xi5-fresh.md` | 41 | literature scouting for ξ₅ types B, ad: no viable method; parametric-family route tested and fails (works only for k ≡ 4 mod 5, which carries none of the relevant orbits) |
 | `half-sieve.md`, `half-sieve-data/` | 57 | unconditional (semi-linear sieve + Bombieri–Vinogradov, paper): for each fixed e ≡ 3 (mod 4), ≫ x/(log x)^{3/2} hard primes have no kind-2 witness using e; same for kind 1 alone; both kinds or two e's at once fail unconditionally (κ = 1), plausible under EH (sketch) |
 | `zlists.md`, `zlists-data/` | 46 | exact Z-lists of (★) and exceptional primes for every τ ≤ 200 (computed; reproduces Brief 39's Lean table for τ ≤ 13); hard at every ℓ ∤ 2τ exactly for the squares; largest exceptional ℓ ≈ τ²/4 from the family Z = (τ²+6τ+1)/4 |
+| `nonres.md` | 55 | proof (paper + Lean on `delegate/nonres`) that ℓ^t in the Z-list of (★) (ℓ odd prime) forces t odd and τ a non-residue mod ℓ; J(Z \| 4kab−1) = −1 for every Z; so every square τ is hard at every odd ℓ ∤ τ (Lean) |
 | `prime-powers.md`, `prime-powers-data/` | 2 | refining the p = 13 survivors by prime powers (computed, bounded) |
 
 The scripts are in `scripts/analysis/`. The parity rules of `frontier-theory.md` §3 are proved
