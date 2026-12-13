@@ -9,7 +9,7 @@ Third-party work, not part of this project's proofs:
   SHA-256 `5c49ec66c021f0923c4a20611405b2d5ef6e9e6e6f2d1ecf018abcf603f1b7bf`. Apache-2.0.
   Lean 4.22.0, Mathlib v4.22.0; 114 modules, about 25,600 lines.
 
-Nothing of it is copied into this repository. The workflow `.github/workflows/trybushnyi.yml`
+Nothing of it is copied into this repository. Our own bridge files (`*.lean` here) are compiled inside the package by the workflow; the workflow `.github/workflows/trybushnyi.yml`
 (manual trigger only) downloads that exact archive on a GitHub runner, checks the SHA-256, builds it
 with the package's own `compile.sh --lean4checker`, and keeps the log as an artifact. It runs with a
 read-only token and no secrets.
