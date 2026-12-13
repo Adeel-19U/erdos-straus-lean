@@ -12,3 +12,4 @@ import Xi5.LimitCert
 import Xi5.TwoHard
 import Xi5.ThreeFiveHard
 import Xi5.PtsToPrimes
+import Xi5.HardResidues
