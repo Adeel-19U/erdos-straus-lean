@@ -392,7 +392,7 @@ the exceptional bound, intermediate packaging (`TauOKG` projections, `Entry` lem
 of the ℓ = 2, 3 iff statements), and the family-class forms of the square case:
 `star_a_le`, `star_c_le`, `star_b_le`, `abL_shape_large`, `tau_large_not_in_abL`, `tau_large_inv_not_in_abL`, `noWitnessAt_large`, `noWitnessAtInv_large`, `star_jD`, `star_c_le_small`, `star_c_le_big`, `starFree_not_mem`, `sharp_starFree`, `star_jc_le`, `star_mg`, `exc_case_j1_big`, `exc_poly_mu1`, `exc_case_mu2`, `exc_starFree`, `star_not_square`, `star_false_of_sq`, `sq_not_in_abL`, `sq_inv_not_in_abL`, `noWitnessAt_of_sqrt`, `sqrt_pow_odd`, `sqrt_pow_two`, `three_hard`, `two_hard`, `three_covered`, `two_covered_3mod4`, `two_covered_5mod8`, `star_Z_memG`, `not_pow_of_exCheckC`, `TauOKG.noWitnessAt`, `TauOKG.noWitnessAtInv`, `TauOKG.infinite_primes`, `Entry.zs_iff`, `Entry.exc_iff`, `zlists_tauOKG`, `exc_not_noWitnessAt`, `exc_not_noWitnessAtInv`, `hard_of_not_exc`. Added: `zExc_small`.
 
-## (H_e) and the half-dimensional sieve: conditional statements (`Optimality/CondHe.lean`, brief 56; `Optimality/HalfSieve.lean`, brief 61)
+## (H_e) and the half-dimensional sieve: conditional statements (`Optimality/CondHe.lean`, brief 56; `Optimality/HalfSieve.lean`, brief 61; `Optimality/HeAlmostAll.lean`, brief 76)
 
 Notation of `Optimality/CondFamilies.lean`: `CondII e a n` is 4 ∣ n + e, a ∣ N = (n + e)/4 and N/a has a
 divisor d with e ∣ a + d; `CondI e a n` the same with N = (e·n + 1)/4.
@@ -413,6 +413,14 @@ divisor d with e ∣ a + d; `CondI e a n` the same with N = (e·n + 1)/4.
   using e, and there are infinitely many. The sieve bound itself (half-dimensional sieve with
   Bombieri–Vinogradov, brief 57) is paper only; in Lean these theorems are the step from it, one kind at
   a time. Two kinds at once, or several e, need Schinzel's H (`prop3`, brief 33).
+* `HeAlmostAll` (brief 73's upper bound): `condII_of_dvd`, `condI_of_dvd`: an odd q with e ∣ q + 1 dividing
+  p + e (resp. ep + 1) gives `CondII e 1 p` (resp. `CondI e 1 p`). `avoids_of_noA1`: for S a finite set of
+  e ≡ 3 (mod 4), a hard prime with no a = 1 condition at any e ∈ S (`NoA1 S p`) avoids 0, −e, −e⁻¹ modulo
+  every odd prime q ≡ −1 (mod e), q ≠ p (`Avoids S p`; residue form `avoidsZ_iff`). `theorem1`:
+  **assuming** `SieveHe S`, an explicit `Prop` (#{hard p ≤ x : `Avoids S p`} ≤ C·x/(log x)^{1+2σ(S)} for
+  x ≥ x₀, σ(S) = Σ 1/φ(e); an upper-bound sieve, paper), the same bound holds for #{hard p ≤ x : `NoA1 S p`};
+  `theorem1_density_zero`, `theorem1_little_o` (o(x/log x) for S nonempty). `theorem_e3`, `theorem_e3_any`:
+  S = {3}, exponent 2, also with any a (`noCond3_iff`, via `cond_three_one`).
 
 Neither file proves anything unconditional about the conjecture beyond the reformulations.
 ## Lemma 1 and Theorem 2 of Brief 64: where (★) is not silent, the point is covered (`Xi5/NonSq.lean`, brief 67)
