@@ -410,3 +410,23 @@ is the point's class modulo the witness's modulus M.
 
 ℓ = 2 and 3 are not covered here (`TauOK` needs ℓ ∤ 4τ; at ℓ = 3 brief 47 found the exceptional
 τ = 2, 5, 8, 11 covered by II (1, 6, 7) [computed]). About the covering method only.
+## Every τ is hard at every large prime (`Xi5/TauGeneral.lean`, brief 45)
+
+`star_bounds13` only covers τ ≤ 13. `Xi5.star_Z_le` bounds (★) for **every** τ, by hand: every
+solution has a ≤ τ (`star_a_le`), c ≤ a(μ + b) (`star_c_le`) and, if 2a ≤ c, b ≤ 3μ (`star_b_le`),
+so a + τc = Zμ gives **Z ≤ τ(4τ + 1)** (`tauBound τ`). A prime ℓ > τ(4τ + 1) divides neither 4 nor τ
+and is too large to have a power in the Z-list, so `abL_shape` applies with no finite check.
+
+* `Xi5.tau_hard_large` (τ ≥ 1, ℓ prime, ℓ > τ(4τ + 1)): `NoWitnessAt ℓ τ ∧ NoWitnessAtInv ℓ τ`;
+  also `noWitnessAt_large`, `noWitnessAtInv_large`, `tau_large_not_in_witness`,
+  `tau_large_inv_not_in_witness`, and for family classes `tau_large_not_in_abL`,
+  `tau_large_inv_not_in_abL`.
+* Brief 37 for every τ: `Xi5.tau_infinite_primes_no_small_witness` (every τ ≥ 1, every prime
+  ℓ > τ(4τ + 1), every X, every Q > 0 prime to ℓ: infinitely many primes p ≡ τ (mod ℓ),
+  p ≡ 1 (mod Q) have no witness of modulus ≤ X), `_modulus`, `'` (Q = 1) and
+  `tau_inv_infinite_primes_no_small_witness` (τp ≡ 1 mod ℓ).
+
+The bound is not sharp: for τ ≤ 13 the exact exceptional lists above end at 47 (bound: 689 for
+τ = 13), and brief 46's computed Z-lists (τ ≤ 200, research-notes) have largest exceptional ℓ about
+τ²/4. Below τ(4τ + 1) these theorems claim nothing; the exact lists for τ ≤ 13 are brief 39's.
+Covering method only, as above.
