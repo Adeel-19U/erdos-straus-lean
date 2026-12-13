@@ -295,3 +295,14 @@ target. -/
 #print axioms Xi5.nonsq_classA_jacobi
 #print axioms Xi5.classA_symbol
 #print axioms Xi5.nonsq_classA_of_jacobi
+#print axioms ErdosStrausOptimality.CondClean.hypEQ_of_hypE_hypQ
+#print axioms ErdosStrausOptimality.CondClean.hypE_of_hypEQ
+#print axioms ErdosStrausOptimality.CondClean.condII_of_adm_good
+#print axioms ErdosStrausOptimality.CondClean.hypHe_of_hypEQ
+#print axioms ErdosStrausOptimality.CondClean.conjecture_of_hypEQ
+#print axioms ErdosStrausOptimality.CondClean.conjecture_of_hypE_hypQ
+#print axioms ErdosStrausOptimality.CondClean.hypEQ_iff_select
+#print axioms ErdosStrausOptimality.CondClean.not_goodQ_1201_11
+#print axioms ErdosStrausOptimality.CondClean.adm_1201_ge
+#print axioms ErdosStrausOptimality.CondClean.not_hypE_and_hypQ
+#print axioms ErdosStrausOptimality.CondClean.not_hypQ_of_hypE
