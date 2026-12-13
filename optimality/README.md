@@ -423,8 +423,15 @@ divisor d with e ∣ a + d; `CondI e a n` the same with N = (e·n + 1)/4.
   x ≥ x₀, σ(S) = Σ 1/φ(e); an upper-bound sieve, paper), the same bound holds for #{hard p ≤ x : `NoA1 S p`};
   `theorem1_density_zero`, `theorem1_little_o` (o(x/log x) for S nonempty). `theorem_e3`, `theorem_e3_any`:
   S = {3}, exponent 2, also with any a (`noCond3_iff`, via `cond_three_one`).
+* `CondClean` (brief 85): (H_e) split into `HypE B` (every hard p has a prime e ≡ 3 (mod 4), e ≤ B p, with
+  `jacobiSym p e = −1`; GRH gives it with B ≍ log² p, paper) and a prime-factor part. `conjecture_of_hypEQ`:
+  `HypEQ B` (some such e has a prime factor q ≡ −1 (mod e) of (p + e)/4) ⇒ ES, via `hypHe_of_hypEQ`;
+  `hypEQ_iff_select`: `HypEQ` is `HypE` + `HypQ` along one chosen e per prime. `not_hypE_and_hypQ`: the
+  two-quantifier form (`HypQ`: *every* such e works) contradicts `HypE` for every B (p = 1201, e = 11), also
+  with divisors (`not_hypE_and_allD`). Divisor form `HypED B` (a divisor d ≡ −1 (mod e) instead of a prime):
+  `conjecture_of_hypED`. Whether `HypEQ`/`HypED` hold for any B is open (data and heuristics: brief 85 note).
 
-Neither file proves anything unconditional about the conjecture beyond the reformulations.
+No file here proves anything unconditional about the conjecture beyond the reformulations.
 ## Lemma 1 and Theorem 2 of Brief 64: where (★) is not silent, the point is covered (`Xi5/NonSq.lean`, brief 67)
 
 (★) is 4μk·abc = μa + μc + ab + τbc with a + τc = μZ; `StarZL τ Z` says Z is such a value (same body
