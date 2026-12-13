@@ -578,3 +578,25 @@ divisor d with e ∣ a + d; `CondI e a n` the same with N = (e·n + 1)/4.
   a time. Two kinds at once, or several e, need Schinzel's H (`prop3`, brief 33).
 
 Neither file proves anything unconditional about the conjecture beyond the reformulations.
+## Lemma 1 and Theorem 2 of Brief 64: where (★) is not silent, the point is covered (`Xi5/NonSq.lean`, brief 67)
+
+(★) is 4μk·abc = μa + μc + ab + τbc with a + τc = μZ; `StarZL τ Z` says Z is such a value (same body
+as `StarZ` in `ZLists.lean`).
+
+* `Xi5.starZL_iff` (**Lemma 1**): `StarZL τ Z` ⟺ there are a, c, d ≥ 1 with d ∣ a + c, Z ∣ a + τc and
+  4ac ∣ Z + d. The maps are μ = (a + τc)/Z, k = (Z + d)/(4ac), b = (a + c)/d (`star_of_div`) and
+  d = 4kac − Z (`div_of_star`, which also gives Z < 4kac).
+* `Xi5.star_covered`: for every solution with Z = ℓ^t (ℓ prime, t ≥ 1) and **ℓ ∤ 4abc**, both
+  ξ_ℓ(τ) and ξ_ℓ(τ⁻¹) lie in witness classes: ¬`NoWitnessAt ℓ τ` and ¬`NoWitnessAtInv ℓ τ`. The
+  witnesses are explicit: Type II (2, a, Zb, 4abk − 1) at modulus 4abZ (`star_witOK`; note
+  c·(4abk − 1) = a + Zb) and Type I (1, a, Zb, c) at modulus 4abcZ (`star_witOK_inv`; a + Zb + c = 4abck).
+  So `hard_of_starFree` is exact, solution by solution, except at solutions with ℓ ∣ 4abc.
+* `Xi5.nonsq_classA` (**Theorem 2**): if τ ≡ 2, 3 (mod 4), τ ≡ 5 (mod 8) or τ ≡ 8, 12 (mod 16), there is
+  a prime ℓ with `ExcCovered τ ℓ`: ℓ odd, ℓ ≤ 2τ + 1, ℓ ∤ τ, `StarZL τ ℓ`, ¬`StarFree τ ℓ`,
+  ¬`NoWitnessAt ℓ τ` and ¬`NoWitnessAtInv ℓ τ`. The prime is a factor ≡ 3 (mod 4) of τ + 1 (or of
+  (τ + 1)/2), resp. ≡ 5, 7 (mod 8) of 2τ + 1 or τ/2 + 1, found with the quadratic characters χ₄ and
+  χ₈' (`exists_prime_dvd_neg_one`); pairs (a, c) = (1, 1), (1, 2), (2, 1).
+
+Not in Lean: the remaining classes τ ≡ 1 (mod 8), 4 (mod 16), 0 (mod 16) (open; Brief 68), and the
+covering conclusion at solutions with ℓ ∣ 4abc (none occur in Theorem 2). Covering method only, not
+the conjecture.
