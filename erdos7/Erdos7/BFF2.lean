@@ -590,6 +590,131 @@ theorem bff2 (S : CongSys) (hS : S.Covers) (hA : S.Admissible) (hodd : S.OddModu
     · have := hsl p hp
       simp only [hAvdef, hne, ite_false] at this
       exact this j d hd (Or.inr hm) (Int.ModEq.of_dvd (by rw [hm]; exact_mod_cast dvd_mul_left d p₁) hx)
+  have hmL : ∀ j, S.m j ∣ L := fun j => S.dvd_lcmModuli j
+  have hm0 : ∀ j, S.m j ≠ 0 := fun j => by have := hA.2 j; omega
+  have hsuppP : ∀ j, (S.m j).primeFactors ⊆ P := fun j => Nat.primeFactors_mono (hmL j) hL
+  -- a good class has at least two primes, and `v_{p₁} ≥ 2` if its support is `{p₁, b}`
+  have hgood2 : ∀ j, ¬ Killed j → 2 ≤ (S.m j).primeFactors.card := by
+    intro j hk
+    by_contra hc
+    push Not at hc
+    rcases Nat.lt_succ_iff.mp hc |> Nat.le_one_iff_eq_zero_or_eq_one.mp with h0 | h1
+    · rw [card_eq_zero, Nat.primeFactors_eq_empty] at h0
+      rcases h0 with h | h
+      · exact hm0 j h
+      · have := hA.2 j; omega
+    · obtain ⟨p, hp⟩ := card_eq_one.mp h1
+      have hpP : p ∈ P := hsuppP j (by rw [hp]; exact mem_singleton_self p)
+      apply hk; left
+      refine ⟨p, hpP, ?_⟩
+      have := dvd_Qt hL (hmL j) (singleton_subset_iff.mpr hpP) hp.le
+      simpa using this
+  have hgoodv : ∀ j, ¬ Killed j → p₁ ∈ (S.m j).primeFactors → (S.m j).primeFactors.card = 2 →
+      2 ≤ (S.m j).factorization p₁ := by
+    intro j hk h1 hc
+    have hv1 : 1 ≤ (S.m j).factorization p₁ :=
+      (Nat.prime_of_mem_primeFactors h1).factorization_pos_of_dvd (hm0 j) (Nat.dvd_of_mem_primeFactors h1)
+    by_contra hv
+    have hv' : (S.m j).factorization p₁ = 1 := by omega
+    have hc1 : ((S.m j).primeFactors.erase p₁).card = 1 := by rw [card_erase_of_mem h1, hc]
+    obtain ⟨b, hb⟩ := card_eq_one.mp hc1
+    have hbt : b ∈ (S.m j).primeFactors.erase p₁ := by rw [hb]; exact mem_singleton_self b
+    have hbne : b ≠ p₁ := (mem_erase.mp hbt).1
+    have hbP : b ∈ P := hsuppP j (mem_erase.mp hbt).2
+    have hpf : (S.m j).primeFactors = {p₁, b} := by rw [← insert_erase h1, hb]
+    have hprod : S.m j = p₁ * b ^ (S.m j).factorization b := by
+      have := Nat.prod_factorization_pow_eq_self (hm0 j)
+      rw [Finsupp.prod, Nat.support_factorization, hpf, prod_pair (Ne.symm hbne), hv', pow_one] at this
+      exact this.symm
+    have hvb : 1 ≤ (S.m j).factorization b :=
+      (hPp b hbP).factorization_pos_of_dvd (hm0 j) (Nat.dvd_of_mem_primeFactors (mem_erase.mp hbt).2)
+    apply hk; right
+    refine ⟨b, hbP, hbne, b ^ (S.m j).factorization b, ?_, hprod⟩
+    refine mem_erase.mpr ⟨(Nat.one_lt_pow (by omega) (hPp b hbP).one_lt).ne', Nat.mem_divisors.mpr ⟨?_, ?_⟩⟩
+    · exact pow_dvd_pow b ((Nat.factorization_le_iff_dvd (hm0 j) hL).mpr (hmL j) b)
+    · exact (pow_pos (hPp b hbP).pos _).ne'
+  -- per-prime factor bounds
+  set Xb := Xbar L p₁ with hXb
+  have hXb0 : ∀ p ∈ P, 0 ≤ Xb p := by
+    intro p hp
+    have h3p : (3 : ℚ) ≤ p := by exact_mod_cast hP3 p hp
+    have h1 : (1 : ℚ) ≤ (p : ℚ) ^ L.factorization p := one_le_pow₀ (by linarith)
+    simp only [hXb, Xbar]; split_ifs
+    · exact xbar_nonneg (by have := hP3 p hp; omega) _
+    · unfold zbarQ; apply div_nonneg (by linarith); nlinarith
+  have hz10 : 0 ≤ z1barQ p₁ (L.factorization p₁) := by
+    have h3p : (3 : ℚ) ≤ p₁ := by exact_mod_cast hP3 p₁ hp₁P
+    have h1 : (1 : ℚ) ≤ (p₁ : ℚ) ^ (L.factorization p₁ - 1) := one_le_pow₀ (by linarith)
+    have h2 : (1 : ℚ) ≤ (p₁ : ℚ) ^ L.factorization p₁ := one_le_pow₀ (by linarith)
+    unfold z1barQ; apply div_nonneg (by linarith); nlinarith
+  have hfac1 : ∀ p ∈ P, ∑ k ∈ Icc 1 (L.factorization p), wSlab Av L p k ≤ Xb p := by
+    intro p hp
+    have hpp := hPp p hp
+    have h3p : (3 : ℚ) ≤ p := by exact_mod_cast hP3 p hp
+    rw [sum_Icc_wSlab Av hpp 1 le_rfl, Nat.add_sub_cancel]
+    have hone : (1 : ℚ) ≤ (p : ℚ) ^ L.factorization p := one_le_pow₀ (by linarith)
+    have hn : 0 ≤ ((p : ℚ) ^ L.factorization p - 1) / ((p : ℚ) - 1) :=
+      div_nonneg (by linarith) (by linarith)
+    calc _ ≤ ((p : ℚ) ^ L.factorization p - 1) / ((p : ℚ) - 1) / y p :=
+          div_le_div_of_nonneg_left hn (hy0 p hp) (hσy p hp)
+      _ = Xb p := by
+          simp only [hydef, hXb, Xbar]; split_ifs
+          · rw [wbar_eq _ h3p]; rfl
+          · rw [zbar_eq _ h3p]; rfl
+  have hfac2 : ∑ k ∈ Icc 2 (L.factorization p₁), wSlab Av L p₁ k ≤ z1barQ p₁ (L.factorization p₁) := by
+    have hpp := hPp p₁ hp₁P
+    have h3p : (3 : ℚ) ≤ p₁ := by exact_mod_cast hP3 p₁ hp₁P
+    rw [sum_Icc_wSlab Av hpp 2 (by norm_num)]
+    have he : L.factorization p₁ + 1 - 2 = L.factorization p₁ - 1 := by omega
+    rw [he]
+    have hone : (1 : ℚ) ≤ (p₁ : ℚ) ^ (L.factorization p₁ - 1) := one_le_pow₀ (by linarith)
+    have hn : 0 ≤ ((p₁ : ℚ) ^ (L.factorization p₁ - 1) - 1) / ((p₁ : ℚ) - 1) :=
+      div_nonneg (by linarith) (by linarith)
+    calc _ ≤ ((p₁ : ℚ) ^ (L.factorization p₁ - 1) - 1) / ((p₁ : ℚ) - 1) / y p₁ :=
+          div_le_div_of_nonneg_left hn (hy0 p₁ hp₁P) (hσy p₁ hp₁P)
+      _ = _ := by simp only [hydef, ite_true]; rw [zbar_one_eq _ h3p]; rfl
+  -- **per-support bound** (note §3, §5: `Σ_{supp = t} G ≤ ū_t`)
+  have hsupp : ∀ t ⊆ P, ∀ J : Finset (Fin S.n), (∀ j ∈ J, ¬ Killed j ∧ (S.m j).primeFactors = t) →
+      ∑ j ∈ J, factProd (wSlab Av L) (S.m j) ≤ Ubar L p₁ t := by
+    intro t htP J hJ
+    by_cases hc : t.card ≤ 1
+    · have hJe : J = ∅ := eq_empty_of_forall_notMem fun j hj => by
+        have := hgood2 j (hJ j hj).1; rw [(hJ j hj).2] at this; omega
+      rw [hJe, sum_empty]; simp [Ubar, hc]
+    set a : ℕ → ℕ := fun p => if p = p₁ ∧ t.card = 2 then 2 else 1 with hadef
+    have hle := sum_support_le hL (wSlab Av L) (wSlab_zero Av) (fun p k => by
+        unfold wSlab; split_ifs <;> positivity) S.m J (fun i _ j _ h => hA.1 h) (fun j _ => hmL j) t
+      (fun j hj => (hJ j hj).2) a (by
+        intro j hj p hp
+        simp only [hadef]
+        have hpj : p ∈ (S.m j).primeFactors := by rw [(hJ j hj).2]; exact hp
+        split_ifs with h
+        · rw [h.1]; exact hgoodv j (hJ j hj).1 (h.1 ▸ hpj) (by rw [(hJ j hj).2]; exact h.2)
+        · exact (Nat.prime_of_mem_primeFactors hpj).factorization_pos_of_dvd (hm0 j)
+            (Nat.dvd_of_mem_primeFactors hpj))
+    refine hle.trans ?_
+    set B : ℕ → ℚ := fun p => if p = p₁ ∧ t.card = 2 then z1barQ p₁ (L.factorization p₁) else Xb p with hBdef
+    have hB : ∀ p ∈ t, ∑ k ∈ Icc (a p) (L.factorization p), wSlab Av L p k ≤ B p := by
+      intro p hp
+      simp only [hadef, hBdef]
+      split_ifs with h
+      · rw [h.1]; exact hfac2
+      · exact hfac1 p (htP hp)
+    refine (prod_le_prod₀ (fun p _ => sum_nonneg fun k _ => by unfold wSlab; split_ifs <;> positivity) hB).trans
+      (le_of_eq ?_)
+    unfold Ubar
+    rw [if_neg hc]
+    by_cases h2 : p₁ ∈ t ∧ t.card = 2
+    · rw [if_pos h2, ← mul_prod_erase t B h2.1, ← mul_prod_erase t (Xbar L p₁) h2.1]
+      have e1 : B p₁ = z1barQ p₁ (L.factorization p₁) := by simp [hBdef, h2.2]
+      have e2 : ∏ p ∈ t.erase p₁, B p = ∏ p ∈ t.erase p₁, Xbar L p₁ p :=
+        prod_congr rfl fun p hp => by simp [hBdef, (mem_erase.mp hp).1, hXb]
+      have e3 : Xbar L p₁ p₁ = xbar p₁ (L.factorization p₁) := by simp [Xbar]
+      rw [e1, e2, e3]; ring
+    · rw [if_neg h2, sub_zero]
+      exact prod_congr rfl fun p hp => by
+        simp only [hBdef, hXb]
+        rw [if_neg]; rintro ⟨rfl, h⟩; exact h2 ⟨hp, h⟩
   sorry
 
 end Erdos7
