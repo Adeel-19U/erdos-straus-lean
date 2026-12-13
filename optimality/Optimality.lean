@@ -11,6 +11,7 @@ import Optimality.WitnessLower
 import Optimality.WitnessLowerGR
 import Optimality.PaleyBridge
 import Optimality.CondFamilies
+import Optimality.SquareBarrier
 import Optimality.CondHe
 import Optimality.HalfSieve
 import Optimality.CondA1

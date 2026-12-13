@@ -328,3 +328,11 @@ target. -/
 #print axioms ErdosStrausOptimality.CondClean.conjecture_of_hypED
 #print axioms ErdosStrausOptimality.CondClean.not_goodD_1201_11
 #print axioms ErdosStrausOptimality.CondClean.not_hypE_and_allD
+#print axioms ErdosStrausOptimality.SquareBarrier.typeII_square
+#print axioms ErdosStrausOptimality.SquareBarrier.typeI_square
+#print axioms ErdosStrausOptimality.SquareBarrier.noWitnessWith_square
+#print axioms ErdosStrausOptimality.SquareBarrier.not_condII_square
+#print axioms ErdosStrausOptimality.SquareBarrier.not_condI_square
+#print axioms ErdosStrausOptimality.SquareBarrier.witOK_nine
+#print axioms ErdosStrausOptimality.SquareBarrier.sq_mod_840_mem_EXC
+#print axioms ErdosStrausOptimality.SquareBarrier.square_wall
