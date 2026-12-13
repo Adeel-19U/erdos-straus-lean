@@ -41,6 +41,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # Brief 54: reuse build outputs between runs. Lake checks every restored .olean against the hash
+      # trace of its inputs and rebuilds whatever changed, so a stale restore is never used. The root
+      # `build` job above stays uncached, so the compared package is still built from scratch on every push.
+      - name: Restore Lean build outputs (root, optimality/, ErdosTrackA) and the Mathlib download cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            .lake/build
+            optimality/.lake/build
+            optimality/.lake/packages/ErdosTrackA/.lake/build
+            ~/.cache/mathlib
+          key: lean-opt-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'optimality/lean-toolchain', 'optimality/lake-manifest.json') }}-${{ hashFiles('**/*.lean', 'lakefile.toml', 'optimality/lakefile.toml') }}
+          restore-keys: |
+            lean-opt-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'optimality/lean-toolchain', 'optimality/lake-manifest.json') }}-
       - name: Install Lean (version from optimality/lean-toolchain)
         run: |
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
