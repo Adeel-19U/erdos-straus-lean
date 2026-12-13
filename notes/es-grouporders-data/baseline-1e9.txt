@@ -1,0 +1,9 @@
+hard primes in [1e8,1e9)                     n=1408113 strata mod 840             single-fail 0.520  union obs   382 exp   505.3  obs/exp 0.756
+hard primes in [1e8,1e9)                     n=1408113 strata mod 840,11,13       single-fail 0.520  union obs   382 exp   600.5  obs/exp 0.636
+hard primes in [1e8,1e9)                     n=1408113 strata mod 840,11,13,17    single-fail 0.520  union obs   382 exp   555.5  obs/exp 0.688
+random integers in Mordell classes [1e8,1e9) n= 400000 strata mod 840             single-fail 0.530  union obs   418 exp   180.6  obs/exp 2.315
+random integers in Mordell classes [1e8,1e9) n= 400000 strata mod 840,11,13       single-fail 0.530  union obs   418 exp   220.1  obs/exp 1.899
+random integers in Mordell classes [1e8,1e9) n= 400000 strata mod 840,11,13,17    single-fail 0.530  union obs   418 exp   206.3  obs/exp 2.026
+control primes (=1 mod 24, not Mordell) [1e8,1e9) n=1409013 strata mod 840             single-fail 0.389  union obs     0 exp     0.0  obs/exp nan
+control primes (=1 mod 24, not Mordell) [1e8,1e9) n=1409013 strata mod 840,11,13       single-fail 0.389  union obs     0 exp     0.0  obs/exp nan
+control primes (=1 mod 24, not Mordell) [1e8,1e9) n=1409013 strata mod 840,11,13,17    single-fail 0.389  union obs     0 exp     0.0  obs/exp nan

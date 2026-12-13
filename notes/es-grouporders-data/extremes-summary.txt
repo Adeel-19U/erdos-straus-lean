@@ -1,0 +1,16 @@
+hardest primes (notes/per-prime-data/extremes.tsv, the 10,349 hardest < 1e11): single-chart fail 0.671, union fails 85 (0.821%), mean charts firing 3.95
+all hard p in [1e8,1e9): single-chart fail 0.520, union fails 0.027%, mean firing 5.76
+per chart m: fail rate extremes / all hard [1e8,1e9)
+  m= 1  0.684  0.506
+  m= 2  0.698  0.516
+  m= 3  0.721  0.491
+  m= 4  0.618  0.482
+  m= 5  0.641  0.473
+  m= 6  0.673  0.555
+  m= 7  0.709  0.494
+  m= 8  0.594  0.500
+  m= 9  0.643  0.601
+  m=10  0.716  0.696
+  m=11  0.694  0.361
+  m=12  0.659  0.568
+Phi_6 chart: not run on the extremes (p^2 overflows 64 bits above 4.3e9).

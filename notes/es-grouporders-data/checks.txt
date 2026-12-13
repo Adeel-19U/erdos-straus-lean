@@ -1,0 +1,4 @@
+verify.py:      n = 1 mod 4 in [5,2000): CondII triples 10818 CondI triples (e<min(4n,400)) 17114 chart firings checked 6320 failures 0
+cyclo_check.py: 211 primes p=1 mod 4 < 3000 ; Type II solutions 6376 ; hits with m=(Phi_k(p)-1)/p, 3<=k<=12: 4  (all k = 6: p = 5, 17, 101, 677, all with e = 3)
+squares:        odd squares s^2 < 1e9, gcd(s,210)=1: 7227 with any chart m=1..12 firing: 0 ; Phi6 firing on squares: 0
+Phi6 on hard p: 0 of 1,587,581 hard p in [1e3,1e9) (see summary-1e9.txt, Phi6 fail 100%)

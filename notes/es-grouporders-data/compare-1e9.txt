@@ -1,0 +1,13 @@
+hard p in [1e8,1e9), every 4th: 352028
+group-order charts m p + 1, m=1..12      strata 840           single-fail 0.520 union obs  103 exp   125.8 obs/exp 0.819
+group-order charts m p + 1, m=1..12      strata 840+11,13     single-fail 0.520 union obs  103 exp   149.3 obs/exp 0.690
+group-order charts m p + 1, m=1..12      strata 840+11,13,17  single-fail 0.520 union obs  103 exp   136.9 obs/exp 0.752
+witness at e, e = 11,15,...,47 (10)      strata 840           single-fail 0.328 union obs    5 exp     0.9 obs/exp 5.399
+witness at e, e = 11,15,...,47 (10)      strata 840+11,13     single-fail 0.328 union obs    5 exp     2.4 obs/exp 2.065
+witness at e, e = 11,15,...,47 (10)      strata 840+11,13,17  single-fail 0.328 union obs    5 exp     2.3 obs/exp 2.201
+witness at e, e = 3,7,...,47 (12)        strata 840           single-fail 0.314 union obs    0 exp     0.1 obs/exp 0.000
+witness at e, e = 3,7,...,47 (12)        strata 840+11,13     single-fail 0.314 union obs    0 exp     0.2 obs/exp 0.000
+witness at e, e = 3,7,...,47 (12)        strata 840+11,13,17  single-fail 0.314 union obs    0 exp     0.3 obs/exp 0.000
+group-order charts m=1..10 (10)          strata 840           single-fail 0.531 union obs  401 exp   592.1 obs/exp 0.677
+group-order charts m=1..10 (10)          strata 840+11,13     single-fail 0.531 union obs  401 exp   477.5 obs/exp 0.840
+group-order charts m=1..10 (10)          strata 840+11,13,17  single-fail 0.531 union obs  401 exp   453.4 obs/exp 0.884

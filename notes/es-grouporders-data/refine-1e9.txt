@@ -1,0 +1,11 @@
+# refine.py output (stopped after the mod-19 level; the mod-23 level was not run)
+p mod 840, band                    strata      24  obs 482  null 640.8 +- 21.5  obs/null 0.752
+p mod 840, band, mod 11            strata     240  obs 482  null 867.1 +- 25.6  obs/null 0.556
+p mod 840, band, mod 11,13         strata    2872  obs 482  null 749.7 +- 21.3  obs/null 0.643
+p mod 840, band, mod 11,13,17      strata   35289  obs 482  null 685.0 +- 24.9  obs/null 0.704
+p mod 840, band, mod 11,13,17,19   strata  352503  obs 482  null 611.3 +- 23.7  obs/null 0.788
+union failure by size band (hard p):
+band [1e3,1e6): n    2370 union fails    4  0.1688%  single fail 0.623
+band [1e6,1e7): n   18143 union fails   16  0.0882%  single fail 0.581
+band [1e7,1e8): n  158955 union fails   80  0.0503%  single fail 0.548
+band [1e8,1e9): n 1408113 union fails  382  0.0271%  single fail 0.520

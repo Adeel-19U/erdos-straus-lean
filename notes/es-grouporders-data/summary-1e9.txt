@@ -1,0 +1,42 @@
+== hard primes 10^3..10^9: n = 1587581
+chart   fail%%   
+  p+1     51.068%
+  2p+1    52.041%
+  3p+1    49.431%
+  4p+1    48.546%
+  5p+1    47.717%
+  6p+1    55.801%
+  7p+1    49.804%
+  8p+1    50.334%
+  9p+1    60.430%
+  10p+1   69.921%
+  11p+1   36.387%
+  12p+1   57.136%
+  Phi6   100.000%
+  union of all 13 charts fails: observed 482 (0.0304%); independent-within-strata expectation 755.9; permutation null mean 754.7 sd 27.8; obs/exp = 0.638
+  pairwise joint-failure lift (obs/indep, stratified): min 0.989 median 0.996 max 1.003
+   lowest pair 11p+1 5p+1 0.989
+   highest pair 9p+1 11p+1 1.003
+  charts firing: mean 5.71, min 0; histogram of 0..3: [482, 6189, 33539, 107620]
+== control: every 3rd prime = 1 mod 24 outside Mordell's classes, 10^3..10^9: n = 1589113
+chart   fail%%   
+  p+1     39.003%
+  2p+1    26.023%
+  3p+1    32.507%
+  4p+1    37.189%
+  5p+1    22.456%
+  6p+1    60.474%
+  7p+1    24.250%
+  8p+1    25.163%
+  9p+1    54.566%
+  10p+1   63.312%
+  11p+1   31.766%
+  12p+1   53.860%
+  Phi6   100.000%
+/home/claude/repo/notes/es-grouporders-data/analyse.py:37: RuntimeWarning: invalid value encountered in scalar divide
+  %(obs,100*obs/n,exp,null.mean(),null.std(),obs/exp))
+  union of all 13 charts fails: observed 0 (0.0000%); independent-within-strata expectation 0.0; permutation null mean 0.0 sd 0.0; obs/exp = nan
+  pairwise joint-failure lift (obs/indep, stratified): min 0.972 median 0.996 max 1.030
+   lowest pair 5p+1 11p+1 0.972
+   highest pair 5p+1 9p+1 1.030
+  charts firing: mean 7.29, min 1; histogram of 0..3: [0, 9, 759, 9073]
