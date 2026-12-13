@@ -11,6 +11,7 @@ import Optimality.WitnessLower
 import Optimality.CondFamilies
 import Xi5.LimitCert
 import Optimality.GFamily
+import Optimality.GTable
 import Optimality.FamLink
 import Xi5.LimitCertSingle
 import Xi5.TwoHard
