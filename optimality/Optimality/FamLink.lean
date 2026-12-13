@@ -6,8 +6,8 @@ import Xi5.LimitCertDefs
 # The tree's family encoding is `Xi5.Fam` (Brief 29)
 
 The tree checker `entryOK` (`ErdosStraus/Tree.lean`) accepts Type I / Type II witnesses
-(kinds 1, 2, checked by `witOK`) and Elsholtz–Tao families encoded as polynomials (kinds 5–10,
-`famOfTag` in `ErdosStraus/Families.lean`, checked by `famOK`). The ξ₅ results of `Xi5` are about
+(kinds 1, 2, checked by `witOK`) and Elsholtz–Tao families given by their parameters (kinds 5–10,
+checked by their defining congruences, `famLinOK` in `ErdosStraus/Families.lean`). The ξ₅ results of `Xi5` are about
 the congruence form `Xi5.Fam` of the same families. This file links the two.
 
 * `Wit.toFam`: the `Fam` of a reason: kind 1 ↦ I4 (a, b, (a + b)/c), 2 ↦ II1, 5 ↦ I1, 6 ↦ I2,
@@ -15,7 +15,7 @@ the congruence form `Xi5.Fam` of the same families. This file links the two.
 * `famConds_toFam`: the family hypotheses `FamConds` of `Optimality/ParityTree.lean` (what a
   reason gives on a residue prime to the modulus) put the residue in `w.toFam`, with all three
   parameters positive and `w.toFam.modulus ∣ w.ownModulus`.
-* **`famOfTag_fam`** (kinds 5–10) and **`witOK_fam`** (kinds 1, 2): a successful `famOfTag M r w`
+* **`famLinOK_fam`** (kinds 5–10) and **`witOK_fam`** (kinds 1, 2): a successful `famLinOK M r w`
   (resp. `witOK r M w`) with `gcd(r, M) = 1` gives `F : Fam` with `F.Pos`, `F.Mem r` and
   `F.modulus ∣ M`. `entryOK_fam'` does the same for every reason of nonzero kind.
 * **`entryOK_not_of_family`**: if ξ(u) (17 ∤ u) lies in no positive family class whose modulus
@@ -144,7 +144,7 @@ theorem famConds_toFam {w : Wit} {R M : ℕ} (hRM : Nat.Coprime R M) (hown : w.o
 /-- **Every reason of nonzero kind is a `Fam` class.** If `entryOK M exc r w` accepts `w`
 (nonzero kind) and `gcd(r, M) = 1`, then `w.toFam` has positive parameters, contains `r`, and
 its modulus divides `M`. -/
-theorem entryOK_toFam {M r : ℕ} {exc : List ℕ} {w : Wit} (hrM : Nat.Coprime r M) (hk : w.1 ≠ 0)
+theorem entryOK_toFam {M r : ℕ} {exc : NatTree} {w : Wit} (hrM : Nat.Coprime r M) (hk : w.1 ≠ 0)
     (h : entryOK M exc r w = true) :
     w.toFam.Pos ∧ w.toFam.Mem r ∧ w.toFam.modulus ∣ M := by
   obtain ⟨hfam, hown⟩ := entryOK_fam hrM hk h
@@ -152,30 +152,18 @@ theorem entryOK_toFam {M r : ℕ} {exc : List ℕ} {w : Wit} (hrM : Nat.Coprime 
   exact ⟨hpos, hmem, hmod.trans hown⟩
 
 /-- The same as an existence statement. -/
-theorem entryOK_fam' {M r : ℕ} {exc : List ℕ} {w : Wit} (hrM : Nat.Coprime r M) (hk : w.1 ≠ 0)
+theorem entryOK_fam' {M r : ℕ} {exc : NatTree} {w : Wit} (hrM : Nat.Coprime r M) (hk : w.1 ≠ 0)
     (h : entryOK M exc r w = true) : ∃ F : Xi5.Fam, F.Pos ∧ F.Mem r ∧ F.modulus ∣ M :=
   ⟨w.toFam, entryOK_toFam hrM hk h⟩
 
-/-- **The polynomial families are `Fam` classes (kinds 5–10).** A successful `famOfTag M r w`
+/-- **The polynomial families are `Fam` classes (kinds 5–10).** A family passing `famLinOK M r w`
 with `gcd(r, M) = 1` gives a family class with positive parameters that contains `r` and whose
-modulus divides `M` (namely `w.toFam`). `famOK` is not needed. -/
-theorem famOfTag_fam {M r : ℕ} {w : Wit} {xyz : Poly × Poly × Poly}
-    (h : famOfTag M r w = some xyz) (hrM : Nat.Coprime r M) :
+modulus divides `M` (namely `w.toFam`). -/
+theorem famLinOK_fam {M r : ℕ} {w : Wit}
+    (h : famLinOK M r w = true) (hrM : Nat.Coprime r M) :
     ∃ F : Xi5.Fam, F.Pos ∧ F.Mem r ∧ F.modulus ∣ M := by
   obtain ⟨k, a, b, c⟩ := w
-  have hk : k = 5 ∨ k = 6 ∨ k = 7 ∨ k = 8 ∨ k = 9 ∨ k = 10 := by
-    by_contra hne
-    simp only [famOfTag] at h
-    simp [show k ≠ 5 by omega, show k ≠ 6 by omega, show k ≠ 7 by omega,
-      show k ≠ 8 by omega, show k ≠ 9 by omega, show k ≠ 10 by omega] at h
-  have key : FamConds (k, a, b, c) r ∧ Wit.ownModulus (k, a, b, c) ∣ M := by
-    rcases hk with rfl | rfl | rfl | rfl | rfl | rfl
-    · exact famOfTag_I1 hrM h
-    · exact famOfTag_I2 hrM h
-    · exact famOfTag_I3 hrM h
-    · exact famOfTag_I4 h
-    · exact famOfTag_II2 h
-    · exact famOfTag_II3 hrM h
+  have key := famLinOK_famConds hrM h
   obtain ⟨hpos, hmem, hmod⟩ := famConds_toFam hrM key.2 key.1
   exact ⟨_, hpos, hmem, hmod.trans key.2⟩
 
@@ -195,7 +183,7 @@ theorem witOK_fam {M r : ℕ} {w : Wit} (h : witOK r M w = true) (hrM : Nat.Copr
   have hk3 : k ≠ 3 := by
     rintro rfl
     simp [witOK] at h
-  have he : entryOK M [] r (k, a, b, c) = true := by
+  have he : entryOK M .leaf r (k, a, b, c) = true := by
     unfold entryOK
     simp only [hk, hk3, hk5, ite_false]
     exact h
@@ -213,7 +201,7 @@ theorem _root_.Xi5.Agrees.coprime_mod {u M n : ℕ} (hu : ¬ 17 ∣ u) (hn : Agr
 /-- **No tree reason reaches a point outside every family class.** If 17 ∤ u and ξ(u) lies in no
 positive family class whose modulus divides `M`, then no reason of nonzero kind passes
 `entryOK` on the class of a number that agrees with ξ(u) modulo `M`. -/
-theorem entryOK_not_of_family {u M n : ℕ} {exc : List ℕ} {w : Wit} (hu : ¬ 17 ∣ u) (hM : 0 < M)
+theorem entryOK_not_of_family {u M n : ℕ} {exc : NatTree} {w : Wit} (hu : ¬ 17 ∣ u) (hM : 0 < M)
     (hn : Agrees u M n) (hk : w.1 ≠ 0)
     (hfam : ∀ F : Xi5.Fam, F.Pos → F.modulus ∣ M → Agrees u F.modulus n → ¬ F.Mem n) :
     entryOK M exc (n % M) w = false := by
@@ -238,7 +226,7 @@ theorem toFam_isAB {w : Wit} (h : w.IsAB) : w.toFam.IsAB := by
 
 /-- **No tree reason of type ab covers a class agreeing with ξ(τ), 1 ≤ τ ≤ 7 (so ξ₅, ξ₇), at any
 modulus.** Type ab: kinds 1, 2, 8, and kind 6 (I2) with 17 ∤ f. -/
-theorem entryOK_not_xi_ab {τ M n : ℕ} {exc : List ℕ} {w : Wit} (hτ : 1 ≤ τ ∧ τ ≤ 7) (hM : 0 < M)
+theorem entryOK_not_xi_ab {τ M n : ℕ} {exc : NatTree} {w : Wit} (hτ : 1 ≤ τ ∧ τ ≤ 7) (hM : 0 < M)
     (hn : Agrees τ M n) (hab : w.IsAB) : entryOK M exc (n % M) w = false := by
   have hu : ¬ 17 ∣ τ := fun h => absurd (Nat.le_of_dvd (by omega) h) (by omega)
   by_contra h
@@ -250,7 +238,7 @@ theorem entryOK_not_xi_ab {τ M n : ℕ} {exc : List ℕ} {w : Wit} (hτ : 1 ≤
     ((Xi5.Fam.mem_iff_of_modEq hmn).mpr hmem)
 
 /-- The same for ξ(τ⁻¹). -/
-theorem entryOK_not_xi_inv_ab {τ M n : ℕ} {exc : List ℕ} {w : Wit} (hτ : 1 ≤ τ ∧ τ ≤ 7)
+theorem entryOK_not_xi_inv_ab {τ M n : ℕ} {exc : NatTree} {w : Wit} (hτ : 1 ≤ τ ∧ τ ≤ 7)
     (hM : 0 < M) (hn : AgreesInv τ M n) (hab : w.IsAB) : entryOK M exc (n % M) w = false := by
   by_contra h
   rw [Bool.not_eq_false] at h
@@ -268,7 +256,7 @@ end ErdosStrausOptimality.FamLink
 
 #print axioms ErdosStrausOptimality.FamLink.famConds_toFam
 #print axioms ErdosStrausOptimality.FamLink.entryOK_toFam
-#print axioms ErdosStrausOptimality.FamLink.famOfTag_fam
+#print axioms ErdosStrausOptimality.FamLink.famLinOK_fam
 #print axioms ErdosStrausOptimality.FamLink.witOK_fam
 #print axioms ErdosStrausOptimality.FamLink.entryOK_not_of_family
 #print axioms ErdosStrausOptimality.FamLink.entryOK_not_xi_ab

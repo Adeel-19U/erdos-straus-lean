@@ -22,7 +22,7 @@ membership condition `Fam.Mem F n` that depends only on n mod `F.modulus`:
 | II3 | a, d, e | 4ade ∣ n + 4a²d + e, (4ad, e) = 1 | 4ade |
 
 II1 is the main project's Type II congruence test; I4 with e = (a + b)/c is its Type I test on
-primitive classes; the other five are `famOfTag` kinds 5–7, 9, 10, and I4 is also kind 8
+primitive classes; the other five are `famLinOK` kinds 5–7, 9, 10, and I4 is also kind 8
 (`ErdosStraus/Families.lean`; linked in `Optimality/FamLink.lean`).
 
 **The points.** ξ(u) is the profinite point that is u at 17 and 1 at every other prime. It lies

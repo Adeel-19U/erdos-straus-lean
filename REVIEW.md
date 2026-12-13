@@ -112,11 +112,16 @@ The witnesses come from a computer search and need not be Mordell's own identiti
 
 **Elsholtz–Tao families** (`Families.lean`). Some classes need a witness that depends on n.
 Elsholtz and Tao (Prop. 1.9) list seven families, each with three parameters. Six of them are
-kinds 5 to 10 here; the seventh, II1, is the Type II congruence test. For one of the six, write
-n = Mk + r. The family's a, b, c, d are then
-polynomials in k, obtained by exact divisions, and x, y, z follow. `famOK` checks
-4xyz = n(yz + xz + xy) as an identity of polynomials in k, coefficient by coefficient. So a
-wrong parameter can only make the check fail, never prove something false.
+kinds 5 to 10 here; the seventh, II1, is the Type II congruence test. Each is given by its
+defining congruences on n (for I1 with parameters a, d, f: 4adf ∣ (4a²d + 1)n + f, and so on;
+the table is in `Families.lean`). Under them the family's Type I or Type II parameters a, b, c, d
+are integers, given by exact divisions, and the Type I or II identity holds; the lemmas `I1_eq`
+… `II3_eq` prove this for a single n. `famLinOK` checks the congruences for every n in a class
+r mod M, coefficient by coefficient in n = Mk + r (`linOK`, and `quadOK` for the quadratic
+congruence of I3). So a wrong parameter can only make the check fail, never prove something
+false. (The tables in `IonascuWilson.lean` and `Subclasses.lean` give a few families as
+polynomials in k instead, checked by `famOK`: 4xyz = n(yz + xz + xy) as an identity of
+polynomials, coefficient by coefficient.)
 
 **Ionascu–Wilson** (`IonascuWilson.lean`). Mod 1320, each class outside the 12 is handled in
 one of three ways:
@@ -139,7 +144,8 @@ this repository's own search, not his equations.
      Mordell; q need not be prime, and the generator only uses primes);
    * a Type I/II witness;
    * an Elsholtz–Tao family;
-   * at the last level only, an exclusion: the class is listed, or it is a² for a unit a, with
+   * at the last level only, an exclusion: the class is listed (looked up in a search tree of
+     the listed classes, `NatTree`; only membership in its list is used), or it is a² for a unit a, with
      a given explicitly. To keep the data small, each parent r carries one root s, and a
      square child stores only t + 1, standing for a = s + m·t (0 marks a listed class). A root of that form exists by the
      Chinese remainder theorem, and Lean checks a² ≡ c and gcd(a, mp) = 1 directly, so the
@@ -155,12 +161,14 @@ Two lemmas carry the whole argument, and both hold for arbitrary data:
   ES(n), or is excluded, or lies in an open lift.
 * `splitOK_sound`: if the split passes, every n in a split class satisfies ES(n).
 
-The data is cut into chunks of a few hundred entries, so that each kernel check stays small.
-`Covers m M side P O` states what a chunk proves: every n > 0 with `side n` and n mod m in P has
-a solution, or n mod M is in O. `Covers.append` combines two chunks, and the chunks of a level
-are combined as a balanced binary tree. The final theorem `ES_<name>` chains the levels from 840
-up to M. The open lists of consecutive
-levels are linked by kernel-checked equalities (`<name>Link<i>`). Entries are stored as single
+The data is cut into chunks of up to about a thousand entries, so that each kernel check stays
+small. `Covers m M side P O` states what a chunk proves: every n > 0 with `side n` and n mod m in
+P has a solution, or n mod M is in O. `Covers.append` combines two chunks, and the chunks of a
+level are combined as a balanced binary tree. The final theorem `ES_<name>` chains the levels
+from 840 up to M. The chunks form a tree too: the classes a chunk leaves open are cut into the
+chunks of the next level, and its list O is *defined* as the concatenation of their parent
+lists, so consecutive levels fit together by definition. `levelO` checks a chunk's entries and
+that its open children are exactly O in one pass (`levelO_spec` reduces it to `levelOK`). Entries are stored as single
 numbers, kind + 16·(a + A·(b + B·c)), with A and B sized to the data. A Type II witness stores
 only a and b: its last parameter is recomputed as the least positive e with c + e ≡ 0 (mod 4ab) for the
 class c, plus an offset that is always 0 here. Lean unpacks them with /
@@ -182,12 +190,12 @@ each level: 34 classes mod 9,240, 192 mod 120,120, 1,507 mod 2,042,040, 13,380 m
   * `lake comparator` checks that `Solution.lean` proves exactly the statements of
     `Challenge.lean`, and runs a second kernel (nanoda) on the proofs.
   * The proofs have also been replayed by con-ron, the independent kernel the Palomar registry
-    requires: all eight theorems were accepted in about 13 minutes on two cores (peak memory 3.3 GB).
+    requires: all eight theorems were accepted in under 2 minutes on two cores (peak memory 1.6 GB).
   * The `independent-kernels` GitHub workflow repeats both checks on every push to main and
     keeps their logs as artifacts, so the claims above can be checked from the Actions tab.
 
 To check it yourself: install Lean 4.36.0 (elan reads `lean-toolchain`), then run `lake build`.
-That takes about 10 minutes on two cores. `scripts/check_reproducible.sh` regenerates every
+That takes about 80 seconds on two cores. `scripts/check_reproducible.sh` regenerates every
 generated file from the scripts in a clean checkout and fails unless the result is identical.
 
 ## 5. What is new, and what is not
@@ -235,7 +243,9 @@ such a class. It imports the main package's own definitions (`optimality/` requi
 package by path), so nothing is restated. A witness passing `witOK r M w`, Type I or II, makes
 r mod M solvable by polynomials (`solvable_of_witOK`): with d = (n(a + b) + c)/(4abc), or
 d = (n + e)/(4ab), the identities of section 3 are identities of polynomials in n. A family
-passing `famOK` does the same once M > 0 (`solvable_of_famOK`): substitute k = (n − r)/M. A
+passing `famOK` does the same once M > 0 (`solvable_of_famOK`): substitute k = (n − r)/M; so does
+one passing the tree's `famLinOK` (`solvable_of_famLinOK`): each of its Type I or II parameters is
+a polynomial in n, of the form (αn + β)/q (or (n² + fn + K)/q for I3). A
 divisor q ≥ 2 with q mod 840 outside `EXC`, q | M and q | r does too (`solvable_of_divisor`):
 scale `mordell`'s solution for q by n/q. `solvable_of_entryOK` covers every entry the tree
 checker accepts other than an exclusion (kind 0). The corollaries `Reason.not_covers_all_primes`,
@@ -282,8 +292,8 @@ files are longer only because they spell out the lists of listed classes.
 | `ErdosStraus/Congruence.lean` | Type I/II identities, their congruence tests, `witOK_sound`. |
 | `ErdosStraus/Poly.lean` | Polynomials in k, `famOK_sound`. |
 | `ErdosStraus/Covering.lean` | Divisors, tables of witnesses and of families: `ES_of_easy_divisor` and others. |
-| `ErdosStraus/Families.lean` | The Elsholtz–Tao families as constructions from three parameters. |
-| `ErdosStraus/Tree.lean` | The tree checker: `levelOK_sound`, `splitOK_sound`, `Covers.append`. |
+| `ErdosStraus/Families.lean` | The Elsholtz–Tao families, checked by their congruences: `famLinOK_sound`. |
+| `ErdosStraus/Tree.lean` | The tree checker: `levelOK_sound`, `levelO_spec`, `splitOK_sound`, `Covers.append`. |
 | `ErdosStraus/Reduction.lean` | The conjecture follows from its case for primes. |
 
 **Generated: data plus `decide`.** Each file states what it proves in a docstring at its top.

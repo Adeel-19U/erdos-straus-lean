@@ -9,7 +9,7 @@ kind, residue prime to the modulus) into an Elsholtz–Tao family class `Fam` wh
 the level's modulus. With `xi5_not_in_family` / `xi7_not_in_family` (`Xi5/Main.lean`):
 
 * `entryOK_not_xi5`, `entryOK_not_xi7`: for every modulus M > 0 with v₁₇(M) ≤ `maxLevel` (= 5),
-  no reason of nonzero kind (Type I / II witnesses, divisors, all six `famOfTag` families) passes
+  no reason of nonzero kind (Type I / II witnesses, divisors, all six `famLinOK` families) passes
   `entryOK M exc` on the class of a number that agrees with ξ₅ (resp. ξ₇) modulo M.
 
 Exclusions (kind 0) are not reasons and are not covered. For type ab
@@ -23,7 +23,7 @@ open ErdosStrausOptimality.FamLink
 
 /-- If the checks pass up to `maxLevel` for ξ(u), no tree reason of nonzero kind covers a class
 agreeing with ξ(u) at a modulus with v₁₇ ≤ `maxLevel`. -/
-theorem entryOK_not_xi_of_good {u M n : ℕ} {exc : List ℕ} {w : Wit} (hu : ¬ 17 ∣ u)
+theorem entryOK_not_xi_of_good {u M n : ℕ} {exc : NatTree} {w : Wit} (hu : ¬ 17 ∣ u)
     (hgood : ∀ j, j ≤ maxLevel → Good j u) (hM : 0 < M) (hj : M.factorization 17 ≤ maxLevel)
     (hn : Agrees u M n) (hk : w.1 ≠ 0) : entryOK M exc (n % M) w = false :=
   entryOK_not_of_family hu hM hn hk fun _F hF hD hA =>
@@ -31,13 +31,13 @@ theorem entryOK_not_xi_of_good {u M n : ℕ} {exc : List ℕ} {w : Wit} (hu : ¬
       ((Nat.factorization_le_iff_dvd (Fam.modulus_pos hF).ne' hM.ne').mpr hD 17) hj)) hF rfl hA
 
 /-- **No tree reason covers a class agreeing with ξ₅ at a modulus with v₁₇ ≤ 5.** -/
-theorem entryOK_not_xi5 {M n : ℕ} {exc : List ℕ} {w : Wit} (hM : 0 < M)
+theorem entryOK_not_xi5 {M n : ℕ} {exc : NatTree} {w : Wit} (hM : 0 < M)
     (hj : M.factorization 17 ≤ maxLevel) (hn : Agrees 5 M n) (hk : w.1 ≠ 0) :
     entryOK M exc (n % M) w = false :=
   entryOK_not_xi_of_good (by norm_num) good5_all hM hj hn hk
 
 /-- **No tree reason covers a class agreeing with ξ₇ at a modulus with v₁₇ ≤ 5.** -/
-theorem entryOK_not_xi7 {M n : ℕ} {exc : List ℕ} {w : Wit} (hM : 0 < M)
+theorem entryOK_not_xi7 {M n : ℕ} {exc : NatTree} {w : Wit} (hM : 0 < M)
     (hj : M.factorization 17 ≤ maxLevel) (hn : Agrees 7 M n) (hk : w.1 ≠ 0) :
     entryOK M exc (n % M) w = false :=
   entryOK_not_xi_of_good (by norm_num) good7_all hM hj hn hk

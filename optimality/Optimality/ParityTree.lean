@@ -17,8 +17,8 @@ coprimality condition the families need.
 * `witI_parity`: a Type I witness `(1, a, b, c)` passing `witOK R M` is the I4 class
   `(a, b, e)` with `e = (a + b)/c` (`witI_I4`: `c ∣ a + b`, `R e ≡ −1 (mod 4ab)`,
   `(e, 4ab) = 1`), so `v_p(ab)` is odd.
-* `famOfTag` kinds 5–10, through `famOfTag_I1` … `famOfTag_II3`, which extract the family
-  hypotheses from a successful `famOfTag` and `famOK` is not even needed:
+* `famLinOK` kinds 5–10, through `famLinOK_I1` … `famLinOK_II3`, which extract the family
+  hypotheses from a successful `famLinOK` (the congruences it checks on the class):
 
   | kind | family | parameters | odd valuation |
   |---|---|---|---|
@@ -208,71 +208,84 @@ theorem FamConds.kind {k a b c R : ℕ} (h : FamConds (k, a, b, c) R) :
     | exact h.elim
     | (rename_i heq; simp only [Prod.mk.injEq] at heq; omega)
 
-/-! ### The families of `famOfTag`: what a successful construction implies -/
+/-! ### The families of `famLinOK`: what a successful check implies -/
 
 section families
 
-variable {M r : ℕ} {xyz : Poly × Poly × Poly}
+variable {M r : ℕ}
+
+/-- What `linOK` checks, as divisibilities. -/
+theorem linOK_iff {α β Q : ℕ} : linOK M r α β Q = true ↔ Q ∣ α * M ∧ Q ∣ α * r + β := by
+  simp only [linOK, Bool.and_eq_true, beq_iff_eq, Nat.dvd_iff_mod_eq_zero]
+
+/-- What `quadOK` checks, as divisibilities. -/
+theorem quadOK_iff {f K Q : ℕ} : quadOK M r f K Q = true ↔
+    Q ∣ M * M ∧ Q ∣ (2 * r + f) * M ∧ Q ∣ r * r + f * r + K := by
+  simp only [quadOK, Bool.and_eq_true, beq_iff_eq, Nat.dvd_iff_mod_eq_zero, and_assoc]
+
+/-- `famLinOK` on a parameter triple: positivity and the kind's congruences. -/
+theorem famLinOK_iff {k a b c : ℕ} : famLinOK M r (k, a, b, c) = true ↔
+    0 < a ∧ 0 < b ∧ 0 < c ∧
+    (if k = 5 then linOK M r (4 * a * a * b + 1) c (4 * a * b * c)
+     else if k = 6 then linOK M r 1 c (4 * a * b) && linOK M r a b c
+     else if k = 7 then linOK M r 1 c (4 * a * b) && quadOK M r c (4 * a * a * b) (4 * a * b * c)
+     else if k = 8 then (a + b) % c == 0 && linOK M r c 1 (4 * a * b)
+     else if k = 9 then (c + 1) % (4 * a * b) == 0 && linOK M r ((c + 1) / (4 * a * b)) a c
+     else if k = 10 then linOK M r 1 (4 * a * a * b + c) (4 * a * b * c) &&
+       a < c * ((r + (4 * a * a * b + c)) / (4 * a * b * c))
+     else false) = true := by
+  simp only [famLinOK, Bool.and_eq_true, decide_eq_true_eq, and_assoc]
 
 /-- **Kind 5 is I1.** -/
-theorem famOfTag_I1 {a d f : ℕ} (hrM : Nat.Coprime r M) (h : famOfTag M r (5, a, d, f) = some xyz) :
+theorem famLinOK_I1 {a d f : ℕ} (hrM : Nat.Coprime r M) (h : famLinOK M r (5, a, d, f) = true) :
     FamConds (5, a, d, f) r ∧ 4 * a * d ∣ M := by
-  simp only [famOfTag] at h
-  simp [Option.bind_eq_some_iff, Poly.divC, Poly.add, Poly.smul] at h
-  obtain ⟨⟨⟨ha, hd⟩, h1, h2⟩, ⟨-, h3, h4⟩, -⟩ := h
-  have h1 := Nat.dvd_of_mod_eq_zero h1
-  have h2 := Nat.dvd_of_mod_eq_zero h2
-  have h3 := Nat.dvd_of_mod_eq_zero h3
-  have h4 := Nat.dvd_of_mod_eq_zero h4
-  obtain ⟨X, hX⟩ := h1
-  obtain ⟨Y, hY⟩ := h2
-  have h0 : 0 < 4 * a * d := by positivity
-  have hXd : (r + f) / (4 * a * d) = X := by rw [hX, Nat.mul_div_cancel_left _ h0]
-  have hYd : M / (4 * a * d) = Y := by rw [hY, Nat.mul_div_cancel_left _ h0]
-  rw [hXd] at h3
-  rw [hYd] at h4
-  -- f ∣ r (4a²d + 1) and f ∣ M (4a²d + 1)
+  rw [famLinOK_iff] at h
+  obtain ⟨-, hd, -, h⟩ := h
+  simp only [ite_true, linOK_iff] at h
+  obtain ⟨h1, h2⟩ := h
+  have hX : 4 * a * d ∣ 4 * a * d * f := ⟨f, rfl⟩
+  have e1 : (4 * a * a * d + 1) * r + f = 4 * a * d * (a * r) + (r + f) := by ring
+  have e2 : (4 * a * a * d + 1) * M = 4 * a * d * (a * M) + M := by ring
+  have hrf : 4 * a * d ∣ r + f := by
+    have := hX.trans h2; rw [e1] at this
+    exact (Nat.dvd_add_right (dvd_mul_right _ _)).mp this
+  have hM : 4 * a * d ∣ M := by
+    have := hX.trans h1; rw [e2] at this
+    exact (Nat.dvd_add_right (dvd_mul_right _ _)).mp this
+  have hf : f ∣ 4 * a * d * f := ⟨4 * a * d, by ring⟩
   have e3 : f ∣ r * (4 * a * a * d + 1) := by
-    have : f ∣ (a * r + X) * (4 * a * d) := h3.mul_right _
-    have e : (a * r + X) * (4 * a * d) = r * (4 * a * a * d + 1) + f := by
-      have : (a * r + X) * (4 * a * d) = 4 * a * a * d * r + 4 * a * d * X := by ring
-      rw [this, ← hX]; ring
-    rw [e] at this; exact (Nat.dvd_add_left (dvd_refl f)).mp this
-  have e4 : f ∣ M * (4 * a * a * d + 1) := by
-    have : f ∣ (a * M + Y) * (4 * a * d) := h4.mul_right _
-    have e : (a * M + Y) * (4 * a * d) = M * (4 * a * a * d + 1) := by
-      have : (a * M + Y) * (4 * a * d) = 4 * a * a * d * M + 4 * a * d * Y := by ring
-      rw [this, ← hY]; ring
-    rwa [e] at this
-  exact ⟨⟨hd, dvd_of_dvd_both hrM e3 e4, ⟨X, hX⟩⟩, ⟨Y, hY⟩⟩
+    have := hf.trans h2
+    rw [mul_comm r]; exact (Nat.dvd_add_left (dvd_refl f)).mp this
+  have e4 : f ∣ M * (4 * a * a * d + 1) := by rw [mul_comm M]; exact hf.trans h1
+  exact ⟨⟨hd, dvd_of_dvd_both hrM e3 e4, hrf⟩, hM⟩
 
 /-- **Kind 6 is I2.** -/
-theorem famOfTag_I2 {a c f : ℕ} (hrM : Nat.Coprime r M) (h : famOfTag M r (6, a, c, f) = some xyz) :
+theorem famLinOK_I2 {a c f : ℕ} (hrM : Nat.Coprime r M) (h : famLinOK M r (6, a, c, f) = true) :
     FamConds (6, a, c, f) r ∧ 4 * a * c * f ∣ M := by
-  simp only [famOfTag] at h
-  simp [Option.bind_eq_some_iff, Poly.divC, Poly.add, Poly.smul] at h
-  obtain ⟨⟨⟨ha, hc⟩, h1, h2⟩, ⟨-, h3, h4⟩, -⟩ := h
-  have h1 := Nat.dvd_of_mod_eq_zero h1
-  have h2 := Nat.dvd_of_mod_eq_zero h2
-  have h3 := Nat.dvd_of_mod_eq_zero h3
-  have h4 := Nat.dvd_of_mod_eq_zero h4
+  rw [famLinOK_iff] at h
+  obtain ⟨ha, hc, -, h⟩ := h
+  simp only [show (6 : ℕ) ≠ 5 by decide, ite_true, ite_false, Bool.and_eq_true, linOK_iff,
+    one_mul] at h
+  obtain ⟨⟨h2, h1⟩, h4, h3⟩ := h
   have hcop : Nat.Coprime f (4 * a * c) := coprime_of_dvd_add hrM h2 h1
   have hfa : Nat.Coprime f a := hcop.coprime_dvd_right ⟨4 * c, by ring⟩
   have hfM : f ∣ M := hfa.dvd_of_dvd_mul_left h4
   exact ⟨⟨ha, hc, hcop, h1, h3⟩, hcop.symm.mul_dvd_of_dvd_of_dvd h2 hfM⟩
 
 /-- **Kind 7 is I3.** -/
-theorem famOfTag_I3 {c d f : ℕ} (hrM : Nat.Coprime r M) (h : famOfTag M r (7, c, d, f) = some xyz) :
+theorem famLinOK_I3 {c d f : ℕ} (hrM : Nat.Coprime r M) (h : famLinOK M r (7, c, d, f) = true) :
     FamConds (7, c, d, f) r ∧ 4 * c * d * f ∣ M := by
-  simp only [famOfTag] at h
-  simp [Option.bind_eq_some_iff, Poly.divC, Poly.add, Poly.smul, Poly.mul] at h
-  obtain ⟨⟨⟨-, hd⟩, h1, h2⟩, ⟨-, h3, h4, -⟩, -⟩ := h
-  have h1 := Nat.dvd_of_mod_eq_zero h1
-  have h2 := Nat.dvd_of_mod_eq_zero h2
-  have h3 := Nat.dvd_of_mod_eq_zero h3
-  have h4 := Nat.dvd_of_mod_eq_zero h4
+  rw [famLinOK_iff] at h
+  obtain ⟨-, hd, -, h⟩ := h
+  simp only [show (7 : ℕ) ≠ 5 by decide, show (7 : ℕ) ≠ 6 by decide, ite_true, ite_false,
+    Bool.and_eq_true, linOK_iff, quadOK_iff, one_mul] at h
+  obtain ⟨⟨h2, h1⟩, -, h4, h3'⟩ := h
+  have hf : f ∣ 4 * c * d * f := ⟨4 * c * d, by ring⟩
+  have h3 : f ∣ r * r + 4 * c * c * d := by
+    have := hf.trans h3'
+    rw [show r * r + f * r + 4 * c * c * d = (r * r + 4 * c * c * d) + f * r by ring] at this
+    exact (Nat.dvd_add_left (dvd_mul_right f r)).mp this
   have hcop : Nat.Coprime f (4 * c * d) := coprime_of_dvd_add hrM h2 h1
-  -- (f, r) = 1: a common divisor divides 4c²d, which is prime to f
   have hc2 : Nat.Coprime f (4 * c * c * d) :=
     (Nat.Coprime.mul_right hcop hcop).coprime_dvd_right ⟨4 * d, by ring⟩
   have hfr : Nat.Coprime f r := by
@@ -283,32 +296,36 @@ theorem famOfTag_I3 {c d f : ℕ} (hrM : Nat.Coprime r M) (h : famOfTag M r (7, 
     exact hq.one_lt.ne' (Nat.eq_one_of_dvd_coprimes hc2 hqf this)
   have hf2 : Nat.Coprime f 2 := hcop.coprime_dvd_right ⟨2 * c * d, by ring⟩
   have hfM : f ∣ M := by
-    have : f ∣ (2 * r) * M := by convert h4 using 1; ring
+    have h5 : f ∣ (2 * r + f) * M := hf.trans h4
+    have : f ∣ (2 * r) * M := by
+      rw [show (2 * r + f) * M = 2 * r * M + f * M by ring] at h5
+      exact (Nat.dvd_add_left (dvd_mul_right f M)).mp h5
     exact (Nat.Coprime.mul_right hf2 hfr).dvd_of_dvd_mul_left this
   exact ⟨⟨hd, hcop, h1, h3⟩, hcop.symm.mul_dvd_of_dvd_of_dvd h2 hfM⟩
 
 /-- **Kind 8 is I4.** -/
-theorem famOfTag_I4 {a b e : ℕ} (h : famOfTag M r (8, a, b, e) = some xyz) :
+theorem famLinOK_I4 {a b e : ℕ} (h : famLinOK M r (8, a, b, e) = true) :
     FamConds (8, a, b, e) r ∧ 4 * a * b ∣ M := by
-  simp only [famOfTag] at h
-  simp [Option.bind_eq_some_iff, Poly.divC, Poly.add, Poly.smul] at h
-  obtain ⟨⟨-, h0⟩, ⟨⟨ha, hb⟩, h1, h2⟩, -⟩ := h
+  rw [famLinOK_iff] at h
+  obtain ⟨ha, hb, -, h⟩ := h
+  simp only [show (8 : ℕ) ≠ 5 by decide, show (8 : ℕ) ≠ 6 by decide,
+    show (8 : ℕ) ≠ 7 by decide, ite_true, ite_false, Bool.and_eq_true, linOK_iff,
+    beq_iff_eq] at h
+  obtain ⟨h0, h2, h1⟩ := h
   have h0 := Nat.dvd_of_mod_eq_zero h0
-  have h1 := Nat.dvd_of_mod_eq_zero h1
-  have h2 := Nat.dvd_of_mod_eq_zero h2
   have hcop : Nat.Coprime e (4 * a * b) := coprime_of_dvd_mul_add_one h1
   exact ⟨⟨ha, hb, h0, hcop, by rw [mul_comm r e]; exact h1⟩, hcop.symm.dvd_of_dvd_mul_left h2⟩
 
 /-- **Kind 9 is II2.** -/
-theorem famOfTag_II2 {a d f : ℕ} (h : famOfTag M r (9, a, d, f) = some xyz) :
+theorem famLinOK_II2 {a d f : ℕ} (h : famLinOK M r (9, a, d, f) = true) :
     FamConds (9, a, d, f) r ∧ f ∣ M := by
-  simp only [famOfTag] at h
-  simp [Option.bind_eq_some_iff, Poly.divC, Poly.add, Poly.smul, Poly.mul] at h
-  obtain ⟨⟨⟨ha, hd⟩, h1⟩, ⟨-, h3, h4⟩, -⟩ := h
-  have h1 := Nat.dvd_of_mod_eq_zero h1
-  have h3 := Nat.dvd_of_mod_eq_zero h3
-  have h4 := Nat.dvd_of_mod_eq_zero h4
-  obtain ⟨C, hC⟩ := h1
+  rw [famLinOK_iff] at h
+  obtain ⟨ha, hd, -, h⟩ := h
+  simp only [show (9 : ℕ) ≠ 5 by decide, show (9 : ℕ) ≠ 6 by decide,
+    show (9 : ℕ) ≠ 7 by decide, show (9 : ℕ) ≠ 8 by decide, ite_true, ite_false,
+    Bool.and_eq_true, linOK_iff, beq_iff_eq] at h
+  obtain ⟨h1, h4, h3⟩ := h
+  obtain ⟨C, hC⟩ := Nat.dvd_of_mod_eq_zero h1
   have h0 : 0 < 4 * a * d := by positivity
   rw [hC, Nat.mul_div_cancel_left _ h0] at h3 h4
   have hfC : Nat.Coprime f C := by
@@ -316,20 +333,21 @@ theorem famOfTag_II2 {a d f : ℕ} (h : famOfTag M r (9, a, d, f) = some xyz) :
     intro q hq hqf hqC
     have : q ∣ f + 1 := hC ▸ hqC.mul_left _
     exact hq.one_lt.ne' (Nat.dvd_one.mp ((Nat.dvd_add_right hqf).mp this))
-  refine ⟨⟨hd, ⟨C, hC⟩, ?_⟩, hfC.dvd_of_dvd_mul_right h4⟩
-  have h5 : f ∣ (r * C + a) * (4 * a * d) := h3.mul_right _
-  have e : (r * C + a) * (4 * a * d) = r * (4 * a * d * C) + 4 * a * a * d := by ring
+  refine ⟨⟨hd, ⟨C, hC⟩, ?_⟩, hfC.dvd_of_dvd_mul_left h4⟩
+  have h5 : f ∣ (C * r + a) * (4 * a * d) := h3.mul_right _
+  have e : (C * r + a) * (4 * a * d) = r * (4 * a * d * C) + 4 * a * a * d := by ring
   rw [e, ← hC, show r * (f + 1) + 4 * a * a * d = r * f + (r + 4 * a * a * d) by ring] at h5
   exact (Nat.dvd_add_right (dvd_mul_left f r)).mp h5
 
 /-- **Kind 10 is II3.** -/
-theorem famOfTag_II3 {a d e : ℕ} (hrM : Nat.Coprime r M) (h : famOfTag M r (10, a, d, e) = some xyz) :
+theorem famLinOK_II3 {a d e : ℕ} (hrM : Nat.Coprime r M) (h : famLinOK M r (10, a, d, e) = true) :
     FamConds (10, a, d, e) r ∧ 4 * a * d * e ∣ M := by
-  simp only [famOfTag] at h
-  simp [Option.bind_eq_some_iff, Poly.divC, Poly.add, Poly.smul] at h
-  obtain ⟨⟨⟨⟨-, hd⟩, -⟩, h1, h2⟩, -⟩ := h
-  have h1 := Nat.dvd_of_mod_eq_zero h1
-  have h2 := Nat.dvd_of_mod_eq_zero h2
+  rw [famLinOK_iff] at h
+  obtain ⟨-, hd, -, h⟩ := h
+  simp only [show (10 : ℕ) ≠ 5 by decide, show (10 : ℕ) ≠ 6 by decide,
+    show (10 : ℕ) ≠ 7 by decide, show (10 : ℕ) ≠ 8 by decide, show (10 : ℕ) ≠ 9 by decide,
+    ite_true, ite_false, Bool.and_eq_true, linOK_iff, one_mul, decide_eq_true_eq] at h
+  obtain ⟨⟨h2, h1⟩, -⟩ := h
   have hcop : Nat.Coprime (4 * a * d) e := by
     apply Nat.coprime_of_dvd
     intro q hq hq1 hqe
@@ -341,6 +359,27 @@ theorem famOfTag_II3 {a d e : ℕ} (hrM : Nat.Coprime r M) (h : famOfTag M r (10
     exact hq.one_lt.ne' (Nat.eq_one_of_dvd_coprimes hrM hqr (hqX.trans h2))
   exact ⟨⟨hd, hcop, h1⟩, h2⟩
 
+/-- Only kinds 5–10 pass `famLinOK`. -/
+theorem famLinOK_kind {k a b c : ℕ} (h : famLinOK M r (k, a, b, c) = true) :
+    k = 5 ∨ k = 6 ∨ k = 7 ∨ k = 8 ∨ k = 9 ∨ k = 10 := by
+  by_contra hne
+  rw [famLinOK_iff] at h
+  simp [show k ≠ 5 by omega, show k ≠ 6 by omega, show k ≠ 7 by omega,
+    show k ≠ 8 by omega, show k ≠ 9 by omega, show k ≠ 10 by omega] at h
+
+/-- **The families of `famLinOK` (kinds 5–10) satisfy their family hypotheses**, with own
+modulus dividing `M`, for a residue prime to `M`. -/
+theorem famLinOK_famConds {k a b c : ℕ} (hrM : Nat.Coprime r M)
+    (h : famLinOK M r (k, a, b, c) = true) :
+    FamConds (k, a, b, c) r ∧ Wit.ownModulus (k, a, b, c) ∣ M := by
+  rcases famLinOK_kind h with rfl | rfl | rfl | rfl | rfl | rfl
+  · exact famLinOK_I1 hrM h
+  · exact famLinOK_I2 hrM h
+  · exact famLinOK_I3 hrM h
+  · exact famLinOK_I4 h
+  · exact famLinOK_II2 h
+  · exact famLinOK_II3 hrM h
+
 end families
 
 /-! ### From `entryOK` to the family hypotheses -/
@@ -348,7 +387,7 @@ end families
 /-- **Every reason of the tree is a family class.** If `entryOK M exc r w` accepts a reason of
 nonzero kind and `gcd(r, M) = 1`, then `w` satisfies its family's hypotheses for `r`, and its own
 modulus divides `M`. -/
-theorem entryOK_fam {M r : ℕ} {exc : List ℕ} {w : Wit} (hrM : Nat.Coprime r M) (hk : w.1 ≠ 0)
+theorem entryOK_fam {M r : ℕ} {exc : NatTree} {w : Wit} (hrM : Nat.Coprime r M) (hk : w.1 ≠ 0)
     (h : entryOK M exc r w = true) : FamConds w r ∧ w.ownModulus ∣ M := by
   obtain ⟨k, a, b, c⟩ := w
   simp only at hk
@@ -363,21 +402,7 @@ theorem entryOK_fam {M r : ℕ} {exc : List ℕ} {w : Wit} (hrM : Nat.Coprime r 
   simp only [h3, ite_false] at h
   by_cases h5 : 5 ≤ k
   · simp only [h5, ite_true] at h
-    split at h
-    · rename_i x y z hxyz
-      have hk5 : k = 5 ∨ k = 6 ∨ k = 7 ∨ k = 8 ∨ k = 9 ∨ k = 10 := by
-        by_contra hne
-        simp only [famOfTag] at hxyz
-        simp [show k ≠ 5 by omega, show k ≠ 6 by omega, show k ≠ 7 by omega,
-          show k ≠ 8 by omega, show k ≠ 9 by omega, show k ≠ 10 by omega] at hxyz
-      rcases hk5 with rfl | rfl | rfl | rfl | rfl | rfl
-      · exact famOfTag_I1 hrM hxyz
-      · exact famOfTag_I2 hrM hxyz
-      · exact famOfTag_I3 hrM hxyz
-      · exact famOfTag_I4 hxyz
-      · exact famOfTag_II2 hxyz
-      · exact famOfTag_II3 hrM hxyz
-    · contradiction
+    exact famLinOK_famConds hrM h
   · simp only [h5, ite_false] at h
     have hk12 : k = 1 ∨ k = 2 := by
       by_contra hne
@@ -516,7 +541,7 @@ theorem parityPart_dvd {w : Wit} {R : ℕ} (h : FamConds w R) : w.parityPart ∣
 an odd prime `p`, with `8 ∣ M`. If `entryOK M exc R w` accepts a reason `w` of nonzero kind
 (not an exclusion), then `v_p(w.parityPart)` is odd, and `w.parityPart` divides the reason's own
 modulus, which divides `M`. (Kind 3, a divisor, never applies to such a class.) -/
-theorem entryOK_parity {p M R : ℕ} {exc : List ℕ} {w : Wit} (hp : p.Prime) (hp2 : p ≠ 2)
+theorem entryOK_parity {p M R : ℕ} {exc : NatTree} {w : Wit} (hp : p.Prime) (hp2 : p ≠ 2)
     (h8 : 8 ∣ M) (hR : NearSquareClass p M R) (hk : w.1 ≠ 0) (h : entryOK M exc R w = true) :
     Odd (w.parityPart.factorization p) ∧ w.parityPart ∣ w.ownModulus ∧ w.ownModulus ∣ M := by
   obtain ⟨hfam, hown⟩ := entryOK_fam (hR.coprime hp hp2 h8) hk h
@@ -524,7 +549,7 @@ theorem entryOK_parity {p M R : ℕ} {exc : List ℕ} {w : Wit} (hp : p.Prime) (
 
 /-- **Lemma A with parity, for the tree.** Under the hypotheses of `entryOK_parity`, `p`
 divides the reason's own modulus. -/
-theorem entryOK_dvd_ownModulus {p M R : ℕ} {exc : List ℕ} {w : Wit} (hp : p.Prime)
+theorem entryOK_dvd_ownModulus {p M R : ℕ} {exc : NatTree} {w : Wit} (hp : p.Prime)
     (hp2 : p ≠ 2) (h8 : 8 ∣ M) (hR : NearSquareClass p M R) (hk : w.1 ≠ 0)
     (h : entryOK M exc R w = true) : p ∣ w.ownModulus := by
   obtain ⟨hodd, hdvd, -⟩ := entryOK_parity hp hp2 h8 hR hk h
@@ -537,12 +562,13 @@ end ErdosStrausOptimality.Parity
 #print axioms ErdosStrausOptimality.Parity.NearSquareClass.coprime
 #print axioms ErdosStrausOptimality.Parity.witI_I4
 #print axioms ErdosStrausOptimality.Parity.witI_parity
-#print axioms ErdosStrausOptimality.Parity.famOfTag_I1
-#print axioms ErdosStrausOptimality.Parity.famOfTag_I2
-#print axioms ErdosStrausOptimality.Parity.famOfTag_I3
-#print axioms ErdosStrausOptimality.Parity.famOfTag_I4
-#print axioms ErdosStrausOptimality.Parity.famOfTag_II2
-#print axioms ErdosStrausOptimality.Parity.famOfTag_II3
+#print axioms ErdosStrausOptimality.Parity.famLinOK_I1
+#print axioms ErdosStrausOptimality.Parity.famLinOK_I2
+#print axioms ErdosStrausOptimality.Parity.famLinOK_I3
+#print axioms ErdosStrausOptimality.Parity.famLinOK_I4
+#print axioms ErdosStrausOptimality.Parity.famLinOK_II2
+#print axioms ErdosStrausOptimality.Parity.famLinOK_II3
+#print axioms ErdosStrausOptimality.Parity.famLinOK_famConds
 #print axioms ErdosStrausOptimality.Parity.entryOK_fam
 #print axioms ErdosStrausOptimality.Parity.FamConds.transfer
 #print axioms ErdosStrausOptimality.Parity.famConds_parity
