@@ -238,7 +238,10 @@ These are why most hypotheses miss. All are proved, or are the project's own Lea
     enough for κ = 1/2).
   - I have not written out the switching step for the large prime factors, so this is a sketch.
   - Kind 1 with the same e is a second shift, so dimension 1. A lower bound there needs a level
-    beyond what is known, even under EH. That is where "no witness at all using e" leaves known methods.
+    beyond what is known unconditionally (Bombieri–Vinogradov). Under EH two shifts look feasible by the
+    same argument (Brief 57, `half-sieve.md` §3.2, heuristic sketch); three or more do not. That is where
+    "no witness at all using e" leaves known methods. The single-shift case is now written out in
+    `half-sieve.md` (Brief 57).
 - Lesson: the more we know about primes in progressions, the more exceptions to fixed finite families
   we can *prove*. Standard hypotheses work against fixed-E sufficient conditions.
 
