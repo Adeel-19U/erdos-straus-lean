@@ -1,0 +1,41 @@
+name: witness-data
+
+# Least witnesses (scripts/analysis/least_witness.c, Brief 15) for every prime in Mordell's six classes
+# in [1e11, 1e12), split into 40 shards on separate runners, aggregated per shard with
+# aggregate_witness.awk (decade histograms + extreme lines). Search data only, not proofs.
+# Runs on pushes to the data-1e12 branch.
+on:
+  push:
+    branches: [data-1e12]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: gcc -O3 -march=native -o lw scripts/analysis/least_witness.c -lm
+      - name: Run the shard (one process per core)
+        run: |
+          LO=100000000000; HI=1000000000000; N=40; S=${{ matrix.shard }}
+          W=$(( (HI-LO)/N )); A=$(( LO + S*W )); B=$(( S==N-1 ? HI : A+W ))
+          C=$(nproc); w=$(( (B-A)/C )); mkdir -p out
+          for i in $(seq 0 $((C-1))); do
+            a=$(( A + i*w )); b=$(( i==C-1 ? B : a+w ))
+            ( ./lw $a $b | awk -v XF=out/x_${S}_$i.tsv -v HF=out/h_${S}_$i.tsv -f scripts/analysis/aggregate_witness.awk ) &
+          done
+          wait
+          echo "shard $S: [$A, $B) on $C cores"; ls -la out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: witness-shard-${{ matrix.shard }}
+          path: out/
