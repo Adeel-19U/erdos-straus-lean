@@ -21,3 +21,8 @@ import Erdos7.SZN2
 import Erdos7.BFF2Cert
 import Erdos7.BFF2Range
 import Erdos7.BFF2RangeCert
+import Erdos7.ShearerG
+import Erdos7.SlabZ
+import Erdos7.SlabB
+import Erdos7.SlabCert
+import Erdos7.SlabN0

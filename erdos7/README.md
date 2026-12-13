@@ -12,6 +12,12 @@ way.**
 
 ## Headline results (Lean, standard axioms only)
 
+* **`odd_covering_lcm_ge_218243027`: every odd covering has lcm `≥ 218243027`**, one odd step past BFF's frontier:
+  **`not_covers_dvd_218243025`** excludes every covering with distinct moduli `> 1` dividing `N₀ = 218,243,025` by
+  **Theorem B** (`CongSys.not_covers_slabB`: BFF slab removal + Shearer, Brief 127's `notes/e7/beyond-bff.md`), which
+  BFF I and II cannot do. Per-`n` certificate `slabCheck` (`not_covers_of_slabCheck`): enlargement rules as data,
+  `α_φ`, `y`, `ū` and the coefficients of `Z(λū)` computed in `ℚ` by the kernel, Bernstein positivity. The range up
+  to Brief 127's 4,583,103,525 is **not** yet certified in Lean (Brief 129 report).
 * **`odd_covering_lcm_ge_218243025`: every odd covering (distinct moduli `> 1`) has lcm `≥ 218243025`** (BFF 1987
   condition II's computed frontier, certified per n with `gCheck`; supersedes `odd_covering_lcm_ge_6891885`, BFF 1986
   condition I's frontier, and `odd_covering_lcm_gt_100000`).
@@ -47,6 +53,10 @@ All under `Erdos7/`; `Erdos7.lean` imports them all, and `Audit.lean` lists the 
 | `BFF1Range.lean`, `BFF1RangeCert.lean` | Pruned DFS over factorisations run in the kernel (`go_sound`, `psiN_mul_le`); **`odd_covering_lcm_ge_6891885`**; general `odd_covering_lcm_ge_of_bffRange`. |
 | `BFF2.lean` | **`bff2`**: BFF 1987 condition II assembled (CRT slabs, enlargement, block counts, forest lemma, G1). |
 | `BFF2Cert.lean`, `BFF2Range.lean`, `BFF2RangeCert.lean` | `gCheck` and `exclII_of_gCheck`; `not_covers_lcm_11486475`; the range search `go2_sound`; **`odd_covering_lcm_ge_218243025`**. |
+| `ShearerG.lean` | Shearer for an abstract dependency graph with `P(A) ≤ q` (counting form): `ZG_insert`, `ZG_pos_of_path`, **`shearerG`**, `exists_avoid_of_path`. |
+| `SlabZ.lean` | `Z` of the index-set graph (`VS U`, disjointness): `ZG_clique`, `ZG_VS_split` (recursion on one prime), the kernel recursion `zP` over `ℚ` and `evalQ_zP`. |
+| `SlabB.lean` | **Theorem B**, `CongSys.not_covers_slabB`: any enlargement `φ` (`φ m ∣ m`), `α_φ` (`alphaN`), `y_p > 0`, `ū_I ≥ α_φ(I)/∏ y`, `Z(λū) > 0` on `[0, 1]` ⇒ no covering with distinct moduli `> 1` dividing `N`. |
+| `SlabCert.lean`, `SlabN0.lean` | `slabCheck` and **`not_covers_of_slabCheck`**; at `N₀`: `zP_N0` (Brief 127's cubic), **`not_covers_dvd_218243025`**, **`odd_covering_lcm_ge_218243027`**. |
 | `SZDiv.lean`, `SZN2.lean` | **`Z_divisorsGtOne`** (SZ closed form, divisor side), `cTZ_eq_compBell_all`; `Z_Dn2` and **`not_MSLemma410_n2`** (Brief 101's original counterexample D(80) ∪ D(n₂)). |
 | `SZForm.lean` | Product formula `Z_union_coprime` (`Z_{A∪B} = Z_A·Z_B` for coprime blocks); cliques `Z_clique`, `Z_clique_expand`; `MSLemma410` (McNew–Setty's Lemma 4.10 for sets), the refutation scheme `not_MSLemma410_of`, `cover80`, `Z_D80`, and **`not_MSLemma410`** (with the clique `B₃` of 136 moduli). |
 | `SZClosed.lean` | The prime-set side of the Simpson–Zeilberger closed form: Touchard values `cT`, the recursion `GP_insert`, and `cTZ_eq_compBell` (complementary Bell numbers, `k ≤ 12`). The divisor side, hence the closed form itself, is **not** done. |
