@@ -10,3 +10,4 @@ import Erdos7.ZRange4
 import Erdos7.ZBound
 import Erdos7.BFF1
 import Erdos7.BFF1Cert
+import Erdos7.BFF2Core
