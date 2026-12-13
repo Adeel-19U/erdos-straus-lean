@@ -286,3 +286,12 @@ target. -/
 #print axioms Xi5.cor5_three
 #print axioms Xi5.cor5_twenty
 #print axioms Xi5.cor5_classB
+#print axioms Xi5.thm4HypJ_iff
+#print axioms Xi5.theorem4_jacobi
+#print axioms Xi5.cor5_hyp_iff
+#print axioms Xi5.cor5_classB_jacobi
+#print axioms Xi5.cor5_seven_jacobi
+#print axioms Xi5.cor5_fifteen_jacobi
+#print axioms Xi5.nonsq_classA_jacobi
+#print axioms Xi5.classA_symbol
+#print axioms Xi5.nonsq_classA_of_jacobi
