@@ -41,6 +41,11 @@ independent kernels (`lake comparator` with nanoda, and con-ron). The separate [
 * a conditional result under Schinzel's Hypothesis H, taken as a stated hypothesis (`prop3`), and a bridge to
   Trybushnyi's third-party theorem (`primes_not_ES_density_zero`, in `external/trybushnyi/`).
 
+**Certified range.** `ES_lt_1e9` (and `erdos_242_lt_1e9`, the distinct `Rat` form): every 2 ≤ n < 10⁹ has a
+solution, checked by the Lean kernel (`decide +kernel` in 66 chunks, no `native_decide`; also `ES_lt_1e7`). These are
+in the separate library target `ErdosStrausRange` (not a default target) and audited by `scripts/audit_range.sh`
+(`RangeAudit.lean`), outside the `build` job.
+
 Computations beyond the Lean development (for example, every hard prime below 10¹² has a solution) are recorded in
 the research notes on the branch `research-notes` (`notes/README.md`); they are computed, not proved.
 

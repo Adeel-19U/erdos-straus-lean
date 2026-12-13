@@ -269,7 +269,7 @@ class Package:
 PACKAGES = [
     Package("root", ["ErdosStraus.lean", "ErdosStraus", "Solution.lean"], None,
             audit_build_yml=".github/workflows/build.yml", shown_lean="ErdosStraus.lean",
-            extra_audit=["RootAudit.lean"]),
+            extra_audit=["RootAudit.lean", "RangeAudit.lean"]),
     Package("optimality", ["optimality/Optimality.lean", "optimality/Optimality", "optimality/Density.lean",
                            "optimality/Density", "optimality/Xi5.lean", "optimality/Xi5"],
             "optimality/README.md", audit_lean="optimality/Audit.lean", inline_audit=["optimality/Xi5"]),
