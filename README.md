@@ -18,6 +18,9 @@ on Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`). The sep
 erdos-tracka; its theorems are not among the eight statements and also use only the standard
 axioms (checked by `optimality/Audit.lean` in CI).
 
+A second, unrelated problem has its own package: [`erdos7/`](erdos7/) sets up Erdős Problem 7
+(covering systems with distinct odd moduli). That problem is open and nothing about it is proved yet.
+
 ## The main results
 
 `Challenge.lean` holds the eight statements offered for audit:
