@@ -133,3 +133,12 @@ import Erdos7
 #print axioms Erdos7.chkOddR_95945
 #print axioms Erdos7.okN_of_odd_lt
 #print axioms Erdos7.odd_covering_lcm_gt_100000
+-- Brief 108 (SZForm)
+#print axioms Erdos7.Z_union_coprime
+#print axioms Erdos7.Z_clique
+#print axioms Erdos7.Z_clique_expand
+#print axioms Erdos7.not_MSLemma410_of
+#print axioms Erdos7.cover80
+#print axioms Erdos7.Z_D80
+#print axioms Erdos7.Z_B3_neg
+#print axioms Erdos7.not_MSLemma410
