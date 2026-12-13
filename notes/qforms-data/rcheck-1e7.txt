@@ -1,0 +1,4 @@
+e=11: 20513 hard p<10000000; p+e primitively = u^2+11v^2: 6221; of these with a Type II a=1 divisor: 0
+e=19: 20513 hard p<10000000; p+e primitively = u^2+19v^2: 6056; of these with a Type II a=1 divisor: 0
+e=43: 20513 hard p<10000000; p+e primitively = u^2+43v^2: 5940; of these with a Type II a=1 divisor: 0
+e=67: 20513 hard p<10000000; p+e primitively = u^2+67v^2: 4845; of these with a Type II a=1 divisor: 0

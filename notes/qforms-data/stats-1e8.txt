@@ -1,0 +1,29 @@
+hard primes: 179468
+
+(1) W(p,e) vs Gaussian class g_e = (ab)^2 mod e, stratified by p mod e
+  e= 11: P(W)=0.750  G=    1.63 df=   8 p-value=0.990
+  e= 19: P(W)=0.448  G=   35.03 df=  34 p-value=0.419
+  e= 23: P(W)=0.726  G=   42.21 df=  47 p-value=0.671
+  e= 31: P(W)=0.606  G=   92.68 df=  99 p-value=0.660
+  e= 43: P(W)=0.114  G=  157.45 df= 205 p-value=0.994
+  e= 47: P(W)=0.611  G=  225.39 df= 233 p-value=0.628
+  e= 59: P(W)=0.374  G=  322.56 df= 392 p-value=0.996
+  e= 67: P(W)=0.076  G=  577.49 df= 520 p-value=0.041
+
+(2) least e and W(p,e) vs quartic/class-group invariants (8|h(-4p) <=> p=x^2+32y^2; (2/p)_4=1 <=> p=x^2+64y^2)
+  x2_32y2: share=0.499; least e (3,7,11,15,19,>=23): inv=0 [64846, 17787, 5196, 1157, 458, 459]  inv=1 [64899, 17629, 5020, 1117, 464, 436]  G=4.46 df=5 p=0.486
+     W11 vs x2_32y2 | p mod e: G=3.60 df=8 p=0.891
+     W19 vs x2_32y2 | p mod e: G=21.13 df=17 p=0.220
+     W23 vs x2_32y2 | p mod e: G=13.55 df=18 p=0.758
+     W31 vs x2_32y2 | p mod e: G=28.95 df=28 p=0.415
+  x2_64y2: share=0.499; least e (3,7,11,15,19,>=23): inv=0 [64937, 17700, 5207, 1176, 464, 436]  inv=1 [64808, 17716, 5009, 1098, 458, 459]  G=6.51 df=5 p=0.260
+     W11 vs x2_64y2 | p mod e: G=9.07 df=8 p=0.337
+     W19 vs x2_64y2 | p mod e: G=15.19 df=17 p=0.581
+     W23 vs x2_64y2 | p mod e: G=15.05 df=18 p=0.659
+     W31 vs x2_64y2 | p mod e: G=26.39 df=28 p=0.552
+
+(3) control: W(p,e) vs p mod e (expected strong dependence: admissible e, (p/e)=-1)
+  e=11: G=28612.1 df=9 p=0.00e+00
+  e=19: G=21574.6 df=17 p=0.00e+00
+  e=23: G=28551.7 df=21 p=0.00e+00
+  e=31: G=16563.1 df=29 p=0.00e+00
