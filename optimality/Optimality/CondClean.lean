@@ -20,11 +20,15 @@ All are `Prop`s, not axioms. Results:
    chosen `e = E p` per prime (a selector `E`); `hypEQ_of_hypE_hypQ`, `hypE_of_hypEQ`.
 3. **`not_hypE_and_hypQ`: `HypE B ∧ HypQ B` is false for every `B`.** Witness `p = 1201`: `e = 3, 7`
    are residues, so `HypE` forces `B 1201 ≥ 11`; `(1201/11) = −1`, and `(1201 + 11)/4 = 303 = 3·101`
-   has no prime factor `≡ −1 (mod 11)`. So only the existential form `HypEQ` is a usable hypothesis.
+   has no prime factor (indeed no divisor) `≡ −1 (mod 11)`. So only the existential form `HypEQ` is a usable
+   hypothesis. The same holds with divisors (`not_hypE_and_allD`).
+4. Divisor form: `GoodD p e` (a divisor `d ≡ −1 (mod e)`), `HypED B`; `hypED_of_hypEQ`,
+   `conjecture_of_hypED`. `HypED` is (H_e) restricted to kind II, prime `e` with `(p/e) = −1`.
 
 Labels: everything here is **Lean**. Whether `HypEQ B` holds for any `B` is open; the data
 (`notes/cond-clean.md` §3, computed) show it fails with `e ≤ 10⁵` for about half of the hard primes
-near `10⁹`, so the prime-factor form is heuristically false; see the note.
+near `10⁹`, and is heuristically false for every `B` (failure rate ≈ `exp(−(log log p)²/8)`); `HypED` fits
+the data better but still needs `e` up to `7.5·10⁴` near `10⁹`. See the note.
 -/
 
 namespace ErdosStrausOptimality
@@ -47,6 +51,30 @@ def HypQ (B : ℕ → ℕ) : Prop := ∀ p, Hard p → ∀ e, Adm B p e → Good
 
 /-- **HypEQ B**: every hard prime has a good admissible `e`. -/
 def HypEQ (B : ℕ → ℕ) : Prop := ∀ p, Hard p → ∃ e, Adm B p e ∧ GoodQ p e
+
+/-- `(p + e)/4` has a divisor `d ≡ −1 (mod e)` (any divisor, not only a prime one). -/
+def GoodD (p e : ℕ) : Prop := ∃ d, d ∣ (p + e) / 4 ∧ e ∣ d + 1
+
+/-- **HypED B**: every hard prime has an admissible `e` with a divisor `≡ −1 (mod e)` of `(p + e)/4`.
+This is (H_e) restricted to kind II, prime `e` and `(p/e) = −1`. -/
+def HypED (B : ℕ → ℕ) : Prop := ∀ p, Hard p → ∃ e, Adm B p e ∧ GoodD p e
+
+theorem goodD_of_goodQ {p e : ℕ} (h : GoodQ p e) : GoodD p e := by
+  obtain ⟨q, -, hq, he⟩ := h
+  exact ⟨q, hq, he⟩
+
+theorem hypED_of_hypEQ {B : ℕ → ℕ} (h : HypEQ B) : HypED B := fun p hp => by
+  obtain ⟨e, he, hq⟩ := h p hp
+  exact ⟨e, he, goodD_of_goodQ hq⟩
+
+/-- **`HypED B → HypHe B → ES`.** -/
+theorem hypHe_of_hypED {B : ℕ → ℕ} (h : HypED B) : CondFamilies.HypHe B := fun p hp hexc => by
+  obtain ⟨e, he, d, hd, hed⟩ := h p ⟨hp, hexc⟩
+  exact ⟨e, he.1.pos, he.2.2.1,
+    Or.inl (condII_of_dvd_N (four_dvd_II (hard_mod4 ⟨hp, hexc⟩) he.2.1) hed hd)⟩
+
+theorem conjecture_of_hypED {B : ℕ → ℕ} (h : HypED B) : ErdosStrausConjecture :=
+  conjecture_of_hypHe (hypHe_of_hypED h)
 
 /-! ### 1. The implications -/
 
@@ -96,12 +124,14 @@ theorem hypEQ_iff_select {B : ℕ → ℕ} :
 
 theorem hard_1201 : Hard 1201 := ⟨by norm_num, by decide⟩
 
-/-- `303 = (1201 + 11)/4` has no prime factor `≡ −1 (mod 11)`. -/
-theorem not_goodQ_1201_11 : ¬ GoodQ 1201 11 := by
-  rintro ⟨q, -, hq, h11⟩
+/-- `303 = (1201 + 11)/4 = 3·101` has no divisor `≡ −1 (mod 11)`. -/
+theorem not_goodD_1201_11 : ¬ GoodD 1201 11 := by
+  rintro ⟨q, hq, h11⟩
   have hmem : q ∈ Nat.divisors 303 := Nat.mem_divisors.2 ⟨by simpa using hq, by norm_num⟩
   have key : ∀ d ∈ Nat.divisors 303, ¬ 11 ∣ d + 1 := by decide
   exact key q hmem h11
+
+theorem not_goodQ_1201_11 : ¬ GoodQ 1201 11 := fun h => not_goodD_1201_11 (goodD_of_goodQ h)
 
 /-- For `p = 1201`, an admissible `e` is at least `11` (`3` and `7` are residues). -/
 theorem adm_1201_ge {B : ℕ → ℕ} {e : ℕ} (h : Adm B 1201 e) : 11 ≤ e := by
@@ -119,6 +149,14 @@ theorem not_hypE_and_hypQ (B : ℕ → ℕ) : ¬ (HypE B ∧ HypQ B) := by
   obtain ⟨e, he⟩ := hE 1201 hard_1201
   have hB : 11 ≤ B 1201 := (adm_1201_ge he).trans he.2.2.1
   exact not_goodQ_1201_11 (hQ 1201 hard_1201 11 (adm_1201_11 hB))
+
+/-- The same with divisors: `HypE B` and "every admissible `e` has a divisor `≡ −1`" never hold together. -/
+theorem not_hypE_and_allD (B : ℕ → ℕ) :
+    ¬ (HypE B ∧ ∀ p, Hard p → ∀ e, Adm B p e → GoodD p e) := by
+  rintro ⟨hE, hD⟩
+  obtain ⟨e, he⟩ := hE 1201 hard_1201
+  have hB : 11 ≤ B 1201 := (adm_1201_ge he).trans he.2.2.1
+  exact not_goodD_1201_11 (hD 1201 hard_1201 11 (adm_1201_11 hB))
 
 /-- Equivalently: `HypE B → ¬ HypQ B`. -/
 theorem not_hypQ_of_hypE {B : ℕ → ℕ} (hE : HypE B) : ¬ HypQ B := fun hQ =>

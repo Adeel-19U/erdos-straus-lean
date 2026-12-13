@@ -306,3 +306,9 @@ target. -/
 #print axioms ErdosStrausOptimality.CondClean.adm_1201_ge
 #print axioms ErdosStrausOptimality.CondClean.not_hypE_and_hypQ
 #print axioms ErdosStrausOptimality.CondClean.not_hypQ_of_hypE
+#print axioms ErdosStrausOptimality.CondClean.goodD_of_goodQ
+#print axioms ErdosStrausOptimality.CondClean.hypED_of_hypEQ
+#print axioms ErdosStrausOptimality.CondClean.hypHe_of_hypED
+#print axioms ErdosStrausOptimality.CondClean.conjecture_of_hypED
+#print axioms ErdosStrausOptimality.CondClean.not_goodD_1201_11
+#print axioms ErdosStrausOptimality.CondClean.not_hypE_and_allD
