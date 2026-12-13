@@ -43,8 +43,23 @@ integer satisfies at least one of them.
   `no_covering_dvd_1575_mul`: the same for `945 p` and `1575 p`, every prime `p ≥ 11` (e.g. 20475, 26775).
   Oddness is not used.
 
-These are exclusions of single lcm values, not a new lcm bound in Lean: the values between 945 and 10395 are not
-yet certified here (Mian–Siddique's `centurion` has them). The problem itself is not settled. Status: **open**.
+`Erdos7/Shearer.lean` (Brief 102): CRT independence, the independence polynomial `Z` of the coprimality graph and its
+recurrence, Shearer's bound, and `CongSys.not_covers_of_divisors`: excluding lcm `n` reduces to `Z_{D(n)} > 0` on
+`[0, 1]` (`D(n)` = divisors `> 1`). Method: Simpson–Zeilberger 1991, Hough–Nielsen 2019.
+
+`Erdos7/ZCert.lean`, `ZRange1`–`ZRange4`, `ZBound.lean` (Brief 104):
+
+- `zpF_spec`: `Z id W t = ∑ c_k (t/n)^k` with integer `c_k` computed by the recurrence (kernel-evaluable).
+- `evalL_pos_of_hom`: Bernstein-type certificate (`∑ q_i y^i (1+y)^{K-i}` has positive head and nonnegative
+  coefficients, and `q(1) > 0`) ⇒ `q > 0` on `[0, 1]`.
+- `Z_pos_of_zcheck`, `CongSys.not_covers_of_zcheck`: the per-`n` certificate; `zcheck_10395` (cross-check).
+- `sigma_le_psig`: `σ(n) ≤ ∑_{e ≤ r, e ∣ n} (e + n/e)` for `n < (r+1)²`.
+- **`odd_covering_lcm_gt_100000`: every odd covering (distinct moduli `> 1`) has lcm `> 100000`.** Each odd
+  `n ∈ [945, 10⁵)` is deficient by `√`-pairing or has a `zcheck` certificate (210 such `n`); 20 `decide +kernel`
+  blocks of ≤ 2500 odd numbers, each under a minute; the four range files take about 10 minutes in all.
+
+This is far below the literature (BFF 1987 condition II excludes every odd lcm below 218,243,025; Mian–Siddique have
+lcm > 10000 in Lean); its value is that it is kernel-checked here. The problem itself is not settled. Status: **open**.
 
 ## Checking
 

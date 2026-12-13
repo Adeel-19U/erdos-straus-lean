@@ -2,3 +2,9 @@ import Erdos7.Basic
 import Erdos7.Density
 import Erdos7.Fibre
 import Erdos7.Shearer
+import Erdos7.ZCert
+import Erdos7.ZRange1
+import Erdos7.ZRange2
+import Erdos7.ZRange3
+import Erdos7.ZRange4
+import Erdos7.ZBound
