@@ -164,13 +164,32 @@ research-notes) for every prime ℓ ≥ 5 at once:
   n ≡ −c (mod ℓ), with the note's explicit witnesses (`…_of_mod` give the witness and the
   congruence condition on ℓ). −3 and −7 use quadratic reciprocity (`isSquare_neg_prime_iff`).
 
+`Optimality/CondFamilies.lean` (Brief 33) puts the divisor conditions of `notes/cond-families.md`
+(branch research-notes) in Lean. For e, a > 0, the condition C(II, e, a) says that 4 ∣ n + e,
+a ∣ (n + e)/4 and (n + e)/(4a) has a divisor d ≡ −a (mod e); C(I, e, a) is the same with
+(e·n + 1)/4 (`CondII`, `CondI`).
+
+* Lemma 1 (`witOK_of_condII`, `witOK_of_condI`, `ES_of_condII`, `ES_of_condI`): C(II, e, a) gives the
+  kind-2 witness (2, a, d, e) at modulus 4ad, C(I, e, a) the kind-1 witness (1, a, d, (a + d)/e); so
+  `ES n`, for every n > 0.
+* Proposition 3 (`prop3`, `prop3_no_cond`), **conditional**: Schinzel's Hypothesis H enters only as
+  the hypothesis `HypH (forms E)`, a `Prop` about explicit linear forms 1 + c·t (not an axiom;
+  `forms_admissible` checks that the forms meet H's conditions). Under it, for every finite set E,
+  infinitely many primes p ≡ 1 (mod 24) with p mod 840 in Mordell's classes have no `witOK` witness
+  of either kind using any e ∈ E (`NoWitnessWith`), so they satisfy no C(T, e, a) with e ∈ E. The
+  algebra behind it is unconditional (`noWitness_of_cofactors`, `noWitness_of_mod4`).
+
+So, if H holds, no finite list of such conditions covers all primes in Mordell's classes; any
+proof this way needs e growing with p. Nothing here is proved unconditionally about the primes.
+
 `Density.lean` (a separate library, `Density`, which imports the main project) proves an
 explicit density bound from `ES_salez7` (`card_not_ES_le`): for every X, at most
 145,280 · (⌊X / 892,371,480⌋ + 1) integers 1 ≤ n ≤ X have no solution, where 145,280 = 142,560
 squares of units mod 892,371,480 (bounded via the Chinese remainder theorem in
 `Density/Count.lean`) plus 2,720 listed classes. Density zero is classical (Vaughan 1970); what
 is new is only that this explicit bound is formally checked. Building it builds the main
-project's certificate mod 892,371,480 too (about 25 minutes on two cores). It is not imported by
+project's certificate mod 892,371,480 too (about 100 seconds on two cores since the faster checker
+of Briefs 18 and 38). It is not imported by
 `Optimality` because the main project's `Poly` would clash with Mathlib's `Poly`
 (`Mathlib.NumberTheory.Dioph`); `Density` imports only the small part of Mathlib it needs.
 
@@ -191,9 +210,11 @@ lake build
 
 ## ξ₅ and ξ₇ at 17 (`Xi5/`, brief 8)
 
-A separate library, not a default target: `lake build Xi5` (about an hour on two cores at
-level 5; see `notes/xi5-lean.md`). ξ(u) is the profinite point that is u at 17 and 1 at every
-other prime.
+A separate library, not a default target: `lake build Xi5` (about 40–50 minutes on a two-core
+GitHub runner, in the `xi5` workflow; see `notes/xi5-lean.md`). Some of its files (`Xi5.Families`,
+`Xi5.ABAll`, `Xi5.LimitCert*`, `Xi5.TwoHard`, `Xi5.ThreeFiveHard`, `Xi5.PtsToPrimes`) are small and are
+also built by the default `lake build` through `Optimality.lean`. ξ(u) is the profinite point that is
+u at 17 and 1 at every other prime.
 
 * `Xi5.xi5_not_in_family`, `Xi5.xi7_not_in_family`: no family class of Elsholtz–Tao
   Prop. 1.9 (all seven families, `Xi5.Fam`) whose modulus m has v₁₇(m) ≤ 5 contains ξ₅ (or ξ₇).
@@ -205,6 +226,23 @@ other prime.
 The families are reduced to three cores (`Xi5/Reduce.lean`), each ruled out by a checker with a
 soundness lemma (`Xi5/Cores.lean`), run by `decide +kernel` on generated chunks
 (`scripts/xi5/gen.py`).
+
+### Type ab at every level (`Xi5/ABAll.lean`, `Xi5/WitnessAll.lean`, brief 17)
+
+`notes/xi5-all-levels.md` §3 in Lean, for every power of 17 at once. Type ab means II1, I4, and I2
+with 17 ∤ f.
+
+* `Xi5.xi_not_in_ab`, `Xi5.xi_inv_not_in_ab`: for 1 ≤ τ ≤ 7, no type-ab family class (positive
+  parameters, any modulus) contains an n agreeing with ξ(τ) (resp. ξ(τ⁻¹)) modulo its modulus; the
+  four named cases are `xi5_not_in_ab`, `xi7_not_in_ab`, `xi5_inv_not_in_ab`, `xi7_inv_not_in_ab`.
+  The proof reduces to the equation (★) of the note, bounds its solutions (`star_bounds`) and checks
+  the remaining finite set by `decide +kernel`.
+* `Xi5.no_witness_all`, `Xi5.no_witness_inv_all` (`WitnessAll.lean`, in the Xi5 library): for
+  1 ≤ τ ≤ 7 and every modulus M > 0, no Type I/II witness passes `witOK` on the class mod M of such
+  an n. (A Type II witness is a II1 class, a Type I witness an I4 class.)
+
+Types B and ad (the other families) are excluded in Lean only for v₁₇ ≤ 5 (above). About the
+covering method only.
 
 ## The easy direction at 17 (`Xi5/LimitCert*.lean`, brief 23)
 
@@ -280,3 +318,29 @@ ones. Exceptional primes (ℓ = 2, ℓ ∣ τ, or ℓ^t a value of Z):
 
 "Exceptional" only means the reduction leaves a solution of (★) with Z a power of ℓ; it is not a
 proof that ξ_ℓ(τ) lies in a witness class. About the covering method only.
+
+## Primes with large witnesses (`Xi5/PtsToPrimes.lean`, brief 37)
+
+`NoWitnessAt ℓ τ` says that for every M > 0 no witness passes `witOK` on the class mod M of any n
+agreeing with ξ_ℓ(τ) modulo M (`NoWitnessAtInv` for ξ_ℓ(τ⁻¹)). `Xi5.infinite_primes_no_small_witness`:
+if ℓ is prime, ℓ ∤ τ, Q > 0, ℓ ∤ Q and `NoWitnessAt ℓ τ`, then for every X there are infinitely many
+primes p ≡ τ (mod ℓ), p ≡ 1 (mod Q) with `witOK (p % M) M w = false` for all 0 < M ≤ X and all w
+(proof: CRT + Dirichlet modulo ℓ·Q·X!). The `_modulus` form says every witness that passes for p has
+modulus > X; `_inv` is the same for primes with τp ≡ 1 (mod ℓ).
+
+With brief 32: `Xi5.two_infinite_primes_no_small_witness` (and `_modulus`; `'` for Q = 1;
+`two_inv_infinite_primes_no_small_witness` for 2p ≡ 1): for every prime ℓ ≥ 7, every X and every
+Q > 0 prime to ℓ, infinitely many primes p ≡ 2 (mod ℓ), p ≡ 1 (mod Q) have no witness of modulus ≤ X.
+These primes may still have larger witnesses (`ES_prime_iff_witness`). About the covering method
+only: nothing here says that any n fails to have a solution.
+
+## Building, CI and the axiom audit
+
+`lake build` here builds the default targets `Optimality` and `Density` (with the small Xi5 files
+above). On a two-core GitHub runner the `optimality` job of the `build` workflow, including
+`lake exe cache get` for Mathlib and the audit, takes about 3.5 minutes (December 2026, after the
+faster checker of Briefs 18 and 38). `scripts/audit_optimality.sh` runs `Audit.lean`, which prints
+the axioms of the main theorems of `Optimality`, `Density` and the small Xi5 files (118 lines), and
+fails unless every one uses only `propext`, `Classical.choice` and `Quot.sound`. The Xi5 certificate
+library is built and audited by the separate `xi5` workflow (on pushes that touch `optimality/Xi5/`
+or `scripts/xi5/`, and by hand), which also checks that the certificates regenerate identically.

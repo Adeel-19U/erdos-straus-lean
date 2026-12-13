@@ -11,13 +11,14 @@ Third-party work, not part of this project's proofs:
   Lean 4.22.0, Mathlib v4.22.0; 114 modules, about 25,600 lines.
 
 Nothing of it is copied into this repository. Our own bridge files (`*.lean` here) are compiled inside the package by the workflow; the workflow `.github/workflows/trybushnyi.yml`
-(manual trigger only) downloads that exact archive on a GitHub runner, checks the SHA-256, builds it
+(by hand from the Actions tab, and on every push that touches `external/trybushnyi/`) downloads that exact archive on a GitHub runner, checks the SHA-256, builds it
 with the package's own `compile.sh --lean4checker`, and keeps the log as an artifact. It runs with a
 read-only token and no secrets.
 
 Review so far (Brief 30, `notes/preprints.md` on research-notes): the source scan is clean (no sorry,
 axiom, native_decide, unsafe, extern, elaborator tricks), and `ImprovedStatementAudit.lean` states
-Theorem 1.1(a), (b) and the barrier from Mathlib definitions. The build had not been reproduced by us.
+Theorem 1.1(a), (b) and the barrier from Mathlib definitions. At the time of Brief 30 the build had not been reproduced by us; it has since passed in the
+`trybushnyi` workflow (Brief 35).
 
 Bridge files here (Brief 35; compiled inside their package by the workflow, standard axioms):
 

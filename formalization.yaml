@@ -127,7 +127,10 @@ related_formalizations:
       stated as hypotheses. No overlap with the residue-class results here.
   - id: "https://arxiv.org/abs/2611.14167"
     relationship: "independent"
-    note: "Trybushnyi: analytic bounds on the exceptional set, with Lean and Mathlib. No overlap with the residue-class results here."
+    note: >-
+      Trybushnyi: analytic bounds on the exceptional set, with Lean and Mathlib. No overlap with the
+      residue-class results here. Outside the compared statements, CI builds the pinned package and
+      compiles bridge files (external/trybushnyi/) inside it; its theorem is not proved here.
   - id: "https://github.com/planicrand/erdos-straus-depth-lean"
     relationship: "independent"
     note: "Conditional bounds on Type II search depth."
@@ -157,7 +160,21 @@ status:
     (Bridge.lean, Reason.not_covers_all_primes); and an explicit density bound from the theorem
     mod 892,371,480 (card_not_ES_le); that a class solvable by polynomials containing a class
     that is a non-residue at one prime p and a unit square elsewhere has p in its modulus
-    (dvd_of_solvable), with parity rules for the seven Elsholtz-Tao families (Parity.lean). "Solvable by polynomials" is erdos-tracka's definition,
+    (dvd_of_solvable), with parity rules for the seven Elsholtz-Tao families (Parity.lean);
+    density zero of the possible counterexamples (density_not_ES_zero, classical); the
+    conjecture as a statement about Type I/II witnesses (ES_prime_iff_witness,
+    conjecture_iff_witnesses; reformulations) and lower bounds on witnesses
+    (no_uniform_witness_bound); explicit witnesses for every prime ell >= 5 (GFamily.lean,
+    ES_neg_one, ES_neg_two, ES_neg_three, ES_neg_seven); profinite points that no Type I/II
+    witness reaches at any modulus (Xi5/: no_witness_all, two_not_in_witness,
+    three_not_in_witness, five_not_in_witness, thirteen_not_in_witness) and, from them,
+    infinitely many primes with no witness of modulus <= X (two_infinite_primes_no_small_witness);
+    and, assuming Schinzel's Hypothesis H for explicit linear forms as a stated hypothesis (not an
+    axiom), that no finite set of divisor conditions covers all primes (prop3). All of these are
+    about the covering method, not counterexamples. Separately, external/trybushnyi/ holds bridge
+    files compiled in CI inside V. Trybushnyi's third-party Lean package (arXiv:2611.14167, Lean
+    4.22; not copied here); from his unrefereed theorem as formalized there they give that the
+    primes with no solution have relative density 0 among the primes (primes_not_ES_density_zero). "Solvable by polynomials" is erdos-tracka's definition,
     following Elsholtz–Tao, and has to be accepted for these remarks. A search of public
     Lean projects found no complete formal proof of Mordell's or Ionascu and Wilson's theorems;
     novelty beyond that search is not established.
@@ -175,7 +192,7 @@ automation:
         and iterated on compiler errors. Witnesses, polynomial families and certificates were
         found by the scripts and are re-checked by the Lean kernel.
       cost:
-        wall_time: "about one day of elapsed time"
+        wall_time: "the repository history runs from 11 to 13 December 2026, across many agent sessions"
         spend_usd: "subscription-based"
         hardware: "cloud sandbox with two CPU cores and 8 GB of memory"
       prompting_notes: "High-level direction from the maintainer; no proof sketches supplied."

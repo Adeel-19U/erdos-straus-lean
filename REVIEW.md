@@ -191,11 +191,24 @@ each level: 34 classes mod 9,240, 192 mod 120,120, 1,507 mod 2,042,040, 13,380 m
     `Challenge.lean`, and runs a second kernel (nanoda) on the proofs.
   * The proofs have also been replayed by con-ron, the independent kernel the Palomar registry
     requires: all eight theorems were accepted in under 2 minutes on two cores (peak memory 1.6 GB).
-  * The `independent-kernels` GitHub workflow repeats both checks on every push to main and
-    keeps their logs as artifacts, so the claims above can be checked from the Actions tab.
+  * The `independent-kernels` GitHub workflow repeats both checks, as two parallel jobs, on every
+    push that touches the compared package (main and any branch, so a branch is replayed before
+    it is merged), and keeps their logs as artifacts, so the claims above can be checked from the
+    Actions tab. On a two-core runner (December 2026) `lake comparator` takes about 2.5 minutes and
+    con-ron about one minute, after the build.
+
+**The CI workflows** (`.github/workflows/`):
+
+| Workflow | When | What |
+|---|---|---|
+| `build.yml` (`build`) | every push except notes, `scripts/analysis/` and Markdown | root `lake build` and the axiom audit of the eight theorems; `optimality/` build (Mathlib) and `scripts/audit_optimality.sh` |
+| `replay.yml` (`independent-kernels`) | pushes touching the compared package | `lake comparator` (Lean kernel and nanoda) and con-ron |
+| `xi5.yml` (`xi5`) | pushes touching `optimality/Xi5/` or `scripts/xi5/`; by hand | the Xi5 certificate library (about 40–50 minutes), its axioms, and that its certificates regenerate identically |
+| `trybushnyi.yml` (`trybushnyi`) | pushes touching `external/trybushnyi/`; by hand | builds Trybushnyi's pinned third-party Lean package and compiles our bridge files inside it (section 5) |
+| `reproducible.yml` (`reproducible`) | weekly; by hand | `scripts/check_reproducible.sh` |
 
 To check it yourself: install Lean 4.36.0 (elan reads `lean-toolchain`), then run `lake build`.
-That takes about 80 seconds on two cores. `scripts/check_reproducible.sh` regenerates every
+That takes about 100 seconds on two cores. `scripts/check_reproducible.sh` regenerates every
 generated file from the scripts in a clean checkout and fails unless the result is identical.
 
 ## 5. What is new, and what is not
@@ -268,14 +281,61 @@ integers and for classes (`II1_class` … `I3_class`), and for the Type II witne
 certificates use (`witII_parity`). These are necessary conditions on any family class that
 covers a near-square; they settle no new class of the eight statements. The families are taken
 as tabled; their match with Elsholtz–Tao's paper was checked by hand (Brief 16), not formalized. Their
-link to the tree's `famOK` kinds 5–10 is formalized (`Optimality/FamLink.lean`: `famOfTag_fam`,
-`entryOK_toFam`).
+link to the tree's family kinds 5–10 (checked by `famLinOK`) is formalized (`Optimality/FamLink.lean`:
+`famLinOK_fam`, `entryOK_toFam`).
 
 **An explicit density bound, proved.** `optimality/Density.lean` derives from `ES_salez7`
 that for every X at most 145,280 · (⌊X / 892,371,480⌋ + 1) integers 1 ≤ n ≤ X have no solution
 (`card_not_ES_le`; 145,280 = 142,560 squares of units + 2,720 listed classes). Density zero is
 classical (Vaughan 1970) with much stronger bounds; this is only the explicit bound that the
 certificate gives, now formally checked.
+
+**Density zero, proved.** `optimality/Density/Zero.lean` proves `density_not_ES_zero`:
+#{n ≤ X : ¬ES(n)}/X → 0, through one explicit family (if (n + 3)/4 has a divisor q ≡ 2 mod 3, then
+(2, 1, q, 3) is a witness mod 4q) and the divergence of Σ 1/q over primes q ≡ 2 (mod 3). Classical
+(Erdős, Vaughan); new only as a kernel-checked proof. It does not use the certificates.
+
+**The conjecture as a statement about witnesses.** `optimality/Optimality/Witness.lean`:
+`ES_prime_iff_witness` (for every prime p, ES(p) holds iff some witness passes `witOK` on p mod M
+for some M > 0; the modulus can be taken ≤ 2p³, `ES_prime_iff_witness_le`) and
+`conjecture_iff_witnesses` (the conjecture holds iff every prime in Mordell's six classes has a
+witness). These are reformulations and prove nothing new about any prime.
+`Optimality/WitnessLower.lean` bounds witnesses from below: for an odd prime p every witness has
+−ab a non-residue mod p (`witness_neg_ab_nonres`), so the modulus is at least the least
+non-residue when p ≡ 1 (mod 4) (`leastNonRes_le_witness`), and no bound C on the modulus works for
+all primes in the six classes (`no_uniform_witness_bound`).
+
+**Explicit families for all primes ℓ.** `Optimality/GFamily.lean` proves, for every prime ℓ ≥ 5,
+explicit Type I/II witnesses for the n ≡ 1 (mod 24) in certain classes mod ℓ (`G_family_II`,
+`G_family_I`); as corollaries ES(n) for every n ≡ 1 (mod 24) with n ≡ −c (mod ℓ), c = 1, 2, 3, 7,
+whenever −c is a non-residue mod ℓ (`ES_neg_one`, `ES_neg_two`, `ES_neg_three`, `ES_neg_seven`).
+These are families of the classical kind, proved uniformly in ℓ.
+
+**Points no witness reaches.** For a prime ℓ, ξ_ℓ(τ) is the profinite point that is τ at ℓ and 1
+at every other prime. The `Xi5` files (`optimality/README.md`) prove that certain such points lie in
+no class of a given kind, at any modulus: type-ab classes (and so every Type I/II witness) miss
+ξ₁₇(τ) and ξ₁₇(τ⁻¹) for 1 ≤ τ ≤ 7 (`xi_not_in_ab`, `no_witness_all`); every Type I/II witness misses
+ξ_ℓ(2) and ξ_ℓ(2⁻¹) for every prime ℓ ≥ 7 (`two_not_in_witness`), and ξ_ℓ(τ) and ξ_ℓ(τ⁻¹) for
+τ = 3, 5 (ℓ ≥ 11) and τ = 13 (ℓ ∉ {2, 5, 7, 13}) (`three_not_in_witness`, `five_not_in_witness`,
+`thirteen_not_in_witness`); all seven families miss ξ₅ and ξ₇ at 17 when v₁₇ of the modulus is at
+most 5 (`xi5_not_in_family`). `Xi5/PtsToPrimes.lean` turns such a point into primes: for every prime
+ℓ ≥ 7 and every X, infinitely many primes p ≡ 2 (mod ℓ) have no witness of modulus ≤ X
+(`two_infinite_primes_no_small_witness`). These primes may have larger witnesses: like everything in
+this section, these results are about the covering method, not counterexamples.
+
+**Conditional results.** `Optimality/CondFamilies.lean` proves that a divisor condition on
+(n + e)/4 or (e·n + 1)/4 gives a witness (`ES_of_condII`, `ES_of_condI`), and, assuming Schinzel's
+Hypothesis H for explicit linear forms (an explicit hypothesis `HypH`, not an axiom), that for every
+finite set E infinitely many primes in Mordell's classes have no witness using any e ∈ E (`prop3`).
+
+**Trybushnyi's theorem, used through a bridge (third-party).** `external/trybushnyi/` holds two
+bridge files compiled by the `trybushnyi` workflow inside Trybushnyi's Lean package
+(arXiv:2611.14167, unrefereed; pinned by SHA-256, not copied here). `ES_iff_MyRep` identifies our
+`ES` with his `MyRep 4`; `main_bound_8689` gives #{2 ≤ n ≤ N : ¬ES(n)} ≤ N·exp(−(log N)^{3/4}/8689)
+once ⌊log₂ N⌋ ≥ 2⁶⁴, and `primes_not_ES_density_zero` says that the primes without a solution have
+relative density 0 among the primes. These rest on his theorem as formalized in his package (kernel-
+checked in our CI, with his `lean4checker` replay), on Lean 4.22 and Mathlib v4.22, not on this
+repository's proofs.
 
 ## 6. Map of the files
 
@@ -312,6 +372,25 @@ the generator writes from a fixed template.
 in a clean checkout and fails unless the result is identical to the committed files.
 `scripts/analysis/` holds the searches behind statistics quoted in the README. None of the
 scripts has to be read to check the proofs.
+
+**`optimality/`** (Mathlib; not among the eight statements; details and theorem names in
+[`optimality/README.md`](optimality/README.md)):
+
+| File | Contents |
+|---|---|
+| `Optimality/Squares.lean`, `Limit.lean` | Squares of units: no polynomial identity, at any modulus or splitting; the limit of the method. |
+| `Optimality/Bridge.lean` | Every reason the certificates use is solvable by polynomials. |
+| `Optimality/PrimeConstraint.lean`, `Reciprocity.lean` | Bright–Loughran's constraint for prime n. |
+| `Optimality/Parity.lean`, `NearSquare.lean`, `ParityTree.lean`, `FamLink.lean`, `Lineage.lean` | Parity rules for the seven families at a near-square; their link to the tree's reasons; the 1801801 lineage. |
+| `Optimality/Witness.lean`, `WitnessLower.lean` | The conjecture as a statement about witnesses; lower bounds by the least non-residue. |
+| `Optimality/GFamily.lean` | Explicit witnesses for every prime ℓ ≥ 5 (Theorem 1 of `notes/hard-primes.md`). |
+| `Optimality/CondFamilies.lean` | Divisor conditions; Proposition 3 under Hypothesis H (an explicit hypothesis). |
+| `Density.lean`, `Density/Count.lean`, `Density/Zero.lean` | The explicit bound from the certificate; density zero. |
+| `Xi5/` | Profinite points in no family or witness class: ξ₅, ξ₇ at 17 (certificate chunks `L*`, `Good*`, built by the `xi5` workflow), type ab at every level (`ABAll`, `WitnessAll`), the easy direction at 17 and U₁₁ = U₁₃ = ∅ (`LimitCert*`), τ = 2, 3, 5, 13 at every prime outside a short list (`TwoHard`, `ThreeFiveHard`), and primes with large witnesses (`PtsToPrimes`). |
+| `Audit.lean` | `#print axioms` for the main theorems, checked in CI by `scripts/audit_optimality.sh`. |
+
+**`external/trybushnyi/`**: `Bridge.lean` and `PrimesDensity.lean`, compiled inside Trybushnyi's
+package by the `trybushnyi` workflow (not by `lake build`); see section 5 and its `README.md`.
 
 ## 7. References
 
