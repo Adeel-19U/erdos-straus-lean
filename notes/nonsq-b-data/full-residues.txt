@@ -1,0 +1,11 @@
+r = 1/1: 399 primes with (-pq/l) = -1, 0 failures
+r = 1/2: 398 primes with (-pq/l) = -1, 0 failures
+r = 1/3: 397 primes with (-pq/l) = -1, 0 failures
+r = 1/4: 399 primes with (-pq/l) = -1, 0 failures
+r = 1/7: 400 primes with (-pq/l) = -1, 0 failures
+r = 1/15: 398 primes with (-pq/l) = -1, 0 failures
+r = 2/1: 398 primes with (-pq/l) = -1, 0 failures
+r = 3/1: 397 primes with (-pq/l) = -1, 0 failures
+r = 4/1: 399 primes with (-pq/l) = -1, 0 failures
+r = 7/1: 400 primes with (-pq/l) = -1, 0 failures
+r = 15/1: 398 primes with (-pq/l) = -1, 0 failures
