@@ -168,10 +168,11 @@ status:
     ES_neg_one, ES_neg_two, ES_neg_three, ES_neg_seven); profinite points that no Type I/II
     witness reaches at any modulus (Xi5/: no_witness_all, two_not_in_witness,
     three_not_in_witness, five_not_in_witness, thirteen_not_in_witness; every tau <= 13 at every
-    prime outside an explicit exceptional list, HardResidues.lean) and, from them,
+    prime outside an explicit exceptional list, Xi5/SmallTau.lean) and, from them,
     infinitely many primes with no witness of modulus <= X (two_infinite_primes_no_small_witness);
     and, assuming Schinzel's Hypothesis H for explicit linear forms as a stated hypothesis (not an
-    axiom), that no finite set of divisor conditions covers all primes (prop3). All of these are
+    axiom), that for every finite set E infinitely many primes in Mordell's classes have no
+    witness using any e in E (prop3). All of these are
     about the covering method, not counterexamples. Separately, external/trybushnyi/ holds bridge
     files compiled in CI inside V. Trybushnyi's third-party Lean package (arXiv:2611.14167, Lean
     4.22; not copied here); from his unrefereed theorem as formalized there they give that the
