@@ -250,3 +250,29 @@ of ℓ ≥ 7). Built by the default `lake build` (imports only `Xi5.ABAll`; a fe
   modulus M > 0, no Type I/II witness passes `witOK` on the class of such an n mod M.
 
 About the covering method only: it does not say that any n fails to have a solution.
+
+## 3, 5 and 13 are hard at every prime outside a short list (`Xi5/ThreeFiveHard.lean`, brief 36)
+
+The same reduction (`abL_shape`, which now also records that Z = ℓ^t) for τ = 3, 5, 13. The bounds
+of ABAll's `star_bounds` are generalised from τ ≤ 7 to τ ≤ 13 (`star_bounds13`: μ ≤ 7, k ≤ 4,
+min(a, c) ≤ 4). `starZCheck` (`decide +kernel`) shows that every solution of (★) with μ ∣ a + τc
+has Z = (a + τc)/μ in an explicit list, and each listed Z occurs (`star_sols3/5/13`):
+τ = 3: {2, 5, 7, 10}; τ = 5: {2, 3, 6, 7, 8, 12}; τ = 13: {2, 5, 7, 8, 10, 14, 15, 18, 20, 28, 30,
+40, 56}. `exCheck` then shows that the only primes with a power in the list are the exceptional
+ones. Exceptional primes (ℓ = 2, ℓ ∣ τ, or ℓ^t a value of Z):
+
+| τ | exceptional ℓ | theorem holds for |
+|---|---|---|
+| 2 (brief 32) | 2, 3, 5 | every prime ℓ ≥ 7 |
+| 3 | 2, 3, 5, 7 | every prime ℓ ≥ 11 |
+| 5 | 2, 3, 5, 7 | every prime ℓ ≥ 11 |
+| 13 | 2, 5, 7, 13 | every prime ℓ ∉ {2, 5, 7, 13} (ℓ = 3 included) |
+
+* `Xi5.three_not_in_abL`, `Xi5.three_inv_not_in_abL`, `five_…`, `thirteen_…`: no II1, I4, or I2
+  class with ℓ ∤ f contains an n agreeing with ξ_ℓ(τ) (resp. ξ_ℓ(τ⁻¹)) modulo its modulus.
+* `Xi5.three_not_in_witness`, `Xi5.three_inv_not_in_witness`, `five_…`, `thirteen_…`: no Type I/II
+  witness passes `witOK` on the class of such an n mod M, for every M > 0.
+* General form: `Xi5.tau_not_in_witness` etc. under `TauOK τ ℓ Zs E` (τ ≤ 13 and both checks).
+
+"Exceptional" only means the reduction leaves a solution of (★) with Z a power of ℓ; it is not a
+proof that ξ_ℓ(τ) lies in a witness class. About the covering method only.
