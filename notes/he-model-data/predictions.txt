@@ -1,0 +1,12 @@
+log10x=10.0 ln x=23.0 pi_h(x)=1.422e+07 K=1.0: predicted max e1 = 87  (E/ln x = 3.78, ln E/ln ln x = 1.424);  -ln S(EMAX=199) = 23.1 vs ln pi_h = 16.5
+log10x=10.0 ln x=23.0 pi_h(x)=1.422e+07 K=4.0: predicted max e1 = 107  (E/ln x = 4.65, ln E/ln ln x = 1.490);  -ln S(EMAX=199) = 23.1 vs ln pi_h = 16.5
+log10x=15.0 ln x=34.5 pi_h(x)=9.326e+11 K=1.0: predicted max e1 = 135  (E/ln x = 3.91, ln E/ln ln x = 1.385);  -ln S(EMAX=399) = 41.4 vs ln pi_h = 27.6
+log10x=15.0 ln x=34.5 pi_h(x)=9.326e+11 K=4.0: predicted max e1 = 151  (E/ln x = 4.37, ln E/ln ln x = 1.416);  -ln S(EMAX=399) = 41.4 vs ln pi_h = 27.6
+log10x=20.0 ln x=46.1 pi_h(x)=6.940e+16 K=1.0: predicted max e1 = 191  (E/ln x = 4.15, ln E/ln ln x = 1.371);  -ln S(EMAX=599) = 58.7 vs ln pi_h = 38.8
+log10x=20.0 ln x=46.1 pi_h(x)=6.940e+16 K=4.0: predicted max e1 = 215  (E/ln x = 4.67, ln E/ln ln x = 1.402);  -ln S(EMAX=599) = 58.7 vs ln pi_h = 38.8
+log10x=30.0 ln x=69.1 pi_h(x)=4.591e+26 K=1.0: predicted max e1 = 331  (E/ln x = 4.79, ln E/ln ln x = 1.370);  -ln S(EMAX=999) = 91.1 vs ln pi_h = 61.4
+log10x=30.0 ln x=69.1 pi_h(x)=4.591e+26 K=4.0: predicted max e1 = 351  (E/ln x = 5.08, ln E/ln ln x = 1.384);  -ln S(EMAX=999) = 91.1 vs ln pi_h = 61.4
+log10x=50.0 ln x=115.1 pi_h(x)=2.738e+46 K=1.0: predicted max e1 = 579  (E/ln x = 5.03, ln E/ln ln x = 1.340);  -ln S(EMAX=1191) = 136.8 vs ln pi_h = 106.9
+log10x=50.0 ln x=115.1 pi_h(x)=2.738e+46 K=4.0: predicted max e1 = 591  (E/ln x = 5.13, ln E/ln ln x = 1.345);  -ln S(EMAX=1191) = 136.8 vs ln pi_h = 106.9
+log10x=10.0 ln x=23.0 pi_h(x)=1.422e+07 K=1.0: predicted max e1 = 91  (E/ln x = 3.95, ln E/ln ln x = 1.438);  -ln S(EMAX=199) = 22.5 vs ln pi_h = 16.5
+log10x=10.0 ln x=23.0 pi_h(x)=1.422e+07 K=4.0: predicted max e1 = 111  (E/ln x = 4.82, ln E/ln ln x = 1.501);  -ln S(EMAX=199) = 22.5 vs ln pi_h = 16.5
