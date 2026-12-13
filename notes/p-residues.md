@@ -1,6 +1,6 @@
-# The P residues (Brief 27)
+# The P residues (Briefs 27, 49)
 
-Branch `delegate/p-residues`. Background: `notes/hard-primes.md` (Brief 22) on research-notes, §3–4.
+Branches `delegate/p-residues` (Brief 27) and `delegate/p-residues2` (Brief 49, §6). Background: `notes/hard-primes.md` (Brief 22) on research-notes, §3–4.
 Labels as there: **[paper]**, **[computed]**, **[computed, bounded]**, **[paper + computed]**, **[heuristic]**.
 Nothing here proves the conjecture or any new case of it.
 
@@ -34,6 +34,17 @@ Nothing here proves the conjecture or any new case of it.
 - **P₅₉ = {18, 23}:** no test point with at most four special primes and τ < 6000 avoids witnesses
   with ab ≤ 10⁵. Only Brief 22's 17-prime point is left. These two stay as Brief 22 left them.
 - (P₅₃ = {34, 39} is in Brief 22's table, though the brief does not list ℓ = 53; it is included here.)
+- **Brief 49 update (§6).**
+  - A faster exhaustive split search (`pr_split2.c`) pushes the split bound for all 16 points from
+    10⁷ / 10⁵ to **T-parts A, B ≤ 10¹²** (two- and three-prime T alike), with a₁, b₁ unbounded. Still
+    no split class [computed, bounded].
+  - **P₅₉ now has points too.** All earlier test points are 1 at the prime 2, and one witness,
+    (3, 472, 95) with 4ab = 2⁵·3·59, catches almost all of them. Putting 2 into T avoids it:
+    η(313; {2, 59}) ∈ U(59, 18) and η(377; {2, 59}) ∈ U(59, 23). For each: no one-sided class at any
+    level [paper + computed]; no split class with T-parts ≤ 10¹² [computed, bounded]; no witness
+    with ab ≤ 10⁸ [computed, bounded].
+  - So all 18 P residues now have explicit points of height ≤ 1346 with two or three special primes,
+    each with the single open case "split, T-parts > 10¹²". None is settled; all 18 stay in P.
 
 ## 1. Points
 
@@ -80,26 +91,26 @@ AB | τ + e (Type II) or AB | τe + 1 (Type I).
 
 ## 3. Table
 
-| ℓ | s | test point η(τ; T) | one-sided, all levels | split, T-parts ≤ L | any ab ≤ 10⁷ | status |
+| ℓ | s | test point η(τ; T) | one-sided, all levels | split, T-parts ≤ L (Brief 27 → 49) | any ab ≤ 10⁷ | status |
 |---|---|---|---|---|---|---|
-| 23 | 7 | 99; {5,23} | none | none, L = 10⁷ | none | P (open split case) |
-| 23 | 10 | 79; {5,23} | none | none, 10⁷ | none | P |
-| 23 | 17 | 86; {7,23} | none | none, 10⁷ | none | P |
-| 23 | 19 | 65; {7,23} | none | none, 10⁷ | none | P |
-| 31 | 23 | 364; {3,5,31} | none | none, 10⁵ | none | P |
-| 31 | 27 | 709; {3,5,31} | none | none, 10⁵ | none | P |
-| 47 | 11 | 11; {5,7,47} | none | none, 10⁵ | none | P |
-| 47 | 15 | 109; {5,47} | none | none, 10⁷ | none | P |
-| 47 | 22 | 69; {5,47} | none | none, 10⁷ | none | P |
-| 47 | 30 | 1346; {5,7,47} | none | none, 10⁵ | none | P |
-| 47 | 35 | 129; {5,13,47} | none | none, 10⁵ | none | P |
-| 47 | 39 | 39; {7,47} | none | none, 10⁷ | none | P |
-| 47 | 41 | 88; {7,47} | none | none, 10⁷ | none | P |
-| 47 | 43 | 419; {5,13,47} | none | none, 10⁵ | none | P |
-| 53 | 34 | 34; {5,53} | none | none, 10⁷ | none | P |
-| 53 | 39 | 39; {5,53} | none | none, 10⁷ | none | P |
-| 59 | 18 | — (Brief 22's point only) | — | — | (10⁶) | P, unchanged |
-| 59 | 23 | — | — | — | (10⁶) | P, unchanged |
+| 23 | 7 | 99; {5,23} | none | none, 10⁷ → 10¹² | none | P (open split case) |
+| 23 | 10 | 79; {5,23} | none | none, 10⁷ → 10¹² | none | P |
+| 23 | 17 | 86; {7,23} | none | none, 10⁷ → 10¹² | none | P |
+| 23 | 19 | 65; {7,23} | none | none, 10⁷ → 10¹² | none | P |
+| 31 | 23 | 364; {3,5,31} | none | none, 10⁵ → 10¹² | none | P |
+| 31 | 27 | 709; {3,5,31} | none | none, 10⁵ → 10¹² | none | P |
+| 47 | 11 | 11; {5,7,47} | none | none, 10⁵ → 10¹² | none | P |
+| 47 | 15 | 109; {5,47} | none | none, 10⁷ → 10¹² | none | P |
+| 47 | 22 | 69; {5,47} | none | none, 10⁷ → 10¹² | none | P |
+| 47 | 30 | 1346; {5,7,47} | none | none, 10⁵ → 10¹² | none | P |
+| 47 | 35 | 129; {5,13,47} | none | none, 10⁵ → 10¹² | none | P |
+| 47 | 39 | 39; {7,47} | none | none, 10⁷ → 10¹² | none | P |
+| 47 | 41 | 88; {7,47} | none | none, 10⁷ → 10¹² | none | P |
+| 47 | 43 | 419; {5,13,47} | none | none, 10⁵ → 10¹² | none | P |
+| 53 | 34 | 34; {5,53} | none | none, 10⁷ → 10¹² | none | P |
+| 53 | 39 | 39; {5,53} | none | none, 10⁷ → 10¹² | none | P |
+| 59 | 18 | 313; {2,59} (Brief 49) | none | none, 10¹² | none (also 10⁸) | P |
+| 59 | 23 | 377; {2,59} (Brief 49) | none | none, 10¹² | none (also 10⁸) | P |
 
 Inverse residues (7 ↔ 10, 17 ↔ 19, … mod 23) were each tested with their own integer point, not
 with the inverse of the partner's point (by Lemma 1.3 of Brief 22 that one would behave identically).
@@ -115,10 +126,14 @@ for "P behaves like W" is stronger than in Brief 22 in three ways.
 - The single open case is a split S-unit equation that is expected to have only small solutions
   [heuristic: for fixed (k, c) the residue and divisibility conditions cost about 1/(AB) each].
 
+(Brief 49: the split bound is now 10¹² for all 16 points, and ℓ = 59 has two-prime points with
+the same single open case; §6.)
+
 So P = W is plausible, and proving it is now one concrete problem: bound the split equation
 (K a₁ − B)(K b₁ − A) = AB + Kc with AB | τ + e (or τe + 1), A and B powers of two fixed primes. The
 same equation blocks Brief 9's types B and ad and Brief 22's W × W, so a method for it would settle
-all three. ℓ = 59 needs test points with more special primes first.
+all three. (Brief 27 said ℓ = 59 needed more special primes first; Brief 49 found that it needs the
+prime 2 instead, §6.3.)
 
 ## 5. Reproduce
 
@@ -132,6 +147,100 @@ python3 pr_sweep.py 1500 /tmp/pts.txt && ./hp_point 300000 - < /tmp/pts.txt > /t
 python3 pr_sweep2.py 6000 /tmp/p2.txt && ./hp_point 100000 - < /tmp/p2.txt > /tmp/r2.txt    # 3 s, = $D/res2.txt
 python3 pr_onesided.py < $D/final.txt                                   # one-sided, all levels (20 s)
 ./hp_point 10000000 - < $D/final.txt                                     # ab <= 1e7 (2 min)
+# Brief 49 (§6)
+gcc -O3 -march=native -o pr_split2 pr_split2.c -lm
+./pr_split2 1000000000000 < $D/final.txt              # 16 points, split, T-parts <= 1e12 (25 s) = $D/split_1e12.txt
+python3 pr_sweep59.py 3000 3 /tmp/a.txt   && ./hp_point 10000 - < /tmp/a.txt   # 24,335 points, 2 not in T: all covered
+python3 pr_sweep59.py 20000 2 /tmp/b.txt 1 && ./hp_point 10000 - < /tmp/b.txt  # 2 in T: 3,448 survivors = $D/p59_sweep_surv1e4.txt
+./pr_split2 1000000000000 1 < $D/p59_points.txt       # one-sided + split, T-parts <= 1e12 (4 s) = $D/p59_split_1e12.txt
+python3 pr_onesided.py < $D/p59_points.txt            # one-sided, all levels = $D/p59_onesided.txt
+./hp_point 10000000 - < $D/p59_points.txt             # ab <= 1e7 (20 s) = $D/p59_hp1e7.txt
+./hp_point 100000000 - < $D/p59_points.txt            # ab <= 1e8 (3 min, 1 GB) = $D/p59_hp1e8.txt
 awk 'split($2,a,",")==2' $D/final.txt | ./pr_split 10000000              # split, T-parts <= 1e7 (5 min)
 awk 'split($2,a,",")==3' $D/final.txt | ./pr_split 100000                # split, T-parts <= 1e5
 ```
+
+## 6. Brief 49: split classes to 10¹², and points for ℓ = 59
+
+### 6.1 A faster exhaustive split search (`pr_split2.c`) [paper + computed]
+
+`pr_split.c` runs over every (k, c) with c(4k − 1) ≤ A + B, so it costs about (A + B) log(A + B) per
+pair (A, B). `pr_split2.c` solves the same problem exactly at about √B per pair (A ≤ B), using the
+congruences that the T-condition forces. Let r = −τ (II) or −1/τ (I), so that e ≡ r (mod AB). Then
+c e = A a₁ + B b₁ gives A a₁ ≡ c r (mod B) and B b₁ ≡ c r (mod A).
+
+- **a₁ ≤ b₁.** Then 3 c a₁ ≤ A + B and a₁ ≡ c·r/A (mod B). The lattice points (c, a₁) are listed
+  through c ≤ √N or a₁ ≤ √N, with N = (A + B)/3. For each one, b₁ = (A a₁ + c)/(4kc a₁ − B), and the
+  program runs over k or over b₁ ≡ c·r/B (mod A), whichever list is shorter.
+- **b₁ ≤ a₁.** Put d = 4kc b₁ − A, so a₁ = (B b₁ + c)/d and 1 ≤ d ≤ B + (A + B)/3. From a₁d ≡ c (mod B)
+  and A a₁ ≡ c r (mod B) we get c(r d − A) ≡ 0 (mod B). So with g = gcd(c, B), d ≡ A/r (mod B/g) and
+  4g | d + A. For each divisor g of B the program lists that progression (CRT; usually a handful of terms),
+  factors m = (d + A)/4 = k c b₁, and tries every split of m.
+
+Every candidate is re-checked from the definition, as in `pr_split.c`. All arithmetic fits in 128
+bits for L ≤ 10¹²; the program refuses a larger L.
+
+**Checks [computed].**
+- Against `pr_split.c` with A = 1 included (all classes, every hit listed) on all 718 points of the
+  Brief 27 sweep: identical sets at L = 3000 (1,562 classes), 3·10⁴ (1,565) and 10⁶ (1,565, of which
+  159 split). At 10⁶ the old program takes 15 min and the new one 1.3 s.
+- Planted classes: for (A, B) = (5⁸, 23⁵) and (23³, 5¹³) a Type II split class was built by hand
+  (with sympy) and τ set to −e mod AB. The program finds both, with ab ≈ 2.5·10³⁰ and 1.6·10³⁴.
+- With 2 ∈ T (§6.3; the off-T part of 4ab is a₁b₁, the T-part 4AB, plus the extra subcase
+  k a₁ = 1 or k b₁ = 1): against a brute-force list (`pr_brute.c`) of every reduced class with ab ≤ 2·10⁵ on 123
+  random points with T ∋ 2. All 236 brute-force classes are found (122 split). The one extra
+  output is a genuine class that is not reduced, (15, 12288, 1367) with gcd 3.
+
+**Result [computed, bounded].** No split class contains any of the 16 points of §3 with T-parts
+A, B ≤ 10¹² (two- and three-prime T alike), with a₁ and b₁ unbounded (`split_1e12.txt`; 25 s in
+total). Brief 27 had 10⁷ (two-prime T) and 10⁵ (three-prime T). The open case is now split classes
+with a T-part above 10¹². In a control run (2,300 points η(τ; {5, 23}), τ < 3000) the largest
+T-part of any split class found up to 10¹² is 5⁶ = 15625. This is consistent with the heuristic of
+§4 that the split equation has only small solutions [heuristic].
+
+### 6.2 ℓ = 59 without the prime 2: all covered [computed, bounded]
+
+`pr_sweep59.py` lists η(τ; T) ∈ U(59, s) for s ∈ {18, 23}, τ < 3000, and T = {59} plus one to three
+primes from 3, …, 73. Primes above 59 put no condition on τ, because U(59, s) only constrains
+n at 2, 3, the primes 5 ≤ q < 59, and 59. All 24,335 points have a witness with ab ≤ 10⁴, and in
+21,570 cases it is the same one: (a, b, e) = (3, 472, 95), Type II (s = 23) or Type I (s = 18), with
+4ab = 2⁵·3·59. It needs n ≡ −95 ≡ 1 (mod 32), but U(59, s) only asks n ≡ 1 (mod 8). Every point
+that is 1 at the prime 2 satisfies it. This explains Brief 27's failure at ℓ = 59.
+
+### 6.3 ℓ = 59 with 2 ∈ T: two points
+
+Points η(τ; T) with 2 ∈ T need τ ≡ 1 (mod 8); take τ ≡ 9, 17, 25 (mod 32). With T = {2, 59} plus
+zero to two primes from 3, …, 73 and τ < 20000, 3,448 of 4,262 points survive ab ≤ 10⁴
+(`p59_sweep_surv1e4.txt`). The smallest ones:
+
+| ℓ | s | point | τ mod 32 | one-sided, all levels | split, T-parts ≤ 10¹² | any ab ≤ 10⁷ |
+|---|---|---|---|---|---|---|
+| 59 | 18 | η(313; {2, 59}) | 25 | none | none | none |
+| 59 | 23 | η(377; {2, 59}) | 25 | none | none | none |
+
+(18 · 23 ≡ 1 (mod 59), so by Lemma 1.3 the two residues are equivalent; each was tested with its own
+integer point.)
+
+- **One-sided, all levels [paper + computed].** §2's reduction still holds with 2 ∈ T: a common
+  prime of a and b does not divide e, since e is odd. The prime 2 is now in T, so a₁b₁ is odd and
+  4·2^v₂(ab) goes into the T-condition. Since τ ≡ 1 (mod 8), both types force e ≡ −1 (mod 4).
+  With a₁b₁ | e + 1 and a₁b₁ odd, this gives e = 4k a₁b₁ − 1, exactly as before. So every
+  one-sided class is a solution of (★) with Z = B, and `pr_onesided.py` applies unchanged; its direct
+  check includes the 2-power of 4ab in the T-part. For each point it finds 4 solutions with Z
+  {2, 59}-smooth, (1, 2, 3), (3, 472, 95) and (5, 472, 159) in one type or the other. All fail only
+  at 2 (`p59_onesided.txt`).
+- **Split, T-parts ≤ 10¹² [computed, bounded].** `pr_split2` with A = 1 included finds nothing
+  (`p59_split_1e12.txt`; 393 pairs; 4 s).
+- **Any witness [computed, bounded]:** none with ab ≤ 10⁸ (`hp_point`; `p59_hp1e7.txt`,
+  `p59_hp1e8.txt`; 3 min for both points at 10⁸).
+
+So P₅₉ is now in the same state as the other 16: an explicit point of small height, with the split
+case above 10¹² as the only open case. All 18 residues stay in P; G/W/P and Conjecture A are
+unchanged. (The same trick does not help elsewhere: for the other 16 residues, no point
+η(τ; {2, ℓ}) with τ < 40000 avoids witnesses with ab ≤ 2·10⁴.)
+
+### 6.4 Not done
+
+- No bound for the split equation, so nothing is proved uncoverable. A larger L needs wider
+  arithmetic (products reach about L³), not more time: the 10¹² runs take seconds.
+- No new Lean.
