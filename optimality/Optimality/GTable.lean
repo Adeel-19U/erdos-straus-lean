@@ -346,4 +346,43 @@ theorem G_table_61 : ∀ r ∈ ({26, 30, 38, 53, 54, 59} : Finset ℕ), ∀ n, n
 /-- The listed residues are exactly G_61 [Lean]. -/
 theorem gSet_eq_61 : gSet 61 = {26, 30, 38, 53, 54, 59} := by decide +kernel
 
+/-! ### All sixteen primes at once -/
+
+/-- **The G side of the table, 5 ≤ ℓ ≤ 61, in one statement** [Lean]: the conjunction of `G_table_ℓ`
+and `gSet_eq_ℓ` for all sixteen primes 5 ≤ ℓ ≤ 61. The audit list (`Audit.lean`) names this theorem in
+place of the 32 separate ones, so `#print axioms` still covers each of them. -/
+theorem G_tables :
+    (∀ r ∈ ({2, 3} : Finset ℕ), ∀ n, n % 24 = 1 → n % 5 = r → ES n) ∧ gSet 5 = {2, 3} ∧
+    (∀ r ∈ ({3, 5, 6} : Finset ℕ), ∀ n, n % 24 = 1 → n % 7 = r → ES n) ∧ gSet 7 = {3, 5, 6} ∧
+    (∀ r ∈ ({7, 8, 10} : Finset ℕ), ∀ n, n % 24 = 1 → n % 11 = r → ES n) ∧ gSet 11 = {7, 8, 10} ∧
+    (∀ r ∈ ({6, 11} : Finset ℕ), ∀ n, n % 24 = 1 → n % 13 = r → ES n) ∧ gSet 13 = {6, 11} ∧
+    (∀ r ∈ ({10, 11, 12, 14} : Finset ℕ), ∀ n, n % 24 = 1 → n % 17 = r → ES n) ∧ gSet 17 = {10, 11, 12, 14} ∧
+    (∀ r ∈ ({8, 12, 14, 15, 18} : Finset ℕ), ∀ n, n % 24 = 1 → n % 19 = r → ES n) ∧ gSet 19 = {8, 12, 14, 15, 18} ∧
+    (∀ r ∈ ({11, 15, 20, 21, 22} : Finset ℕ), ∀ n, n % 24 = 1 → n % 23 = r → ES n) ∧ gSet 23 = {11, 15, 20, 21, 22} ∧
+    (∀ r ∈ ({14, 18, 19, 21, 26, 27} : Finset ℕ), ∀ n, n % 24 = 1 → n % 29 = r → ES n) ∧ gSet 29 = {14, 18, 19, 21, 26, 27} ∧
+    (∀ r ∈ ({15, 22, 24, 29, 30} : Finset ℕ), ∀ n, n % 24 = 1 → n % 31 = r → ES n) ∧ gSet 31 = {15, 22, 24, 29, 30} ∧
+    (∀ r ∈ ({18, 22, 32, 35} : Finset ℕ), ∀ n, n % 24 = 1 → n % 37 = r → ES n) ∧ gSet 37 = {18, 22, 32, 35} ∧
+    (∀ r ∈ ({26, 27, 30, 34, 35, 38} : Finset ℕ), ∀ n, n % 24 = 1 → n % 41 = r → ES n) ∧ gSet 41 = {26, 27, 30, 34, 35, 38} ∧
+    (∀ r ∈ ({20, 28, 32, 39, 42} : Finset ℕ), ∀ n, n % 24 = 1 → n % 43 = r → ES n) ∧ gSet 43 = {20, 28, 32, 39, 42} ∧
+    (∀ r ∈ ({20, 23, 31, 40, 44, 45, 46} : Finset ℕ), ∀ n, n % 24 = 1 → n % 47 = r → ES n) ∧ gSet 47 = {20, 23, 31, 40, 44, 45, 46} ∧
+    (∀ r ∈ ({23, 26, 30, 35, 50, 51} : Finset ℕ), ∀ n, n % 24 = 1 → n % 53 = r → ES n) ∧ gSet 53 = {23, 26, 30, 35, 50, 51} ∧
+    (∀ r ∈ ({39, 42, 44, 47, 52, 54, 55, 56, 58} : Finset ℕ), ∀ n, n % 24 = 1 → n % 59 = r → ES n) ∧ gSet 59 = {39, 42, 44, 47, 52, 54, 55, 56, 58} ∧
+    (∀ r ∈ ({26, 30, 38, 53, 54, 59} : Finset ℕ), ∀ n, n % 24 = 1 → n % 61 = r → ES n) ∧ gSet 61 = {26, 30, 38, 53, 54, 59} :=
+  ⟨G_table_5, gSet_eq_5,
+   G_table_7, gSet_eq_7,
+   G_table_11, gSet_eq_11,
+   G_table_13, gSet_eq_13,
+   G_table_17, gSet_eq_17,
+   G_table_19, gSet_eq_19,
+   G_table_23, gSet_eq_23,
+   G_table_29, gSet_eq_29,
+   G_table_31, gSet_eq_31,
+   G_table_37, gSet_eq_37,
+   G_table_41, gSet_eq_41,
+   G_table_43, gSet_eq_43,
+   G_table_47, gSet_eq_47,
+   G_table_53, gSet_eq_53,
+   G_table_59, gSet_eq_59,
+   G_table_61, gSet_eq_61⟩
+
 end ErdosStrausOptimality.GTable
