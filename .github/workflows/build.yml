@@ -2,15 +2,10 @@ name: build
 
 on:
   push:
-    # Research notes and search scripts are not built; everything else is.
-    paths-ignore:
-      - "notes/**"
-      - "scripts/analysis/**"
-      - "**.md"
-      # Erdős Problem 7 has its own workflow (erdos7.yml).
-      - "erdos7/**"
-      - "scripts/audit_erdos7.sh"
-      - ".github/workflows/erdos7.yml"
+    # Every commit outside research-notes is built, so every commit that can reach main carries the two checks
+    # (build, optimality) that branch protection on main requires. research-notes holds notes and scripts only.
+    branches-ignore:
+      - "research-notes"
   pull_request:
   workflow_dispatch:
 
