@@ -1,0 +1,33 @@
+hard primes: 10349 range 1008273289 99994680769
+
+A. (p,e) cases: 517450
+  kind II: witness 127262  | from CF-of-sqrt(p) primes only 0  | control (other prime's CF primes) 50856
+  kind I: witness 115440  | from CF-of-sqrt(p) primes only 0  | control (other prime's CF primes) 52105
+
+B. e chosen by the continued fraction: observed vs matched baseline (same e, same p mod e)
+  e | some Q_k of sqrt p       kind II: n=  411156 obs=   78479 matched exp=   78479.2 z=-0.00 | unmatched exp (e only)=   96124.6
+  e | some Q_k of sqrt p       kind I: n=  411156 obs=   93170 matched exp=   93172.7 z=-0.01 | unmatched exp (e only)=   92669.1
+  e = some Q_k of sqrt p       kind II: n=  342043 obs=   65114 matched exp=   65081.8 z=+0.14 | unmatched exp (e only)=   79451.7
+  e = some Q_k of sqrt p       kind I: n=  342043 obs=   77394 matched exp=   77293.9 z=+0.42 | unmatched exp (e only)=   76884.1
+  e | some Q_k of sqrt(p)/2    kind II: n=  411172 obs=   78482 matched exp=   78482.3 z=-0.00 | unmatched exp (e only)=   96128.9
+  e | some Q_k of sqrt(p)/2    kind I: n=  411172 obs=   93175 matched exp=   93176.1 z=-0.00 | unmatched exp (e only)=   92672.6
+
+C. does the object predict a witness at e? G-test of independence within (e, p mod e), 20 permutations
+  Pell point x/y mod e (11 primes e)     kind II: G=   15413.0  null    15510.3 ±  151.8  z=-0.64
+  Fermat ±a/b mod e (11 primes e)        kind II: G=    8077.7  null     7936.2 ±  103.9  z=+1.36
+  8 | h(-4p) (all 50 e)                  kind II: G=    2944.4  null     2877.2 ±   61.3  z=+1.10
+  period of sqrt p mod 4 (all 50 e)      kind II: G=    2968.5  null     2873.8 ±   77.4  z=+1.22
+  Pell point x/y mod e (11 primes e)     kind I: G=   16242.2  null    16266.3 ±  146.1  z=-0.16
+  Fermat ±a/b mod e (11 primes e)        kind I: G=    8285.8  null     8472.3 ±  123.9  z=-1.50
+  8 | h(-4p) (all 50 e)                  kind I: G=    2988.8  null     2971.5 ±   90.0  z=+0.19
+  period of sqrt p mod 4 (all 50 e)      kind I: G=    3020.2  null     2995.2 ±   75.1  z=+0.33
+
+D. least witness e (any kind, e<=199) by invariant, stratified by p mod 840 (permutation z)
+  8 | h(-4p)                     n=   5192: excess sum of e1 =    1160.3  null    46.9 ±  491.8  z=+2.26  (mean e1 9.79 vs all 9.57)
+  period = 1 mod 4               n=   5147: excess sum of e1 =    -358.7  null   -55.5 ±  576.3  z=-0.53  (mean e1 9.49 vs all 9.57)
+  long period (> median/sqrt p)  n=   5174: excess sum of e1 =  -10476.4  null  -117.8 ±  615.4  z=-16.83  (mean e1 7.52 vs all 9.57)
+  -- same, stratified by p mod 840 AND the residue pattern (q/p), q = 11..43:
+  8 | h(-4p)                     n=   5192: excess sum of e1 =     748.5  null     7.4 ±  460.2  z=+1.61  (mean e1 9.79 vs all 9.57)
+  period = 1 mod 4               n=   5147: excess sum of e1 =    -214.2  null  -114.2 ±  438.4  z=-0.23  (mean e1 9.49 vs all 9.57)
+  long period (> median/sqrt p)  n=   5174: excess sum of e1 =    -564.9  null   -11.9 ±  310.1  z=-1.78  (mean e1 7.52 vs all 9.57)
+  corr(#residues among q=11..43, log(period/sqrt p)) = +0.128
