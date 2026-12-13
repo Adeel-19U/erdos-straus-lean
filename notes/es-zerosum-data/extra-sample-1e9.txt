@@ -1,0 +1,20 @@
+max e with a Z certificate: 31 | with a B certificate: 59
+Z certificates by e: [(7, 18352), (11, 9149), (19, 5), (23, 423), (31, 12)]
+B certificates by e: [(7, 19649), (11, 14865), (23, 8730), (47, 339), (59, 144)]
+least-hit e bucket: primes, certified at some e<200, certified at an e <= least-hit e
+  3 [15129, 14341, 0]
+  7 [3661, 3661, 3661]
+  11-19 [1181, 920, 749]
+  23-39 [29, 12, 11]
+heuristic check (Type II, admissible prime e): e, actual hit%, mean min(1,box/(2|H|))%
+  11 94.5 94.0
+  19 66.5 67.0
+  23 98.1 96.5
+  31 84.1 85.9
+  43 20.4 23.1
+  67 13.2 14.7
+  83 41.2 41.6
+  103 42.2 41.7
+  127 27.2 30.4
+  163 4.9 6.7
+  199 37.3 39.4

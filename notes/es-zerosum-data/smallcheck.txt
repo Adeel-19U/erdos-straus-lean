@@ -1,0 +1,5 @@
+7 exhaustive tested 31 failures 0 | generator x (m-1) hits -1: False
+11 exhaustive tested 1231 failures 0 | generator x (m-1) hits -1: False
+23 random 2e5 tested 199938 failures 0 | generator x (m-1) hits -1: False
+47 random 2e5 tested 200000 failures 0 | generator x (m-1) hits -1: False
+e=43: n=3 then 500 copies of k=4 (order 7): -1 hit? False
