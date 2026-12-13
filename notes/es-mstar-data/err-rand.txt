@@ -1,0 +1,11 @@
+primes 60, prime e <= 103, cells with M_e > 0: 1081; failures (S_e = 0): 501; successes 580
+[fail] n=501: mean M 0.401; omega 3.55; Omega 4.08; tau 21.3; #NR primes 1.70; one NR prime, to the first power: 0.351; log(largest prime)/log N 0.623
+   smallest prime ell | (e-1)/2 with an index-ell obstruction (None = none, pure length effect): {3: 89, 5: 14, 7: 31, 11: 42, 13: 24, 17: 41, 23: 26, 29: 41, 41: 60, None: 133}
+   share of Err (= -M) by character order: {'k=3': 0.136, 'k=5..23': 0.427, 'k>23': 0.436}
+[ok] n=580: mean M 2.966; omega 4.56; Omega 5.70; tau 55.2; #NR primes 1.94; one NR prime, to the first power: 0.203; log(largest prime)/log N 0.524
+by M_e bin: failures / cells (Poisson expectation), then shape of fail | ok cells
+  M in (0,0.1]: 100/104 (Poisson 96.7); fail: NRprimes 1.38 oneNR1 0.60 omega 2.10 big 0.80 | ok: NRprimes 1.25 oneNR1 0.75 omega 2.50 big 0.69
+  M in (0.1,0.2]: 121/136 (Poisson 116.5); fail: NRprimes 1.65 oneNR1 0.36 omega 3.21 big 0.63 | ok: NRprimes 1.60 oneNR1 0.47 omega 3.33 big 0.66
+  M in (0.2,0.4]: 112/152 (Poisson 114.0); fail: NRprimes 1.76 oneNR1 0.29 omega 3.79 big 0.58 | ok: NRprimes 1.70 oneNR1 0.38 omega 3.48 big 0.65
+  M in (0.4,1]: 122/220 (Poisson 117.0); fail: NRprimes 1.80 oneNR1 0.26 omega 4.32 big 0.55 | ok: NRprimes 1.70 oneNR1 0.35 omega 4.40 big 0.60
+  M in (1,99]: 46/469 (Poisson 60.6); fail: NRprimes 2.15 oneNR1 0.15 omega 4.96 big 0.49 | ok: NRprimes 2.04 oneNR1 0.14 omega 4.76 big 0.49

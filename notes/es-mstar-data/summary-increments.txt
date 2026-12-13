@@ -1,0 +1,12 @@
+k5-ext-1e11.tsv S_31=0 (n=923), T1=103: dM*(0,2]: n=63 obs=12 Pois=13.5 | dM*(2,4]: n=337 obs=21 Pois=17.0 | dM*(4,6]: n=305 obs=3 Pois=2.7 | dM*(6,8]: n=143 obs=0 Pois=0.2 | dM*(8,99]: n=75 obs=0 Pois=0.0
+k5-ext-1e11.tsv S_47=0 (n=341), T1=103: dM*(0,2]: n=83 obs=19 Pois=20.0 | dM*(2,4]: n=185 obs=17 Pois=11.0 | dM*(4,6]: n=57 obs=0 Pois=0.6 | dM*(6,8]: n=10 obs=0 Pois=0.0 | dM*(8,99]: n=6 obs=0 Pois=0.0
+k5-ext-1e11.tsv S_19=0 (n=1576), T1=47: dM*(0,2]: n=690 obs=287 Pois=271.7 | dM*(2,4]: n=498 obs=28 Pois=31.8 | dM*(4,6]: n=219 obs=3 Pois=1.9 | dM*(6,8]: n=83 obs=0 Pois=0.1 | dM*(8,99]: n=63 obs=0 Pois=0.0
+k5-ext-1e12.tsv S_31=0 (n=4060), T1=103: dM*(0,2]: n=176 obs=44 Pois=39.9 | dM*(2,4]: n=1168 obs=75 Pois=57.9 | dM*(4,6]: n=1455 obs=17 Pois=12.0 | dM*(6,8]: n=807 obs=1 Pois=1.0 | dM*(8,99]: n=454 obs=0 Pois=0.1
+k5-ext-1e12.tsv S_47=0 (n=1447), T1=103: dM*(0,2]: n=282 obs=83 Pois=71.7 | dM*(2,4]: n=716 obs=50 Pois=42.5 | dM*(4,6]: n=358 obs=4 Pois=3.4 | dM*(6,8]: n=65 obs=0 Pois=0.1 | dM*(8,99]: n=26 obs=0 Pois=0.0
+k5-ext-1e12.tsv S_19=0 (n=8756), T1=47: dM*(0,2]: n=2780 obs=1129 Pois=1014.3 | dM*(2,4]: n=2883 obs=191 Pois=178.1 | dM*(4,6]: n=1585 obs=21 Pois=13.8 | dM*(6,8]: n=798 obs=0 Pois=1.0 | dM*(8,99]: n=604 obs=0 Pois=0.1
+k5-hard-1e11.tsv S_31=0 (n=19), T1=103: dM*(0,2]: n=1 obs=0 Pois=0.1 | dM*(2,4]: n=5 obs=0 Pois=0.3 | dM*(4,6]: n=4 obs=0 Pois=0.0 | dM*(6,8]: n=6 obs=0 Pois=0.0 | dM*(8,99]: n=3 obs=0 Pois=0.0
+k5-hard-1e11.tsv S_47=0 (n=7), T1=103: dM*(0,2]: n=2 obs=0 Pois=0.3 | dM*(2,4]: n=1 obs=0 Pois=0.1 | dM*(4,6]: n=3 obs=0 Pois=0.0 | dM*(6,8]: n=1 obs=0 Pois=0.0
+k5-hard-1e11.tsv S_19=0 (n=179), T1=47: dM*(0,2]: n=13 obs=5 Pois=3.6 | dM*(2,4]: n=30 obs=0 Pois=1.7 | dM*(4,6]: n=43 obs=2 Pois=0.4 | dM*(6,8]: n=40 obs=0 Pois=0.0 | dM*(8,99]: n=53 obs=0 Pois=0.0
+k5-hard-9e11.tsv S_31=0 (n=6), T1=103: dM*(2,4]: n=2 obs=0 Pois=0.0 | dM*(4,6]: n=1 obs=0 Pois=0.0 | dM*(6,8]: n=2 obs=0 Pois=0.0 | dM*(8,99]: n=1 obs=0 Pois=0.0
+k5-hard-9e11.tsv S_47=0 (n=3), T1=103: dM*(2,4]: n=2 obs=0 Pois=0.0 | dM*(4,6]: n=1 obs=0 Pois=0.0
+k5-hard-9e11.tsv S_19=0 (n=116), T1=47: dM*(0,2]: n=2 obs=0 Pois=0.6 | dM*(2,4]: n=24 obs=3 Pois=1.4 | dM*(4,6]: n=23 obs=0 Pois=0.2 | dM*(6,8]: n=14 obs=0 Pois=0.0 | dM*(8,99]: n=53 obs=0 Pois=0.0

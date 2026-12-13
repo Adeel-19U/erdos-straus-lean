@@ -1,0 +1,111 @@
+== k5-hard-1e10.tsv: n=6793
+  a=1, prime e: no witness <= EMAX: 0; max e1 103; largest M* with S=0 (M*_fail): 6.40 (p=10018195441, e=19), 5.41 (p=10017001801, e=103), 5.33 (p=10022516641, e=19)
+     M*_fail >= 15: 0; >= 10: 0; >= 8: 0; median 0.00
+  general a, prime e: max e 31; largest Mg with Sg=0: 8.40 (p=10013260681, e=19), 7.20 (p=10001459521, e=23), 7.20 (p=10043428201, e=19)
+  a=1, all e=3 mod 4 (composite too), Jacobi main term: max e 35; largest M^J with S=0: 6.40 (p=10018195441, e=19), 5.33 (p=10022516641, e=15), 2.67 (p=10038644641, e=11); with full real part: max 6.40
+  P(S_T=0 | M*_T>thr): T thr n observed expected-Poisson ratio
+    T= 11 >4: n=  6223 obs     2 Poisson     4.29 ratio 0.47
+    T= 11 >8: n=  4979 obs     0 Poisson     0.11 ratio 0.00
+    T= 19 >4: n=  6455 obs     0 Poisson     3.95 ratio 0.00
+    T= 19 >8: n=  5358 obs     0 Poisson     0.11 ratio 0.00
+    T= 31 >4: n=  6751 obs     0 Poisson     1.19 ratio 0.00
+    T= 31 >8: n=  6344 obs     0 Poisson     0.06 ratio 0.00
+    T= 47 >4: n=  6777 obs     0 Poisson     0.55 ratio 0.00
+    T= 47 >8: n=  6595 obs     0 Poisson     0.05 ratio 0.00
+    T=103 >4: n=  6793 obs     0 Poisson     0.07 ratio 0.00
+    T=103 >8: n=  6755 obs     0 Poisson     0.01 ratio 0.00
+  T=11: E[S]/E[M*] = 0.992
+  T=31: E[S]/E[M*] = 0.993
+  T=103: E[S]/E[M*] = 0.979
+== k5-hard-1e11.tsv: n=51411
+  a=1, prime e: no witness <= EMAX: 0; max e1 79; largest M* with S=0 (M*_fail): 5.33 (p=100273422001, e=11), 5.10 (p=100102903441, e=59), 4.92 (p=100353888721, e=59)
+     M*_fail >= 15: 0; >= 10: 0; >= 8: 0; median 0.00
+  general a, prime e: max e 47; largest Mg with Sg=0: 31.20 (p=100096590721, e=43), 10.80 (p=100352445481, e=19), 8.53 (p=100143749161, e=23)
+  a=1, all e=3 mod 4 (composite too), Jacobi main term: max e 39; largest M^J with S=0: 6.00 (p=100039261249, e=19), 5.33 (p=100273422001, e=11), 4.80 (p=100002882961, e=19); with full real part: max 5.33
+  P(S_T=0 | M*_T>thr): T thr n observed expected-Poisson ratio
+    T= 11 >4: n= 48283 obs     2 Poisson    26.59 ratio 0.08
+    T= 11 >8: n= 40369 obs     0 Poisson     0.77 ratio 0.00
+    T= 19 >4: n= 49612 obs     0 Poisson    22.33 ratio 0.00
+    T= 19 >8: n= 43284 obs     0 Poisson     0.77 ratio 0.00
+    T= 31 >4: n= 51174 obs     1 Poisson     5.74 ratio 0.17
+    T= 31 >8: n= 49331 obs     0 Poisson     0.36 ratio 0.00
+    T= 47 >4: n= 51329 obs     2 Poisson     2.43 ratio 0.82
+    T= 47 >8: n= 50458 obs     0 Poisson     0.21 ratio 0.00
+    T=103 >4: n= 51409 obs     0 Poisson     0.39 ratio 0.00
+    T=103 >8: n= 51251 obs     0 Poisson     0.06 ratio 0.00
+  T=11: E[S]/E[M*] = 0.994
+  T=31: E[S]/E[M*] = 0.995
+  T=103: E[S]/E[M*] = 0.982
+== k5-hard-9e11.tsv: n=47292
+  a=1, prime e: no witness <= EMAX: 0; max e1 71; largest M* with S=0 (M*_fail): 5.87 (p=900431357401, e=23), 5.45 (p=900431201401, e=31), 5.33 (p=900392308561, e=11)
+     M*_fail >= 15: 0; >= 10: 0; >= 8: 0; median 0.00
+  general a, prime e: max e 43; largest Mg with Sg=0: 14.40 (p=900021098881, e=23), 10.80 (p=900398759761, e=19), 8.40 (p=900300741841, e=19)
+  a=1, all e=3 mod 4 (composite too), Jacobi main term: max e 35; largest M^J with S=0: 5.57 (p=900296124961, e=35), 5.33 (p=900392308561, e=11), 5.33 (p=900465054241, e=11); with full real part: max 5.57
+  P(S_T=0 | M*_T>thr): T thr n observed expected-Poisson ratio
+    T= 11 >4: n= 45005 obs     0 Poisson    20.29 ratio 0.00
+    T= 11 >8: n= 38862 obs     0 Poisson     0.63 ratio 0.00
+    T= 19 >4: n= 46114 obs     2 Poisson    16.47 ratio 0.12
+    T= 19 >8: n= 41401 obs     0 Poisson     0.61 ratio 0.00
+    T= 31 >4: n= 47154 obs     1 Poisson     3.23 ratio 0.31
+    T= 31 >8: n= 46020 obs     0 Poisson     0.24 ratio 0.00
+    T= 47 >4: n= 47250 obs     1 Poisson     1.36 ratio 0.73
+    T= 47 >8: n= 46754 obs     0 Poisson     0.13 ratio 0.00
+    T=103 >4: n= 47291 obs     0 Poisson     0.13 ratio 0.00
+    T=103 >8: n= 47221 obs     0 Poisson     0.03 ratio 0.00
+  T=11: E[S]/E[M*] = 0.995
+  T=31: E[S]/E[M*] = 0.995
+  T=103: E[S]/E[M*] = 0.984
+== k5-ext-1e11.tsv: n=10349
+  a=1, prime e: no witness <= EMAX: 0; max e1 311; largest M* with S=0 (M*_fail): 8.26 (p=5711127601, e=271), 7.51 (p=18818139841, e=31), 7.47 (p=25636682569, e=311)
+     M*_fail >= 15: 0; >= 10: 0; >= 8: 1; median 0.00
+  general a, prime e: max e 79; largest Mg with Sg=0: 44.40 (p=64180657081, e=47), 40.19 (p=16729721089, e=47), 38.57 (p=18984950161, e=47)
+  a=1, all e=3 mod 4 (composite too), Jacobi main term: max e 119; largest M^J with S=0: 7.97 (p=12808084969, e=67), 7.18 (p=58408339201, e=119), 7.02 (p=4973447161, e=35); with full real part: max 8.14
+  P(S_T=0 | M*_T>thr): T thr n observed expected-Poisson ratio
+    T= 11 >4: n=  5211 obs     1 Poisson     9.86 ratio 0.10
+    T= 11 >8: n=  2806 obs     0 Poisson     0.11 ratio 0.00
+    T= 19 >4: n=  6089 obs     6 Poisson    13.45 ratio 0.45
+    T= 19 >8: n=  3342 obs     0 Poisson     0.16 ratio 0.00
+    T= 31 >4: n=  7812 obs     9 Poisson    13.23 ratio 0.68
+    T= 31 >8: n=  4882 obs     0 Poisson     0.19 ratio 0.00
+    T= 47 >4: n=  8600 obs     8 Poisson    12.12 ratio 0.66
+    T= 47 >8: n=  5760 obs     0 Poisson     0.21 ratio 0.00
+    T=103 >4: n=  9962 obs     6 Poisson     7.79 ratio 0.77
+    T=103 >8: n=  7816 obs     0 Poisson     0.23 ratio 0.00
+  T=11: E[S]/E[M*] = 0.984
+  T=31: E[S]/E[M*] = 0.963
+  T=103: E[S]/E[M*] = 0.941
+== k5-ext-1e12.tsv: n=94923
+  a=1, prime e: no witness <= EMAX: 0; max e1 479; largest M* with S=0 (M*_fail): 12.72 (p=981794817361, e=107), 11.17 (p=559857014641, e=239), 10.23 (p=192683607601, e=239)
+     M*_fail >= 15: 0; >= 10: 4; >= 8: 19; median 0.00
+  general a, prime e: max e 127; largest Mg with Sg=0: 110.19 (p=856270440481, e=47), 69.60 (p=167266256161, e=43), 65.47 (p=517904747641, e=23)
+  a=1, all e=3 mod 4 (composite too), Jacobi main term: max e 107; largest M^J with S=0: 10.41 (p=379389391921, e=51), 9.94 (p=213617447761, e=99), 9.57 (p=621911407321, e=47); with full real part: max 10.57
+  P(S_T=0 | M*_T>thr): T thr n observed expected-Poisson ratio
+    T= 11 >4: n= 57833 obs    23 Poisson    88.82 ratio 0.26
+    T= 11 >8: n= 34424 obs     0 Poisson     1.13 ratio 0.00
+    T= 19 >4: n= 66187 obs    54 Poisson   116.89 ratio 0.46
+    T= 19 >8: n= 40594 obs     0 Poisson     1.56 ratio 0.00
+    T= 31 >4: n= 80804 obs    90 Poisson   101.65 ratio 0.89
+    T= 31 >8: n= 57071 obs     2 Poisson     1.85 ratio 1.08
+    T= 47 >4: n= 86572 obs    93 Poisson    84.10 ratio 1.11
+    T= 47 >8: n= 65804 obs     3 Poisson     1.95 ratio 1.54
+    T=103 >4: n= 93650 obs    49 Poisson    36.00 ratio 1.36
+    T=103 >8: n= 82385 obs     5 Poisson     1.63 ratio 3.07
+  T=11: E[S]/E[M*] = 0.988
+  T=31: E[S]/E[M*] = 0.973
+  T=103: E[S]/E[M*] = 0.956
+== k5-records.tsv: n=26
+  a=1, prime e: no witness <= EMAX: 2; max e1 103; largest M* with S=0 (M*_fail): 7.15 (p=21841, e=-1), 6.11 (p=2521, e=-1), 3.22 (p=126356967361, e=103)
+     M*_fail >= 15: 0; >= 10: 0; >= 8: 0; median 0.00
+  general a, prime e: max e 103; largest Mg with Sg=0: 16.67 (p=126356967361, e=103), 6.57 (p=118801, e=59), 3.84 (p=2927257369, e=71)
+  a=1, all e=3 mod 4 (composite too), Jacobi main term: max e 135; largest M^J with S=0: 6.86 (p=21841, e=135), 3.65 (p=126356967361, e=87), 3.24 (p=118801, e=59); with full real part: max 6.89
+  P(S_T=0 | M*_T>thr): T thr n observed expected-Poisson ratio
+    T= 11 >4: n=     1 obs     0 Poisson     0.02 ratio 0.00
+    T= 19 >4: n=     2 obs     0 Poisson     0.02 ratio 0.00
+    T= 31 >4: n=     7 obs     0 Poisson     0.06 ratio 0.00
+    T= 47 >4: n=     9 obs     0 Poisson     0.07 ratio 0.00
+    T= 47 >8: n=     1 obs     0 Poisson     0.00 ratio 0.00
+    T=103 >4: n=    16 obs     0 Poisson     0.09 ratio 0.00
+    T=103 >8: n=     3 obs     0 Poisson     0.00 ratio 0.00
+  T=11: E[S]/E[M*] = 0.808
+  T=31: E[S]/E[M*] = 0.803
+  T=103: E[S]/E[M*] = 0.726
