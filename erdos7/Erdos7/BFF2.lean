@@ -294,4 +294,167 @@ theorem pow_le_tq2_add (hA : S.Admissible) (r : ℕ) {p : ℕ} (s : ℕ) (hp : p
 
 end CongSys
 
+/-! ## 3. Grouping by support: `Σ_{supp m_j = t} G(m_j) ≤ ∏_{p ∈ t} Σ_{k ≥ a_p} w_p(k)` (note §3, eq. II.2.9) -/
+
+/-- A divisor of `L` whose prime factors lie in `t ⊆ P` divides `Q_t`. -/
+theorem dvd_Qt {L m : ℕ} (hL : L ≠ 0) (hmL : m ∣ L) {t : Finset ℕ} (ht : t ⊆ L.primeFactors)
+    (hmt : m.primeFactors ⊆ t) : m ∣ Qt L t := by
+  have hm0 : m ≠ 0 := fun h => hL (Nat.eq_zero_of_zero_dvd (h ▸ hmL))
+  have hsplit : Qt L (L.primeFactors \ t) * Qt L t = L := by
+    rw [prod_sdiff ht]; exact Qt_primeFactors hL
+  have hcop : Nat.Coprime m (Qt L (L.primeFactors \ t)) := Nat.Coprime.prod_right fun q hq => by
+    have hqp := Nat.prime_of_mem_primeFactors (mem_sdiff.mp hq).1
+    apply Nat.Coprime.pow_right
+    rw [Nat.coprime_comm, hqp.coprime_iff_not_dvd]
+    intro hd
+    exact (mem_sdiff.mp hq).2 (hmt (Nat.mem_primeFactors.mpr ⟨hqp, hd, hm0⟩))
+  rw [← hsplit] at hmL
+  exact hcop.dvd_of_dvd_mul_left hmL
+
+/-- **Block count by support** (note §3; α(I) of eq. II.2.9 in weighted form). For injective moduli `m_j`
+(`j ∈ J`) dividing `L`, all with prime support `t`, and exponent lower bounds `a_p ≥ 1`,
+`Σ_j G(m_j) ≤ ∏_{p ∈ t} Σ_{k = a_p}^{v_p L} w_p(k)`. -/
+theorem sum_support_le {ι : Type*} {L : ℕ} (hL : L ≠ 0) (w : ℕ → ℕ → ℚ) (hw : ∀ p, w p 0 = 1)
+    (hw0 : ∀ p k, 0 ≤ w p k) (m : ι → ℕ) (J : Finset ι) (hinj : Set.InjOn m J)
+    (hmL : ∀ j ∈ J, m j ∣ L) (t : Finset ℕ) (hsupp : ∀ j ∈ J, (m j).primeFactors = t) (a : ℕ → ℕ)
+    (ha : ∀ j ∈ J, ∀ p ∈ t, a p ≤ (m j).factorization p) :
+    ∑ j ∈ J, factProd w (m j) ≤ ∏ p ∈ t, ∑ k ∈ Icc (a p) (L.factorization p), w p k := by
+  classical
+  have hm0 : ∀ j ∈ J, m j ≠ 0 := fun j hj h => hL (Nat.eq_zero_of_zero_dvd (h ▸ hmL j hj))
+  set φ : ι → ((p : ℕ) → p ∈ t → ℕ) := fun j p _ => (m j).factorization p with hφ
+  set f : ((p : ℕ) → p ∈ t → ℕ) → ℚ := fun e => ∏ x ∈ t.attach, w x.1 (e x.1 x.2) with hf
+  have e1 : ∀ j ∈ J, factProd w (m j) = f (φ j) := by
+    intro j hj
+    rw [factProd_eq_prod_of_subset w hw (hsupp j hj).le, hf, hφ]
+    exact (prod_attach t (fun p => w p ((m j).factorization p))).symm
+  have hφinj : Set.InjOn φ J := by
+    intro j hj j' hj' h
+    apply hinj hj hj'
+    apply Nat.eq_of_factorization_eq (hm0 j hj) (hm0 j' hj')
+    intro p
+    by_cases hp : p ∈ t
+    · exact congrFun (congrFun h p) hp
+    · have h1 : p ∉ (m j).primeFactors := by rw [hsupp j hj]; exact hp
+      have h2 : p ∉ (m j').primeFactors := by rw [hsupp j' hj']; exact hp
+      rw [← Nat.support_factorization, Finsupp.notMem_support_iff] at h1 h2
+      rw [h1, h2]
+  rw [sum_congr rfl e1, ← sum_image (f := f) hφinj, prod_sum]
+  apply sum_le_sum_of_subset_of_nonneg
+  · intro e he
+    obtain ⟨j, hj, rfl⟩ := mem_image.mp he
+    rw [mem_pi]
+    intro p hp
+    have hmj0 := hm0 j hj
+    exact mem_Icc.mpr ⟨ha j hj p hp, (Nat.factorization_le_iff_dvd hmj0 hL).mpr (hmL j hj) p⟩
+  · intro e _ _
+    exact prod_nonneg fun x _ => hw0 _ _
+
+/-- `Σ_{k=a}^{s} w_p(k) = ((p^{s+1−a} − 1)/(p − 1))/σ_p` for `a ≥ 1`. -/
+theorem sum_Icc_wSlab {L : ℕ} (Av : ℕ → ℕ → Prop) [∀ p, DecidablePred (Av p)] {p : ℕ} (hp : p.Prime)
+    (a : ℕ) (ha : 1 ≤ a) :
+    ∑ k ∈ Icc a (L.factorization p), wSlab Av L p k =
+      (((p : ℚ) ^ (L.factorization p + 1 - a) - 1) / ((p : ℚ) - 1)) / (sig Av L p : ℚ) := by
+  have hp1 : (p : ℚ) ≠ 1 := by exact_mod_cast hp.one_lt.ne'
+  rw [← sum_Icc_pow (p : ℚ) hp1 a _ ha, sum_div]
+  refine sum_congr rfl fun k hk => ?_
+  have : k ≠ 0 := by have := (mem_Icc.mp hk).1; omega
+  simp [wSlab, this]
+
+/-! ## 4. The algebra `Σ_{|I| ≥ 2} ū_I = g₁ − 1` (note §5) -/
+
+/-- `z̄ = (p^s − 1)/((p − 3)p^s + 2)` (prime `i ≥ 2`, eq. II.1.9). -/
+def zbarQ (p s : ℕ) : ℚ := ((p : ℚ) ^ s - 1) / (((p : ℚ) - 3) * (p : ℚ) ^ s + 2)
+
+/-- `z̄₁ = (p^{s−1} − 1)/((p − 2)p^s + 1)` (eq. II.1.9). -/
+def z1barQ (p s : ℕ) : ℚ := ((p : ℚ) ^ (s - 1) - 1) / (((p : ℚ) - 2) * (p : ℚ) ^ s + 1)
+
+/-- The per-prime bound: `w̄ = x̄` at `p₁`, `z̄` elsewhere. -/
+noncomputable def Xbar (L p₁ p : ℕ) : ℚ :=
+  if p = p₁ then xbar p (L.factorization p) else zbarQ p (L.factorization p)
+
+/-- `ū_t`: `0` for `|t| ≤ 1`, `z̄₁ z̄_b` for `t = {p₁, b}`, `∏_{p∈t} X̄_p` otherwise. -/
+noncomputable def Ubar (L p₁ : ℕ) (t : Finset ℕ) : ℚ :=
+  if t.card ≤ 1 then 0 else ∏ p ∈ t, Xbar L p₁ p -
+    if p₁ ∈ t ∧ t.card = 2 then
+      (xbar p₁ (L.factorization p₁) - z1barQ p₁ (L.factorization p₁)) * ∏ p ∈ t.erase p₁, Xbar L p₁ p
+    else 0
+
+/-- `g₁(w̄, z̄) = (1 + w̄)∏_{i≥2}(1 + z̄_i) − w̄ − (1 + w̄ − z̄₁)Σ_{i≥2} z̄_i` (eq. II.1.10), primes of `n`, `p₁` given. -/
+noncomputable def g1N (n p₁ : ℕ) : ℚ :=
+  (1 + xbar p₁ (n.factorization p₁)) * ∏ q ∈ n.primeFactors.erase p₁, (1 + zbarQ q (n.factorization q)) -
+    xbar p₁ (n.factorization p₁) -
+    (1 + xbar p₁ (n.factorization p₁) - z1barQ p₁ (n.factorization p₁)) *
+      ∑ q ∈ n.primeFactors.erase p₁, zbarQ q (n.factorization q)
+
+theorem sum_Ubar (L p₁ : ℕ) (h1 : p₁ ∈ L.primeFactors) :
+    ∑ t ∈ L.primeFactors.powerset, Ubar L p₁ t = g1N L p₁ - 1 := by
+  classical
+  set P := L.primeFactors
+  set X := Xbar L p₁
+  set c := xbar p₁ (L.factorization p₁) - z1barQ p₁ (L.factorization p₁)
+  have hU : ∀ t, Ubar L p₁ t = ∏ p ∈ t, X p - (if t.card ≤ 1 then ∏ p ∈ t, X p else 0) -
+      (if p₁ ∈ t ∧ t.card = 2 then c * ∏ p ∈ t.erase p₁, X p else 0) := by
+    intro t
+    unfold Ubar
+    by_cases h : t.card ≤ 1
+    · have : ¬ (p₁ ∈ t ∧ t.card = 2) := fun h' => by omega
+      simp [h, this]
+    · simp [h]; rfl
+  have hA : ∑ t ∈ P.powerset, ∏ p ∈ t, X p = ∏ p ∈ P, (1 + X p) := by
+    rw [show ∏ p ∈ P, (1 + X p) = ∏ p ∈ P, (X p + 1) from prod_congr rfl fun _ _ => add_comm _ _,
+      prod_add]
+    simp
+  have hB : ∑ t ∈ P.powerset, (if t.card ≤ 1 then ∏ p ∈ t, X p else 0) = 1 + ∑ p ∈ P, X p := by
+    rw [← sum_filter]
+    have hf : P.powerset.filter (fun t => t.card ≤ 1) = P.powersetCard 0 ∪ P.powersetCard 1 := by
+      ext t
+      simp only [mem_filter, mem_powerset, mem_union, mem_powersetCard]
+      constructor
+      · rintro ⟨hs, hc⟩
+        rcases Nat.le_one_iff_eq_zero_or_eq_one.mp hc with h | h
+        exacts [Or.inl ⟨hs, h⟩, Or.inr ⟨hs, h⟩]
+      · rintro (⟨hs, h⟩ | ⟨hs, h⟩) <;> exact ⟨hs, by omega⟩
+    rw [hf, sum_union, powersetCard_zero, powersetCard_one, sum_singleton, sum_map]
+    · simp
+    · rw [disjoint_left]
+      intro t h0 h1'
+      rw [mem_powersetCard] at h0 h1'
+      omega
+  have hC : ∑ t ∈ P.powerset, (if p₁ ∈ t ∧ t.card = 2 then c * ∏ p ∈ t.erase p₁, X p else 0) =
+      c * ∑ b ∈ P.erase p₁, X b := by
+    rw [← sum_filter]
+    have hf : P.powerset.filter (fun t => p₁ ∈ t ∧ t.card = 2) = (P.erase p₁).image (fun b => {p₁, b}) := by
+      ext t
+      simp only [mem_filter, mem_powerset, mem_image, mem_erase]
+      constructor
+      · rintro ⟨htP, hp1, hc⟩
+        have hc1 : (t.erase p₁).card = 1 := by rw [card_erase_of_mem hp1, hc]
+        obtain ⟨b, hb⟩ := card_eq_one.mp hc1
+        have hbt : b ∈ t.erase p₁ := by rw [hb]; exact mem_singleton_self b
+        refine ⟨b, ⟨(mem_erase.mp hbt).1, htP (mem_erase.mp hbt).2⟩, ?_⟩
+        rw [← insert_erase hp1, hb]
+      · rintro ⟨b, ⟨hb1, hbP⟩, rfl⟩
+        refine ⟨?_, mem_insert_self _ _, card_pair (Ne.symm hb1)⟩
+        intro x hx
+        rcases mem_insert.mp hx with rfl | hx
+        · exact h1
+        · rw [mem_singleton.mp hx]; exact hbP
+    rw [hf, sum_image, mul_sum]
+    · refine sum_congr rfl fun b hb => ?_
+      rw [erase_insert (by simpa using (Ne.symm (mem_erase.mp hb).1)), prod_singleton]
+    · intro b hb b' hb' h
+      have := congrArg (fun s : Finset ℕ => b ∈ s) h
+      simp only [mem_insert, mem_singleton, true_or, or_true, eq_iff_iff, true_iff] at this
+      rcases this with h' | h'
+      · exact absurd h' (mem_erase.mp (mem_coe.mp hb)).1
+      · exact h'
+  rw [sum_congr rfl fun t _ => hU t, sum_sub_distrib, sum_sub_distrib, hA, hB, hC]
+  rw [← mul_prod_erase P (fun p => 1 + X p) h1, ← add_sum_erase P X h1]
+  have hX1 : X p₁ = xbar p₁ (L.factorization p₁) := by simp [X, Xbar]
+  have hXe : ∀ q ∈ P.erase p₁, X q = zbarQ q (L.factorization q) := fun q hq => by
+    simp [X, Xbar, (mem_erase.mp hq).1]
+  rw [prod_congr rfl fun q hq => congrArg (1 + ·) (hXe q hq), sum_congr rfl hXe, hX1]
+  unfold g1N
+  ring
+
 end Erdos7
