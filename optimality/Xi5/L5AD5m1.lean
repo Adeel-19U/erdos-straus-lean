@@ -7,10 +7,7 @@ namespace Xi5.L5
 open Xi5
 
 theorem L5AD5m1_c0_0 : Box (fun x i => i < (x + 1419857) / (4 * x - 1) / 1419857 + 1 → adOne 1419857 x ((1419857 - 5 * x % 1419857) % 1419857 + i * 1419857) = true) 1 597 0 1420455 :=
-  boxCheck_sound_of (lim := fun x => (x + 1419857) / (4 * x - 1) / 1419857 + 1)
-    (q := fun x i => adOne 1419857 x ((1419857 - 5 * x % 1419857) % 1419857 + i * 1419857))
-    (lim' := adLimF 1419857 1419857) (q' := adQF 1419857 1419857 5)
-    (fun x => adLimF_eq 1419857 1419857 x) (fun x i => adQF_eq 1419857 1419857 5 x i) (by decide +kernel)
+  adRows_sound (D := 0) (by norm_num) (by norm_num) (by decide +kernel)
 
 theorem L5AD5m1_all : Box (fun x i => i < (x + 1419857) / (4 * x - 1) / 1419857 + 1 → adOne 1419857 x ((1419857 - 5 * x % 1419857) % 1419857 + i * 1419857) = true) 1 597 0 1420455 :=
   L5AD5m1_c0_0

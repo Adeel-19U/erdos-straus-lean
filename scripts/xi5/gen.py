@@ -7,7 +7,8 @@ For each level j (P = 17^j) it emits, for the targets of u = 5 and u = 7:
   * B:   a Box (m, d), 1 ≤ m < M, 1 ≤ d < 2P + 2, checked by `bOne P ok` (for m ≤ (2P + 1)/8
          one row per m, all d at once: `bFast`, `bRows_sound`, Brief 70);
   * ad:  for each K = 17^k (j ≤ k ≤ 2j) and each multiplier μ, a Box (x, i), y = y0(x) + iP,
-         checked by `adOne K x y` (kernel: `adQF`, Brief 53).
+         checked by `adOne K x y` (kernel: `adQF`, Brief 53); since Brief 80 one row per x checks
+         only the i that can fail (`adRow`: the d-windows; kernel `adRowF`, `adRows_sound`).
 Each Box is cut into chunks of bounded kernel work, each proved by `decide +kernel`, and the
 chunks are merged with `Box.mergeT` / `Box.mergeA`. Large boxes are spread over several part
 files so that `lake` can check them in parallel. Nothing here is trusted: Lean checks every
@@ -15,7 +16,7 @@ chunk and every merge.
 
 usage: gen.py J [budget] [chunks_per_file]      (writes levels 0..J and Xi5/Levels.lean)
 """
-import sys, os
+import sys, os, functools
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'optimality', 'Xi5')
 J = int(sys.argv[1])
 BUDGET = int(sys.argv[2]) if len(sys.argv) > 2 else 25000
@@ -121,6 +122,40 @@ def lim_ab(P, tau, a):
     if a < D:
         m = min(m, P * (D + 1) // (4 * a * (D - a)))
     return m
+
+
+def ad_row_cost(K, P, x, D):
+    """Number of `adOne` evaluations in `adRowF P K mu D x`, plus a fixed cost per d and per row."""
+    c = (x + K) // (4 * (D + 1) * x - 1) // P + 1
+    for d in range(1, D + 1):
+        c += max(0, (x + K) // (4 * d * x - 1) // P + 1 - (K // (4 * d * x) + 1) // P) + 1
+    return c + 1
+
+
+def ad_best_D(K, P, x):
+    g = int((K / (4 * x * P)) ** 0.5)
+    return min(range(max(0, g - 2), g + 3), key=lambda D: ad_row_cost(K, P, x, D))
+
+
+@functools.lru_cache(maxsize=None)
+def ad_rows(K, P, X, budget):
+    """Chunks (x0, x1, 0, None, D) of whole rows (Brief 80), D fixed per chunk: the best D at the
+    chunk's first x; a chunk is closed early when that D is 20% worse than the best one."""
+    out = []
+    x = 1
+    while x < X:
+        D = ad_best_D(K, P, x)
+        x0, tot = x, 0
+        while x < X:
+            c = ad_row_cost(K, P, x, D)
+            if tot + c > budget and x > x0:
+                break
+            if x > x0 and D > 0 and c > 1.2 * ad_row_cost(K, P, x, ad_best_D(K, P, x)):
+                break
+            tot += c
+            x += 1
+        out.append((x0, x, 0, None, D))
+    return tuple(out)
 
 
 def gen_level(j):
@@ -235,15 +270,16 @@ theorem bFast {{a0 a1 t0 t1 : ℕ}}
             X += 1
         for mi, mu in enumerate(MU):
             limx = lambda x: (x + K) // (4 * x - 1) // P
-            rows = chunks_2d(1, X, limx, lambda x, a, b: max(0, min(b, limx(x)) - a + 1), BUDGET,
-                             tstart=0) if X > 1 else [(1, 1, 0, None)]
+            # Brief 80: one row per x (`adRowF`, `adRows_sound`) with a window parameter D per chunk:
+            # lattice points up to the d = D + 1 bound, then the d-windows for d <= D.
+            rows = ad_rows(K, P, X, BUDGET) if X > 1 else [(1, 1, 0, None, 0)]
+            Dof = {(r[0], r[1]): r[4] for r in rows}
+            rows = [r[:4] for r in rows]
             bt = lambda a0, a1, t0, t1, mu=mu: (
                 f"Box (fun x i => i < (x + {K}) / (4 * x - 1) / {P} + 1 → "
                 f"adOne {K} x (({P} - {mu} * x % {P}) % {P} + i * {P}) = true) {a0} {a1} {t0} {t1}")
-            pf = (f"boxCheck_sound_of (lim := fun x => (x + {K}) / (4 * x - 1) / {P} + 1)\n"
-                  f"    (q := fun x i => adOne {K} x (({P} - {mu} * x % {P}) % {P} + i * {P}))\n"
-                  f"    (lim' := adLimF {P} {K}) (q' := adQF {P} {K} {mu})\n"
-                  f"    (fun x => adLimF_eq {P} {K} x) (fun x i => adQF_eq {P} {K} {mu} x i) (by decide +kernel)")
+            pf = (lambda a0, a1, t0, t1, Dof=Dof:
+                  f"adRows_sound (D := {Dof[(a0, a1)]}) (by norm_num) (by norm_num) (by decide +kernel)")
             fs, expr, mods = box_files(f"L{j}AD{k}m{mi}", ns, hdr(j, P, f"type ad, K = 17^{k}, μ = {mu}"),
                                        bt, pf, rows, X + K + 1, ["Xi5.Families"])
             files.update(fs)

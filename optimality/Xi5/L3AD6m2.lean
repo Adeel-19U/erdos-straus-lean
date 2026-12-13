@@ -6,13 +6,25 @@ type ad, K = 17^6, μ = 702. Each chunk is `boxCheck_sound` or `boxCheck_sound_o
 namespace Xi5.L3
 open Xi5
 
-theorem L3AD6m2_c0_0 : Box (fun x i => i < (x + 24137569) / (4 * x - 1) / 4913 + 1 → adOne 24137569 x ((4913 - 702 * x % 4913) % 4913 + i * 4913) = true) 1 2457 0 24140027 :=
-  boxCheck_sound_of (lim := fun x => (x + 24137569) / (4 * x - 1) / 4913 + 1)
-    (q := fun x i => adOne 24137569 x ((4913 - 702 * x % 4913) % 4913 + i * 4913))
-    (lim' := adLimF 4913 24137569) (q' := adQF 4913 24137569 702)
-    (fun x => adLimF_eq 4913 24137569 x) (fun x i => adQF_eq 4913 24137569 702 x i) (by decide +kernel)
+theorem L3AD6m2_c0_0 : Box (fun x i => i < (x + 24137569) / (4 * x - 1) / 4913 + 1 → adOne 24137569 x ((4913 - 702 * x % 4913) % 4913 + i * 4913) = true) 1 4 0 24140027 :=
+  adRows_sound (D := 33) (by norm_num) (by norm_num) (by decide +kernel)
+
+theorem L3AD6m2_c1_0 : Box (fun x i => i < (x + 24137569) / (4 * x - 1) / 4913 + 1 → adOne 24137569 x ((4913 - 702 * x % 4913) % 4913 + i * 4913) = true) 4 11 0 24140027 :=
+  adRows_sound (D := 15) (by norm_num) (by norm_num) (by decide +kernel)
+
+theorem L3AD6m2_c2_0 : Box (fun x i => i < (x + 24137569) / (4 * x - 1) / 4913 + 1 → adOne 24137569 x ((4913 - 702 * x % 4913) % 4913 + i * 4913) = true) 11 26 0 24140027 :=
+  adRows_sound (D := 8) (by norm_num) (by norm_num) (by decide +kernel)
+
+theorem L3AD6m2_c3_0 : Box (fun x i => i < (x + 24137569) / (4 * x - 1) / 4913 + 1 → adOne 24137569 x ((4913 - 702 * x % 4913) % 4913 + i * 4913) = true) 26 103 0 24140027 :=
+  adRows_sound (D := 4) (by norm_num) (by norm_num) (by decide +kernel)
+
+theorem L3AD6m2_c4_0 : Box (fun x i => i < (x + 24137569) / (4 * x - 1) / 4913 + 1 → adOne 24137569 x ((4913 - 702 * x % 4913) % 4913 + i * 4913) = true) 103 410 0 24140027 :=
+  adRows_sound (D := 1) (by norm_num) (by norm_num) (by decide +kernel)
+
+theorem L3AD6m2_c5_0 : Box (fun x i => i < (x + 24137569) / (4 * x - 1) / 4913 + 1 → adOne 24137569 x ((4913 - 702 * x % 4913) % 4913 + i * 4913) = true) 410 2457 0 24140027 :=
+  adRows_sound (D := 0) (by norm_num) (by norm_num) (by decide +kernel)
 
 theorem L3AD6m2_all : Box (fun x i => i < (x + 24137569) / (4 * x - 1) / 4913 + 1 → adOne 24137569 x ((4913 - 702 * x % 4913) % 4913 + i * 4913) = true) 1 2457 0 24140027 :=
-  L3AD6m2_c0_0
+  (Box.mergeA (Box.mergeA L3AD6m2_c0_0 (Box.mergeA L3AD6m2_c1_0 L3AD6m2_c2_0)) (Box.mergeA L3AD6m2_c3_0 (Box.mergeA L3AD6m2_c4_0 L3AD6m2_c5_0)))
 
 end Xi5.L3

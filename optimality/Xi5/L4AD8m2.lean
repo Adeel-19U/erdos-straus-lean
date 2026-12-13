@@ -6,79 +6,43 @@ type ad, K = 17^8, μ = 59658. Each chunk is `boxCheck_sound` or `boxCheck_sound
 namespace Xi5.L4
 open Xi5
 
-theorem L4AD8m2_c0_0 : Box (fun x i => i < (x + 6975757441) / (4 * x - 1) / 83521 + 1 → adOne 6975757441 x ((83521 - 59658 * x % 83521) % 83521 + i * 83521) = true) 1 2 0 25000 :=
-  boxCheck_sound_of (lim := fun x => (x + 6975757441) / (4 * x - 1) / 83521 + 1)
-    (q := fun x i => adOne 6975757441 x ((83521 - 59658 * x % 83521) % 83521 + i * 83521))
-    (lim' := adLimF 83521 6975757441) (q' := adQF 83521 6975757441 59658)
-    (fun x => adLimF_eq 83521 6975757441 x) (fun x i => adQF_eq 83521 6975757441 59658 x i) (by decide +kernel)
+theorem L4AD8m2_c0_0 : Box (fun x i => i < (x + 6975757441) / (4 * x - 1) / 83521 + 1 → adOne 6975757441 x ((83521 - 59658 * x % 83521) % 83521 + i * 83521) = true) 1 5 0 6975799203 :=
+  adRows_sound (D := 142) (by norm_num) (by norm_num) (by decide +kernel)
 
-theorem L4AD8m2_c0_1 : Box (fun x i => i < (x + 6975757441) / (4 * x - 1) / 83521 + 1 → adOne 6975757441 x ((83521 - 59658 * x % 83521) % 83521 + i * 83521) = true) 1 2 25000 6975799203 :=
-  boxCheck_sound_of (lim := fun x => (x + 6975757441) / (4 * x - 1) / 83521 + 1)
-    (q := fun x i => adOne 6975757441 x ((83521 - 59658 * x % 83521) % 83521 + i * 83521))
-    (lim' := adLimF 83521 6975757441) (q' := adQF 83521 6975757441 59658)
-    (fun x => adLimF_eq 83521 6975757441 x) (fun x i => adQF_eq 83521 6975757441 59658 x i) (by decide +kernel)
+theorem L4AD8m2_c1_0 : Box (fun x i => i < (x + 6975757441) / (4 * x - 1) / 83521 + 1 → adOne 6975757441 x ((83521 - 59658 * x % 83521) % 83521 + i * 83521) = true) 5 14 0 6975799203 :=
+  adRows_sound (D := 62) (by norm_num) (by norm_num) (by decide +kernel)
 
-theorem L4AD8m2_c1_0 : Box (fun x i => i < (x + 6975757441) / (4 * x - 1) / 83521 + 1 → adOne 6975757441 x ((83521 - 59658 * x % 83521) % 83521 + i * 83521) = true) 2 4 0 6975799203 :=
-  boxCheck_sound_of (lim := fun x => (x + 6975757441) / (4 * x - 1) / 83521 + 1)
-    (q := fun x i => adOne 6975757441 x ((83521 - 59658 * x % 83521) % 83521 + i * 83521))
-    (lim' := adLimF 83521 6975757441) (q' := adQF 83521 6975757441 59658)
-    (fun x => adLimF_eq 83521 6975757441 x) (fun x i => adQF_eq 83521 6975757441 59658 x i) (by decide +kernel)
+theorem L4AD8m2_c2_0 : Box (fun x i => i < (x + 6975757441) / (4 * x - 1) / 83521 + 1 → adOne 6975757441 x ((83521 - 59658 * x % 83521) % 83521 + i * 83521) = true) 14 33 0 6975799203 :=
+  adRows_sound (D := 36) (by norm_num) (by norm_num) (by decide +kernel)
 
-theorem L4AD8m2_c2_0 : Box (fun x i => i < (x + 6975757441) / (4 * x - 1) / 83521 + 1 → adOne 6975757441 x ((83521 - 59658 * x % 83521) % 83521 + i * 83521) = true) 4 11 0 6975799203 :=
-  boxCheck_sound_of (lim := fun x => (x + 6975757441) / (4 * x - 1) / 83521 + 1)
-    (q := fun x i => adOne 6975757441 x ((83521 - 59658 * x % 83521) % 83521 + i * 83521))
-    (lim' := adLimF 83521 6975757441) (q' := adQF 83521 6975757441 59658)
-    (fun x => adLimF_eq 83521 6975757441 x) (fun x i => adQF_eq 83521 6975757441 59658 x i) (by decide +kernel)
+theorem L4AD8m2_c3_0 : Box (fun x i => i < (x + 6975757441) / (4 * x - 1) / 83521 + 1 → adOne 6975757441 x ((83521 - 59658 * x % 83521) % 83521 + i * 83521) = true) 33 74 0 6975799203 :=
+  adRows_sound (D := 23) (by norm_num) (by norm_num) (by decide +kernel)
 
-theorem L4AD8m2_c3_0 : Box (fun x i => i < (x + 6975757441) / (4 * x - 1) / 83521 + 1 → adOne 6975757441 x ((83521 - 59658 * x % 83521) % 83521 + i * 83521) = true) 11 34 0 6975799203 :=
-  boxCheck_sound_of (lim := fun x => (x + 6975757441) / (4 * x - 1) / 83521 + 1)
-    (q := fun x i => adOne 6975757441 x ((83521 - 59658 * x % 83521) % 83521 + i * 83521))
-    (lim' := adLimF 83521 6975757441) (q' := adQF 83521 6975757441 59658)
-    (fun x => adLimF_eq 83521 6975757441 x) (fun x i => adQF_eq 83521 6975757441 59658 x i) (by decide +kernel)
+theorem L4AD8m2_c4_0 : Box (fun x i => i < (x + 6975757441) / (4 * x - 1) / 83521 + 1 → adOne 6975757441 x ((83521 - 59658 * x % 83521) % 83521 + i * 83521) = true) 74 173 0 6975799203 :=
+  adRows_sound (D := 14) (by norm_num) (by norm_num) (by decide +kernel)
 
-theorem L4AD8m2_c4_0 : Box (fun x i => i < (x + 6975757441) / (4 * x - 1) / 83521 + 1 → adOne 6975757441 x ((83521 - 59658 * x % 83521) % 83521 + i * 83521) = true) 34 110 0 6975799203 :=
-  boxCheck_sound_of (lim := fun x => (x + 6975757441) / (4 * x - 1) / 83521 + 1)
-    (q := fun x i => adOne 6975757441 x ((83521 - 59658 * x % 83521) % 83521 + i * 83521))
-    (lim' := adLimF 83521 6975757441) (q' := adQF 83521 6975757441 59658)
-    (fun x => adLimF_eq 83521 6975757441 x) (fun x i => adQF_eq 83521 6975757441 59658 x i) (by decide +kernel)
+theorem L4AD8m2_c5_0 : Box (fun x i => i < (x + 6975757441) / (4 * x - 1) / 83521 + 1 → adOne 6975757441 x ((83521 - 59658 * x % 83521) % 83521 + i * 83521) = true) 173 427 0 6975799203 :=
+  adRows_sound (D := 8) (by norm_num) (by norm_num) (by decide +kernel)
 
-theorem L4AD8m2_c5_0 : Box (fun x i => i < (x + 6975757441) / (4 * x - 1) / 83521 + 1 → adOne 6975757441 x ((83521 - 59658 * x % 83521) % 83521 + i * 83521) = true) 110 360 0 6975799203 :=
-  boxCheck_sound_of (lim := fun x => (x + 6975757441) / (4 * x - 1) / 83521 + 1)
-    (q := fun x i => adOne 6975757441 x ((83521 - 59658 * x % 83521) % 83521 + i * 83521))
-    (lim' := adLimF 83521 6975757441) (q' := adQF 83521 6975757441 59658)
-    (fun x => adLimF_eq 83521 6975757441 x) (fun x i => adQF_eq 83521 6975757441 59658 x i) (by decide +kernel)
+theorem L4AD8m2_c6_0 : Box (fun x i => i < (x + 6975757441) / (4 * x - 1) / 83521 + 1 → adOne 6975757441 x ((83521 - 59658 * x % 83521) % 83521 + i * 83521) = true) 427 1741 0 6975799203 :=
+  adRows_sound (D := 4) (by norm_num) (by norm_num) (by decide +kernel)
 
-theorem L4AD8m2_c6_0 : Box (fun x i => i < (x + 6975757441) / (4 * x - 1) / 83521 + 1 → adOne 6975757441 x ((83521 - 59658 * x % 83521) % 83521 + i * 83521) = true) 360 1167 0 6975799203 :=
-  boxCheck_sound_of (lim := fun x => (x + 6975757441) / (4 * x - 1) / 83521 + 1)
-    (q := fun x i => adOne 6975757441 x ((83521 - 59658 * x % 83521) % 83521 + i * 83521))
-    (lim' := adLimF 83521 6975757441) (q' := adQF 83521 6975757441 59658)
-    (fun x => adLimF_eq 83521 6975757441 x) (fun x i => adQF_eq 83521 6975757441 59658 x i) (by decide +kernel)
+theorem L4AD8m2_c7_0 : Box (fun x i => i < (x + 6975757441) / (4 * x - 1) / 83521 + 1 → adOne 6975757441 x ((83521 - 59658 * x % 83521) % 83521 + i * 83521) = true) 1741 5453 0 6975799203 :=
+  adRows_sound (D := 1) (by norm_num) (by norm_num) (by decide +kernel)
 
-theorem L4AD8m2_c7_0 : Box (fun x i => i < (x + 6975757441) / (4 * x - 1) / 83521 + 1 → adOne 6975757441 x ((83521 - 59658 * x % 83521) % 83521 + i * 83521) = true) 1167 3642 0 6975799203 :=
-  boxCheck_sound_of (lim := fun x => (x + 6975757441) / (4 * x - 1) / 83521 + 1)
-    (q := fun x i => adOne 6975757441 x ((83521 - 59658 * x % 83521) % 83521 + i * 83521))
-    (lim' := adLimF 83521 6975757441) (q' := adQF 83521 6975757441 59658)
-    (fun x => adLimF_eq 83521 6975757441 x) (fun x i => adQF_eq 83521 6975757441 59658 x i) (by decide +kernel)
+theorem L4AD8m2_c8_0 : Box (fun x i => i < (x + 6975757441) / (4 * x - 1) / 83521 + 1 → adOne 6975757441 x ((83521 - 59658 * x % 83521) % 83521 + i * 83521) = true) 5453 11621 0 6975799203 :=
+  adRows_sound (D := 0) (by norm_num) (by norm_num) (by decide +kernel)
 
-theorem L4AD8m2_c8_0 : Box (fun x i => i < (x + 6975757441) / (4 * x - 1) / 83521 + 1 → adOne 6975757441 x ((83521 - 59658 * x % 83521) % 83521 + i * 83521) = true) 3642 10164 0 6975799203 :=
-  boxCheck_sound_of (lim := fun x => (x + 6975757441) / (4 * x - 1) / 83521 + 1)
-    (q := fun x i => adOne 6975757441 x ((83521 - 59658 * x % 83521) % 83521 + i * 83521))
-    (lim' := adLimF 83521 6975757441) (q' := adQF 83521 6975757441 59658)
-    (fun x => adLimF_eq 83521 6975757441 x) (fun x i => adQF_eq 83521 6975757441 59658 x i) (by decide +kernel)
+theorem L4AD8m2_c9_0 : Box (fun x i => i < (x + 6975757441) / (4 * x - 1) / 83521 + 1 → adOne 6975757441 x ((83521 - 59658 * x % 83521) % 83521 + i * 83521) = true) 11621 19954 0 6975799203 :=
+  adRows_sound (D := 0) (by norm_num) (by norm_num) (by decide +kernel)
 
-theorem L4AD8m2_c9_0 : Box (fun x i => i < (x + 6975757441) / (4 * x - 1) / 83521 + 1 → adOne 6975757441 x ((83521 - 59658 * x % 83521) % 83521 + i * 83521) = true) 10164 24170 0 6975799203 :=
-  boxCheck_sound_of (lim := fun x => (x + 6975757441) / (4 * x - 1) / 83521 + 1)
-    (q := fun x i => adOne 6975757441 x ((83521 - 59658 * x % 83521) % 83521 + i * 83521))
-    (lim' := adLimF 83521 6975757441) (q' := adQF 83521 6975757441 59658)
-    (fun x => adLimF_eq 83521 6975757441 x) (fun x i => adQF_eq 83521 6975757441 59658 x i) (by decide +kernel)
+theorem L4AD8m2_c10_0 : Box (fun x i => i < (x + 6975757441) / (4 * x - 1) / 83521 + 1 → adOne 6975757441 x ((83521 - 59658 * x % 83521) % 83521 + i * 83521) = true) 19954 31990 0 6975799203 :=
+  adRows_sound (D := 0) (by norm_num) (by norm_num) (by decide +kernel)
 
-theorem L4AD8m2_c10_0 : Box (fun x i => i < (x + 6975757441) / (4 * x - 1) / 83521 + 1 → adOne 6975757441 x ((83521 - 59658 * x % 83521) % 83521 + i * 83521) = true) 24170 41761 0 6975799203 :=
-  boxCheck_sound_of (lim := fun x => (x + 6975757441) / (4 * x - 1) / 83521 + 1)
-    (q := fun x i => adOne 6975757441 x ((83521 - 59658 * x % 83521) % 83521 + i * 83521))
-    (lim' := adLimF 83521 6975757441) (q' := adQF 83521 6975757441 59658)
-    (fun x => adLimF_eq 83521 6975757441 x) (fun x i => adQF_eq 83521 6975757441 59658 x i) (by decide +kernel)
+theorem L4AD8m2_c11_0 : Box (fun x i => i < (x + 6975757441) / (4 * x - 1) / 83521 + 1 → adOne 6975757441 x ((83521 - 59658 * x % 83521) % 83521 + i * 83521) = true) 31990 41761 0 6975799203 :=
+  adRows_sound (D := 0) (by norm_num) (by norm_num) (by decide +kernel)
 
 theorem L4AD8m2_all : Box (fun x i => i < (x + 6975757441) / (4 * x - 1) / 83521 + 1 → adOne 6975757441 x ((83521 - 59658 * x % 83521) % 83521 + i * 83521) = true) 1 41761 0 6975799203 :=
-  (Box.mergeA (Box.mergeA (Box.mergeA (Box.mergeT L4AD8m2_c0_0 L4AD8m2_c0_1) L4AD8m2_c1_0) (Box.mergeA L4AD8m2_c2_0 (Box.mergeA L4AD8m2_c3_0 L4AD8m2_c4_0))) (Box.mergeA (Box.mergeA L4AD8m2_c5_0 (Box.mergeA L4AD8m2_c6_0 L4AD8m2_c7_0)) (Box.mergeA L4AD8m2_c8_0 (Box.mergeA L4AD8m2_c9_0 L4AD8m2_c10_0))))
+  (Box.mergeA (Box.mergeA (Box.mergeA L4AD8m2_c0_0 (Box.mergeA L4AD8m2_c1_0 L4AD8m2_c2_0)) (Box.mergeA L4AD8m2_c3_0 (Box.mergeA L4AD8m2_c4_0 L4AD8m2_c5_0))) (Box.mergeA (Box.mergeA L4AD8m2_c6_0 (Box.mergeA L4AD8m2_c7_0 L4AD8m2_c8_0)) (Box.mergeA L4AD8m2_c9_0 (Box.mergeA L4AD8m2_c10_0 L4AD8m2_c11_0))))
 
 end Xi5.L4

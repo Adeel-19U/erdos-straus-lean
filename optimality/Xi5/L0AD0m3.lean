@@ -7,10 +7,7 @@ namespace Xi5.L0
 open Xi5
 
 theorem L0AD0m3_c0_0 : Box (fun x i => i < (x + 1) / (4 * x - 1) / 1 + 1 → adOne 1 x ((1 - 0 * x % 1) % 1 + i * 1) = true) 1 1 0 3 :=
-  boxCheck_sound_of (lim := fun x => (x + 1) / (4 * x - 1) / 1 + 1)
-    (q := fun x i => adOne 1 x ((1 - 0 * x % 1) % 1 + i * 1))
-    (lim' := adLimF 1 1) (q' := adQF 1 1 0)
-    (fun x => adLimF_eq 1 1 x) (fun x i => adQF_eq 1 1 0 x i) (by decide +kernel)
+  adRows_sound (D := 0) (by norm_num) (by norm_num) (by decide +kernel)
 
 theorem L0AD0m3_all : Box (fun x i => i < (x + 1) / (4 * x - 1) / 1 + 1 → adOne 1 x ((1 - 0 * x % 1) % 1 + i * 1) = true) 1 1 0 3 :=
   L0AD0m3_c0_0
