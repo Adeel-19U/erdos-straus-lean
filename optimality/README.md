@@ -463,3 +463,22 @@ partly covered by the next section. Covering method only, not the conjecture.
 
 Not in Lean: the density statements (11/15, ~89%), and class B in general (open; about 10.6% of class B
 is outside Theorem 4, including every square).
+
+## The same results with Jacobi symbols (`Xi5/NonSqJ.lean`, brief 81)
+
+New statements only; the residue-class statements above are unchanged. Each condition is now Mathlib's
+`jacobiSym`, as the notes write it, and the equivalence with the classes is proved (by
+`jacobiSym.mod_right`, which carries quadratic reciprocity, and a finite check of the residues):
+
+* `jac_neg_one_iff`, `jac_neg_four_iff`, `jac_neg_two_iff`, `jac_neg_three_iff`, `jac_neg_seven_iff`,
+  `jac_neg_fifteen_iff`: for odd m, (−pq/m) = −1 ⟺ the classes above. `jac_three_iff`, `jac_seven_iff`,
+  `jac_fifteen_iff`: (τ/3), (τ/7), (τ/15) = −1 ⟺ τ ≡ 2 (3); 3, 5, 6 (7); 7, 11, 13, 14 (15).
+* `fullJ_one`, …, `fullJ_fifteen_inv`: the eleven full residues with hypothesis (−pq/ℓ) = −1.
+* `Xi5.theorem4_jacobi`: `Thm4HypJ τ m` (m odd, m ∣ qτ + p, (−pq/m) = −1) gives a prime ℓ ∣ m with
+  `ExcCov τ ℓ`; `thm4HypJ_iff`: `Thm4HypJ τ m ↔ m % 2 = 1 ∧ Thm4Hyp τ m`.
+* `Xi5.cor5_classB_jacobi`: class B with (τ/3) = −1, (τ/7) = −1, (τ/15) = −1 or τ ≡ 20 (32);
+  `cor5_hyp_iff` shows this is `cor5_classB`'s hypothesis. `cor5_seven_jacobi`, `cor5_fifteen_jacobi`.
+* `Xi5.nonsq_classA_jacobi` (Theorem 2 of Brief 64 in the note's form): an odd m with (−1/m) = −1
+  dividing τ + 1, or with (−2/m) = −1 dividing 2τ + 1 or τ + 2, gives ℓ ∣ m with `ExcCovered τ ℓ`
+  (τ ≥ 1). `classA_symbol` produces such an m for every class-A τ, and `nonsq_classA_of_jacobi`
+  recovers `nonsq_classA` (for τ ≥ 1) this way.

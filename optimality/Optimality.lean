@@ -33,3 +33,4 @@ import Xi5.SmallPrimes
 import Xi5.ZListsTable
 import Xi5.NonSq
 import Xi5.NonSqB
+import Xi5.NonSqJ
