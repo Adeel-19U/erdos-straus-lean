@@ -223,7 +223,8 @@ lake build
 
 ## ξ₅ and ξ₇ at 17 (`Xi5/`, brief 8)
 
-A separate library, not a default target: `lake build Xi5` (about 35 minutes in CI after Brief 53; see `notes/xi5-lean.md`). ξ(u) is the profinite point that is u at 17 and 1 at every
+A separate library, not a default target: `lake build Xi5` (about an hour on two cores at
+level 5; see `notes/xi5-lean.md`). ξ(u) is the profinite point that is u at 17 and 1 at every
 other prime.
 
 * `Xi5.xi5_not_in_family`, `Xi5.xi7_not_in_family`: no family class of Elsholtz–Tao
@@ -270,117 +271,79 @@ So every point ξ(u) (u a non-residue at 11 or 13, 1 at every other prime) is co
 `scripts/xi5/gen_limit_cert.py --single` from `notes/limit-set-data/cert-single-11-13.txt`) are
 checked by `decide +kernel`.
 
-## 2 is hard at every prime ℓ ≥ 7 (`Xi5/TwoHard.lean`, brief 32)
+## The hard side: which points ξ_ℓ(τ) lie in a witness class (`Xi5/`, briefs 32–63)
 
-For a prime ℓ, ξ_ℓ(τ) is the profinite point that is τ at ℓ and 1 at every other prime. The
-type-ab reduction of `Xi5/ABAll.lean` (brief 17, written for ℓ = 17) is redone for a general
-prime ℓ, and (★) of `notes/xi5-all-levels.md` §3 is checked once for τ = 2 by `decide +kernel`
-(its only solutions with μ ∣ a + 2c have (a + 2c)/μ ∈ {3, 5}, and the reduction needs a multiple
-of ℓ ≥ 7). Built by the default `lake build` (imports only `Xi5.ABAll`; a few seconds).
+One section for the whole hard side (consolidated in Brief 72; the per-brief sections are gone,
+every theorem name and statement is unchanged). For a prime ℓ, ξ_ℓ(τ) is the profinite point that
+is τ at ℓ and 1 at every other prime; ξ_ℓ(τ⁻¹) likewise. `NoWitnessAt ℓ τ` says that for every
+M > 0 no Type I/II witness passes `witOK` on the class mod M of any n agreeing with ξ_ℓ(τ) modulo M
+("τ is hard at ℓ"; `NoWitnessAtInv` for ξ_ℓ(τ⁻¹)). Everything here is about the covering method
+(the size of witnesses): nothing says that any n fails to have a solution, and at an *exceptional*
+prime nothing is claimed either way unless stated. All of it is in the default `lake build`.
 
-* `Xi5.two_not_in_abL`, `Xi5.two_inv_not_in_abL`: for every prime ℓ ≥ 7, no II1, I4, or I2 class
-  with ℓ ∤ f (any modulus) contains an n that agrees with ξ_ℓ(2) (resp. ξ_ℓ(2⁻¹)) modulo the
-  class's modulus.
-* `Xi5.two_not_in_witness`, `Xi5.two_inv_not_in_witness`: for every prime ℓ ≥ 7 and every
-  modulus M > 0, no Type I/II witness passes `witOK` on the class of such an n mod M.
+**The method.** A witness class through ξ_ℓ(τ) is a type-ab family class at ℓ (II1 or I4;
+`no_witness_of_II1_I4`); `abL_shape` (`TwoHard.lean`, any τ, any prime ℓ ∤ 4τ) reduces such a class
+to a solution of
 
-About the covering method only: it does not say that any n fails to have a solution.
+  (★) 4μk·abc = μa + μc + ab + τbc, with a + τc = Z·μ and Z = ℓ^t, t ≥ 1.
 
-## 3, 5 and 13 are hard at every prime outside a short list (`Xi5/ThreeFiveHard.lean`, brief 36)
+So τ is hard at ℓ unless some solution of (★) has Z a power of ℓ (or ℓ ∣ 4τ). The Z-list of τ is the
+set of values Z; the exceptional primes E(τ) are 2, the primes dividing τ, and the primes with a power
+in the Z-list. `hard_of_starFree` turns any proof that no Z is a power of ℓ into hardness.
 
-The same reduction (`abL_shape`, which now also records that Z = ℓ^t) for τ = 3, 5, 13. The bounds
-of ABAll's `star_bounds` are generalised from τ ≤ 7 to τ ≤ 13 (`star_bounds13`: μ ≤ 7, k ≤ 4,
-min(a, c) ≤ 4). `starZCheck` (`decide +kernel`) shows that every solution of (★) with μ ∣ a + τc
-has Z = (a + τc)/μ in an explicit list, and each listed Z occurs (`star_sols3/5/13`):
-τ = 3: {2, 5, 7, 10}; τ = 5: {2, 3, 6, 7, 8, 12}; τ = 13: {2, 5, 7, 8, 10, 14, 15, 18, 20, 28, 30,
-40, 56}. `exCheck` then shows that the only primes with a power in the list are the exceptional
-ones. Exceptional primes (ℓ = 2, ℓ ∣ τ, or ℓ^t a value of Z):
+**From points to primes** (`PtsToPrimes.lean`). `infinite_primes_no_small_witness`: if ℓ is prime,
+ℓ ∤ τ, Q > 0, ℓ ∤ Q and `NoWitnessAt ℓ τ`, then for every X infinitely many primes p ≡ τ (mod ℓ),
+p ≡ 1 (mod Q) have no witness of modulus ≤ X (CRT + Dirichlet modulo ℓ·Q·X!); `_modulus` (every
+witness has modulus > X) and `_inv` (τp ≡ 1 mod ℓ). Every hardness result below has this corollary;
+the primes may still have larger witnesses (`ES_prime_iff_witness`).
 
-| τ | exceptional ℓ | theorem holds for |
+### Theorems
+
+| Result | Theorems | File (brief) |
 |---|---|---|
-| 2 (brief 32) | 2, 3, 5 | every prime ℓ ≥ 7 |
-| 3 | 2, 3, 5, 7 | every prime ℓ ≥ 11 |
-| 5 | 2, 3, 5, 7 | every prime ℓ ≥ 11 |
-| 13 | 2, 5, 7, 13 | every prime ℓ ∉ {2, 5, 7, 13} (ℓ = 3 included) |
+| **Bounds on (★), every τ.** Z ≤ τ(4τ + 1); sharp: 4Z ≤ (τ + 1)(3τ + 1), attained for τ ≡ 3 (mod 4) by (1, 1, s, 2, 3s); for τ ≢ 3 (mod 4), 4Z ≤ (τ + 2)(2τ + 1), attained for τ ≡ 2 (mod 4) | `star_Z_le`; `star_sharp`, `star_Z_sharp`, `star_sharp_attained`, `star_sharp_ne3`, `star_sharp_ne3_attained` | TauGeneral (45), SharpBound (59) |
+| **Prime-power values, every τ ≥ 3.** Z odd with gcd(a, Z) = 1 ⇒ 4Z ≤ τ² + 6τ + 1, attained for τ = 4s − 1 at (1, 1, s, 2s + 1, s + 1); τ = 2 is a real exception (Z = 5) | `star_exc_bound`, `star_exc_attained` | ExcBound (63) |
+| **Only non-residues are exceptional.** If Z = ℓ^t (ℓ odd prime, t ≥ 1) then t is odd and J(τ \| ℓ) = −1 (Jacobi symbols, no `decide`) | `star_nonres` | NonRes (55) |
+| **Every τ is hard at every large prime**: τ(4τ + 1) < ℓ; 4ℓ > (τ + 1)(3τ + 1); 4ℓ > τ² + 6τ + 1 (τ ≥ 3). The last threshold is attained whenever τ ≡ 3 (mod 4) and (τ² + 6τ + 1)/4 is prime | `tau_hard_large`, `tau_hard_sharp`, `tau_hard_exc`; witness forms `tau_large_not_in_witness`, `tau_large_inv_not_in_witness`; primes: `tau_infinite_primes_no_small_witness` (+ `_modulus`, `'`), `tau_inv_…`, and the `_sharp`, `_exc` versions | TauGeneral, SharpBound, ExcBound |
+| **Squares**: τ a non-zero square mod an odd prime ℓ ∤ τ ⇒ hard at ℓ (via (★), and via Hensel + the square obstruction) | `sq_not_in_witness`, `sq_inv_not_in_witness`, `square_not_in_witness`; `square_hard_odd` | NonResWitness (55), SmallPrimes (62) |
+| **ℓ = 2, 3 exactly, every τ**: hard at 3 (3 ∤ τ) iff τ ≡ 1 (mod 3); hard at 2 (τ odd) iff τ ≡ 1 (mod 8). Covering witnesses (2, 1, 6, 7) mod 24, (2, 1, 1, 1) mod 4, (2, 1, 2, 3) mod 8 | `three_iff`, `three_inv_iff`, `two_iff`, `two_inv_iff`, `small_tau_two_three` | SmallPrimes (62) |
+| **Exact lists, τ ≤ 100.** For every prime ℓ ∉ zExc τ: ℓ ∤ 4τ and hard at ℓ (both points); the Z-lists and exceptional lists are exact | `zlists_hard`, `zlists_not_in_witness`, `zlists_inv_not_in_witness`, `zlists_infinite_primes`, `zlists_inv_infinite_primes`, `zlists_zs_iff`, `zlists_exc_iff`; agreement with brief 39 `zZs_brief39`, `zExc_brief39`; τ ≤ 13 rows `zExc_small` | ZLists, ZListsTable (58), SmallTau (72) |
+| **τ ≤ 13 by name** (table below), family classes and witnesses | `two_not_in_abL`, `two_inv_not_in_abL`, `two_not_in_witness`, `two_inv_not_in_witness`; `three/five/thirteen_(inv_)not_in_abL`; `one/…/thirteen_(inv_)not_in_witness`; `noWitnessAt(Inv)_three/five/thirteen`; `three/five/thirteen_infinite_primes_no_small_witness` (+ `_modulus`, `'`, `inv_`) | TwoHard (32), SmallTau (72; first proved in 36, 39) |
+| **τ ≤ 13 is exact at ℓ ≥ 5.** For 1 ≤ τ ≤ 13, prime ℓ ≥ 5, ℓ ∤ τ: hard at ℓ ⟺ (τ, ℓ) ∉ `excPairs` (26 pairs, each covered by an explicit witness, table below) | `hard_iff_not_exc`, `hard_inv_iff_not_exc`, `exc_covered` | ExcSmall (43) |
+| **Generic packages**: `TauOK` (τ ≤ 13, brief 36's checks) and `TauOKG` (any τ, brief 58's checks) | `tau_not_in_witness`, `tau_inv_not_in_witness`, `TauOK.infinite_primes`; `tauG_not_in_witness`, … | ThreeFiveHard, HardResidues, ZLists |
 
-* `Xi5.three_not_in_abL`, `Xi5.three_inv_not_in_abL`, `five_…`, `thirteen_…`: no II1, I4, or I2
-  class with ℓ ∤ f contains an n agreeing with ξ_ℓ(τ) (resp. ξ_ℓ(τ⁻¹)) modulo its modulus.
-* `Xi5.three_not_in_witness`, `Xi5.three_inv_not_in_witness`, `five_…`, `thirteen_…`: no Type I/II
-  witness passes `witOK` on the class of such an n mod M, for every M > 0.
-* General form: `Xi5.tau_not_in_witness` etc. under `TauOK τ ℓ Zs E` (τ ≤ 13 and both checks).
+### τ ≤ 13: Z-lists and exceptional primes
 
-"Exceptional" only means the reduction leaves a solution of (★) with Z a power of ℓ; it is not a
-proof that ξ_ℓ(τ) lies in a witness class. About the covering method only.
+(The rows are exact: `zlists_zs_iff`, `zlists_exc_iff`; brief 39's own lists `Zs*`, `Exc*` and solutions
+`star_sols*` are kept as data and checked equal by `zZs_brief39`, `zExc_brief39`.)
 
-## Every τ ≤ 13, and primes with large witnesses (`Xi5/PtsToPrimes.lean`, brief 37; `Xi5/HardResidues.lean`, brief 39)
-
-**From points to primes (brief 37).** `NoWitnessAt ℓ τ` says that for every M > 0 no witness
-passes `witOK` on the class mod M of any n agreeing with ξ_ℓ(τ) modulo M (`NoWitnessAtInv` for
-ξ_ℓ(τ⁻¹)). `Xi5.infinite_primes_no_small_witness`: if ℓ is prime, ℓ ∤ τ, Q > 0, ℓ ∤ Q and
-`NoWitnessAt ℓ τ`, then for every X there are infinitely many primes p ≡ τ (mod ℓ), p ≡ 1 (mod Q)
-with `witOK (p % M) M w = false` for all 0 < M ≤ X and all w (proof: CRT + Dirichlet modulo
-ℓ·Q·X!). The `_modulus` form says every witness that passes for p has modulus > X; `_inv` is the
-same for primes with τp ≡ 1 (mod ℓ).
-
-**All τ ≤ 13 (brief 39).** `starZCheck` and `exCheck` of brief 36 are run for every τ = 1, …, 13
-(`decide +kernel`; `exCheck` now allows Z < 128, needed for τ = 11), with `divCheck` for the primes
-dividing 4τ; `tauOK_of_checks` turns the checks into `TauOK τ ℓ Zs E` for every prime ℓ ∉ E. Each
-listed Z occurs (`star_sols*`), so the Z-lists are exact; removing any prime from an exceptional
-list makes a check fail (checked by `#eval`, not committed). The same lists serve ξ_ℓ(τ) and
-ξ_ℓ(τ⁻¹). Exceptional ℓ: 2, the primes dividing τ, and the primes ℓ with a power ℓ^t (t ≥ 1) in
-the Z-list.
-
-| τ | Z-list (exact) | exceptional ℓ | theorems (ξ_ℓ(τ), ξ_ℓ(τ⁻¹): no witness class) |
+| τ | Z-list (exact) | exceptional ℓ | named theorems (both points) |
 |---|---|---|---|
-| 1 ★ | 2 | 2 | `one_not_in_witness`, `one_inv_not_in_witness` |
-| 2 | 3, 5 | 2, 3, 5 | `two_not_in_witness`, `two_inv_…` (brief 32) |
-| 3 | 2, 5, 7, 10 | 2, 3, 5, 7 | `three_not_in_witness`, `three_inv_…` (brief 36) |
-| 4 ★ | (empty) | 2 | `four_not_in_witness`, `four_inv_…` |
-| 5 | 2, 3, 6, 7, 8, 12 | 2, 3, 5, 7 | `five_not_in_witness`, `five_inv_…` (brief 36) |
-| 6 | 7, 13, 14, 26 | 2, 3, 7, 13 | `six_not_in_witness`, `six_inv_…` |
-| 7 | 2, 5, 10, 11, 15, 18, 22, 23, 30, 44 | 2, 5, 7, 11, 23 | `seven_not_in_witness`, `seven_inv_…` |
-| 8 | 3, 5, 11, 19 | 2, 3, 5, 11, 19 | `eight_not_in_witness`, `eight_inv_…` |
-| 9 ★ | 2, 10, 14, 30 | 2, 3 | `nine_not_in_witness`, `nine_inv_…` |
-| 10 | 7, 11, 17, 21, 23, 33, 63 | 2, 5, 7, 11, 17, 23 | `ten_not_in_witness`, `ten_inv_…` |
-| 11 | 2, 3, 6, 12, 13, 14, 15, 17, 23, 26, 34, 47, 58, 69, 102 | 2, 3, 11, 13, 17, 23, 47 | `eleven_not_in_witness`, `eleven_inv_…` |
-| 12 | 5, 7, 17, 19 | 2, 3, 5, 7, 17, 19 | `twelve_not_in_witness`, `twelve_inv_…` |
-| 13 | 2, 5, 7, 8, 10, 14, 15, 18, 20, 28, 30, 40, 56 | 2, 5, 7, 13 | `thirteen_not_in_witness`, `thirteen_inv_…` (brief 36) |
+| 1 ★ | 2 | 2 | `one_not_in_witness` |
+| 2 | 3, 5 | 2, 3, 5 | `two_not_in_witness` (ℓ ≥ 7) |
+| 3 | 2, 5, 7, 10 | 2, 3, 5, 7 | `three_not_in_witness` (ℓ ≥ 11) |
+| 4 ★ | (empty) | 2 | `four_not_in_witness` |
+| 5 | 2, 3, 6, 7, 8, 12 | 2, 3, 5, 7 | `five_not_in_witness` (ℓ ≥ 11) |
+| 6 | 7, 13, 14, 26 | 2, 3, 7, 13 | `six_not_in_witness` |
+| 7 | 2, 5, 10, 11, 15, 18, 22, 23, 30, 44 | 2, 5, 7, 11, 23 | `seven_not_in_witness` |
+| 8 | 3, 5, 11, 19 | 2, 3, 5, 11, 19 | `eight_not_in_witness` |
+| 9 ★ | 2, 10, 14, 30 | 2, 3 | `nine_not_in_witness` |
+| 10 | 7, 11, 17, 21, 23, 33, 63 | 2, 5, 7, 11, 17, 23 | `ten_not_in_witness` |
+| 11 | 2, 3, 6, 12, 13, 14, 15, 17, 23, 26, 34, 47, 58, 69, 102 | 2, 3, 11, 13, 17, 23, 47 | `eleven_not_in_witness` |
+| 12 | 5, 7, 17, 19 | 2, 3, 5, 7, 17, 19 | `twelve_not_in_witness` |
+| 13 | 2, 5, 7, 8, 10, 14, 15, 18, 20, 28, 30, 40, 56 | 2, 5, 7, 13 | `thirteen_not_in_witness` (ℓ ∉ {2, 5, 7, 13}) |
 
-★: the Z-list has no power of an odd prime (none at all for τ = 4), so the point is hard at every
-prime not dividing 2τ. For τ = 1, 4, 9 the points are squares of units at ℓ, so this agrees with the
-square obstruction (`Limit.lean`). Every Z-list is finite, so **every τ ≤ 13 is hard at every prime
-above a small bound** (the largest exceptional prime is 47, for τ = 11), and **no τ ≤ 13 is covered
-at infinitely many ℓ**. At the exceptional ℓ brief 39 claims nothing either way: there the reduction
-leaves a (★) solution, which is not a proof that ξ_ℓ(τ) lies in a witness class. For ℓ ≥ 5 brief 43
-(next section) shows every exceptional point is in fact covered.
+★: no power of an odd prime in the Z-list, so hard at every prime not dividing 2τ (for τ = 1, 4, 9 the
+point is a square of a unit, in line with the square obstruction). Each theorem's hypothesis is "ℓ prime,
+ℓ not in the exceptional list" except where shown; each has an `_inv_` twin. At ℓ = 3 brief 47 found the
+exceptional τ = 2, 5, 8, 11 covered by II (1, 6, 7) [computed]; `three_iff` now settles ℓ = 3 for every τ prime to 3.
 
-**Primes.** `TauOK.infinite_primes` (and `_modulus`, `_inv`, `'` for Q = 1) apply brief 37 to every
-τ above; named for τ = 3, 5, 13: `Xi5.three_infinite_primes_no_small_witness` (every prime ℓ ≥ 11,
-every X, every Q > 0 prime to ℓ: infinitely many primes p ≡ 3 (mod ℓ), p ≡ 1 (mod Q) have no
-witness of modulus ≤ X), `three_infinite_primes_no_small_witness_modulus`,
-`three_infinite_primes_no_small_witness'` (Q = 1), `three_inv_infinite_primes_no_small_witness`
-(3p ≡ 1 mod ℓ); the same for `five_` (ℓ ≥ 11) and `thirteen_` (ℓ ∉ {2, 5, 7, 13}).
-These primes may still have larger witnesses (`ES_prime_iff_witness`). About the covering method
-only: nothing here says that any n fails to have a solution.
+### The 26 exceptional pairs at ℓ ≥ 5 are covered (`exc_covered`)
 
-## The exceptional pairs are covered: the τ ≤ 13 picture is exact for ℓ ≥ 5 (`Xi5/ExcSmall.lean`, brief 43)
-
-For 1 ≤ τ ≤ 13 and primes ℓ ≥ 5 with ℓ ∤ τ, brief 39's lists leave 26 exceptional pairs (τ, ℓ)
-(`Xi5.excPairs`), so 52 points ξ_ℓ(τ), ξ_ℓ(τ⁻¹). Brief 47 found an explicit II1 or I4 witness
-for each (`notes/consistency.md` §3 on `research-notes`). Here each is checked by `decide +kernel`.
-
-* `Xi5.exc_covered`: for each of the 52 rows of `Xi5.excRows` and **every** n agreeing with the
-  row's point modulo the witness's modulus, `witOK (n % M) M w = true` (so `ES n` for n > 0, by
-  `witOK_sound`).
-* `Xi5.exc_not_noWitnessAt`, `Xi5.exc_not_noWitnessAtInv`: ¬ `NoWitnessAt ℓ τ` and
-  ¬ `NoWitnessAtInv ℓ τ` for every pair in `excPairs`.
-* `Xi5.hard_iff_not_exc`, `Xi5.hard_inv_iff_not_exc`: for 1 ≤ τ ≤ 13 and every prime ℓ ≥ 5 with
-  ℓ ∤ τ, `NoWitnessAt ℓ τ ↔ (τ, ℓ) ∉ excPairs`, and the same for ξ_ℓ(τ⁻¹). Brief 39 gives one
-  direction, the table the other.
-
-Witnesses in `witOK` form: II (a, b, e) is n ≡ −e (mod 4ab) with e ∣ a + b; I (a, b, c) is
-4abc ∣ n(a + b) + c (the note's I(a, b, e), ne ≡ −1 mod 4ab, is I (a, b, (a + b)/e)). The residue
-is the point's class modulo the witness's modulus M.
+For each of the 52 rows of `excRows` and **every** n agreeing with the row's point modulo the witness's
+modulus, `witOK (n % M) M w = true`, checked by `decide +kernel` (witnesses from brief 47,
+`notes/consistency.md` §3 on research-notes). Witnesses in `witOK` form: II (a, b, e) is n ≡ −e (mod 4ab)
+with e ∣ a + b; I (a, b, c) is 4abc ∣ n(a + b) + c. The residue is the point's class mod M.
 
 | τ | ℓ | ξ_ℓ(τ): witness, modulus, residue | ξ_ℓ(τ⁻¹): witness, modulus, residue |
 |---|---|---|---|
@@ -411,149 +374,23 @@ is the point's class modulo the witness's modulus M.
 | 13 | 5 | I (1, 5, 2), 40, 33 | II (1, 5, 3), 20, 17 |
 | 13 | 7 | II (1, 14, 15), 56, 41 | II (1, 14, 15), 56, 41 |
 
-ℓ = 2 and 3 are not covered here (`TauOK` needs ℓ ∤ 4τ; at ℓ = 3 brief 47 found the exceptional
-τ = 2, 5, 8, 11 covered by II (1, 6, 7) [computed]). About the covering method only.
+### Checking and layout
 
-ℓ = 2 and 3 are not covered here (`TauOK` needs ℓ ∤ 4τ). Brief 47 found [computed] that at ℓ = 3 the
-exceptional τ = 2, 5, 8, 11 are covered by II (1, 6, 7); brief 62 (`Xi5/SmallPrimes.lean`, below) now
-proves ℓ = 2 and 3 exactly, for every τ [Lean]. About the covering method only.
-## Every τ is hard at every large prime (`Xi5/TauGeneral.lean`, brief 45)
+The finite checks are `decide +kernel`: brief 58's `entryOK` for each row τ ≤ 100 (`ZListsData1..5.lean`,
+each under 30 s); `star2Check` for τ = 2 (`TwoHard.lean`); `excRows_check` (`ExcSmall.lean`); `zExc_small`.
+The (★) bounds and the large-prime, sharp, exceptional-bound and non-residue theorems use no finite
+check. In Brief 72 the τ-by-τ theorems of briefs 36 and 39 became corollaries of the τ ≤ 100 table
+(`Xi5/SmallTau.lean`), which removed their 33 per-τ kernel checks (`starZCheckN`, `exCheckN`, `divCheckN`) and the 12
+`tauOKN` lemmas; `TauOK`, `tauOK_of_checks`, the check functions and brief 39's data lists stay, since audited
+statements and `zZs_brief39`/`zExc_brief39` refer to them. τ = 2 stays in `TwoHard.lean`, because
+`PtsToPrimes.lean` and everything after it build on that file.
 
-`star_bounds13` only covers τ ≤ 13. `Xi5.star_Z_le` bounds (★) for **every** τ, by hand: every
-solution has a ≤ τ (`star_a_le`), c ≤ a(μ + b) (`star_c_le`) and, if 2a ≤ c, b ≤ 3μ (`star_b_le`),
-so a + τc = Zμ gives **Z ≤ τ(4τ + 1)** (`tauBound τ`). A prime ℓ > τ(4τ + 1) divides neither 4 nor τ
-and is too large to have a power in the Z-list, so `abL_shape` applies with no finite check.
-
-* `Xi5.tau_hard_large` (τ ≥ 1, ℓ prime, ℓ > τ(4τ + 1)): `NoWitnessAt ℓ τ ∧ NoWitnessAtInv ℓ τ`;
-  also `noWitnessAt_large`, `noWitnessAtInv_large`, `tau_large_not_in_witness`,
-  `tau_large_inv_not_in_witness`, and for family classes `tau_large_not_in_abL`,
-  `tau_large_inv_not_in_abL`.
-* Brief 37 for every τ: `Xi5.tau_infinite_primes_no_small_witness` (every τ ≥ 1, every prime
-  ℓ > τ(4τ + 1), every X, every Q > 0 prime to ℓ: infinitely many primes p ≡ τ (mod ℓ),
-  p ≡ 1 (mod Q) have no witness of modulus ≤ X), `_modulus`, `'` (Q = 1) and
-  `tau_inv_infinite_primes_no_small_witness` (τp ≡ 1 mod ℓ).
-
-The bound is not sharp: for τ ≤ 13 the exact exceptional lists above end at 47 (bound: 689 for
-τ = 13), and brief 46's computed Z-lists (τ ≤ 200, research-notes) have largest exceptional ℓ about
-τ²/4. Below τ(4τ + 1) these theorems claim nothing; the exact lists for τ ≤ 13 are brief 39's, the
-threshold is lowered to (τ + 1)(3τ + 1)/4 by brief 59 and the lists are exact for τ ≤ 100 by brief 58
-(both below).
-Covering method only, as above.
-## Only non-residues are exceptional (`Xi5/NonRes.lean`, `Xi5/NonResWitness.lean`, brief 55)
-
-## Only non-residues are exceptional (`Xi5/NonRes.lean`, `Xi5/NonResWitness.lean`, brief 55)
-
-For every τ: if (★) has a solution with Z = ℓ^t (ℓ an odd prime, t ≥ 1), then t is odd and τ is a
-quadratic non-residue mod ℓ (so ℓ ∤ τ). Proof by Jacobi symbols, no bounds and no `decide`: with
-e = 4kab − 1 one has c·e = a + bZ and e ≡ −1 (mod 4ab), so J(Z | e) = −1 for every solution
-(`Xi5.star_jacobi_Z`); for Z = ℓ^t reciprocity turns this into the statement.
-
-* `Xi5.star_nonres` (J(τ | ℓ) = −1 and t odd), `Xi5.star_not_square`, `Xi5.star_false_of_sq` (the
-  hypothesis of `abL_shape` when τ is a square mod ℓ).
-* `Xi5.sq_not_in_abL`, `Xi5.sq_inv_not_in_abL`, `Xi5.sq_not_in_witness`,
-  `Xi5.sq_inv_not_in_witness`: for every τ and every odd prime ℓ ∤ τ with τ a square mod ℓ,
-  ξ_ℓ(τ) and ξ_ℓ(τ⁻¹) lie in no type-ab class and no witness class; `Xi5.square_not_in_witness`
-  for τ = s². This agrees with the classical square obstruction (ξ_ℓ(τ) is then a square of a
-  unit); it is reached here through the (★) route. Covering method only.
-
-## ℓ = 2 and ℓ = 3 (`Xi5/SmallPrimes.lean`, brief 62)
-
-For every τ (not only τ ≤ 13): ξ₃(τ) and ξ₃(τ⁻¹) (3 ∤ τ) lie in no witness class iff τ ≡ 1 (mod 3)
-(`three_iff`, `three_inv_iff`); ξ₂(τ), ξ₂(τ⁻¹) (τ odd) iff τ ≡ 1 (mod 8) (`two_iff`, `two_inv_iff`).
-Covered side: explicit witnesses `(2, 1, 6, 7)` mod 24, `(2, 1, 1, 1)` mod 4, `(2, 1, 2, 3)` mod 8.
-Square side: `noWitnessAt_of_sqrt` (a square of a unit mod M is not solvable by polynomials,
-`Squares.lean`, while a witness class is, `Bridge.lean`), with square roots modulo every power from
-Mathlib's Hensel lemma (`sqrt_pow_odd`, `sqrt_pow_two`). By-product: `square_hard_odd`, every non-zero
-square τ mod an odd prime ℓ is hard at ℓ. `small_tau_two_three` lists τ ≤ 13.
-
-## The sharp bound for (★) (`Xi5/SharpBound.lean`, brief 59)
-
-With j = 4μka − τ ≥ 1 and D = jb − μ ≥ 1, every solution of (★) has c·D = a(μ + b) (`star_jD`), and a
-four-case analysis (j ≤ μ; j > μ with μ ≥ 2; μ = 1 with j = 2 or j ≥ 3) gives
-
-* `Xi5.star_sharp`: 4(a + τc) ≤ μ(τ + 1)(3τ + 1), so **4Z ≤ (τ + 1)(3τ + 1)** (`star_Z_sharp`).
-  Attained for every τ ≡ 3 (mod 4) by (μ, k, a, b, c) = (1, 1, s, 2, 3s), τ = 4s − 1
-  (`star_sharp_attained`): this is the exact maximum of the Z-list for those τ.
-* `Xi5.star_sharp_ne3`: if τ ≢ 3 (mod 4), 4(a + τc) ≤ μ(τ + 2)(2τ + 1); attained for τ ≡ 2 (mod 4)
-  by (1, 1, s, 1, 2s), τ = 4s − 2 (`star_sharp_ne3_attained`).
-* `Xi5.tau_hard_sharp` (τ ≥ 1, ℓ prime, 4ℓ > (τ + 1)(3τ + 1)): `NoWitnessAt ℓ τ ∧ NoWitnessAtInv ℓ τ`,
-  and Brief 37's corollaries `tau_infinite_primes_no_small_witness_sharp`, `tau_inv_…_sharp`.
-  The threshold drops from τ(4τ + 1) ≈ 4τ² to (τ + 1)(3τ + 1)/4 ≈ 3τ²/4.
-* `Xi5.hard_of_starFree`: the chain (★) → family classes → witnesses for any hypothesis
-  `StarFree τ ℓ` (no solution has Z a power of ℓ), so a later bound on prime-power Z plugs in directly.
-
-The largest *prime power* in the Z-list is smaller: see the next section.
-
-## The exceptional-prime bound (`Xi5/ExcBound.lean`, brief 63)
-
-notes/sharp-bound.md Thm 3 (research-notes), now in Lean for every τ ≥ 3 with no finite check:
-
-For every τ (not only τ ≤ 13): ξ₃(τ) and ξ₃(τ⁻¹) (3 ∤ τ) lie in no witness class iff τ ≡ 1 (mod 3)
-(`three_iff`, `three_inv_iff`); ξ₂(τ), ξ₂(τ⁻¹) (τ odd) iff τ ≡ 1 (mod 8) (`two_iff`, `two_inv_iff`).
-Covered side: explicit witnesses `(2, 1, 6, 7)` mod 24, `(2, 1, 1, 1)` mod 4, `(2, 1, 2, 3)` mod 8.
-Square side: `noWitnessAt_of_sqrt` (a square of a unit mod M is not solvable by polynomials,
-`Squares.lean`, while a witness class is, `Bridge.lean`), with square roots modulo every power from
-Mathlib's Hensel lemma (`sqrt_pow_odd`, `sqrt_pow_two`). By-product: `square_hard_odd`, every non-zero
-square τ mod an odd prime ℓ is hard at ℓ. `small_tau_two_three` lists τ ≤ 13.
-
-## The sharp bound for (★) (`Xi5/SharpBound.lean`, brief 59)
-
-With j = 4μka − τ ≥ 1 and D = jb − μ ≥ 1, every solution of (★) has c·D = a(μ + b) (`star_jD`), and a
-four-case analysis (j ≤ μ; j > μ with μ ≥ 2; μ = 1 with j = 2 or j ≥ 3) gives
-
-* `Xi5.star_sharp`: 4(a + τc) ≤ μ(τ + 1)(3τ + 1), so **4Z ≤ (τ + 1)(3τ + 1)** (`star_Z_sharp`).
-  Attained for every τ ≡ 3 (mod 4) by (μ, k, a, b, c) = (1, 1, s, 2, 3s), τ = 4s − 1
-  (`star_sharp_attained`): this is the exact maximum of the Z-list for those τ.
-* `Xi5.star_sharp_ne3`: if τ ≢ 3 (mod 4), 4(a + τc) ≤ μ(τ + 2)(2τ + 1); attained for τ ≡ 2 (mod 4)
-  by (1, 1, s, 1, 2s), τ = 4s − 2 (`star_sharp_ne3_attained`).
-* `Xi5.tau_hard_sharp` (τ ≥ 1, ℓ prime, 4ℓ > (τ + 1)(3τ + 1)): `NoWitnessAt ℓ τ ∧ NoWitnessAtInv ℓ τ`,
-  and Brief 37's corollaries `tau_infinite_primes_no_small_witness_sharp`, `tau_inv_…_sharp`.
-  The threshold drops from τ(4τ + 1) ≈ 4τ² to (τ + 1)(3τ + 1)/4 ≈ 3τ²/4.
-* `Xi5.hard_of_starFree`: the chain (★) → family classes → witnesses for any hypothesis
-  `StarFree τ ℓ` (no solution has Z a power of ℓ), so a later bound on prime-power Z plugs in directly.
-
-The largest *prime power* in the Z-list is smaller, (τ² + 6τ + 1)/4 for τ ≡ 3 (mod 4) (paper proof for
-odd Z prime to a in `notes/sharp-bound.md` on research-notes; not in Lean).
-
-## Exact Z-lists and exceptional primes for every τ ≤ 100 (`Xi5/ZLists*.lean`, brief 58)
-
-`Xi5/ZLists.lean` gives a search box for (★) valid for **every** τ: every solution has
-a·(4μk − 2μ − 1) ≤ τ (`star_a_mul_le`), so 2μ ≤ τ + 1, 4k ≤ τ + 3, a ≤ τ/(4μk − 2μ − 1), and
-b ≤ μ(1 + 2a) (`b_bound`); c is then determined. `starZCheckG τ Zs` runs through this box (8,850
-cases for τ = 60, 110,982 for τ = 200) and `star_Z_memG` proves it sound for every τ. Prime powers
-in the list are handled by a certificate per Z (`exCheckC`: a prime base in E, or two coprime
-divisors ≥ 2), primes dividing 4τ by `divCheckG`. `TauOKG τ ℓ Zs E` is the generic `TauOK`.
-
-`Xi5/ZListsTable.lean`: the table `zTable` (rows τ = 1..100 from brief 46's
-`notes/zlists-data/zlists.txt`, research-notes) passes every check (`decide +kernel`, in
-`Xi5/ZListsData1..5.lean`, each file under 30 s locally). For 1 ≤ τ ≤ 100, with `zZs τ`, `zExc τ`
-the lists of row τ:
-
-* `Xi5.zlists_hard`: for every prime ℓ ∉ zExc τ, ℓ ∤ 4τ and `NoWitnessAt ℓ τ ∧ NoWitnessAtInv ℓ τ`;
-  in brief 39's form `zlists_not_in_witness`, `zlists_inv_not_in_witness`;
-* brief 37: `zlists_infinite_primes`, `zlists_inv_infinite_primes`;
-* exactness: `zlists_zs_iff` (Z ∈ zZs τ ↔ some solution of (★) has value Z) and `zlists_exc_iff`
-  (for a prime ℓ: ℓ ∈ zExc τ ↔ ℓ ∣ 4τ ∨ some solution has Z = ℓ^t, t ≥ 1);
-* `zZs_brief39`: the Z-lists of rows τ ≤ 13 agree with briefs 32, 36 and 39 (`Zs1`…`Zs13`, and [3, 5]
-  for τ = 2); `zExc_brief39`: the exceptional lists agree with brief 39's `Exc1`, `Exc4`, `Exc6`…`Exc12`.
-  τ = 2, 3, 5, 13 have no named exceptional list in Lean (briefs 32, 36 state them inside the
-  theorems); their rows ({2, 3, 5}, {2, 3, 5, 7}, {2, 3, 5, 7}, {2, 5, 7, 13}) match the tables above
-  (checked by reading, not by a theorem).
-
-So for τ ≤ 100 the exceptional lists are exactly the primes where `abL_shape` does not apply; at
-those primes nothing is claimed. Extending the table is data only (rows from `zlists.txt`); the
-box grows like τ⁴ in total (about 7.2·10⁶ cases for all τ ≤ 200, roughly 12 minutes of kernel time).
-Covering method only, as above.
-* `Xi5.star_exc_bound`: if (★) holds with **Z odd, gcd(a, Z) = 1 and τ ≥ 3, then 4Z ≤ τ² + 6τ + 1**.
-  The arithmetic step is `star_mg`: gcd(a, Z) = 1 gives a ∣ μD, μD = am, and m(jc − a) = μ²(j + 1).
-  Then j = 1, μ ≤ 2 use g = jc − a ∣ 2μ² and parity; μ = 1, j ≥ 2 uses g ≤ j + 1 (this replaces the
-  note's τ ≥ 7 restriction); the other cases use size alone (`exc_case_j1_big`, `exc_case_mu2`).
-  τ = 2 is a real exception ((1, 1, 1, 1, 2), Z = 5).
-* `Xi5.star_exc_attained`: equality for τ = 4s − 1 at (1, 1, s, 2s + 1, s + 1), Z = 4s² + τ odd and prime to s.
-* `Xi5.tau_hard_exc` (τ ≥ 3, ℓ prime, 4ℓ > τ² + 6τ + 1): `NoWitnessAt ℓ τ ∧ NoWitnessAtInv ℓ τ`, with
-  Brief 37's corollaries `tau_infinite_primes_no_small_witness_exc`, `tau_inv_…_exc`. The threshold
-  drops from (τ + 1)(3τ + 1)/4 ≈ 3τ²/4 to (τ² + 6τ + 1)/4 ≈ τ²/4, and is attained whenever τ ≡ 3 (mod 4)
-  and (τ² + 6τ + 1)/4 is prime (that prime is then exceptional for τ).
+**Audit list.** `Audit.lean` lists the main results of this section only. Dropped from it in Brief 72
+(the theorems all still exist with unchanged statements, and each is used in the proof of a result that
+is still audited, checked mechanically, so `#print axioms` still covers them): proof steps of the (★) bounds and of
+the exceptional bound, intermediate packaging (`TauOKG` projections, `Entry` lemmas, the halves
+of the ℓ = 2, 3 iff statements), and the family-class forms of the square case:
+`star_a_le`, `star_c_le`, `star_b_le`, `abL_shape_large`, `tau_large_not_in_abL`, `tau_large_inv_not_in_abL`, `noWitnessAt_large`, `noWitnessAtInv_large`, `star_jD`, `star_c_le_small`, `star_c_le_big`, `starFree_not_mem`, `sharp_starFree`, `star_jc_le`, `star_mg`, `exc_case_j1_big`, `exc_poly_mu1`, `exc_case_mu2`, `exc_starFree`, `star_not_square`, `star_false_of_sq`, `sq_not_in_abL`, `sq_inv_not_in_abL`, `noWitnessAt_of_sqrt`, `sqrt_pow_odd`, `sqrt_pow_two`, `three_hard`, `two_hard`, `three_covered`, `two_covered_3mod4`, `two_covered_5mod8`, `star_Z_memG`, `not_pow_of_exCheckC`, `TauOKG.noWitnessAt`, `TauOKG.noWitnessAtInv`, `TauOKG.infinite_primes`, `Entry.zs_iff`, `Entry.exc_iff`, `zlists_tauOKG`, `exc_not_noWitnessAt`, `exc_not_noWitnessAtInv`, `hard_of_not_exc`. Added: `zExc_small`.
 
 ## (H_e) and the half-dimensional sieve: conditional statements (`Optimality/CondHe.lean`, brief 56; `Optimality/HalfSieve.lean`, brief 61)
 

@@ -7,6 +7,11 @@ import Xi5.TwoHard
 2⁻¹ at ℓ, 1 at every other prime) lie in no type-ab family class (II1; I4; I2 with ℓ ∤ f), hence
 in no witness class. Here the same is done for τ = 3, 5 and 13.
 
+**Since Brief 72** the per-τ checks below were removed and the named per-τ theorems moved, with the
+same names and statements, to `Xi5/SmallTau.lean`, where they are corollaries of brief 58's τ ≤ 100
+table. This file keeps the general machinery (`star_bounds13`, `starZCheck`, `exCheck`, `TauOK`,
+`tau_not_in_witness`, …), the lists and the `star_sols*` solutions as data.
+
 **Steps.**
 
 1. `abL_shape` (TwoHard) reduces a type-ab class at ℓ through ξ_ℓ(τ) or ξ_ℓ(τ⁻¹) to a solution of
@@ -358,24 +363,12 @@ theorem tau_inv_not_in_witness {τ ℓ : ℕ} {Zs E : List ℕ} (h : TauOK τ �
     (fun a b e ha hb he hD => tau_inv_not_in_abL h (Fam.I4 a b e) ⟨ha, hb, he⟩ trivial n
       (hn.of_dvd hM.ne' hD)) w
 
-/-! ## The three targets -/
+/-! ## The lists for τ = 3, 5, 13 (data; the named results are in `Xi5/SmallTau.lean`) -/
 
 /-- The possible Z for τ = 3, 5, 13. -/
 def Zs3 : List ℕ := [2, 5, 7, 10]
 def Zs5 : List ℕ := [2, 3, 6, 7, 8, 12]
 def Zs13 : List ℕ := [2, 5, 7, 8, 10, 14, 15, 18, 20, 28, 30, 40, 56]
-
-/-- The primes with a power ℓ^t, t ≥ 1, in the lists. -/
-def E3 : List ℕ := [2, 5, 7]
-def E5 : List ℕ := [2, 3, 7]
-def E13 : List ℕ := [2, 5, 7]
-
-theorem starZCheck3 : starZCheck 3 Zs3 = true := by decide +kernel
-theorem starZCheck5 : starZCheck 5 Zs5 = true := by decide +kernel
-theorem starZCheck13 : starZCheck 13 Zs13 = true := by decide +kernel
-theorem exCheck3 : exCheck 128 Zs3 E3 = true := by decide +kernel
-theorem exCheck5 : exCheck 128 Zs5 E5 = true := by decide +kernel
-theorem exCheck13 : exCheck 128 Zs13 E13 = true := by decide +kernel
 
 /-- Each listed Z occurs: (μ, k, a, b, c) solves (★) with a + τc = Zμ. (So the lists are exact.) -/
 def isSol (τ : ℕ) (s : ℕ × ℕ × ℕ × ℕ × ℕ × ℕ) : Bool :=
@@ -393,97 +386,4 @@ theorem star_sols13 : ([(7,1,1,1,1,2), (3,1,2,1,1,5), (2,2,1,2,1,7), (2,1,3,1,1,
     (1,2,2,1,2,28), (1,1,4,3,2,30), (2,1,2,1,6,40), (1,1,4,1,4,56)] :
     List (ℕ × ℕ × ℕ × ℕ × ℕ × ℕ)).all (isSol 13) = true := by decide
 
-theorem tauOK3 {ℓ : ℕ} (hℓ : ℓ.Prime) (h11 : 11 ≤ ℓ) : TauOK 3 ℓ Zs3 E3 :=
-  ⟨by norm_num, starZCheck3, by decide, exCheck3, hℓ,
-    fun h => by have := Nat.le_of_dvd (by norm_num) h; omega,
-    fun h => by have := Nat.le_of_dvd (by norm_num) h; omega,
-    by simp [E3]; omega⟩
-
-theorem tauOK5 {ℓ : ℕ} (hℓ : ℓ.Prime) (h11 : 11 ≤ ℓ) : TauOK 5 ℓ Zs5 E5 :=
-  ⟨by norm_num, starZCheck5, by decide, exCheck5, hℓ,
-    fun h => by have := Nat.le_of_dvd (by norm_num) h; omega,
-    fun h => by have := Nat.le_of_dvd (by norm_num) h; omega,
-    by simp [E5]; omega⟩
-
-theorem tauOK13 {ℓ : ℕ} (hℓ : ℓ.Prime) (h2 : ℓ ≠ 2) (h5 : ℓ ≠ 5) (h7 : ℓ ≠ 7) (h13 : ℓ ≠ 13) :
-    TauOK 13 ℓ Zs13 E13 :=
-  ⟨le_refl 13, starZCheck13, by decide, exCheck13, hℓ,
-    fun h => h2 ((Nat.prime_dvd_prime_iff_eq hℓ Nat.prime_two).mp
-      (hℓ.dvd_of_dvd_pow (show ℓ ∣ 2 ^ 2 by norm_num; exact h))),
-    fun h => h13 ((Nat.prime_dvd_prime_iff_eq hℓ (by norm_num)).mp h),
-    by simp [E13]; omega⟩
-
-/-! ### τ = 3: every prime ℓ ≥ 11 -/
-
-/-- **3 is hard at every prime ℓ ≥ 11** (family classes). -/
-theorem three_not_in_abL {ℓ : ℕ} (hℓ : ℓ.Prime) (h11 : 11 ≤ ℓ) (F : Fam) (hF : F.Pos)
-    (hab : F.IsABL ℓ) (n : ℕ) (hn : AgreesL ℓ 3 F.modulus n) : ¬ F.Mem n :=
-  tau_not_in_abL (tauOK3 hℓ h11) F hF hab n hn
-
-theorem three_inv_not_in_abL {ℓ : ℕ} (hℓ : ℓ.Prime) (h11 : 11 ≤ ℓ) (F : Fam) (hF : F.Pos)
-    (hab : F.IsABL ℓ) (n : ℕ) (hn : AgreesInvL ℓ 3 F.modulus n) : ¬ F.Mem n :=
-  tau_inv_not_in_abL (tauOK3 hℓ h11) F hF hab n hn
-
-/-- **3 is hard at every prime ℓ ≥ 11**: no witness passes `witOK` on the class of a number that
-agrees with ξ_ℓ(3) modulo M. -/
-theorem three_not_in_witness {ℓ : ℕ} (hℓ : ℓ.Prime) (h11 : 11 ≤ ℓ) {M n : ℕ} (hM : 0 < M)
-    (hn : AgreesL ℓ 3 M n) (w : Wit) : witOK (n % M) M w = false :=
-  tau_not_in_witness (tauOK3 hℓ h11) hM hn w
-
-theorem three_inv_not_in_witness {ℓ : ℕ} (hℓ : ℓ.Prime) (h11 : 11 ≤ ℓ) {M n : ℕ} (hM : 0 < M)
-    (hn : AgreesInvL ℓ 3 M n) (w : Wit) : witOK (n % M) M w = false :=
-  tau_inv_not_in_witness (tauOK3 hℓ h11) hM hn w
-
-/-! ### τ = 5: every prime ℓ ≥ 11 -/
-
-theorem five_not_in_abL {ℓ : ℕ} (hℓ : ℓ.Prime) (h11 : 11 ≤ ℓ) (F : Fam) (hF : F.Pos)
-    (hab : F.IsABL ℓ) (n : ℕ) (hn : AgreesL ℓ 5 F.modulus n) : ¬ F.Mem n :=
-  tau_not_in_abL (tauOK5 hℓ h11) F hF hab n hn
-
-theorem five_inv_not_in_abL {ℓ : ℕ} (hℓ : ℓ.Prime) (h11 : 11 ≤ ℓ) (F : Fam) (hF : F.Pos)
-    (hab : F.IsABL ℓ) (n : ℕ) (hn : AgreesInvL ℓ 5 F.modulus n) : ¬ F.Mem n :=
-  tau_inv_not_in_abL (tauOK5 hℓ h11) F hF hab n hn
-
-/-- **5 is hard at every prime ℓ ≥ 11** (witnesses). -/
-theorem five_not_in_witness {ℓ : ℕ} (hℓ : ℓ.Prime) (h11 : 11 ≤ ℓ) {M n : ℕ} (hM : 0 < M)
-    (hn : AgreesL ℓ 5 M n) (w : Wit) : witOK (n % M) M w = false :=
-  tau_not_in_witness (tauOK5 hℓ h11) hM hn w
-
-theorem five_inv_not_in_witness {ℓ : ℕ} (hℓ : ℓ.Prime) (h11 : 11 ≤ ℓ) {M n : ℕ} (hM : 0 < M)
-    (hn : AgreesInvL ℓ 5 M n) (w : Wit) : witOK (n % M) M w = false :=
-  tau_inv_not_in_witness (tauOK5 hℓ h11) hM hn w
-
-/-! ### τ = 13: every prime ℓ ∉ {2, 5, 7, 13} (ℓ = 3 included) -/
-
-theorem thirteen_not_in_abL {ℓ : ℕ} (hℓ : ℓ.Prime) (h2 : ℓ ≠ 2) (h5 : ℓ ≠ 5) (h7 : ℓ ≠ 7)
-    (h13 : ℓ ≠ 13) (F : Fam) (hF : F.Pos) (hab : F.IsABL ℓ) (n : ℕ)
-    (hn : AgreesL ℓ 13 F.modulus n) : ¬ F.Mem n :=
-  tau_not_in_abL (tauOK13 hℓ h2 h5 h7 h13) F hF hab n hn
-
-theorem thirteen_inv_not_in_abL {ℓ : ℕ} (hℓ : ℓ.Prime) (h2 : ℓ ≠ 2) (h5 : ℓ ≠ 5) (h7 : ℓ ≠ 7)
-    (h13 : ℓ ≠ 13) (F : Fam) (hF : F.Pos) (hab : F.IsABL ℓ) (n : ℕ)
-    (hn : AgreesInvL ℓ 13 F.modulus n) : ¬ F.Mem n :=
-  tau_inv_not_in_abL (tauOK13 hℓ h2 h5 h7 h13) F hF hab n hn
-
-/-- **13 is hard at every prime ℓ ∉ {2, 5, 7, 13}** (witnesses). -/
-theorem thirteen_not_in_witness {ℓ : ℕ} (hℓ : ℓ.Prime) (h2 : ℓ ≠ 2) (h5 : ℓ ≠ 5) (h7 : ℓ ≠ 7)
-    (h13 : ℓ ≠ 13) {M n : ℕ} (hM : 0 < M) (hn : AgreesL ℓ 13 M n) (w : Wit) :
-    witOK (n % M) M w = false :=
-  tau_not_in_witness (tauOK13 hℓ h2 h5 h7 h13) hM hn w
-
-theorem thirteen_inv_not_in_witness {ℓ : ℕ} (hℓ : ℓ.Prime) (h2 : ℓ ≠ 2) (h5 : ℓ ≠ 5)
-    (h7 : ℓ ≠ 7) (h13 : ℓ ≠ 13) {M n : ℕ} (hM : 0 < M) (hn : AgreesInvL ℓ 13 M n) (w : Wit) :
-    witOK (n % M) M w = false :=
-  tau_inv_not_in_witness (tauOK13 hℓ h2 h5 h7 h13) hM hn w
-
 end Xi5
-
-#print axioms Xi5.three_not_in_witness
-#print axioms Xi5.three_inv_not_in_witness
-#print axioms Xi5.five_not_in_witness
-#print axioms Xi5.five_inv_not_in_witness
-#print axioms Xi5.thirteen_not_in_witness
-#print axioms Xi5.thirteen_inv_not_in_witness
-#print axioms Xi5.three_not_in_abL
-#print axioms Xi5.five_not_in_abL
-#print axioms Xi5.thirteen_not_in_abL

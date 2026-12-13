@@ -1,4 +1,4 @@
-import Xi5.HardResidues
+import Xi5.SmallTau
 
 /-!
 # The exceptional pairs for τ ≤ 13 are covered (brief 43)
@@ -124,13 +124,6 @@ theorem excPairs_rows : excPairs.all (fun p => excRows.any (fun x => x.τ == p.1
   decide +kernel
 
 /-! ## From the check to the class -/
-
-theorem factorization_powL_mul {ℓ j R : ℕ} (hℓ : ℓ.Prime) (hR : ¬ ℓ ∣ R) :
-    (ℓ ^ j * R).factorization ℓ = j := by
-  have hR0 : R ≠ 0 := by rintro rfl; exact hR (dvd_zero ℓ)
-  rw [Nat.factorization_mul (pow_ne_zero _ hℓ.ne_zero) hR0, Finsupp.add_apply,
-    hℓ.factorization_pow, Nat.factorization_eq_zero_of_not_dvd hR]
-  simp
 
 theorem prime_of_mem_list {ℓ : ℕ} (h : [5, 7, 11, 13, 17, 19, 23, 47].contains ℓ = true) :
     ℓ.Prime := by
