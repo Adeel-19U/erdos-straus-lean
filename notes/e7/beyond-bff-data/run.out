@@ -1,0 +1,24 @@
+$ python3 shearer_slab.py 4729725 11486475 218243025      (Theorem B, BFF's phi, each hub; mode I = no enlargement)
+218243025 II p1=3 Z(1)=0.027456 region      [other hubs: Z(1) < -9; mode I: -0.117]
+11486475  II p1=3 Z(1)=0.145833 region ;  4729725 II p1=3 Z(1)=0.208574 region
+$ python3 zcheck.py        (independent Z at N0)
+y = [14, 13, 5, 9, 11, 15, 17]; coefficients [1, -74978/69615, 404674/3828825, -131/109395]
+Z(1) = 105124/3828825 = 0.027455942750060396 ; min over 10^4-point grid = Z(1)
+$ python3 sanity.py ; python3 sanity2.py ; python3 sanity3.py
+all bounds <= exact minU (14 values, Brief 97) and <= greedy leftovers (945..45045); violations: 0
+mode I reproduces Brief 101's Shearer bounds 179 (945), 296 (1575), 719 (4725)
+$ ./enum_psi 218243025 1999999999 10000000 ; ./enum_psi 2000000000 20000000000 10000000
+1726 ; 17123   (1726 = count from enum_odd 2e9 + exact psi)
+$ python3 scan.py nd2e9.txt 218243025 2000000000      (exact; 92 s)
+tested 3649860; BFF I excl 3648134; of the rest: BFF II best-forest would excl 1694, BFF-Shearer excl 1720; survivors 6
+SURV 654729075 1091215125 1206079875 1527701175 1849322475 1964187225
+$ python3 general.py 218243025 654729075 1527701175 1849322475 1964187225   (rule search, exact certify)
+Z = 0.077014, 0.039179, 0.013159, 0.031944, 0.026241  all REGION-OK
+$ python3 scan2.py p2e10 ...   (float screen, [2e9, 2e10])
+{'II': 16997, 'T': 51, 'S': 65} survivors 10: 4583103525 5547967425 7638505875 13749310575 15058768725
+16643902275 16804712925 18602008425 18987143175 19860115275
+$ python3 cert.py plist.txt 218243025 4583103525 pass_2e9.txt pass_2e10.txt   (exact; 4 m 47 s)
+[218243025,4583103525): BFF I 0, certified BFF-Shearer 4148, failures 0; min Z 0.000109 at 2492565075 (II)
+$ python3 fibre_margin.py
+p=19 M=11486475: need minU(M) >= 1578847; middle-term form >= 609905; certified LB 173996; short x3.5
+(p = 17, 13, 11, 7: short x3.7, 4.5, 6.3, 4.4)
