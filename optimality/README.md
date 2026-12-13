@@ -457,3 +457,22 @@ Square side: `noWitnessAt_of_sqrt` (a square of a unit mod M is not solvable by 
 `Squares.lean`, while a witness class is, `Bridge.lean`), with square roots modulo every power from
 Mathlib's Hensel lemma (`sqrt_pow_odd`, `sqrt_pow_two`). By-product: `square_hard_odd`, every non-zero
 square τ mod an odd prime ℓ is hard at ℓ. `small_tau_two_three` lists τ ≤ 13.
+
+## The sharp bound for (★) (`Xi5/SharpBound.lean`, brief 59)
+
+With j = 4μka − τ ≥ 1 and D = jb − μ ≥ 1, every solution of (★) has c·D = a(μ + b) (`star_jD`), and a
+four-case analysis (j ≤ μ; j > μ with μ ≥ 2; μ = 1 with j = 2 or j ≥ 3) gives
+
+* `Xi5.star_sharp`: 4(a + τc) ≤ μ(τ + 1)(3τ + 1), so **4Z ≤ (τ + 1)(3τ + 1)** (`star_Z_sharp`).
+  Attained for every τ ≡ 3 (mod 4) by (μ, k, a, b, c) = (1, 1, s, 2, 3s), τ = 4s − 1
+  (`star_sharp_attained`): this is the exact maximum of the Z-list for those τ.
+* `Xi5.star_sharp_ne3`: if τ ≢ 3 (mod 4), 4(a + τc) ≤ μ(τ + 2)(2τ + 1); attained for τ ≡ 2 (mod 4)
+  by (1, 1, s, 1, 2s), τ = 4s − 2 (`star_sharp_ne3_attained`).
+* `Xi5.tau_hard_sharp` (τ ≥ 1, ℓ prime, 4ℓ > (τ + 1)(3τ + 1)): `NoWitnessAt ℓ τ ∧ NoWitnessAtInv ℓ τ`,
+  and Brief 37's corollaries `tau_infinite_primes_no_small_witness_sharp`, `tau_inv_…_sharp`.
+  The threshold drops from τ(4τ + 1) ≈ 4τ² to (τ + 1)(3τ + 1)/4 ≈ 3τ²/4.
+* `Xi5.hard_of_starFree`: the chain (★) → family classes → witnesses for any hypothesis
+  `StarFree τ ℓ` (no solution has Z a power of ℓ), so a later bound on prime-power Z plugs in directly.
+
+The largest *prime power* in the Z-list is smaller, (τ² + 6τ + 1)/4 for τ ≡ 3 (mod 4) (paper proof for
+odd Z prime to a in `notes/sharp-bound.md` on research-notes; not in Lean).
