@@ -427,13 +427,29 @@ as `StarZ` in `ZLists.lean`).
   ξ_ℓ(τ) and ξ_ℓ(τ⁻¹) lie in witness classes: ¬`NoWitnessAt ℓ τ` and ¬`NoWitnessAtInv ℓ τ`. The
   witnesses are explicit: Type II (2, a, Zb, 4abk − 1) at modulus 4abZ (`star_witOK`; note
   c·(4abk − 1) = a + Zb) and Type I (1, a, Zb, c) at modulus 4abcZ (`star_witOK_inv`; a + Zb + c = 4abck).
-  So `hard_of_starFree` is exact, solution by solution, except at solutions with ℓ ∣ 4abc.
+  So `hard_of_starFree` is exact, solution by solution, except at solutions with ℓ ∣ 4abc; for odd
+  ℓ ∤ τ there are none (`star_coprime`, brief 79, below).
 * `Xi5.nonsq_classA` (**Theorem 2**): if τ ≡ 2, 3 (mod 4), τ ≡ 5 (mod 8) or τ ≡ 8, 12 (mod 16), there is
   a prime ℓ with `ExcCovered τ ℓ`: ℓ odd, ℓ ≤ 2τ + 1, ℓ ∤ τ, `StarZL τ ℓ`, ¬`StarFree τ ℓ`,
   ¬`NoWitnessAt ℓ τ` and ¬`NoWitnessAtInv ℓ τ`. The prime is a factor ≡ 3 (mod 4) of τ + 1 (or of
   (τ + 1)/2), resp. ≡ 5, 7 (mod 8) of 2τ + 1 or τ/2 + 1, found with the quadratic characters χ₄ and
   χ₈' (`exists_prime_dvd_neg_one`); pairs (a, c) = (1, 1), (1, 2), (2, 1).
 
-Not in Lean: the remaining classes τ ≡ 1 (mod 8), 4 (mod 16), 0 (mod 16) (open; Brief 68), and the
-covering conclusion at solutions with ℓ ∣ 4abc (none occur in Theorem 2). Covering method only, not
-the conjecture.
+Not in Lean: the remaining classes τ ≡ 1 (mod 8), 4 (mod 16), 0 (mod 16) (open; Brief 68). Covering
+method only, not the conjecture.
+
+## Exceptional = covered at every odd prime (`Xi5/StarCoveredAll.lean`, brief 79)
+
+* `Xi5.star_coprime`: for an odd prime ℓ ∤ τ, **every** solution of (★) with a + τc = μℓ^t, t ≥ 1, has
+  ℓ ∤ 4abc. If ℓ ∣ c then ℓ ∣ a, and dividing by ℓ gives the solution (μ, kℓ, a/ℓ, b, c/ℓ) at ℓ^(t−1)
+  (`star_descend`): impossible by size for t = 1 (`star_no_one`), and for t ≥ 2 `star_nonres` would make
+  both t and t − 1 odd. If ℓ ∣ b then ℓ ∣ a + c and ℓ ∣ a + τc, so τ ≡ 1 (mod ℓ), a residue, against
+  `star_nonres`.
+* `Xi5.covered_of_not_starFree`: so for odd primes ℓ ∤ τ, ¬`StarFree τ ℓ` (some ℓ^t in the Z-list)
+  gives ¬`NoWitnessAt ℓ τ` and ¬`NoWitnessAtInv ℓ τ` via `star_covered`, with its explicit witnesses.
+* `Xi5.noWitnessAt_iff_starFree`, `Xi5.noWitnessAtInv_iff_starFree`: with `hard_of_starFree`, for every
+  odd prime ℓ ∤ τ and every τ, ξ_ℓ(τ) (resp. ξ_ℓ(τ⁻¹)) is in no witness class **iff** no ℓ^t (t ≥ 1) is
+  in the Z-list of τ. "Exceptional" and "covered" are the same thing. (Checked on Brief 46's data first:
+  for τ ≤ 200 none of the 1,642 exceptional pairs, and no solution at all, has ℓ ∣ abc; computed.)
+
+Covering method only, not the conjecture.

@@ -288,6 +288,10 @@ target. -/
 #print axioms Xi5.star_not_noWitnessAt
 #print axioms Xi5.star_not_noWitnessAtInv
 #print axioms Xi5.star_covered
+#print axioms Xi5.star_coprime
+#print axioms Xi5.covered_of_not_starFree
+#print axioms Xi5.noWitnessAt_iff_starFree
+#print axioms Xi5.noWitnessAtInv_iff_starFree
 #print axioms Xi5.exists_prime_dvd_neg_one
 #print axioms Xi5.exists_prime_three_mod_four
 #print axioms Xi5.exists_prime_five_seven_mod_eight
