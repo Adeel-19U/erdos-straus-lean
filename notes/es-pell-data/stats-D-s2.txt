@@ -1,0 +1,14 @@
+divisor-source test (a*d | Q-value of CF(sqrt p), e | a+d): primes 0, (a,d,e) tested 0, witnesses 0
+oracle  primes  cands  split%  jac+%  hitII ctrlII  excessII [95% CI]      hitI  ctrlI  excessI [95% CI]
+A none
+A2 none
+B none
+C none
+D1       2996  14843  100.0  100.0  0.247 0.246 +0.0008 [-0.0006,+0.0023]  0.279 0.280 -0.0005 [-0.0020,+0.0012]
+D2       2313   4991   52.3   55.5  0.320 0.324 -0.0042 [-0.0097,+0.0018]  0.248 0.252 -0.0039 [-0.0099,+0.0012]
+D3       2705   7066   56.6   60.4  0.323 0.325 -0.0020 [-0.0063,+0.0016]  0.274 0.275 -0.0014 [-0.0055,+0.0022]
+F        2996  26836   82.7   85.1  0.237 0.236 +0.0005 [-0.0008,+0.0019]  0.243 0.241 +0.0012 [-0.0003,+0.0027]
+
+pooled by allsplit flag (e every prime factor split in Q(sqrt p)):
+ split=1: n=43658 hitII 0.251 ctrlII 0.251 hitI 0.283 ctrlI 0.283
+ split=0: n=10078 hitII 0.291 ctrlII 0.294 hitI 0.145 ctrlI 0.147
