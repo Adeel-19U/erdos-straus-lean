@@ -313,6 +313,106 @@ theorem BOK.of_box {P M : ℕ} {ok : ℕ → Bool} (hM : 2 * P + 1 < 4 * M)
   have : d ≤ (2 * P + 1) / (4 * m) := (Nat.le_div_iff_mul_le (by omega)).mpr (by linarith)
   omega
 
+/-! ### The faster B check (Brief 70)
+
+`bOne P ok m d` can fail `ok` only when 4m²d mod P is one of the residues `R` that `ok`
+rejects. If c = 4m² mod P is a unit with inverse u, those d are d ≡ r·u (mod P), r ∈ R; for
+d < P that is d = r·u mod P. So one inverse per m replaces the loop over d: `bRow` checks that
+each such d is out of range or passes `deepB`. If q ∣ c (q = 17, q ∣ P) no residue in `R` is
+reached at all. The inverse u is computed by Hensel lifting from mod q (`invH`) and never
+trusted: `bRow` checks c·u ≡ 1 (mod P). `bRowF` is the copy in the kernel's primitive
+operations (`bRowF_eq`); the generated files run `row`, its unrolled form at one level, through
+`bRows_sound` (equal to `bRowF` by `rfl`, `row_eq` in `L<j>Ok`). Rows with only one or two d
+(large m) still use the old per-(m, d) loop. -/
+
+/-- The residue test that rejects exactly the residues in `R` (`ok_mem` in the generated
+`L<j>Ok` files shows that the generated `ok` rejects nothing else). -/
+def okOf (R : List ℕ) (v : ℕ) : Bool := R.all fun r => !Nat.beq v r
+
+theorem mem_of_okOf {R : List ℕ} {v : ℕ} (h : okOf R v = false) : v ∈ R := by
+  simpa [okOf] using h
+
+/-- One Newton step for the inverse of c mod P. -/
+def newt (P c u : ℕ) : ℕ := u * (P + 2 - c * u % P) % P
+
+/-- A candidate inverse of c mod P = q^j (j ≤ 8, q prime): Fermat mod q, then three Newton steps.
+Nothing depends on it being right; `bRow` checks it. -/
+def invH (P q c : ℕ) : ℕ := newt P c (newt P c (newt P c ((c % q) ^ (q - 2) % q)))
+
+/-- The B checks at one m, for all d < L at once. -/
+def bRow (P q : ℕ) (R : List ℕ) (L m : ℕ) : Bool :=
+  (4 * m * m % P % q == 0) ||
+    (L ≤ P && 4 * m * m % P * invH P q (4 * m * m % P) % P == 1 &&
+      R.all fun r => L ≤ r * invH P q (4 * m * m % P) % P || deepB P m (r * invH P q (4 * m * m % P) % P))
+
+/-- `List.all` written with the recursor (for the kernel). -/
+def allL (p : ℕ → Bool) (l : List ℕ) : Bool := @List.rec ℕ (fun _ => Bool) true (fun h _ r => p h && r) l
+
+theorem allL_eq (p : ℕ → Bool) (l : List ℕ) : allL p l = l.all p := by
+  induction l with
+  | nil => rfl
+  | cons h t ih => simp only [List.all_cons, ← ih]; rfl
+
+def newtF (P c u : ℕ) : ℕ := Nat.mod (Nat.mul u (Nat.sub (Nat.add P 2) (Nat.mod (Nat.mul c u) P))) P
+
+def invHF (P q c : ℕ) : ℕ :=
+  newtF P c (newtF P c (newtF P c (Nat.mod (Nat.pow (Nat.mod c q) (Nat.sub q 2)) q)))
+
+def bRowF2 (P q : ℕ) (R : List ℕ) (L m c : ℕ) : Bool :=
+  (fun u => Nat.beq (Nat.mod c q) 0 ||
+    (Nat.ble L P && Nat.beq (Nat.mod (Nat.mul c u) P) 1 &&
+      allL (fun r => Nat.ble L (Nat.mod (Nat.mul r u) P) || deepB P m (Nat.mod (Nat.mul r u) P)) R))
+  (invHF P q c)
+
+def bRowF (P q : ℕ) (R : List ℕ) (L m : ℕ) : Bool :=
+  bRowF2 P q R L m (Nat.mod (Nat.mul (Nat.mul 4 m) m) P)
+
+theorem bRowF_eq (P q : ℕ) (R : List ℕ) (L m : ℕ) : bRowF P q R L m = bRow P q R L m := by
+  simp only [bRowF, bRowF2, allL_eq]
+  rfl
+
+theorem bRow_sound {P q : ℕ} {R : List ℕ} {ok : ℕ → Bool} {L m d : ℕ}
+    (hqP : q ∣ P) (hR : ∀ r ∈ R, ¬ q ∣ r) (hok : ∀ v, ok v = false → v ∈ R)
+    (hrow : bRow P q R L m = true) (hd : d < L) : bOne P ok m d = true := by
+  unfold bOne
+  cases hv : ok (4 * m * m * d % P) with
+  | true => rfl
+  | false =>
+    have hvR := hok _ hv
+    simp only [Bool.false_or]
+    unfold bRow at hrow
+    simp only [Bool.or_eq_true, beq_iff_eq, Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true] at hrow
+    rcases hrow with h17 | ⟨⟨hLP, hinv⟩, hall⟩
+    · exfalso
+      apply hR _ hvR
+      have h1 : q ∣ 4 * m * m % P := Nat.dvd_of_mod_eq_zero h17
+      have h2 : q ∣ 4 * m * m := (Nat.dvd_mod_iff hqP).mp h1
+      have h3 : q ∣ 4 * m * m * d := Dvd.dvd.mul_right h2 d
+      exact (Nat.dvd_mod_iff hqP).mpr h3
+    · set u := invH P q (4 * m * m % P)
+      have key : 4 * m * m * d % P * u % P = d := by
+        have hdP : d < P := lt_of_lt_of_le hd hLP
+        have e3 : 4 * m * m * u % P = 1 := by rw [← Nat.mod_mul_mod]; exact hinv
+        calc 4 * m * m * d % P * u % P = 4 * m * m * u * d % P := by
+                rw [Nat.mod_mul_mod]; ring_nf
+          _ = 4 * m * m * u % P * d % P := (Nat.mod_mul_mod _ _ _).symm
+          _ = d := by rw [e3, Nat.one_mul, Nat.mod_eq_of_lt hdP]
+      have := hall _ hvR
+      rw [key] at this
+      rcases this with h | h
+      · omega
+      · exact h
+
+/-- A box of B checks from `bRowF` rows (all d at once for each m). -/
+theorem bRows_sound {P q : ℕ} {R : List ℕ} {ok : ℕ → Bool} {lim : ℕ → ℕ} {a0 a1 t0 t1 : ℕ}
+    (hqP : q ∣ P) (hR : ∀ r ∈ R, ¬ q ∣ r) (hok : ∀ v, ok v = false → v ∈ R)
+    (h : allBelow (a1 - a0) (fun i => bRowF P q R (lim (a0 + i)) (a0 + i)) = true) :
+    Box (fun m d => d < lim m → bOne P ok m d = true) a0 a1 t0 t1 := by
+  intro m d ha0 ha1 _ _ hl
+  have := allBelow_spec h (m - a0) (by omega)
+  rw [Nat.add_sub_cancel' ha0, bRowF_eq] at this
+  exact bRow_sound hqP hR hok this hl
+
 /-- The B core: no a, d, w, g ≥ 1 with 4adw = Pg + 1, g ∣ a + w and P ∣ τ + 4a²d, once the B
 checks pass and `ok` rejects −τ and −τ' (τ' an inverse of τ mod P). -/
 theorem b_core {P : ℕ} {ok : ℕ → Bool} (hP : 0 < P) (hok : BOK P ok) {τ τ' : ℕ}
