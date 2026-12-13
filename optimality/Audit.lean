@@ -123,3 +123,12 @@ target. -/
 #print axioms Xi5.thirteen_inv_not_in_witness
 #print axioms Xi5.tau_not_in_witness
 #print axioms Xi5.tau_inv_not_in_witness
+#print axioms Xi5.star_jacobi_Z
+#print axioms Xi5.star_nonres
+#print axioms Xi5.star_not_square
+#print axioms Xi5.star_false_of_sq
+#print axioms Xi5.sq_not_in_abL
+#print axioms Xi5.sq_inv_not_in_abL
+#print axioms Xi5.sq_not_in_witness
+#print axioms Xi5.sq_inv_not_in_witness
+#print axioms Xi5.square_not_in_witness
