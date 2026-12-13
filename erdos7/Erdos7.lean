@@ -29,3 +29,4 @@ import Erdos7.SlabN0
 import Erdos7.SlabRange
 import Erdos7.SlabLeafList
 import Erdos7.SlabRangeCert
+import Erdos7.Families
