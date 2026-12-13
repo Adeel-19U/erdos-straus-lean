@@ -1,0 +1,18 @@
+== k6-rand.tsv: 303 primes; per bucket: sum S / sum MJ / sum Mfull / sum MT / sum LB, ratio S/MT; primes with S_bucket = 0; min over primes of MT
+  e in [3,100)   : S    11804  MJ   12127.7  Mfull   12112.9  MT   11863.8  LB   157.6  S/MJ 0.973 S/MT 0.995;  S=0 for 0 primes; min MT 16.58, min LB 0.13
+  e in [100,300) : S     3764  MJ    4339.3  Mfull    4317.9  MT    3982.7  LB    93.4  S/MJ 0.867 S/MT 0.945;  S=0 for 0 primes; min MT 7.48, min LB 0.12
+  e in [300,1e3) : S     3985  MJ    4832.8  Mfull    4781.8  MT    4232.8  LB   106.8  S/MJ 0.825 S/MT 0.941;  S=0 for 0 primes; min MT 10.39, min LB 0.24
+  e in [1e3,3e3) : S     3363  MJ    4485.9  Mfull    4435.6  MT    3732.3  LB   102.8  S/MJ 0.750 S/MT 0.901;  S=0 for 0 primes; min MT 10.32, min LB 0.27
+  e in [3e3,1e4) : S     3465  MJ    5055.9  Mfull    4994.6  MT    3986.2  LB   115.3  S/MJ 0.685 S/MT 0.869;  S=0 for 0 primes; min MT 11.71, min LB 0.33
+  e in [1e4,3e4) : S     2855  MJ    4734.8  Mfull    4672.4  MT    3532.2  LB   106.3  S/MJ 0.603 S/MT 0.808;  S=0 for 0 primes; min MT 10.73, min LB 0.33
+  e in [3e4,1e5) : S     2923  MJ    5312.6  Mfull    5243.4  MT    3744.2  LB   117.3  S/MJ 0.550 S/MT 0.781;  S=0 for 0 primes; min MT 11.45, min LB 0.37
+  all e <= 1e5: min S 59, median S 105; min MT 90.1; min LB 1.83, median LB 2.64
+== k6-hard.tsv: 150 primes; per bucket: sum S / sum MJ / sum Mfull / sum MT / sum LB, ratio S/MT; primes with S_bucket = 0; min over primes of MT
+  e in [3,100)   : S     1291  MJ    2462.6  Mfull    2464.0  MT    2401.7  LB    40.1  S/MJ 0.524 S/MT 0.538;  S=0 for 0 primes; min MT 7.52, min LB 0.02
+  e in [100,300) : S     1422  MJ    1934.8  Mfull    1933.2  MT    1830.5  LB    34.7  S/MJ 0.735 S/MT 0.777;  S=0 for 0 primes; min MT 6.64, min LB 0.10
+  e in [300,1e3) : S     1699  MJ    2290.2  Mfull    2278.7  MT    2094.6  LB    44.5  S/MJ 0.742 S/MT 0.811;  S=0 for 0 primes; min MT 9.89, min LB 0.19
+  e in [1e3,3e3) : S     1494  MJ    2162.4  Mfull    2142.7  MT    1896.2  LB    45.5  S/MJ 0.691 S/MT 0.788;  S=0 for 0 primes; min MT 10.08, min LB 0.22
+  e in [3e3,1e4) : S     1622  MJ    2430.9  Mfull    2401.8  MT    2029.9  LB    53.7  S/MJ 0.667 S/MT 0.799;  S=0 for 0 primes; min MT 11.34, min LB 0.31
+  e in [1e4,3e4) : S     1335  MJ    2284.2  Mfull    2253.7  MT    1812.4  LB    50.8  S/MJ 0.584 S/MT 0.737;  S=0 for 0 primes; min MT 10.78, min LB 0.30
+  e in [3e4,1e5) : S     1349  MJ    2568.6  Mfull    2532.6  MT    1931.3  LB    56.9  S/MJ 0.525 S/MT 0.699;  S=0 for 0 primes; min MT 11.44, min LB 0.36
+  all e <= 1e5: min S 40, median S 68; min MT 74.9; min LB 1.53, median LB 2.12
