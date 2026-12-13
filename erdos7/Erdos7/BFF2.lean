@@ -497,6 +497,10 @@ theorem disjoint_image_of_injOn {f : ℕ → ℕ} {D s s' : Finset ℕ} (hf : Se
   rw [hf (hs' hx') (hs hx) hxx] at hx'
   exact disjoint_left.mp h hx hx'
 
+theorem card_filter_inst {p : ℕ → Prop} (s : Finset ℕ) (i1 i2 : DecidablePred p) :
+    (@filter _ p i1 s).card = (@filter _ p i2 s).card := by congr
+
+set_option maxHeartbeats 1000000 in
 /-- **BFF 1987, condition II** (Berger–Felzenbaum–Fraenkel, Acta Arith. 48 (1987) 73–79; our proof in the CRT
 picture, `notes/e7/bff.md` §1–§8, with the gap G1 filled for `3 ∉ {p₂,…,p₅}`). Let `S` cover `ℤ` with distinct odd
 moduli `> 1`, `L` its lcm, and `p₁ = lab 1, …, p₅ = lab 5` distinct primes of `L` with `p₂, …, p₅ ≠ 3`. Then
@@ -715,6 +719,206 @@ theorem bff2 (S : CongSys) (hS : S.Covers) (hA : S.Admissible) (hodd : S.OddModu
       exact prod_congr rfl fun p hp => by
         simp only [hBdef, hXb]
         rw [if_neg]; rintro ⟨rfl, h⟩; exact h2 ⟨hp, h⟩
-  sorry
+  -- the 10 pair-vertices of Figure 1
+  have hAB := fig1_lab_facts
+  set I : ℕ → Finset ℕ := fun v => {lab (fig1A v), lab (fig1B v)} with hIdef
+  have hIimg : ∀ v, I v = ({fig1A v, fig1B v} : Finset ℕ).image lab := fun v => by
+    simp [hIdef, image_insert, image_singleton]
+  have hVsub : ∀ v < 10, ({fig1A v, fig1B v} : Finset ℕ) ⊆ Icc 1 5 := fun v hv => by
+    intro i hi; rcases mem_insert.mp hi with rfl | hi
+    · exact (hAB v hv).1
+    · rw [mem_singleton.mp hi]; exact (hAB v hv).2.1
+  have hIP : ∀ v < 10, I v ⊆ P := fun v hv => by
+    rw [hIimg]; intro x hx
+    obtain ⟨i, hi, rfl⟩ := mem_image.mp hx
+    exact hlab i (hVsub v hv hi)
+  have hIinj : Set.InjOn I (range 10 : Finset ℕ) := by
+    intro v hv v' hv' h
+    have hv := mem_range.mp hv; have hv' := mem_range.mp hv'
+    apply fig1_vert_inj v hv v' hv'
+    rw [hIimg, hIimg] at h
+    exact image_eq_of_injOn hinj (hVsub v hv) (hVsub v' hv') h
+  have hIdisj : ∀ e ∈ fig1E, Disjoint (I e.1) (I e.2) := fun e he => by
+    rw [hIimg, hIimg]
+    exact disjoint_image_of_injOn hinj (hVsub _ (mem_range.mp (fig1E_mem e he).1))
+      (hVsub _ (mem_range.mp (fig1E_mem e he).2)) (fig1E_disj e he)
+  set zz : ℕ → ℚ := zLab L lab with hzz
+  have hUI : ∀ v < 10, Ubar L p₁ (I v) = zz (fig1A v) * zz (fig1B v) := by
+    intro v hv
+    obtain ⟨hA1, hB1, hlt, hB2⟩ := hAB v hv
+    have hne : lab (fig1A v) ≠ lab (fig1B v) := fun h => by
+      have := hinj (mem_coe.mpr hA1) (mem_coe.mpr hB1) h; omega
+    have hBp : lab (fig1B v) ≠ p₁ := fun h => hB2 (hinj (mem_coe.mpr hB1) (by simp) h)
+    have hcard : (I v).card = 2 := card_pair hne
+    have hBin : fig1B v ∈ Icc 2 5 := by simp only [mem_Icc] at hB1 ⊢; omega
+    have zB : zz (fig1B v) = zbarQ (lab (fig1B v)) (L.factorization (lab (fig1B v))) := by
+      simp [hzz, zLab, hB2, hBin]
+    have XB : Xbar L p₁ (lab (fig1B v)) = zbarQ (lab (fig1B v)) (L.factorization (lab (fig1B v))) := by
+      simp [Xbar, hBp]
+    unfold Ubar
+    rw [if_neg (by omega), zB]
+    by_cases ha : fig1A v = 1
+    · have hp1I : p₁ ∈ I v ∧ (I v).card = 2 := ⟨by simp [hIdef, ha, hp₁], hcard⟩
+      rw [if_pos hp1I]
+      have hIv : I v = {p₁, lab (fig1B v)} := by simp [hIdef, ha, hp₁]
+      rw [hIv, prod_pair (Ne.symm hBp), erase_insert (by simpa using Ne.symm hBp), prod_singleton, XB]
+      have : zz (fig1A v) = z1barQ p₁ (L.factorization p₁) := by simp [hzz, zLab, ha, hp₁]
+      rw [this]
+      have e3 : Xbar L p₁ p₁ = xbar p₁ (L.factorization p₁) := by simp [Xbar]
+      rw [e3]; ring
+    · have hAp : lab (fig1A v) ≠ p₁ := fun h => ha (hinj (mem_coe.mpr hA1) (by simp) h)
+      have hAin : fig1A v ∈ Icc 2 5 := by simp only [mem_Icc] at hA1 ⊢; omega
+      have hp1I : ¬ (p₁ ∈ I v ∧ (I v).card = 2) := by
+        rintro ⟨h, -⟩
+        simp only [hIdef, mem_insert, mem_singleton] at h
+        rcases h with h | h
+        · exact hAp h.symm
+        · exact hBp h.symm
+      rw [if_neg hp1I, sub_zero, prod_pair hne, XB]
+      have : zz (fig1A v) = zbarQ (lab (fig1A v)) (L.factorization (lab (fig1A v))) := by
+        simp [hzz, zLab, ha, hAin]
+      rw [this]; simp [Xbar, hAp]
+  -- the sets `R(I) ∩ 𝒮` and the rest
+  set Good : Fin S.n → Prop := fun j => ¬ Killed j with hGood
+  set Jv : ℕ → Finset (Fin S.n) := fun v => univ.filter (fun j => Good j ∧ (S.m j).primeFactors = I v)
+  set img := (range 10).image I with himg
+  set Jr : Finset (Fin S.n) := univ.filter (fun j => Good j ∧ (S.m j).primeFactors ∉ img)
+  obtain ⟨Rv, hRv⟩ : ∃ Rv : ℕ → Finset ℕ, ∀ v,
+      Rv v = (range L).filter (fun x => (∃ j ∈ Jv v, InClass (S.m j) (S.a j) x) ∧ InSlab Av L x) :=
+    ⟨_, fun _ => rfl⟩
+  obtain ⟨Rest, hRest⟩ : ∃ Rest : Finset ℕ,
+      Rest = (range L).filter (fun x => (∃ j ∈ Jr, InClass (S.m j) (S.a j) x) ∧ InSlab Av L x) :=
+    ⟨_, rfl⟩
+  have hcov : (range L).filter (InSlab Av L) ⊆ (range 10).biUnion Rv ∪ Rest := by
+    intro x hx
+    have hx' := mem_filter.mp hx
+    obtain ⟨j, hj⟩ := hS x
+    have hin : InClass (S.m j) (S.a j) x := hj
+    have hg : Good j := fun hk => hmiss j hk x hin hx'.2
+    rw [mem_union]
+    by_cases hi : (S.m j).primeFactors ∈ img
+    · left
+      obtain ⟨v, hv, hve⟩ := mem_image.mp hi
+      rw [mem_biUnion]
+      refine ⟨v, hv, ?_⟩
+      rw [hRv]
+      exact mem_filter.mpr ⟨hx'.1, ⟨j, mem_filter.mpr ⟨mem_univ _, hg, hve.symm⟩, hin⟩, hx'.2⟩
+    · right
+      rw [hRest]
+      exact mem_filter.mpr ⟨hx'.1, ⟨j, mem_filter.mpr ⟨mem_univ _, hg, hi⟩, hin⟩, hx'.2⟩
+  -- `|R_v| = tP · u_v`, `u_v ≤ ū_v`
+  set u : ℕ → ℚ := fun v => ((Rv v).card : ℚ) / tP with hudef
+  have hRvu : ∀ v, ((Rv v).card : ℚ) = tP * u v := fun v => (mul_div_cancel₀ _ htP.ne').symm
+  have hu0 : ∀ v ∈ range 10, 0 ≤ u v := fun v _ => div_nonneg (Nat.cast_nonneg _) htP.le
+  have hule : ∀ v ∈ range 10, u v ≤ zz (fig1A v) * zz (fig1B v) := by
+    intro v hv
+    have hv' := mem_range.mp hv
+    have h1 := card_union_class_slab_le Av hL hAv hσ S.m S.a (Jv v) (fun j _ => hmL j)
+    have h2 := hsupp (I v) (hIP v hv') (Jv v) (fun j hj => (mem_filter.mp hj).2)
+    rw [← hUI v hv']
+    simp only [hudef]
+    rw [div_le_iff₀ htP]
+    rw [hRv]
+    convert (h1.trans (mul_le_mul_of_nonneg_left h2 htP.le)).trans_eq (mul_comm _ _) using 2
+    exact card_filter_inst _ _ _
+  -- exact pair count on the edges
+  have hpair : ∀ e ∈ fig1E, (((Rv e.1 ∩ Rv e.2).card : ℚ)) = tP * (u e.1 * u e.2) := by
+    intro e he
+    have hper : ∀ v < 10, Periodic (Qt L (I v)) (fun x => ∃ j ∈ Jv v, InClass (S.m j) (S.a j) x) := by
+      intro v hv x
+      refine exists_congr fun j => and_congr_right fun hj => (inClass_periodic _ ?_) x
+      exact dvd_Qt hL (hmL j) (hIP v hv) (mem_filter.mp hj).2.2.le
+    have h1 := mem_range.mp (fig1E_mem e he).1
+    have h2 := mem_range.mp (fig1E_mem e he).2
+    have key := card_pair_slab Av hL hAv (hIP _ h1) (hIP _ h2) (hIdisj e he) (hper _ h1) (hper _ h2)
+    have hint : Rv e.1 ∩ Rv e.2 = (range L).filter (fun x => (∃ j ∈ Jv e.1, InClass (S.m j) (S.a j) x) ∧
+        (∃ j ∈ Jv e.2, InClass (S.m j) (S.a j) x) ∧ InSlab Av L x) := by
+      ext x; simp only [hRv, mem_inter, mem_filter]; tauto
+    rw [hint]
+    have kq : (((range L).filter (fun x => (∃ j ∈ Jv e.1, InClass (S.m j) (S.a j) x) ∧
+        (∃ j ∈ Jv e.2, InClass (S.m j) (S.a j) x) ∧ InSlab Av L x)).card : ℚ) * tP =
+        ((Rv e.1).card : ℚ) * (Rv e.2).card := by
+      rw [← hcardS, hRv, hRv]
+      have := congrArg (fun n : ℕ => (n : ℚ)) key
+      push_cast at this
+      convert this using 2
+      all_goals exact card_filter_inst _ _ _
+    rw [hRvu, hRvu] at kq
+    refine mul_right_cancel₀ htP.ne' (kq.trans ?_)
+    ring
+  -- the forest lemma on Figure 1
+  have hforest := fig1_union_card Rv
+  have hpi : ∑ v ∈ range 10, parentInter Rv fig1Par v = ∑ e ∈ fig1E, (Rv e.1 ∩ Rv e.2).card := by
+    simp [sum_range_succ, parentInter, fig1Par, fig1E]
+    ring
+  -- the rest
+  have hrest : ((Rest.card : ℚ)) ≤ tP * ∑ t ∈ P.powerset \ img, Ubar L p₁ t := by
+    have hr := card_union_class_slab_le Av hL hAv hσ S.m S.a Jr (fun j _ => hmL j)
+    rw [hRest]
+    refine (le_of_eq ?_).trans (hr.trans ?_)
+    · exact congrArg _ (card_filter_inst _ _ _)
+    apply mul_le_mul_of_nonneg_left _ htP.le
+    rw [← sum_fiberwise_of_maps_to (g := fun j => (S.m j).primeFactors) (t := P.powerset \ img)]
+    · apply sum_le_sum
+      intro t ht
+      exact hsupp t (mem_powerset.mp (mem_sdiff.mp ht).1) _ fun j hj =>
+        ⟨(mem_filter.mp (mem_filter.mp hj).1).2.1, (mem_filter.mp hj).2⟩
+    · intro j hj
+      exact mem_sdiff.mpr ⟨mem_powerset.mpr (hsuppP j), (mem_filter.mp hj).2.2⟩
+  -- 1 ≤ F(u) + rest
+  have hmain : 1 ≤ Fml (range 10) fig1E u + ∑ t ∈ P.powerset \ img, Ubar L p₁ t := by
+    have c1 : tP ≤ (((range 10).biUnion Rv).card : ℚ) + Rest.card := by
+      rw [← hcardS]; exact_mod_cast (card_le_card hcov).trans (card_union_le _ _)
+    have c2 : (((range 10).biUnion Rv).card : ℚ) + ∑ e ∈ fig1E, ((Rv e.1 ∩ Rv e.2).card : ℚ) ≤
+        ∑ v ∈ range 10, ((Rv v).card : ℚ) := by
+      rw [hpi] at hforest; exact_mod_cast hforest
+    rw [sum_congr rfl hpair, sum_congr rfl fun v _ => hRvu v, ← mul_sum, ← mul_sum] at c2
+    have c3 : tP ≤ tP * (Fml (range 10) fig1E u + ∑ t ∈ P.powerset \ img, Ubar L p₁ t) := by
+      unfold Fml; nlinarith
+    exact (le_mul_iff_one_le_right htP).mp (by simpa using c3)
+  -- G1 (note §7)
+  have hz : ∀ i, 0 ≤ zz i := by
+    intro i; simp only [hzz, zLab]; split_ifs with h1 h2
+    · exact hz10
+    · have hi5 : i ∈ Icc 1 5 := by simp only [mem_Icc] at h2 ⊢; omega
+      have hne : lab i ≠ p₁ := fun h => h1 (hinj (mem_coe.mpr hi5) (mem_coe.mpr (by decide : (1 : ℕ) ∈ Icc 1 5)) h)
+      have := hXb0 (lab i) (hlab i hi5)
+      simp only [hXb, Xbar, hne, ite_false] at this; exact this
+    · exact le_refl 0
+  have hz1 : zz 1 ≤ 1 / 3 := by
+    simp only [hzz, zLab, ite_true]
+    exact zbar_one_le_third _ (by exact_mod_cast hP3 p₁ hp₁P) _ (hs1 p₁ hp₁P)
+  have hzi : ∀ i ∈ Icc 2 5, zz i ≤ 1 / 2 := by
+    intro i hi
+    have h1 : i ≠ 1 := by simp only [mem_Icc] at hi; omega
+    have hP := hlab i (by simp only [mem_Icc] at hi ⊢; omega)
+    have h5 : 5 ≤ lab i := by
+      have := hP3 _ hP; have := h3 i hi
+      have hodd' : lab i ≠ 4 := fun h => by
+        have := (hPp _ hP); rw [h] at this; exact absurd this (by decide)
+      omega
+    simp only [hzz, zLab, h1, hi, ite_false, ite_true]
+    exact zbar_le_half _ (by exact_mod_cast h5) _
+  have hG1 := fig1_F_le zz hz hz1 (hzi 2 (by decide)) (hzi 3 (by decide)) (hzi 4 (by decide))
+    (hzi 5 (by decide)) u hu0 hule
+  -- the algebra (note §5, §8)
+  have hsumv : ∑ v ∈ range 10, zz (fig1A v) * zz (fig1B v) + ∑ t ∈ P.powerset \ img, Ubar L p₁ t =
+      g1N L p₁ - 1 := by
+    rw [← sum_Ubar L p₁ hp₁P]
+    have himgP : img ⊆ P.powerset := fun t ht => by
+      obtain ⟨v, hv, rfl⟩ := mem_image.mp ht; exact mem_powerset.mpr (hIP v (mem_range.mp hv))
+    rw [← sum_sdiff himgP, himg, sum_image hIinj, add_comm]
+    congr 1
+    exact sum_congr rfl fun v hv => (hUI v (mem_range.mp hv)).symm
+  have hedge : ∑ e ∈ fig1E, zz (fig1A e.1) * zz (fig1B e.1) * (zz (fig1A e.2) * zz (fig1B e.2)) =
+      zz 1 * (3 * zz 2 * zz 3 * zz 4 + 3 * zz 2 * zz 3 * zz 5 + 2 * zz 2 * zz 4 * zz 5 + zz 3 * zz 4 * zz 5) := by
+    simp [fig1E, fig1A, fig1B]; ring
+  unfold Fml at hG1
+  have hgoal : gN L lab = g1N L p₁ - zz 1 * (3 * zz 2 * zz 3 * zz 4 + 3 * zz 2 * zz 3 * zz 5 +
+      2 * zz 2 * zz 4 * zz 5 + zz 3 * zz 4 * zz 5) := rfl
+  rw [hgoal]
+  have hm := hmain
+  unfold Fml at hm
+  linarith
 
 end Erdos7
