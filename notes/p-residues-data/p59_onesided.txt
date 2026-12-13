@@ -1,0 +1,2 @@
+313 2,59 268 one-sided hits: [('II', 1, 2, 3, False), ('II', 5, 472, 159, False), ('I', 3, 472, 95, False), ('I', 1, 2, 3, False)]
+377 2,59 390 one-sided hits: [('II', 3, 472, 95, False), ('I', 1, 2, 3, False), ('II', 1, 2, 3, False), ('I', 5, 472, 159, False)]
