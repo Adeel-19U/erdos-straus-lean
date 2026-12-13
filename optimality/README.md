@@ -434,6 +434,32 @@ as `StarZ` in `ZLists.lean`).
   (τ + 1)/2), resp. ≡ 5, 7 (mod 8) of 2τ + 1 or τ/2 + 1, found with the quadratic characters χ₄ and
   χ₈' (`exists_prime_dvd_neg_one`); pairs (a, c) = (1, 1), (1, 2), (2, 1).
 
-Not in Lean: the remaining classes τ ≡ 1 (mod 8), 4 (mod 16), 0 (mod 16) (open; Brief 68), and the
-covering conclusion at solutions with ℓ ∣ 4abc (none occur in Theorem 2). Covering method only, not
-the conjecture.
+Not in Lean: the covering conclusion at solutions with ℓ ∣ 4abc (none occur in Theorem 2). Class B is
+partly covered by the next section. Covering method only, not the conjecture.
+
+## Class B: Lemma A, Theorem 4 and Corollary 5 of Brief 68 (`Xi5/NonSqB.lean`, brief 74)
+
+`ExcCov τ ℓ` is `ExcCovered τ ℓ` without the size bound: ℓ an odd prime, ℓ ∤ τ, `StarZL τ ℓ`,
+¬`StarFree τ ℓ`, ¬`NoWitnessAt ℓ τ`, ¬`NoWitnessAtInv ℓ τ` (the witnesses of `star_covered`).
+
+* `Xi5.lemmaA` (**Lemma A**): a, b, k ≥ 1, j + 1 = 4abk, c·j = bℓ + a, b ∣ a + c, ℓ an odd prime with
+  ℓ ∤ 4ab: every τ with ℓ ∣ τ + j has `ExcCov τ ℓ` (Lemma 1 data (a, c, (a + c)/b)). `lemmaA_inv`: the
+  same with ℓ ∣ jτ + 1 (pair (c, a)).
+* **The eleven full residues** r = p/q: every prime ℓ with (−pq/ℓ) = −1 and ℓ ∣ qτ + p has `ExcCov τ ℓ`
+  (`full_one`, `full_two`, `full_half`, `full_four`, `full_four_inv`, `full_three`, `full_three_inv`,
+  `full_seven`, `full_seven_inv`, `full_fifteen`, `full_fifteen_inv`). The Legendre condition is written
+  as residue classes: ℓ ≡ 3 (4) for pq = 1, 4; ℓ ≡ 5, 7 (8) for pq = 2; ℓ odd, ≡ 2 (3) for pq = 3;
+  ℓ ≡ 3, 5, 6 (7); ℓ ≡ 7, 11, 13, 14 (15). (That these are the classes of (−pq/·) = −1 is quadratic
+  reciprocity, not formalised.)
+* `Xi5.theorem4` (**Theorem 4**, all eleven forms): if m divides one of τ + 1, τ + 2, 2τ + 1, τ + 4,
+  4τ + 1, τ + 3, 3τ + 1, τ + 7, 7τ + 1, τ + 15, 15τ + 1 and lies in the matching non-residue classes
+  (`Thm4Hyp`), then m has a prime factor ℓ with `ExcCov τ ℓ`. The note's N* is one such m. Per form:
+  `thm4_one`, …, `thm4_fifteen_inv`; engine `exists_prime_dvd_mem` (a residue set whose complement
+  contains 1 and is closed under multiplication is met by a prime factor; closure checked by `decide`).
+* `Xi5.cor5_classB` (**Corollary 5**): every class-B τ (`ClassB`: τ ≡ 1 (8), 4 (16), 0 (16)) with
+  τ ≡ 2 (mod 3), or τ ≡ 3, 5, 6 (mod 7) [(τ/7) = −1], or τ ≡ 7, 11, 13, 14 (mod 15) [(τ/15) = −1], or
+  τ ≡ 20 (mod 32) has a prime ℓ ≤ τ + 15 with `ExcCov τ ℓ` (11/15 of class B, paper). Parts:
+  `cor5_three` (class B), `cor5_twenty`, and `cor5_seven`, `cor5_fifteen` (these two for every τ).
+
+Not in Lean: the density statements (11/15, ~89%), and class B in general (open; about 10.6% of class B
+is outside Theorem 4, including every square).
