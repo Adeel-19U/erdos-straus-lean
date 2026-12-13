@@ -192,6 +192,10 @@ research-notes) for every prime ℓ ≥ 5 at once:
 | 59 | 39, 42, 44, 47, 52, 54, 55, 56, 58 |
 | 61 | 26, 30, 38, 53, 54, 59 |
 
+`Optimality/GGeneral.lean` (Brief 62) proves the same for **every** prime ℓ ≥ 5: `gEnum_ok` (every row of
+`gEnum ℓ` passes `gEntryOK ℓ`; the Type I residue exists because ℓ ∤ e), `G_general` (r ∈ `gSet ℓ`,
+n ≡ 1 mod 24, n ≡ r mod ℓ ⇒ `ES n`) and `G_general_witOK` (the witness itself).
+
 `Density.lean` (a separate library, `Density`, which imports the main project) proves an
 explicit density bound from `ES_salez7` (`card_not_ES_le`): for every X, at most
 145,280 · (⌊X / 892,371,480⌋ + 1) integers 1 ≤ n ≤ X have no solution, where 145,280 = 142,560
@@ -358,3 +362,13 @@ witness of modulus ≤ X), `three_infinite_primes_no_small_witness_modulus`,
 (3p ≡ 1 mod ℓ); the same for `five_` (ℓ ≥ 11) and `thirteen_` (ℓ ∉ {2, 5, 7, 13}).
 These primes may still have larger witnesses (`ES_prime_iff_witness`). About the covering method
 only: nothing here says that any n fails to have a solution.
+
+## ℓ = 2 and ℓ = 3 (`Xi5/SmallPrimes.lean`, brief 62)
+
+For every τ (not only τ ≤ 13): ξ₃(τ) and ξ₃(τ⁻¹) (3 ∤ τ) lie in no witness class iff τ ≡ 1 (mod 3)
+(`three_iff`, `three_inv_iff`); ξ₂(τ), ξ₂(τ⁻¹) (τ odd) iff τ ≡ 1 (mod 8) (`two_iff`, `two_inv_iff`).
+Covered side: explicit witnesses `(2, 1, 6, 7)` mod 24, `(2, 1, 1, 1)` mod 4, `(2, 1, 2, 3)` mod 8.
+Square side: `noWitnessAt_of_sqrt` (a square of a unit mod M is not solvable by polynomials,
+`Squares.lean`, while a witness class is, `Bridge.lean`), with square roots modulo every power from
+Mathlib's Hensel lemma (`sqrt_pow_odd`, `sqrt_pow_two`). By-product: `square_hard_odd`, every non-zero
+square τ mod an odd prime ℓ is hard at ℓ. `small_tau_two_three` lists τ ≤ 13.
