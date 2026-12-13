@@ -430,3 +430,17 @@ The bound is not sharp: for τ ≤ 13 the exact exceptional lists above end at 4
 τ = 13), and brief 46's computed Z-lists (τ ≤ 200, research-notes) have largest exceptional ℓ about
 τ²/4. Below τ(4τ + 1) these theorems claim nothing; the exact lists for τ ≤ 13 are brief 39's.
 Covering method only, as above.
+## Only non-residues are exceptional (`Xi5/NonRes.lean`, `Xi5/NonResWitness.lean`, brief 55)
+
+For every τ: if (★) has a solution with Z = ℓ^t (ℓ an odd prime, t ≥ 1), then t is odd and τ is a
+quadratic non-residue mod ℓ (so ℓ ∤ τ). Proof by Jacobi symbols, no bounds and no `decide`: with
+e = 4kab − 1 one has c·e = a + bZ and e ≡ −1 (mod 4ab), so J(Z | e) = −1 for every solution
+(`Xi5.star_jacobi_Z`); for Z = ℓ^t reciprocity turns this into the statement.
+
+* `Xi5.star_nonres` (J(τ | ℓ) = −1 and t odd), `Xi5.star_not_square`, `Xi5.star_false_of_sq` (the
+  hypothesis of `abL_shape` when τ is a square mod ℓ).
+* `Xi5.sq_not_in_abL`, `Xi5.sq_inv_not_in_abL`, `Xi5.sq_not_in_witness`,
+  `Xi5.sq_inv_not_in_witness`: for every τ and every odd prime ℓ ∤ τ with τ a square mod ℓ,
+  ξ_ℓ(τ) and ξ_ℓ(τ⁻¹) lie in no type-ab class and no witness class; `Xi5.square_not_in_witness`
+  for τ = s². This agrees with the classical square obstruction (ξ_ℓ(τ) is then a square of a
+  unit); it is reached here through the (★) route. Covering method only.
