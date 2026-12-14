@@ -1,0 +1,10 @@
+22915517625 3^4 5^3 7^2 11^1 13^1 17^1 19^1 | result CERTIFIED  nodes 21443 leaves 10722 maxdepth 27 | 4s
+41247931725 3^6 5^2 7^2 11^1 13^1 17^1 19^1 | result CERTIFIED  nodes 6279 leaves 3140 maxdepth 22 | 1s
+45176306175 3^5 5^2 7^1 11^1 13^1 17^1 19^1 23^1 | result CERTIFIED  nodes 91283 leaves 45642 maxdepth 31 | 25s
+56961429525 3^5 5^2 7^1 11^1 13^1 17^1 19^1 29^1 | result CERTIFIED  nodes 8283 leaves 4142 maxdepth 23 | 2s
+75293843625 3^4 5^3 7^1 11^1 13^1 17^1 19^1 23^1 | result CERTIFIED  nodes 1083979 leaves 541990 maxdepth 39 | 315s
+94935715875 3^4 5^3 7^1 11^1 13^1 17^1 19^1 29^1 | result CERTIFIED  nodes 63111 leaves 31556 maxdepth 29 | 19s
+101483006625 3^4 5^3 7^1 11^1 13^1 17^1 19^1 31^1 | result CERTIFIED  nodes 32407 leaves 16204 maxdepth 29 | 11s
+114577588125 3^4 5^4 7^2 11^1 13^1 17^1 19^1 | result CERTIFIED  nodes 56491 leaves 28246 maxdepth 29 | 14s
+123743795175 3^7 5^2 7^2 11^1 13^1 17^1 19^1 | result CERTIFIED  nodes 7863 leaves 3932 maxdepth 24 | 2s
+135528918525 3^6 5^2 7^1 11^1 13^1 17^1 19^1 23^1 | result CERTIFIED  nodes 227703 leaves 113852 maxdepth 36 | 75s

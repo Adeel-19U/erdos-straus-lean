@@ -1,0 +1,4 @@
+classical system: moduli [3, 4, 5, 6, 8, 10, 12, 15, 20, 24, 30, 40, 60, 120] ; uncovered residues mod 120: []
+pairs tested 39 ; violations 0
+node counts: [2, 11, 13, 15, 17, 19, 21, 22, 26, 35] ; base outside the region in 12 pairs
+[(120, 3, False, 2), (120, 5, False, 11), (240, 3, False, 2), (240, 5, False, 13), (360, 3, False, 2), (360, 5, False, None)]

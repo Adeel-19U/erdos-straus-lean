@@ -1,0 +1,4 @@
+421 N in the table; 50 with minU = 0
+pairs (N, hub) tested 855 ; on N with a covering 136
+exclusion claims 706 on 364 N; violations 0 ; node-capped 0 ; time 3s
+N with minU > 0 not certified by any hub: 1 [200]

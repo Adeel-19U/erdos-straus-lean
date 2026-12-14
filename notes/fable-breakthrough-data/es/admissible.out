@@ -1,0 +1,8 @@
+primes p = 1 mod 4 below 2e7: 635170
+largest least admissible e: (103, 17532901) ; largest e/sqrt(p): (2.4659848095803594, 37, 15)
+primes with least admissible e > sqrt(p): [(5, 3), (13, 7), (37, 15), (109, 11)]
+spot check: 300 primes, (p+e)/4 has a prime factor q with (q/p) = -1 to an odd power in 300 cases
+
+real	0m11.022s
+user	0m10.950s
+sys	0m0.024s

@@ -1,0 +1,3 @@
+4583103525 = [(3, 4), (5, 2), (7, 2), (11, 1), (13, 1), (17, 1), (19, 1)]: certificate VERIFIED  (422 theta leaves, 0 one-fibre leaves, 843 nodes, depth 15, 575 splittable classes, 0s)
+16643902275 = [(3, 5), (5, 2), (7, 2), (11, 1), (13, 1), (17, 1), (23, 1)]: certificate VERIFIED  (366 theta leaves, 0 one-fibre leaves, 731 nodes, depth 17, 719 splittable classes, 0s)
+13749310575 = [(3, 5), (5, 2), (7, 2), (11, 1), (13, 1), (17, 1), (19, 1)]: certificate VERIFIED  (3255 theta leaves, 0 one-fibre leaves, 6509 nodes, depth 42, 719 splittable classes, 1s)

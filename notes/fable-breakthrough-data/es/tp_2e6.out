@@ -1,0 +1,34 @@
+primes p = 1 (mod 4) below 2000000: 74416  (hard: 4519)
+|T_p| even: 0   swap fixed points != 1: 0   |G| odd: 0
+mean |T_p| = 170.87, mean |G| = 110.97
+primes with G empty: 0 (hard: 0); min |G| over hard primes = 4 at p = 2521
+explicit decompositions checked: 6266050, failed: 0
+(|G|/2) mod 4 : all 18515 18473 18571 18857 | hard 1090 1090 1159 1180
+#{x<=y, 4|z} mod 2 : all 37142 37274 | hard 2237 2282
+#{4|x, y=3 mod 4} mod 2 : 36938 37478 ;  (#Type I ordered /2) mod 2 : 37196 37220
+#unordered points mod 2 : all 37473 36943 | hard 2323 2196
+2-adic classes (x,y,z mod 4) that occur, with counts:
+  (0,3,0): 385025
+  (0,3,1): 680442
+  (0,3,2): 484198
+  (0,3,3): 407331
+  (1,1,3): 999794
+  (1,2,0): 747233
+  (1,2,2): 907618
+  (1,3,3): 704426
+  (2,1,0): 747233
+  (2,1,2): 907618
+  (2,3,1): 821062
+  (2,3,3): 507865
+  (3,0,0): 385025
+  (3,0,1): 680442
+  (3,0,2): 484198
+  (3,0,3): 407331
+  (3,1,3): 704426
+  (3,2,1): 821062
+  (3,2,3): 507865
+  (3,3,3): 424916
+
+real	0m4.686s
+user	0m4.636s
+sys	0m0.004s
