@@ -1,16 +1,20 @@
 name: range
 
-# Builds the kernel-checked Erdős–Straus range (library ErdosStrausRange: ES n for every 2 ≤ n < 10¹⁰, Brief 128; about
-# 25 minutes), which is not a default target, and audits its headline theorems (RangeAudit.lean, standard axioms only).
-# Also builds the first-run library ErdosStrausRange7 (n < 10⁷). Runs when the range files change, and by hand.
+# Builds the kernel-checked Erdős–Straus range (library ErdosStrausRange, not a default target: ES n for every
+# 2 ≤ n < 2·10¹⁰, Brief 142, with the 10⁷ and 10¹⁰ headlines as one-line corollaries, Brief 149; plus Brief 151's E12
+# soundness files; about 30 minutes) and audits its headline theorems (RangeAudit.lean, standard axioms only).
+# Runs when the range files change, and by hand.
 on:
   push:
     paths:
       - "ErdosStrausRange/**"
-      - "ErdosStraus/Range*"
+      - "ErdosStraus/Salez7*"
+      - "ErdosStraus/Salez7/**"
       - "RangeAudit.lean"
       - "scripts/audit_range.sh"
       - "scripts/es_range_gen.py"
+      - "scripts/es_range3_gen.py"
+      - "scripts/es_range4_gen.py"
       - ".github/workflows/range.yml"
   workflow_dispatch:
 
@@ -27,7 +31,6 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Build the range libraries
         run: |
-          lake build ErdosStrausRange7
           lake build ErdosStrausRange 2>&1 | tee range.log
           ! grep -q sorryAx range.log
       - name: Audit the range headline theorems (standard axioms only)
