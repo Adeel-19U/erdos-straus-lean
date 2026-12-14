@@ -1,0 +1,17 @@
+193 lacks xy
+409 lacks z
+577 lacks z
+2521 lacks xy
+5569 lacks z
+9601 lacks z
+23929 lacks z
+66529 lacks xy
+83449 lacks z
+102001 lacks z
+329617 lacks z
+712321 lacks z
+1134241 lacks z
+1724209 lacks z
+1726201 lacks z
+5212561 lacks z
+8813281 lacks z

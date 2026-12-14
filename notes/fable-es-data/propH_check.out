@@ -1,0 +1,6 @@
+n tested: 130 (116 primes, 14 odd squares); ordered d = 1 solutions in total: 1114; Type I solutions with D = 4 found: 0
+VIOLATIONS: 0
+
+real	0m4.430s
+user	0m4.403s
+sys	0m0.008s

@@ -1,0 +1,35 @@
+mode 0, n = 1 (mod 4), n < 200000
+primes           :      8977 values,      1103693 points,       697826 good (0.6323), values with no good point: 0 ; good by type: 4|z 192828, 4|x or y 323504, 4|u or v 340232
+odd squares      :       223 values,        12741 points,            0 good (0.0000), values with no good point: 223 ; good by type: 4|z 0, 4|x or y 0, 4|u or v 0
+other composites :     40799 values,      3989621 points,      2507591 good (0.6285), values with no good point: 1 ; good by type: 4|z 671240, 4|x or y 1156358, 4|u or v 1266978
+hard primes: 511, with no good point: 0; least number of good points on a hard prime: 4 (n = 2521)
+primes with no point of type 4|z: 7 (hard 4, largest 102001); none with 4|x or y: 3 (hard 2, largest 66529); none with 4|u or v: 0 (hard 0, largest 0)
+decompositions 4/n verified: 3951140, failed: 0; relation / 2-adic-criterion violations: 0
+classes (x,y,z) mod 4 on non-squares:
+  (0,3,0): 136535
+  (0,3,1): 269858
+  (0,3,2): 181363
+  (0,3,3): 152175
+  (1,1,3): 429893
+  (1,2,0): 295499
+  (1,2,2): 381270
+  (1,3,3): 285099
+  (2,1,0): 295499
+  (2,1,2): 381270
+  (2,3,1): 347732
+  (2,3,3): 198028
+  (3,0,0): 136535
+  (3,0,1): 269858
+  (3,0,2): 181363
+  (3,0,3): 152175
+  (3,1,3): 285099
+  (3,2,1): 347732
+  (3,2,3): 198028
+  (3,3,3): 168303
+  -> 20 classes
+classes (x,y,z) mod 4 on odd squares:
+  (1,1,3): 2793
+  (1,2,2): 2527
+  (2,1,2): 2527
+  (2,3,1): 2447
+  (3,2,1): 2447

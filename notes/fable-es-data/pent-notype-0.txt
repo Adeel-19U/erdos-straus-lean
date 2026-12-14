@@ -1,0 +1,6 @@
+193 hard=0 z=4 xy=0 uv=6
+409 hard=0 z=0 xy=8 uv=2
+577 hard=0 z=0 xy=14 uv=4
+2521 hard=1 z=2 xy=0 uv=2
+5569 hard=1 z=0 xy=14 uv=2
+9601 hard=1 z=0 xy=4 uv=4

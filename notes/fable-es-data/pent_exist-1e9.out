@@ -1,0 +1,10 @@
+NO GOOD POINT: n = 105 (composite)
+n = 1 (mod 4), 5 <= n < 1000000000
+primes: 25423491 (no good point: 0); odd squares: 15810 (no good point: 15810); other composites: 224560698 (no good point: 1)
+least x of a good point (x <= y): 1: 213466234, 2: 23730862, 3-4: 11327999, 5-8: 1378449, 9-16: 78980, 17-64: 1663, 65-256: 1, >256: 0
+largest least x: 79 at n = 383820921; over primes: 29 at n = 120965881
+failed decompositions: 0
+
+real	1m2.339s
+user	1m1.322s
+sys	0m0.649s
