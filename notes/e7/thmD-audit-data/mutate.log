@@ -1,0 +1,7 @@
+('delete a leaf', False)
+('flip a fibre in a path', False)
+('drop a class line', False)
+('header 5^2 -> 5^3', False)
+('header: add 23', False)
+('40 random theta changes (accepted count)', 0)
+('duplicate a leaf', False)

@@ -1,0 +1,7 @@
+lim2/L_2_3_4_2_4.log: result BASE-NOT-IN-REGION (with tails)
+lim2/L_3_3_3_2_6_5_2.log: result BASE-NOT-IN-REGION
+lim2/L_3_3_4_2_4_5_2.log: result BASE-NOT-IN-REGION
+lim2/L_3_3_5_2_2_5_3.log: result BASE-NOT-IN-REGION (with tails)
+lim2/L_4_3_2_2_3_5_1_7_1.log: result BASE-NOT-IN-REGION
+lim2/L_4_3_3_2_4_5_2_7_2.log: result BASE-NOT-IN-REGION
+lim2/L_5_3_3_2_3_5_2_7_1_11_1.log: result BASE-NOT-IN-REGION
