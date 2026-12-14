@@ -1,0 +1,2 @@
+columns 17 all exactly bad: True sum <= beta exactly: True y_h 19
+VERDICT: packing below y_h or invalid (inconclusive)
