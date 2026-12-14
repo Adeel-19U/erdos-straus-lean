@@ -1,0 +1,7 @@
+(3, 5, 7, 11, 13, 17, 19) L3=20.616 best final mu = 0.8021 PASS
+(3, 5, 7, 11, 13, 17, 23) L3=20.616 best final mu = 0.8283 PASS
+(3, 5, 7, 11, 13, 17, 10007) L3=20.616 best final mu = 0.8809 PASS
+(3, 5, 7, 11, 13, 19, 23) L3=20.616 best final mu = 0.8444 PASS
+(3, 5, 7, 11, 13) L3=20.616 best final mu = 0.9460 PASS
+(3, 5, 7, 11) L3=20.616 best final mu = 1.0000 PASS
+(3, 5, 7, 11, 13, 17) L3=20.616 best final mu = 0.8809 PASS

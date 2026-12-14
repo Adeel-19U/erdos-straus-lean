@@ -1,0 +1,8 @@
+Thm 1.4 case (3 squarefree, 5 absent)         min f_k/g_k = 0.8722 (cut at p = 13)
+HN case (3 absent, 5 any)                     min f_k/g_k = 0.7019 (cut at p = 13)
+3 squarefree, rest unbounded                  min f_k/g_k = 2.1583 (cut at p = 3)
+3^2 cap, rest unbounded                       min f_k/g_k = 3.3095 (cut at p = 3)
+3 unbounded, 5 absent                         min f_k/g_k = 1.8204 (cut at p = 5)
+all squarefree up to 13 (then unbounded)      min f_k/g_k = 1.8169 (cut at p = 7)
+3^inf, 5..13 squarefree                       min f_k/g_k = 4.3421 (cut at p = 3)
+everything unbounded                          min f_k/g_k = 4.3421 (cut at p = 3)
