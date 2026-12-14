@@ -1,0 +1,6 @@
+primes p = 1 (mod 4) below 10000000: 332180 (hard 20513); d = 1 Type II solutions (a <= b): 8382765; assertion failures: 0
+primes with no d = 1 solution: 160 (largest 8841673); hard ones: 25 (largest 6193441)
+
+real	1m17.173s
+user	1m16.628s
+sys	0m0.111s

@@ -1,0 +1,21 @@
+primes p = 1 (mod 4), p < 20000: 1125;  residue classes that occur: 20;  swap orbits: 11
+orbits: [[(0, 3, 0), (3, 0, 0)], [(0, 3, 1), (3, 0, 1)], [(0, 3, 2), (3, 0, 2)], [(0, 3, 3), (3, 0, 3)], [(1, 1, 3)], [(1, 2, 0), (2, 1, 0)], [(1, 2, 2), (2, 1, 2)], [(1, 3, 3), (3, 1, 3)], [(2, 3, 1), (3, 2, 1)], [(2, 3, 3), (3, 2, 3)], [(3, 3, 3)]]
+rank over F_q, q = 2305843009213693951: 27 of 27 columns (1125 rows)
+rank over F_q, q = 1000000007: 27 of 27 columns (1125 rows)
+hard primes only: rank 27 of 27 columns (53 rows)
+parity of the orbit counts (number of primes with an odd count):
+   [(0, 3, 0), (3, 0, 0)]: odd for 0 of 1125
+   [(0, 3, 1), (3, 0, 1)]: odd for 0 of 1125
+   [(0, 3, 2), (3, 0, 2)]: odd for 0 of 1125
+   [(0, 3, 3), (3, 0, 3)]: odd for 0 of 1125
+   [(1, 1, 3)]: odd for 1125 of 1125
+   [(1, 2, 0), (2, 1, 0)]: odd for 0 of 1125
+   [(1, 2, 2), (2, 1, 2)]: odd for 0 of 1125
+   [(1, 3, 3), (3, 1, 3)]: odd for 0 of 1125
+   [(2, 3, 1), (3, 2, 1)]: odd for 0 of 1125
+   [(2, 3, 3), (3, 2, 3)]: odd for 0 of 1125
+   [(3, 3, 3)]: odd for 0 of 1125
+#bad points odd: 1125 of 1125;  #good points odd: 0;  (#good/2) odd: 581
+census (Brief 137), 2370 hard primes < 999962: f odd for 1214, f_II odd for 1222, f_I odd for 1164
+   f mod 3: [736, 797, 837]
+   f mod 4: [583, 614, 573, 600]

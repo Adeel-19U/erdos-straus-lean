@@ -1,0 +1,1 @@
+105 composite hard=0 gcd210=15 T=11

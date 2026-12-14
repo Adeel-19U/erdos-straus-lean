@@ -1,0 +1,13 @@
+817777801 prime: first good point (x, y, z) = (4, 2819, 72524); least x by kind: {'z': 4, 'xy': 4, 'uv': 4}
+21841 prime: first good point (x, y, z) = (1, 67, 327); least x by kind: {'uv': 1, 'z': 1, 'xy': 68}
+684370801 prime: first good point (x, y, z) = (2, 719, 475919); least x by kind: {'uv': 2, 'z': 2, 'xy': 12}
+830041 prime: first good point (x, y, z) = (6, 23, 6015); least x by kind: {'uv': 6, 'z': 6, 'xy': 20}
+3521863489 prime: first good point (x, y, z) = (2, 3637, 484172); least x by kind: {'z': 2, 'uv': 2, 'xy': 12}
+8786298361 prime: first good point (x, y, z) = (1, 14759, 595319); least x by kind: {'uv': 1, 'z': 1, 'xy': 4}
+1253602081 prime: first good point (x, y, z) = (1, 103, 12170895); least x by kind: {'uv': 1, 'z': 1, 'xy': 16}
+1624377049 prime: first good point (x, y, z) = (1, 71, 22878551); least x by kind: {'uv': 1, 'z': 1, 'xy': 4}
+6191531809 prime: first good point (x, y, z) = (4, 127, 12188055); least x by kind: {'xy': 4, 'uv': 4, 'z': 4}
+301102201 prime: first good point (x, y, z) = (2, 431, 349307); least x by kind: {'uv': 2, 'z': 2, 'xy': 16}
+5998349449 prime: first good point (x, y, z) = (6, 10655, 93827); least x by kind: {'uv': 6, 'z': 6, 'xy': 12}
+115326961 prime: first good point (x, y, z) = (4, 79, 364959); least x by kind: {'xy': 4, 'uv': 4, 'z': 4}
+SUMMARY: 200 values, 0 with no good point (x <= 2000); largest least-x of a good point: 20 at n = 586775809; lacking a kind with x <= 2000: {'z': 0, 'xy': 0, 'uv': 0}

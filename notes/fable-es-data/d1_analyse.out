@@ -1,0 +1,20 @@
+all p in [1e+04,1e+05)             n=   4174  mean N1= 12.858  predicted=  7.245  ratio=1.775  mean L=1.237  corr(N1/log^2 p, L)=0.841  var/mean= 4.97  N1=0: 23
+  hard p                           n=    246  mean N1=  6.407  predicted=  5.053  ratio=1.268  mean L=0.859  corr(N1/log^2 p, L)=0.386  var/mean= 1.76  N1=0: 4
+  other p                          n=   3928  mean N1= 13.262  predicted=  7.383  ratio=1.796  mean L=1.260  corr(N1/log^2 p, L)=0.840  var/mean= 4.86  N1=0: 19
+all p in [1e+05,1e+06)             n=  34392  mean N1= 18.888  predicted= 10.650  ratio=1.774  mean L=1.233  corr(N1/log^2 p, L)=0.851  var/mean= 6.72  N1=0: 54
+  hard p                           n=   2097  mean N1=  9.494  predicted=  7.305  ratio=1.300  mean L=0.845  corr(N1/log^2 p, L)=0.511  var/mean= 2.11  N1=0: 11
+  other p                          n=  32295  mean N1= 19.498  predicted= 10.867  ratio=1.794  mean L=1.258  corr(N1/log^2 p, L)=0.849  var/mean= 6.55  N1=0: 43
+all p in [1e+06,3e+06)             n=  69108  mean N1= 23.188  predicted= 13.080  ratio=1.773  mean L=1.235  corr(N1/log^2 p, L)=0.857  var/mean= 7.73  N1=0: 34
+  hard p                           n=   4258  mean N1= 12.111  predicted=  8.967  ratio=1.351  mean L=0.846  corr(N1/log^2 p, L)=0.511  var/mean= 2.18  N1=0: 5
+  other p                          n=  64850  mean N1= 23.915  predicted= 13.350  ratio=1.791  mean L=1.260  corr(N1/log^2 p, L)=0.855  var/mean= 7.55  N1=0: 29
+all p in [3e+06,1e+07)             n= 223897  mean N1= 27.121  predicted= 15.272  ratio=1.776  mean L=1.234  corr(N1/log^2 p, L)=0.862  var/mean= 8.85  N1=0: 27
+  hard p                           n=  13885  mean N1= 14.532  predicted= 10.466  ratio=1.389  mean L=0.846  corr(N1/log^2 p, L)=0.536  var/mean= 2.39  N1=0: 3
+  other p                          n= 210012  mean N1= 27.954  predicted= 15.589  ratio=1.793  mean L=1.260  corr(N1/log^2 p, L)=0.859  var/mean= 8.67  N1=0: 24
+binned by L (p >= 1e6): L-range, n, mean N1 / (log^2 p / (2 pi^2)), mean L
+   [0,0.5): n= 10705   0.634  0.451
+   [0.5,0.7): n= 42589   0.931  0.607
+   [0.7,0.9): n= 47862   1.286  0.799
+   [0.9,1.1): n= 43136   1.752  0.998
+   [1.1,1.4): n= 51747   2.340  1.243
+   [1.4,1.8): n= 47445   2.977  1.584
+   [1.8,9): n= 49521   3.959  2.226
