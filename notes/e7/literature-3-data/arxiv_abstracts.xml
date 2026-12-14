@@ -1,0 +1,282 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/rvT93uhvpo+XlIXWhbw8r+j2X6M</id>
+  <title>arXiv Query: search_query=&amp;id_list=2611.36325,2611.35540,2506.11359,2208.09720,2605.18644,2611.39050,2610.34541,2607.19029,2501.15170,2504.09579,2407.15280,1905.07386,1705.04372,math/0702382&amp;start=0&amp;max_results=20</title>
+  <updated>2026-12-14T09:16:58Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=&amp;start=0&amp;max_results=20&amp;id_list=2611.36325,2611.35540,2506.11359,2208.09720,2605.18644,2611.39050,2610.34541,2607.19029,2501.15170,2504.09579,2407.15280,1905.07386,1705.04372,math/0702382" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>20</opensearch:itemsPerPage>
+  <opensearch:totalResults>14</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2407.15280v1</id>
+    <title>Covering systems with the sum of the reciprocals of the moduli close to $1$</title>
+    <updated>2024-07-21T22:04:06Z</updated>
+    <link href="https://arxiv.org/abs/2407.15280v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2407.15280v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In 1952, H. Davenport posed the problem of determining a condition on the minimum modulus $m_{0}$ in a finite distinct covering system that would imply that the sum of the reciprocals of the moduli in the covering system is bounded away from $1$. In 1973, P. Erdos and J. Selfridge indicated that they believed that $m_{0} &gt; 4$ would suffice. We provide a proof that this is the case.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-07-21T22:04:06Z</published>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Michael Filaseta</name>
+    </author>
+    <author>
+      <name>Alexandros Kalogirou</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2501.15170v3</id>
+    <title>A Question of Erdős and Graham on Covering Systems</title>
+    <updated>2025-12-03T09:49:01Z</updated>
+    <link href="https://arxiv.org/abs/2501.15170v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2501.15170v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Erdős and Graham (Erdős and Graham, 1980) asked if there exists an $n$ such that the divisors of $n$ greater than 1 are the moduli of a distinct covering system with the following property: If there exists an integer which satisfies two congruences in the system, $a\mod d$ and $a'\mod d'$, then $\gcd(d,d')=1$. We show that such an $n$ does not exist. This problem is part of Problem # 204 on the website www.erdosproblems.com, compiled and maintained by Thomas Bloom. We also study when the divisors of $n$ greater than $1$ can form a congruence system satisfying the above condition.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-01-25T10:55:57Z</published>
+    <arxiv:comment>Clarification added to Prop 4.2 10 pages</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Sarosh Adenwalla</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2605.18644v1</id>
+    <title>Covering systems where the prime divisors of all moduli are only $2$, $3$, or $5$</title>
+    <updated>2026-05-18T16:51:26Z</updated>
+    <link href="https://arxiv.org/abs/2605.18644v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2605.18644v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We try to find all quadruples of positive integers $(m,a,b,c)$ with $a \geq b \geq c$ such that there exists a distinct covering system with minimum modulus $m$ and least common multiple of the moduli $2^a 3^b 5^c$. We obtain complete description of all such quadruples when $m=2,3,4,5$, or $6$, except when $m=6$ and $b=c=1$. We also show that if the LCM of the moduli has only $2$, $3$, or $5$ as prime divisors, then $m \leq 9$ and construct a distinct covering system with $m=8$, $a=8$, $b=3$, and $c=2$. When a covering system exists for a quadruple $(m,a,b,c)$ we provide an example. Nonexistence of covering systems is established via integer programming or by using a new estimate on the density of a set covered by a system of congruences.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-05-18T16:51:26Z</published>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Joshua Harrington</name>
+    </author>
+    <author>
+      <name>Jonah Klein</name>
+    </author>
+    <author>
+      <name>Joshua Lowrance</name>
+    </author>
+    <author>
+      <name>Ognian Trifonov</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2504.09579v3</id>
+    <title>Resolving Adenwalla's conjecture related to a question of Erdős and Graham about covering systems</title>
+    <updated>2025-04-25T13:19:34Z</updated>
+    <link href="https://arxiv.org/abs/2504.09579v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2504.09579v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Erdős and Graham posed the question of whether there exists an integer $n$ such that the divisors of $n$ greater than $1$ form a distinct covering system with pairwise coprime moduli for overlapping congruences. Adenwalla recently proved no such $n$ exists, introducing the concept of nice integers, those where such a system exists without necessarily covering all integers. Moreover, Adenwalla established a necessary condition for nice integers: if $n$ is nice and $p$ is its smallest prime divisor, then $n/p$ must have fewer than $p$ distinct prime factors. Adenwalla conjectured this condition is also sufficient. In this paper, we resolve this conjecture affirmatively by developing a novel constructive framework for residue assignments. Utilizing a hierarchical application of the Chinese Remainder Theorem, we demonstrate that every integer satisfying the condition indeed admits a good set of congruences. Our result completes the characterization of nice integers, resolving an interesting open problem in combinatorial number theory.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-04-13T13:59:05Z</published>
+    <arxiv:comment>15 pages, We modified Lemma 5 and Lemma 6</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Zhengkun Jia</name>
+    </author>
+    <author>
+      <name>Huixi Li</name>
+    </author>
+    <author>
+      <name>Yushuo Liu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.34541v2</id>
+    <title>Results for distinct covering systems with a prime minimum modulus $q \ge 11$</title>
+    <updated>2026-11-15T00:22:13Z</updated>
+    <link href="https://arxiv.org/abs/2610.34541v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.34541v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We prove that if the smallest modulus of a covering system is a prime $q \ge 11$, then the sum of the reciprocals of the moduli is at least $1+10^{-33}$. This improves on a previous more general bound of the first two authors in this particular case. We also show that it is impossible to construct a covering system using distinct multiples of $q$ as moduli. Finally, we show as a corollary that it is impossible to construct $10$ distinct covering systems with the property that no modulus is used in more than one of the covering systems.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-25T20:03:54Z</published>
+    <arxiv:comment>15 pages</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Michael Filaseta</name>
+    </author>
+    <author>
+      <name>Alexandros Kalogirou</name>
+    </author>
+    <author>
+      <name>Jonah Klein</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/math/0702382v5</id>
+    <title>Covers of the integers with odd moduli and their applications to the forms $x^m-2^n$ and $x^2-F_{3n}/2$</title>
+    <updated>2008-11-28T22:46:39Z</updated>
+    <link href="https://arxiv.org/abs/math/0702382v5" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/math/0702382v5" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  In this paper we construct a cover {a_s(mod n_s)}_{s=1}^k of Z with odd moduli such that there are distinct primes p_1,...,p_k dividing 2^{n_1}-1,...,2^{n_k}-1 respectively. Using this cover we show that for any positive integer m divisible by none of 3, 5, 7, 11, 13 there exists an infinite arithmetic progression of positive odd integers the m-th powers of whose terms are never of the form $2^n\pm p^a$ with p a prime and a,n in {0,1,2,...}. We also construct another cover of Z with odd moduli and use it to prove that $x^2-F_{3n}/2$ has at least two distinct prime factors whenever n is a nonnegative integer and x=a (mod M), where {F_i}_{i\ge 0} is the Fibonacci sequence, and a and M are suitable positive integers having 80 decimal digits.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2007-02-13T17:34:18Z</published>
+    <arxiv:comment>17 pages; accepted by Mathematics of Computation</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Ke-Jian Wu</name>
+    </author>
+    <author>
+      <name>Zhi-Wei Sun</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2506.11359v1</id>
+    <title>On the intervals for the non-existence of covering systems with distinct moduli</title>
+    <updated>2025-06-12T23:26:23Z</updated>
+    <link href="https://arxiv.org/abs/2506.11359v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2506.11359v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In a research seminar in $2006$, M. Filaseta, O. Trifonov, and G. Yu showed for each integer $n\geq3$ there is no distinct covering with all moduli in the interval $[n, 6n]$. In $2022$, this interval was subsequently improved to $[n, 8n]$ by the first author and O. Trifonov. The first author then improved this bound to $[n, 9n]$ in $2023$. Building off their method, we show that for each integer $n\geq 3$, there does not exist a distinct covering system with all moduli in the interval $[n, 10n]$.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-06-12T23:26:23Z</published>
+    <arxiv:comment>19 pages</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Jack Dalton</name>
+    </author>
+    <author>
+      <name>Nic Jones</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.35540v1</id>
+    <title>Minimum modulus problem for covering subsets of the integers</title>
+    <updated>2026-11-26T04:45:41Z</updated>
+    <link href="https://arxiv.org/abs/2611.35540v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.35540v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Expanding upon developments by B. Hough and by P. Balister, B. Bollobas, R. Morris, J. Sahasrabudhe and M. Tiba, showing that the minimum modulus for a distinct covering system of the integers is bounded by $615999$, we establish that the minimum modulus for a distinct covering system for certain subsets of the integers is also bounded. In particular, we establish that the minimum modulus for a distinct covering system of the prime numbers and the minimum modulus for a distinct covering system of the squares are bounded. More generally, we show that if $f(x)$ is a non-constant polynomial in $\mathbb Z[x]$, then the minimum modulus for a distinct covering system of the set $\{ f(p): p \text{ prime} \}$ is bounded by a constant depending only on $f(x)$.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-26T04:45:41Z</published>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Michael Filaseta</name>
+    </author>
+    <author>
+      <name>Alexandros Kalogirou</name>
+    </author>
+    <author>
+      <name>Jonah Klein</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2607.19029v1</id>
+    <title>A Distinct Covering System with Minimum Modulus 7 and Minimal Least Common Multiple 10080</title>
+    <updated>2026-07-21T12:17:13Z</updated>
+    <link href="https://arxiv.org/abs/2607.19029v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.19029v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We determine the minimum possible least common multiple of a distinct covering system whose minimum modulus is $7$. Klein previously constructed such a system with least common multiple $15120$ and conjectured that this value was minimal. We give a construction with least common multiple $10080$, and we prove that no smaller least common multiple can occur. The proof is organized as a successive filtering argument. Starting from the possible multiples of $7$ below $10080$, we first apply a reciprocal-sum filter, then a divisor-completed integer-programming filter, then a stronger partial-sum filter. The few remaining hard cases are finally certified by complete Gurobi computations.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-21T12:17:13Z</published>
+    <arxiv:comment>12 pages, no figures. Includes complete Gurobi computations; code available at https://github.com/zhangshiliang502-droid/Distinct-Covering-System-With-m-7</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Jiheng Zhang</name>
+    </author>
+    <author>
+      <name>Shiliang Zhang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.36325v1</id>
+    <title>Covering systems for polynomial rings in one variable</title>
+    <updated>2026-11-26T16:14:14Z</updated>
+    <link href="https://arxiv.org/abs/2611.36325v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.36325v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>A distinct covering system for a commutative ring $R$ is a finite collection of cosets of distinct proper ideals of $R$ whose union is $R$. We study the case where $R = \mathbb{F}_q[X]$, a polynomial ring in one variable over a finite field. In 2011 Azlin found distinct covering systems for $\mathbb{F}_2[X]$, and in 2026 Wang showed that no distinct covering systems for $\mathbb{F}_q[X]$ exist when $q \geq 74$, following a 2024 paper in which Li, Wang, Wang and Yi showed that no distinct covering systems for $\mathbb{F}_q[X]$ exist when $q \geq 720$. We improve these bounds by proving the existence of distinct covering systems for $\mathbb{F}_q[X]$ when $q \leq 5$, and proving that none exist when $q \geq 13$.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.AC" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-26T16:14:14Z</published>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Tommy Walker Mackay</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2208.09720v3</id>
+    <title>Computations and observations on congruence covering systems</title>
+    <updated>2023-08-23T00:14:30Z</updated>
+    <link href="https://arxiv.org/abs/2208.09720v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2208.09720v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>A $\textit{covering system}$ is a collection of integer congruences such that every integer satisfies at least one congruence in the collection. A covering system is called $\textit{distinct}$ if all of its moduli are distinct. An expansive literature has developed on covering systems since their introduction by Erdős. Here we provide a full classification of distinct covering systems with at most ten moduli, which we group together based on two forms of equivalence. As a consequence, we determine the minimum cardinality of a distinct covering system with all moduli exceeding $2$, which is $11$.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-08-20T16:52:00Z</published>
+    <arxiv:comment>6 pages, one table, some expository portions removed, paper reorganized to focus on Propositions 1.2 and 3.2, to appear in Proceedings of INTEGERS 2023</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Raj Agrawal</name>
+    </author>
+    <author>
+      <name>Prarthana Bhatia</name>
+    </author>
+    <author>
+      <name>Kratik Gupta</name>
+    </author>
+    <author>
+      <name>Powers Lamb</name>
+    </author>
+    <author>
+      <name>Andrew Lott</name>
+    </author>
+    <author>
+      <name>Alex Rice</name>
+    </author>
+    <author>
+      <name>Christine Rose Ward</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1905.07386v2</id>
+    <title>Extreme Covering Systems of the Integers</title>
+    <updated>2022-02-09T20:43:12Z</updated>
+    <link href="https://arxiv.org/abs/1905.07386v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1905.07386v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>It is proved that if the least modulus of a distinct covering system is 4, its largest modulus is at least 60; also if the least modulus is 3, the LCM of the moduli is at least 120; finally, if the least modulus is 4, the LCM of the moduli is at least 360. The constants 60, 120, and 360 can not be replaced by larger constants.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2019-05-17T17:34:56Z</published>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Jack Dalton</name>
+    </author>
+    <author>
+      <name>Ognian Trifonov</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1705.04372v1</id>
+    <title>On covering systems of integers</title>
+    <updated>2017-05-11T20:43:06Z</updated>
+    <link href="https://arxiv.org/abs/1705.04372v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1705.04372v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>A covering system of the integers is a finite collection of modular residue classes $\{a_m \bmod{m}\}_{m \in S}$ whose union is all integers. Given a finite set $S$ of moduli, it is often difficult to tell whether there is a choice of residues modulo elements of $S$ covering the integers. Hough has shown that if the smallest modulus in $S$ is at least $10^{16}$, then there is none. However, the question of whether there is a covering of the integers with all odd moduli remains open. We consider multiplicative restrictions on the set of moduli to generalize Hough's negative solution to the minimum modulus problem. In particular, we find that every covering system of the integers has a modulus divisible by a prime number less than or equal to $19$. Hough and Nielsen have shown that every covering system has a modulus divisible by either $2$ or $3$.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2017-05-11T20:43:06Z</published>
+    <arxiv:comment>11 pages, 1 table</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Jackson Hopper</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.39050v1</id>
+    <title>Prime Factorization and the Structure of Exact Covering Systems</title>
+    <updated>2026-11-28T19:19:37Z</updated>
+    <link href="https://arxiv.org/abs/2611.39050v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.39050v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>An exact covering system (ECS) is a finite collection of arithmetic progressions that partitions $\mathbb{Z}$. We study two structural questions governed by the prime factorization of the system's length $L = \text{lcm}(n_1,\dots,n_k)$. First, using generating functions and an asymmetric minimal vanishing sum of roots of unity due to Lam and Leung, we construct an explicit infinite family $C_{r,p,q}$ of irreducible ECSs of length $rpq$ for every triple of distinct primes $r, p, q$, generalizing a classical example of length $30$. We also exhibit an irreducible ECS of length $30$ outside this family, showing that $C_{r,p,q}$ does not exhaust all irreducible systems. Second, we completely classify the lengths $n &gt; 1$ for which every multiset of moduli satisfying the three classical necessary conditions--the density condition, the pairwise non-coprime condition, and the Chen--Porubský multiplicity condition--is realizable as an ECS. Specifically, we prove that all such candidate multisets of length $n &gt; 1$ are realizable if and only if $n$ has the form $p^k$, $pq$, or $p^2q$ for distinct primes $p \neq q$ and $k \geq 1$.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-28T19:19:37Z</published>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Snir Kadosh</name>
+    </author>
+    <author>
+      <name>Ofir Schnabel</name>
+    </author>
+  </entry>
+</feed>
