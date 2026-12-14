@@ -10,7 +10,7 @@ set `V` (in the application: all nonempty subsets of the coordinates) the **Shea
   `InSR V w :⇔ ∀ W ⊆ V, 0 < Z_W(w)`,   `Z_W = ZG DisjR w W 1`.
 
 With `cop B W = {C ∈ W : C ∩ B = ∅}` (`copG DisjR B W`) one has, for `B ∈ W`,
-`Z_W = Z_{W∖B} − w_B · Z_{cop B (W∖B)}` and neither term on the right depends on `w_B` (`ZG_split`, `ZG_congr`).
+`Z_W = Z_{W∖B} − w_B · Z_{cop B (W∖B)}` and neither term on the right depends on `w_B` (`ZG_split`, `ZG_congr_gen`).
 
 * `InSR_update_le` (**R1**, one coordinate): lowering one weight keeps `w` in the region and does not decrease any
   `Z_W`.
@@ -39,7 +39,7 @@ def InSR (V : Finset (Finset ℕ)) (w : Finset ℕ → ℝ) : Prop := ∀ W ⊆ 
 def dZ (V : Finset (Finset ℕ)) (w : Finset ℕ → ℝ) (B : Finset ℕ) : ℝ := ZG DisjR w (copG DisjR B (V.erase B)) 1
 
 /-- `ZG` only depends on the weights of the vertices in `W`. -/
-theorem ZG_congr {κ : Type*} [DecidableEq κ] {R : κ → κ → Prop} [DecidableRel R] {q q' : κ → ℝ} {W : Finset κ}
+theorem ZG_congr_gen {κ : Type*} [DecidableEq κ] {R : κ → κ → Prop} [DecidableRel R] {q q' : κ → ℝ} {W : Finset κ}
     (h : ∀ v ∈ W, q v = q' v) (t : ℝ) : ZG R q W t = ZG R q' W t := by
   unfold ZG
   refine sum_congr rfl fun I hI => ?_
@@ -57,7 +57,7 @@ theorem notMem_copG_erase (B : Finset ℕ) (W : Finset (Finset ℕ)) : B ∉ cop
 /-- Updating the weight of `B ∉ W` does not change `Z_W`. -/
 theorem ZG_update_notMem (w : Finset ℕ → ℝ) {W : Finset (Finset ℕ)} {B : Finset ℕ} (hB : B ∉ W) (x : ℝ) :
     ZG DisjR (Function.update w B x) W 1 = ZG DisjR w W 1 :=
-  ZG_congr (fun v hv => Function.update_of_ne (by rintro rfl; exact hB hv) _ _) 1
+  ZG_congr_gen (fun v hv => Function.update_of_ne (by rintro rfl; exact hB hv) _ _) 1
 
 /-- **(A1)**: `Z_W` is affine in `w_B`. -/
 theorem ZG_update_mem (w : Finset ℕ → ℝ) {W : Finset (Finset ℕ)} {B : Finset ℕ} (hB : B ∈ W) (x : ℝ) :
@@ -119,7 +119,7 @@ theorem InSR_of_le {V : Finset (Finset ℕ)} {u β : Finset ℕ → ℝ} (hle : 
   obtain ⟨h1, h2⟩ := InSR_mono (V := V) V u' β (fun v hv => by simp [u', hv])
     (fun v => by by_cases hv : v ∈ V <;> simp [u', hv, hle]) hβ
   have e : ∀ W ⊆ V, ZG DisjR u' W 1 = ZG DisjR u W 1 :=
-    fun W hW => ZG_congr (fun v hv => by simp [u', hW hv]) 1
+    fun W hW => ZG_congr_gen (fun v hv => by simp [u', hW hv]) 1
   exact ⟨fun W hW => (e W hW) ▸ h1 W hW, fun W hW => (e W hW) ▸ h2 W hW⟩
 
 /-! ## The path lemma (R3) and one incremental step (R4) -/

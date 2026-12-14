@@ -342,4 +342,4 @@ import Erdos7
 #print axioms Erdos7.DCert.sound
 #print axioms Erdos7.thmD_hyp_of_cert
 #print axioms Erdos7.ZG_V1_split
-#print axioms Erdos7.gB_eq
+#print axioms Erdos7.blockG_eq

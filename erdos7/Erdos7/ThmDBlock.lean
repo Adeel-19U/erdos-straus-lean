@@ -6,12 +6,12 @@ import Erdos7.ThmDTree
 Vertices: all **nonempty** index sets `I ⊆ U` (`V1 U`; singletons are kept, unlike `VS` of Theorem B). With integer
 block counts `α` (indexed by the canonical list of an index set) and coordinate sizes `q`,
 
-  `G(p :: t) = q_p · G(t) − Σ_{J ⊆ t} α(p :: J) · G(t ∖ J)`,   `G([]) = 1`   (`gB`; the term `J = ∅` is the
+  `G(p :: t) = q_p · G(t) − Σ_{J ⊆ t} α(p :: J) · G(t ∖ J)`,   `G([]) = 1`   (`blockG`; the term `J = ∅` is the
   singleton `{p}`),
 
-and `gB_eq`: `G(l) = ∏_{i ∈ l} q_i · Z_{V1 l}(w)` with `w_I = α_I / ∏_{i ∈ I} q_i`. So `G[V] = F` and
+and `blockG_eq`: `G(l) = ∏_{i ∈ l} q_i · Z_{V1 l}(w)` with `w_I = α_I / ∏_{i ∈ I} q_i`. So `G[V] = F` and
 `G[V ∖ B] = ∏_{i ∉ B} q_i · dZ_B`: every quantity of the leaf rule (T) and of the incremental test (R4) is an
-integer computed by `gB`.
+integer computed by `blockG`.
 -/
 
 namespace Erdos7
@@ -81,10 +81,10 @@ theorem ZG_V1_split (q : Finset ℕ → ℝ) {U : Finset ℕ} {p : ℕ} (hp : p 
       · exact hd hxI (mem_erase.mpr ⟨hxp, hxc⟩)
 
 /-- **The block polynomial** `G(l)` (integer; `f` is fuel, `f ≥ length l` suffices). -/
-def gB (α : List ℕ → ℤ) (q : ℕ → ℤ) : ℕ → List ℕ → ℤ
+def blockG (α : List ℕ → ℤ) (q : ℕ → ℤ) : ℕ → List ℕ → ℤ
   | 0, _ => 1
   | _ + 1, [] => 1
-  | f + 1, p :: t => q p * gB α q f t - ((splits t).map fun s => α (p :: s.1) * gB α q f s.2).sum
+  | f + 1, p :: t => q p * blockG α q f t - ((splits t).map fun s => α (p :: s.1) * blockG α q f s.2).sum
 
 /-- The weights `w_I = α_I / ∏_{i∈I} q_i`. -/
 def wOf (plist : List ℕ) (α : List ℕ → ℤ) (q : ℕ → ℤ) (I : Finset ℕ) : ℝ :=
@@ -95,10 +95,10 @@ theorem prod_toFinset_split {q : ℕ → ℝ} {r J : Finset ℕ} (hJ : J ⊆ r) 
   rw [mul_comm, prod_sdiff hJ]
 
 /-- **`G = ∏ q · Z`.** -/
-theorem gB_eq (plist : List ℕ) (hpl : plist.Nodup) (α : List ℕ → ℤ) (q : ℕ → ℤ)
+theorem blockG_eq (plist : List ℕ) (hpl : plist.Nodup) (α : List ℕ → ℤ) (q : ℕ → ℤ)
     (hq : ∀ i ∈ plist, q i ≠ 0) :
     ∀ (f : ℕ) (l : List ℕ), l.Sublist plist → l.length ≤ f →
-      (gB α q f l : ℝ) = (∏ i ∈ l.toFinset, (q i : ℝ)) * ZG DisjR (wOf plist α q) (V1 l.toFinset) 1 := by
+      (blockG α q f l : ℝ) = (∏ i ∈ l.toFinset, (q i : ℝ)) * ZG DisjR (wOf plist α q) (V1 l.toFinset) 1 := by
   intro f
   induction f with
   | zero =>
@@ -106,13 +106,13 @@ theorem gB_eq (plist : List ℕ) (hpl : plist.Nodup) (α : List ℕ → ℤ) (q 
     have : l = [] := List.eq_nil_of_length_eq_zero (by omega)
     subst this
     rw [show V1 ([] : List ℕ).toFinset = ∅ by simp [V1], ZG_empty]
-    simp [gB]
+    simp [blockG]
   | succ f ih =>
     intro l hsub hl
     cases l with
     | nil =>
       rw [show V1 ([] : List ℕ).toFinset = ∅ by simp [V1], ZG_empty]
-      simp [gB]
+      simp [blockG]
     | cons p r =>
       have hnd : (p :: r).Nodup := hsub.nodup hpl
       have hpt : p ∉ r := (List.nodup_cons.mp hnd).1
@@ -127,11 +127,11 @@ theorem gB_eq (plist : List ℕ) (hpl : plist.Nodup) (α : List ℕ → ℤ) (q 
           have : i ∈ r := List.mem_toFinset.mp (hJ hi)
           exact_mod_cast hq i (htsub.subset this)
       rw [ZG_V1_split _ (show p ∈ (p :: r).toFinset by simp) 1, hU]
-      simp only [gB]
+      simp only [blockG]
       rw [Int.cast_sub, Int.cast_mul, Int.cast_list_sum, List.map_map]
       rw [ih r htsub (by simp at hl; omega)]
       set Z := fun K : Finset ℕ => ZG DisjR (wOf plist α q) (V1 K) 1
-      have hmap : ((splits r).map ((Int.cast : ℤ → ℝ) ∘ fun s => α (p :: s.1) * gB α q f s.2)).sum =
+      have hmap : ((splits r).map ((Int.cast : ℤ → ℝ) ∘ fun s => α (p :: s.1) * blockG α q f s.2)).sum =
           ((splits r).map fun s => (fun J K : Finset ℕ =>
             (α (canon plist (insert p J)) : ℝ) * ((∏ i ∈ K, (q i : ℝ)) * Z K)) s.1.toFinset s.2.toFinset).sum := by
         congr 1
