@@ -1,0 +1,8 @@
+  nodes 65536 leaves 49969 done 2.800e+01% t 29s
+  nodes 131072 leaves 98161 done 3.070e+01% t 58s
+  nodes 196608 leaves 145173 done 3.070e+01% t 87s
+  nodes 262144 leaves 191593 done 3.070e+01% t 117s
+  nodes 327680 leaves 239880 done 3.070e+01% t 146s
+  nodes 393216 leaves 285406 done 3.070e+01% t 175s
+  nodes 458752 leaves 332949 done 3.070e+01% t 204s
+  nodes 524288 leaves 379879 done 3.070e+01% t 233s
