@@ -1,0 +1,24 @@
+Phi* [13..73 squarefree] = 9.0190
+Phi* [13 unbounded] = 8.5671
+Phi* [13..73 cap 2] = 7.8010
+Phi* [13..73 unbounded] = 7.7183
+head 3,5,7,11 squarefree    13..73 sqfree     L3=8.5312  best-case f21=    70.067  PASS
+head 3,5,7,11 squarefree    13..73 unbounded  L3=8.5312  best-case f21=    87.565  PASS
+head 3^2                    13..73 sqfree     L3=11.9437  best-case f21=   122.069  PASS
+head 3^2                    13..73 unbounded  L3=11.9437  best-case f21=   162.383  FAIL
+head 3^3                    13..73 sqfree     L3=13.6500  best-case f21=   156.610  FAIL
+head 3^3                    13..73 unbounded  L3=13.6500  best-case f21=   216.896  FAIL
+head 3^inf                  13..73 sqfree     L3=14.9032  best-case f21=   186.936  FAIL
+head 3^inf                  13..73 unbounded  L3=14.9032  best-case f21=   268.216  FAIL
+head 5^inf                  13..73 sqfree     L3=10.3006  best-case f21=    94.616  PASS
+head 5^inf                  13..73 unbounded  L3=10.3006  best-case f21=   121.841  PASS
+head 7^inf                  13..73 sqfree     L3=9.3950  best-case f21=    81.472  PASS
+head 7^inf                  13..73 unbounded  L3=9.3950  best-case f21=   103.262  PASS
+head 11^inf                 13..73 sqfree     L3=8.8757  best-case f21=    74.490  PASS
+head 11^inf                 13..73 unbounded  L3=8.8757  best-case f21=    93.606  PASS
+head 3^2,5^2                13..73 sqfree     L3=13.7398  best-case f21=   158.630  FAIL
+head 3^2,5^2                13..73 unbounded  L3=13.7398  best-case f21=   220.210  FAIL
+head 3^inf,5^inf            13..73 sqfree     L3=17.9941  best-case f21=   287.420  FAIL
+head 3^inf,5^inf            13..73 unbounded  L3=17.9941  best-case f21=   465.247  FAIL
+head all head unbounded     13..73 sqfree     L3=20.6159  best-case f21=   418.960  FAIL
+head all head unbounded     13..73 unbounded  L3=20.6159  best-case f21=   806.829  FAIL
