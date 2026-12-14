@@ -1,0 +1,4 @@
+  root: alive cells 2, min Phi (float) = 1.338453
+  nodes 65536 leaves 32762 done 2.954e+01% t 110s
+  nodes 131072 leaves 65529 done 3.090e+01% t 221s
+  nodes 196608 leaves 98297 done 3.121e+01% t 335s
