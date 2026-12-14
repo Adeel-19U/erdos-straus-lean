@@ -13,13 +13,9 @@ roots = ["Challenge"]
 name = "Solution"
 roots = ["Solution"]
 
-# Brief 128 (first run): ES(n) for n < 10⁷ (`ES_lt_1e7`), superseded by the second run below. Not a default target.
-[[lean_lib]]
-name = "ErdosStrausRange7"
-roots = ["ErdosStraus.Range", "ErdosStraus.RangeCert7"]
-
-# Brief 128 (second run): the kernel-checked range ES(n) for 2 ≤ n < 10¹⁰ (`ES_lt_1e10`). Not a default target: its
-# kernel checks take about half an hour. Build with `lake build ErdosStrausRange`.
+# The kernel-checked range ES(n) for 2 ≤ n < 2·10¹⁰ (`ES_lt_2e10`, Brief 142, `ErdosStrausRange/E11/`); the older
+# headlines `ES_lt_1e7`, `ES_lt_1e10` are corollaries in `ErdosStrausRange/Final.lean` (Brief 149). Not a default
+# target: its kernel checks take a quarter of an hour or more. Build with `lake build ErdosStrausRange`.
 [[lean_lib]]
 name = "ErdosStrausRange"
 globs = ["ErdosStrausRange.+"]

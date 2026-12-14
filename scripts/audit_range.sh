@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Axiom audit of the range library (ErdosStrausRange, Brief 128): every theorem in RangeAudit.lean must use only the standard axioms (a subset of
+# Axiom audit of the range library (ErdosStrausRange, Briefs 128, 142, 149): every theorem in RangeAudit.lean must use only the standard axioms (a subset of
 # propext, Classical.choice, Quot.sound), and none may use sorryAx.
-#   usage (after `lake build ErdosStrausRange` (about 25 min, plus about 30 min for E11)): scripts/audit_range.sh
+#   usage (after `lake build ErdosStrausRange`, about 27 min on 2 cores): scripts/audit_range.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
 out=$(lake env lean RangeAudit.lean)
