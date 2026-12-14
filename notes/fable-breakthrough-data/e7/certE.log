@@ -1,0 +1,14 @@
+22915517625 result CERTIFIED  nodes 21443 leaves 10722 maxdepth 27 | enlarged certificate VERIFIED  (10722 theta leaves, 0 one-fibre leaves, 21443 nodes, depth 27, 767 splittable classes, 6s) | 10s
+35137127025 result CERTIFIED  nodes 75959 leaves 37980 maxdepth 28 | enlarged certificate VERIFIED  (37980 theta leaves, 0 one-fibre leaves, 75959 nodes, depth 28, 863 splittable classes, 46s) | 65s
+41247931725 result CERTIFIED  nodes 6279 leaves 3140 maxdepth 22 | enlarged certificate VERIFIED  (3140 theta leaves, 0 one-fibre leaves, 6279 nodes, depth 22, 863 splittable classes, 2s) | 3s
+44303334075 result CERTIFIED  nodes 7683 leaves 3842 maxdepth 21 | enlarged certificate VERIFIED  (3842 theta leaves, 0 one-fibre leaves, 7683 nodes, depth 21, 863 splittable classes, 5s) | 6s
+45176306175 result CERTIFIED  nodes 91283 leaves 45642 maxdepth 31 | enlarged certificate VERIFIED  (45642 theta leaves, 0 one-fibre leaves, 91283 nodes, depth 31, 959 splittable classes, 58s) | 85s
+50414138775 result CERTIFIED  nodes 6803 leaves 3402 maxdepth 21 | enlarged certificate VERIFIED  (3402 theta leaves, 0 one-fibre leaves, 6803 nodes, depth 21, 863 splittable classes, 2s) | 4s
+56961429525 result CERTIFIED  nodes 8283 leaves 4142 maxdepth 23 | enlarged certificate VERIFIED  (4142 theta leaves, 0 one-fibre leaves, 8283 nodes, depth 23, 959 splittable classes, 6s) | 8s
+68746552875 result CERTIFIED  nodes 355651 leaves 177826 maxdepth 37 | enlarged certificate VERIFIED  (177826 theta leaves, 0 one-fibre leaves, 355651 nodes, depth 37, 959 splittable classes, 116s) | 203s
+83219511375 result CERTIFIED  nodes 16255 leaves 8128 maxdepth 25 | enlarged certificate VERIFIED  (8128 theta leaves, 0 one-fibre leaves, 16255 nodes, depth 25, 959 splittable classes, 6s) | 10s
+94935715875 result CERTIFIED  nodes 63111 leaves 31556 maxdepth 29 | enlarged certificate VERIFIED  (31556 theta leaves, 0 one-fibre leaves, 63111 nodes, depth 29, 1023 splittable classes, 48s) | 66s
+96245174025 result CERTIFIED  nodes 10443 leaves 5222 maxdepth 24 | enlarged certificate VERIFIED  (5222 theta leaves, 0 one-fibre leaves, 10443 nodes, depth 24, 959 splittable classes, 4s) | 7s
+101483006625 result CERTIFIED  nodes 32407 leaves 16204 maxdepth 29 | enlarged certificate VERIFIED  (16204 theta leaves, 0 one-fibre leaves, 32407 nodes, depth 29, 1023 splittable classes, 24s) | 33s
+75293843625 result CERTIFIED  nodes 1083979 leaves 541990 maxdepth 39 | enlarged certificate VERIFIED  (541990 theta leaves, 0 one-fibre leaves, 1083979 nodes, depth 39, 1023 splittable classes, 767s) | 1074s
+all 13 enlarged certificates generated and independently verified

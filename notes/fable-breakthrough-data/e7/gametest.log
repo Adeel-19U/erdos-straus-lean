@@ -1,0 +1,3 @@
+games 4000: tree verdict = brute force in 4000, mismatches 0; certified 3636 (of which 93 needed branching)
+games 4000: tree verdict = brute force in 4000, mismatches 0; certified 2250 (of which 213 needed branching)
+games 4000: tree verdict = brute force in 4000, mismatches 0; certified 1428 (of which 204 needed branching)

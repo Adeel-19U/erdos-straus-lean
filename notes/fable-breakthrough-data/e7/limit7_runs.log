@@ -1,0 +1,20 @@
+L_29_31 | 5 4 7 3 11 2 13 2 29 2 31 2 | TIMEOUT | 150s
+L_17_19_23 | 5 4 7 3 11 2 17 2 19 2 23 2 | TIMEOUT | 150s
+L_19_23 | 5 4 7 3 11 2 13 2 19 2 23 2 | TIMEOUT | 150s
+L_23_29 | 5 4 7 3 11 2 13 2 23 2 29 2 | TIMEOUT | 150s
+L_23_1009 | 5 4 7 3 11 2 13 2 23 2 1009 1 | result CERTIFIED  nodes 159 leaves 80 maxdepth 10 | 0s
+L_23_211 | 5 4 7 3 11 2 13 2 23 2 211 1 | result CERTIFIED  nodes 211 leaves 106 maxdepth 13 | 0s
+L_23_101 | 5 4 7 3 11 2 13 2 23 2 101 1 | result CERTIFIED  nodes 559 leaves 280 maxdepth 17 | 0s
+L_23_53 | 5 4 7 3 11 2 13 2 23 2 53 1 | result CERTIFIED  nodes 210493 leaves 105247 maxdepth 63 | 26s
+L_23_37 | 5 4 7 3 11 2 13 2 23 2 37 1 | TIMEOUT | 100s
+L_19_1009 | 5 4 7 3 11 2 13 2 19 2 1009 1 | result CERTIFIED  nodes 675 leaves 338 maxdepth 21 | 0s
+L_19_211 | 5 4 7 3 11 2 13 2 19 2 211 1 | result CERTIFIED  nodes 2127 leaves 1064 maxdepth 31 | 0s
+L_19_101 | 5 4 7 3 11 2 13 2 19 2 101 1 | TIMEOUT | 100s
+L_23_47 | 5 4 7 3 11 2 13 2 23 2 47 1 | TIMEOUT | 240s
+L_19_151 | 5 4 7 3 11 2 13 2 19 2 151 1 | result CERTIFIED  nodes 11813 leaves 5907 maxdepth 54 | 2s
+L_19_127 | 5 4 7 3 11 2 13 2 19 2 127 1 | result CERTIFIED  nodes 398015 leaves 199008 maxdepth 76 | 50s
+L_19_113 | 5 4 7 3 11 2 13 2 19 2 113 1 | TIMEOUT | 240s
+L17_100003 | 5 4 7 3 11 2 13 2 17 2 100003 1 | result CERTIFIED  nodes 1364871 leaves 682436 maxdepth 130 | 188s
+limit system for primes [3, 5, 7, 11, 13, 17, 100003] (caps [7, 4, 3, 2, 2, 2, 1]): certificate VERIFIED  (682436 theta leaves, 0 one-fibre leaves, 1364871 nodes, depth 130, 8639 real classes, 120s)
+L17_10007 | 5 4 7 3 11 2 13 2 17 2 10007 1 | result CERTIFIED  nodes 4334767 leaves 2167384 maxdepth 243 | 563s
+limit system for primes [3, 5, 7, 11, 13, 17, 10007] (caps [7, 4, 3, 2, 2, 2, 1]): certificate VERIFIED  (2167384 theta leaves, 0 one-fibre leaves, 4334767 nodes, depth 243, 8639 real classes, 401s)

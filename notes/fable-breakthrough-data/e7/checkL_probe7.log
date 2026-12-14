@@ -1,0 +1,8 @@
+limit system for primes [3, 5, 7, 11, 13, 23, 1009] (caps [7, 4, 3, 2, 2, 2, 1]): certificate VERIFIED  (80 theta leaves, 0 one-fibre leaves, 159 nodes, depth 10, 8639 real classes, 0s)
+limit system for primes [3, 5, 7, 11, 13, 23, 211] (caps [7, 4, 3, 2, 2, 2, 1]): certificate VERIFIED  (106 theta leaves, 0 one-fibre leaves, 211 nodes, depth 13, 8639 real classes, 0s)
+limit system for primes [3, 5, 7, 11, 13, 23, 101] (caps [7, 4, 3, 2, 2, 2, 1]): certificate VERIFIED  (280 theta leaves, 0 one-fibre leaves, 559 nodes, depth 17, 8639 real classes, 0s)
+limit system for primes [3, 5, 7, 11, 13, 19, 1009] (caps [7, 4, 3, 2, 2, 2, 1]): certificate VERIFIED  (338 theta leaves, 0 one-fibre leaves, 675 nodes, depth 21, 8639 real classes, 0s)
+limit system for primes [3, 5, 7, 11, 13, 19, 211] (caps [7, 4, 3, 2, 2, 2, 1]): certificate VERIFIED  (1064 theta leaves, 0 one-fibre leaves, 2127 nodes, depth 31, 8639 real classes, 0s)
+limit system for primes [3, 5, 7, 11, 13, 23, 53] (caps [7, 4, 3, 2, 2, 2, 1]): certificate VERIFIED  (105247 theta leaves, 0 one-fibre leaves, 210493 nodes, depth 63, 8639 real classes, 18s)
+limit system for primes [3, 5, 7, 11, 13, 19, 151] (caps [7, 4, 3, 2, 2, 2, 1]): certificate VERIFIED  (5907 theta leaves, 0 one-fibre leaves, 11813 nodes, depth 54, 8639 real classes, 1s)
+limit system for primes [3, 5, 7, 11, 13, 19, 127] (caps [7, 4, 3, 2, 2, 2, 1]): certificate VERIFIED  (199008 theta leaves, 0 one-fibre leaves, 398015 nodes, depth 76, 8639 real classes, 35s)
