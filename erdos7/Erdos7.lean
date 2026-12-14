@@ -28,7 +28,14 @@ import Erdos7.SlabCert
 import Erdos7.SlabCert2
 import Erdos7.SlabN0
 import Erdos7.SlabRange
+import Erdos7.SlabRangeSplit
+import Erdos7.SlabLeafDefs
 import Erdos7.SlabLeafList
+import Erdos7.SlabRangeP1
+import Erdos7.SlabRangeP2
+import Erdos7.SlabRangeP3
+import Erdos7.SlabRangeP4
+import Erdos7.SlabRangeP5
 import Erdos7.SlabRangeCert
 import Erdos7.Families
 import Erdos7.ThmDCore
