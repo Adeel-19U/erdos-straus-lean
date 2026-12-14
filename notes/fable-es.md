@@ -30,7 +30,7 @@ the obstruction.
 | 4 | \|ℙ¹(ℤ/m)\| < 5 ⟺ m ≤ 3: for m = 2, 3 every point of T_n solves m/n by pigeonhole; m = 4 and m = 5 (Erdős–Straus, Sierpiński) are the first cases where the pentagon can embed | **proved** (§1.4) |
 | 5 | all Type II / Type I solutions for a prime p are the primitive friezes on the hexagon with sides (1,1,p,p,1,1) / (1,p,1,1,p,1) whose central triangle is ≡ 0 (mod 4), i.e. whose three alternate vertices coincide in ℙ¹(ℤ/4) | **proved** (§1.5); **computed** check on 37,271 friezes |
 | 6 | square wall for the pentagon: if n is an odd square, no diagonal is ≡ 0 (mod 4). Every good point carries an explicit odd divisor U of a shifted number with Jacobi symbol (n/U) = −1 | **proved** (§2.1); **computed**: all 15,810 odd squares < 10⁹ |
-| 7 | mechanism 1, dynamics: none. The structure has finite type; of the ten cluster symmetries only the swap x ↔ y preserves integrality | **proved** (§3.1) |
+| 7 | mechanism 1, dynamics: none. The structure has finite type; of the ten cluster symmetries only the identity and the swap x ↔ y preserve integrality | **proved** (§3.1) |
 | 8 | mechanism 2, an exact class-number-type formula for the class counts: no linear relation, no parity law | **computed**, a bounded negative (§3.2) |
 | 9 | mechanism 3, equidistribution: the d = 1 solutions are the CM points of discriminant −4p in the non-principal genus inside an explicit region of hyperbolic area ≍ (log p)²/√p; that is the Planck scale of the h(−4p) points | **proved** dictionary, **heuristic** count, **literature** for the barrier (§3.3) |
 | 10 | below 10⁹, the n ≡ 1 (mod 4) with no a = 1 / c = 1 solution are exactly the odd squares and n = 105 | **computed** (§4) |
