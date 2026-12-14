@@ -14,7 +14,7 @@ here are machine-checked partial results, each using only Lean's standard axioms
 |---|---|---|
 | Question | For every n > 2, is 4/n = 1/x + 1/y + 1/z with positive integers x < y < z? | Is there a covering system whose moduli are distinct odd integers > 1? |
 | Where | repository root (Lean core, no Mathlib) and [`optimality/`](optimality/) (Mathlib) | [`erdos7/`](erdos7/) (Mathlib), independent of the rest |
-| Headline | the **eight compared theorems** of `Challenge.lean` (below): Mordell's theorem and its sharpenings, up to 2,720 classes mod 892,371,480 | **every odd covering has lcm ≥ 218,243,025** (`odd_covering_lcm_ge_218243025`); McNew–Setty's Lemma 4.10 for sets refuted (`not_MSLemma410`) |
+| Headline | the **eight compared theorems** of `Challenge.lean` (below): Mordell's theorem and its sharpenings, up to 2,720 classes mod 892,371,480 | **every odd covering has lcm ≥ 4,583,103,525** (`odd_covering_lcm_ge_4583103525`; BFF's frontier 218,243,025 extended by Theorem B); every odd covering's lcm has ≥ 6 distinct prime factors (`odd_covering_omega_ge_six`); McNew–Setty's Lemma 4.10 for sets refuted (`not_MSLemma410`) |
 | Audit | `build` workflow: the eight theorems, then `scripts/audit_optimality.sh` (323 theorems in `optimality/Audit.lean`); [REVIEW.md](REVIEW.md) | `erdos7` workflow: `scripts/audit_erdos7.sh` (207 theorems in `erdos7/Audit.lean`); [erdos7/README.md](erdos7/README.md) |
 
 ### Erdős–Straus
@@ -51,8 +51,8 @@ lemma up: every odd covering has lcm ≥ 945 (`odd_covering_lcm_ge_945`), then >
 by Shearer's bound on the coprimality graph and kernel-checked certificates); Berger–Felzenbaum–Fraenkel's 1986
 condition I in full (`bff1`), with per-n certificates (`not_covers_lcm_4729725`); core lemmas of their 1987 paper;
 the product formula for the independence polynomial (`Z_union_coprime`); and a counterexample to McNew and Setty's
-Lemma 4.10 stated for sets (`not_MSLemma410`). The literature goes much further (BFF 1987
-excludes every odd lcm below 218,243,025, not yet certified here); the value of this package is kernel checking. File-by-file table, build and audit
+Lemma 4.10 stated for sets (`not_MSLemma410`). Beyond BFF's frontier, Theorem B (slab removal + Shearer, certified per
+leaf) and a split kernel range search give lcm ≥ 4,583,103,525 (`odd_covering_lcm_ge_4583103525`, Briefs 140–150). File-by-file table, build and audit
 commands: [erdos7/README.md](erdos7/README.md).
 
 The rest of this README is about Erdős–Straus.
