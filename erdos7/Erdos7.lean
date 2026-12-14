@@ -31,3 +31,6 @@ import Erdos7.SlabRange
 import Erdos7.SlabLeafList
 import Erdos7.SlabRangeCert
 import Erdos7.Families
+import Erdos7.ThmDCore
+import Erdos7.ThmDTree
+import Erdos7.ThmDBlock
