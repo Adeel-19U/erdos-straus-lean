@@ -25,6 +25,7 @@ import Erdos7.ShearerG
 import Erdos7.SlabZ
 import Erdos7.SlabB
 import Erdos7.SlabCert
+import Erdos7.SlabCert2
 import Erdos7.SlabN0
 import Erdos7.SlabRange
 import Erdos7.SlabLeafList

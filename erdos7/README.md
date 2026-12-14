@@ -12,11 +12,13 @@ way.**
 
 ## Headline results (Lean, standard axioms only)
 
-* **`odd_covering_lcm_ge_1673196525`: every odd covering has lcm `≥ 1,673,196,525`** (Brief 140). The range search
-  `go3` (`SlabRange.lean`) is Brief 123's `go2` with one more leaf test: the 31 leaves below that bound that BFF I and
-  II leave open are each excluded by Theorem B (`slabCheck` with Brief 127's rule sets; generated files
-  `SlabLeaves1..4.lean`, `SlabLeafList.lean`, by `scripts/e7_slabrange_gen.py`). It stops at the first leaf with 8
-  primes, where `slabCheck` runs out of memory; Brief 127's 4,583,103,525 (paper + computed) is not yet certified.
+* **`odd_covering_lcm_ge_3797428635`: every odd covering has lcm `≥ 3,797,428,635`** (Briefs 140, 144). The range search `go3` (`SlabRange.lean`) is Brief 123's `go2` with one more leaf
+  test: the 120 leaves below that bound that BFF I and II leave open are each excluded by Theorem B (Brief 127's rule
+  sets; generated files `SlabLeaves1..20.lean`, `SlabLeafList.lean`, by `scripts/e7_slabrange_gen.py`). 113 leaves
+  (6–7 primes) use `slabCheck`; the 7 with 8 primes use `slabCheck2` (`SlabCert2.lean`), which tabulates `ū` once
+  per sub-list of the primes (about 45 s of kernel time per leaf, where `slabCheck` ran out of memory).
+  All 120 are certified, but the search itself fits one kernel call (5.7 GB) only to 3,797,428,635; 4,583,103,525
+  needs it split into subtrees. `odd_covering_lcm_ge_1673196525` (Brief 140) is kept as a corollary.
 * **`odd_covering_omega_ge_six`: the lcm of every odd covering has at least six distinct prime factors** (BFF 1987),
   and **`no_odd_covering_smooth13`**: no covering with distinct moduli `> 1` has all moduli `{3,5,7,11,13}`-smooth
   (any exponents). One certificate for a whole family (Brief 133's Theorem C, Brief 141): Theorem B with BFF's
@@ -28,7 +30,7 @@ way.**
   **Theorem B** (`CongSys.not_covers_slabB`: BFF slab removal + Shearer, Brief 127's `notes/e7/beyond-bff.md`), which
   BFF I and II cannot do. Per-`n` certificate `slabCheck` (`not_covers_of_slabCheck`): enlargement rules as data,
   `α_φ`, `y`, `ū` and the coefficients of `Z(λū)` computed in `ℚ` by the kernel, Bernstein positivity. The range up
-  to 1,673,196,525 is certified by Brief 140 (above).
+  to 3,797,428,635 is certified by Briefs 140 and 144 (above).
 * **`odd_covering_lcm_ge_218243025`: every odd covering (distinct moduli `> 1`) has lcm `≥ 218243025`** (BFF 1987
   condition II's computed frontier, certified per n with `gCheck`; supersedes `odd_covering_lcm_ge_6891885`, BFF 1986
   condition I's frontier, and `odd_covering_lcm_gt_100000`).
@@ -69,7 +71,8 @@ All under `Erdos7/`; `Erdos7.lean` imports them all, and `Audit.lean` lists the 
 | `SlabB.lean` | **Theorem B**, `CongSys.not_covers_slabB`: any enlargement `φ` (`φ m ∣ m`), `α_φ` (`alphaN`), `y_p > 0`, `ū_I ≥ α_φ(I)/∏ y`, `Z(λū) > 0` on `[0, 1]` ⇒ no covering with distinct moduli `> 1` dividing `N`. |
 | `Families.lean` | Theorem C for five primes: **`not_covers_five`**, **`odd_covering_omega_ge_six`**, **`no_odd_covering_smooth13`**. |
 | `SlabCert.lean`, `SlabN0.lean` | `slabCheck` and **`not_covers_of_slabCheck`**; at `N₀`: `zP_N0` (Brief 127's cubic), **`not_covers_dvd_218243025`**, **`odd_covering_lcm_ge_218243027`**. |
-| `SlabRange.lean`, `SlabLeaves*.lean`, `SlabLeafList.lean`, `SlabRangeCert.lean` | `SlabGood`, `dropT`, `dropL`; the range search `go3` and `go3_sound`; 31 Theorem B leaf certificates (`slabGood_slabLeaves`); `slabRange_1673196525` and **`odd_covering_lcm_ge_1673196525`**. |
+| `SlabCert2.lean` | `slabCheck2` (`ū` tabulated per sub-list, `uLk`, checked against `uOf`) and **`not_covers_of_slabCheck2`**, `slabGood_of_check2` (Brief 144). |
+| `SlabRange.lean`, `SlabLeaves*.lean`, `SlabLeafList.lean`, `SlabRangeCert.lean` | `SlabGood`, `dropT`, `dropL`; the range search `go3` and `go3_sound`; 120 Theorem B leaf certificates (`slabGood_slabLeaves`); `slabRange_3797428635` and **`odd_covering_lcm_ge_3797428635`** (corollary `odd_covering_lcm_ge_1673196525`). |
 | `SZDiv.lean`, `SZN2.lean` | **`Z_divisorsGtOne`** (SZ closed form, divisor side), `cTZ_eq_compBell_all`; `Z_Dn2` and **`not_MSLemma410_n2`** (Brief 101's original counterexample D(80) ∪ D(n₂)). |
 | `SZForm.lean` | Product formula `Z_union_coprime` (`Z_{A∪B} = Z_A·Z_B` for coprime blocks); cliques `Z_clique`, `Z_clique_expand`; `MSLemma410` (McNew–Setty's Lemma 4.10 for sets), the refutation scheme `not_MSLemma410_of`, `cover80`, `Z_D80`, and **`not_MSLemma410`** (with the clique `B₃` of 136 moduli). |
 | `SZClosed.lean` | The prime-set side of the Simpson–Zeilberger closed form: Touchard values `cT`, the recursion `GP_insert`, and `cTZ_eq_compBell` (complementary Bell numbers, `k ≤ 12`). The divisor side, hence the closed form itself, is **not** done. |

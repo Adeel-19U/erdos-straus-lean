@@ -308,9 +308,15 @@ import Erdos7
 #print axioms Erdos7.excl3_of_slabRange
 #print axioms Erdos7.odd_covering_lcm_ge_of_slabRange
 #print axioms Erdos7.slabGood_slabLeaves
-#print axioms Erdos7.slabRange_1673196525
+#print axioms Erdos7.slabRange_3797428635
+#print axioms Erdos7.odd_covering_lcm_ge_3797428635
 #print axioms Erdos7.odd_covering_lcm_ge_1673196525
 #print axioms Erdos7.odd_covering_lcm_ge_218243027'
+#print axioms Erdos7.mem_sublistsC
+#print axioms Erdos7.not_covers_of_slabCheck2
+#print axioms Erdos7.slabGood_of_check2
+#print axioms Erdos7.slabGood_1673196525
+#print axioms Erdos7.slabGood_4059320265
 #print axioms Erdos7.zP_base
 #print axioms Erdos7.ZG_base
 #print axioms Erdos7.ZG_image_VS
